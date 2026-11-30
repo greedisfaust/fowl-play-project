@@ -249,7 +249,7 @@ func _settle_success(reason: String) -> void:
 	report_global_announcement("%s CASHED OUT  —  %s" % [_owner_name.to_upper(), _money(payout)], "EGGSWEEPER", 2)
 	_clear_round_data_deferred()
 
-func _settle_loss(bomb_actor_peer_id: int) -> void:
+func _settle_loss(bomb_actor_peer_id: int = 0) -> void:
 	if _round_over or not _is_authority():
 		return
 	_round_over = true
@@ -260,11 +260,12 @@ func _settle_loss(bomb_actor_peer_id: int) -> void:
 		push_error("Eggsweeper loss settlement failed: " + str(result.get("reason", "")))
 		return
 	_update_readout("BOOM!  /  WAGER LOST", 0.0, "BLASTED  " + owner_label)
-	_trigger_owner_blast(bomb_actor_peer_id)
+	if bomb_actor_peer_id > 0:
+		_trigger_owner_blast(bomb_actor_peer_id)
 	if multiplayer.multiplayer_peer != null:
 		_rpc_round_finished.rpc("BOMB HIT", 0, false)
 	report_player_feedback(owner, "EGGSWEEPER  /  WAGER LOST", &"error")
-	if bomb_actor_peer_id != owner:
+	if bomb_actor_peer_id > 0 and bomb_actor_peer_id != owner:
 		report_player_feedback(bomb_actor_peer_id, "YOU HIT THE BOMB  /  BOOM!", &"error")
 	report_global_announcement("%s HIT A BOMB!" % owner_label.to_upper(), "EGGSWEEPER", 2)
 	_clear_round_data_deferred()
