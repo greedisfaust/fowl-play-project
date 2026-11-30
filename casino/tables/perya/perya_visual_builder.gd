@@ -234,8 +234,11 @@ func _build_dice_station() -> void:
 	_box(holder, "HolderHingeBar", Vector3(1.48, 0.13, 0.14), Vector3(0, 0.02, 0), walnut_dark)
 	_box(holder, "HolderLeftSide", Vector3(0.10, 0.13, 0.92), Vector3(-0.66, 0.07, 0.43), lacquer_light)
 	_box(holder, "HolderRightSide", Vector3(0.10, 0.13, 0.92), Vector3(0.66, 0.07, 0.43), lacquer_light)
+	_box(holder, "HolderDividerLeft", Vector3(0.045, 0.17, 0.84), Vector3(-0.23, 0.10, 0.45), walnut_dark)
+	_box(holder, "HolderDividerRight", Vector3(0.045, 0.17, 0.84), Vector3(0.23, 0.10, 0.45), walnut_dark)
 	_box(holder, "HolderReleaseBar", Vector3(1.42, 0.16, 0.12), Vector3(0, 0.08, 0.88), lacquer_light)
 	_box(holder, "HolderBrassCrossbar", Vector3(1.30, 0.025, 0.025), Vector3(0, 0.17, 0.88), brass)
+	_cylinder(holder, "ReleasePullKnob", 0.055, 0.14, Vector3(0, 0.22, 0.90), brass)
 	var holder_body := AnimatableBody3D.new()
 	holder_body.name = "HolderCollision"
 	holder_body.sync_to_physics = true
@@ -245,6 +248,8 @@ func _build_dice_station() -> void:
 	_collision(holder_body, Vector3(1.48, 0.13, 0.14), Vector3(0, 0.02, 0))
 	_collision(holder_body, Vector3(0.10, 0.13, 0.92), Vector3(-0.66, 0.07, 0.43))
 	_collision(holder_body, Vector3(0.10, 0.13, 0.92), Vector3(0.66, 0.07, 0.43))
+	_collision(holder_body, Vector3(0.045, 0.17, 0.84), Vector3(-0.23, 0.10, 0.45))
+	_collision(holder_body, Vector3(0.045, 0.17, 0.84), Vector3(0.23, 0.10, 0.45))
 	_collision(holder_body, Vector3(1.42, 0.16, 0.12), Vector3(0, 0.08, 0.88))
 	_box(station, "HingeBracketLeft", Vector3(0.15, 0.28, 0.20), Vector3(-0.70, 1.03, -1.16), brass)
 	_box(station, "HingeBracketRight", Vector3(0.15, 0.28, 0.20), Vector3(0.70, 1.03, -1.16), brass)
