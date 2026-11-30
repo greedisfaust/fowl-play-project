@@ -1,0 +1,343 @@
+## One shared Eggsweeper board with one attributed wager and cooperative actions.
+extends BaseTable
+class_name EggsweeperTable
+
+const Rules = preload("res://casino/tables/eggsweeper/eggsweeper_rules.gd")
+const Identity = preload("res://core/player_identity.gd")
+
+@export var proximity_area: Area3D
+@export var visuals: EggsweeperVisualBuilder
+
+var _rng := RandomNumberGenerator.new()
+var _board: Array[bool] = []
+var _revealed: Dictionary = {}
+var _drafts: Dictionary = {}
+var _owner_peer_id: int = 0
+var _owner_name: String = ""
+var _stake: int = 0
+var _wager_id: String = ""
+var _golden_found: int = 0
+var _multiplier: float = 0.0
+var _round_sequence: int = 1
+var _round_over: bool = false
+var _network: Node
+
+func _ready() -> void:
+	super._ready()
+	_rng.randomize()
+	_network = get_node_or_null("/root/Network")
+	if is_instance_valid(proximity_area):
+		proximity_area.body_entered.connect(_on_proximity_entered)
+		proximity_area.body_exited.connect(_on_proximity_exited)
+	if is_instance_valid(visuals):
+		visuals.tile_interacted.connect(_on_tile_interacted)
+		visuals.control_interacted.connect(_on_control_interacted)
+	round_auto_resolution_requested.connect(_on_auto_resolution_requested)
+	_update_readout("READY  /  SELECT A WAGER", 0.0, "NO ROUND OWNER")
+
+func _exit_tree() -> void:
+	if is_instance_valid(proximity_area):
+		if proximity_area.body_entered.is_connected(_on_proximity_entered):
+			proximity_area.body_entered.disconnect(_on_proximity_entered)
+		if proximity_area.body_exited.is_connected(_on_proximity_exited):
+			proximity_area.body_exited.disconnect(_on_proximity_exited)
+	if is_instance_valid(visuals):
+		if visuals.tile_interacted.is_connected(_on_tile_interacted):
+			visuals.tile_interacted.disconnect(_on_tile_interacted)
+		if visuals.control_interacted.is_connected(_on_control_interacted):
+			visuals.control_interacted.disconnect(_on_control_interacted)
+	if round_auto_resolution_requested.is_connected(_on_auto_resolution_requested):
+		round_auto_resolution_requested.disconnect(_on_auto_resolution_requested)
+	super._exit_tree()
+
+func get_wager_limits() -> Dictionary:
+	var snapshot: Dictionary = _wallet.call("get_snapshot") if is_instance_valid(_wallet) else {}
+	var available: int = maxi(int(snapshot.get("available_balance", 0)), 0)
+	return {"minimum": 1 if available > 0 else 0, "maximum": available, "available_balance": available}
+
+func get_round_snapshot() -> Dictionary:
+	return {
+		"state": _state_name(),
+		"owner_peer_id": _owner_peer_id,
+		"owner_name": _owner_name,
+		"stake": _stake,
+		"golden_eggs_found": _golden_found,
+		"revealed_count": _revealed.size(),
+		"multiplier": _multiplier,
+		"cashout": Rules.calculate_gross_return(_stake, _golden_found),
+		"round_over": _round_over,
+	}
+
+func _on_proximity_entered(body: Node3D) -> void:
+	if _is_authority():
+		var peer_id: int = _peer_id_for_actor(body)
+		if peer_id > 0:
+			enter_proximity(peer_id)
+
+func _on_proximity_exited(body: Node3D) -> void:
+	if _is_authority():
+		var peer_id: int = _peer_id_for_actor(body)
+		if peer_id > 0 and _inside_proximity.has(peer_id):
+			exit_proximity(peer_id)
+
+func _on_control_interacted(action: StringName, actor: Node) -> void:
+	var peer_id: int = _peer_id_for_actor(actor)
+	if peer_id <= 0:
+		return
+	if _is_authority():
+		_handle_control(peer_id, action)
+	elif multiplayer.multiplayer_peer != null:
+		_rpc_request_control.rpc_id(1, action)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_request_control(action: StringName) -> void:
+	if _is_authority() and _validate_remote_action_sender():
+		_handle_control(multiplayer.get_remote_sender_id(), action)
+
+func _handle_control(peer_id: int, action: StringName) -> Dictionary:
+	if not _is_near_table(peer_id):
+		return _reject(peer_id, "Move closer to Eggsweeper to use its controls.")
+	if action == &"CASH_OUT":
+		return _cash_out(peer_id)
+	if state != TableState.IDLE:
+		return _reject(peer_id, "A round is already active. Anyone can reveal or cash out.")
+	var limits: Dictionary = get_wager_limits()
+	var minimum: int = int(limits.get("minimum", 0))
+	var maximum: int = int(limits.get("maximum", 0))
+	var current: int = int(_drafts.get(peer_id, minimum))
+	match action:
+		&"MIN": current = minimum
+		&"HALF": current = maxi(minimum, int(floor(float(maximum) * 0.5)))
+		&"MAX": current = maximum
+		&"CONFIRM": return _confirm_wager(peer_id, current)
+		_: return _failure("Unknown Eggsweeper control.")
+	if maximum <= 0:
+		return _reject(peer_id, "There are no available funds to wager.")
+	_drafts[peer_id] = clampi(current, minimum, maximum)
+	_update_readout("DRAFT  %s  /  PRESS CONFIRM" % _money(int(_drafts[peer_id])), 0.0, "READY TO PLAY")
+	return _success({"draft": int(_drafts[peer_id])})
+
+func _confirm_wager(peer_id: int, amount: int) -> Dictionary:
+	if state != TableState.IDLE or not _is_near_table(peer_id):
+		return _reject(peer_id, "The table is not ready for a new wager.")
+	var limits: Dictionary = get_wager_limits()
+	if amount <= 0 or amount < int(limits["minimum"]) or amount > int(limits["maximum"]):
+		return _reject(peer_id, "Choose a valid wager within your available wallet balance.")
+	var round_id: String = "eggsweeper_%06d" % _round_sequence
+	_round_sequence += 1
+	var opened: Dictionary = open_round(peer_id)
+	if not bool(opened.get("ok", false)):
+		return _reject(peer_id, str(opened.get("reason", "Could not open Eggsweeper round.")))
+	var joined: Dictionary = join_table(peer_id)
+	if not bool(joined.get("ok", false)):
+		cancel_open_round()
+		return _reject(peer_id, str(joined.get("reason", "Could not join Eggsweeper round.")))
+	var wager: Dictionary = place_wager(peer_id, amount, {"game": "eggsweeper", "owner_peer_id": peer_id})
+	if not bool(wager.get("ok", false)):
+		cancel_open_round()
+		return _reject(peer_id, str(wager.get("reason", "The wallet rejected this wager.")))
+	var started: Dictionary = start_round(peer_id)
+	if not bool(started.get("ok", false)):
+		cancel_open_round()
+		return _reject(peer_id, str(started.get("reason", "Could not start Eggsweeper.")))
+	_owner_peer_id = peer_id
+	_owner_name = _nickname(peer_id)
+	_stake = amount
+	_wager_id = str(wager.get("wager_id", ""))
+	_board = Rules.generate_board(_rng)
+	_revealed.clear()
+	_golden_found = 0
+	_multiplier = 0.0
+	_round_over = false
+	_drafts.erase(peer_id)
+	_update_readout("ROUND LIVE  /  FIND GOLDEN EGGS", 0.0, "WAGER OWNER  " + _owner_name)
+	if multiplayer.multiplayer_peer != null:
+		_rpc_round_started.rpc(_owner_peer_id, _owner_name, _stake)
+	report_global_announcement("%s STARTED EGGSWEEPER — %s AT RISK" % [_owner_name.to_upper(), _money(_stake)], "EGGSWEEPER", 1)
+	return _success({"owner_peer_id": peer_id, "stake": amount, "round_id": current_round_id})
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_round_started(owner_peer_id: int, owner_name: String, stake: int) -> void:
+	_owner_peer_id = owner_peer_id
+	_owner_name = owner_name
+	_stake = stake
+	_revealed.clear()
+	_golden_found = 0
+	_multiplier = 0.0
+	_round_over = false
+	if is_instance_valid(visuals):
+		visuals.clear_board()
+	_update_readout("ROUND LIVE  /  FIND GOLDEN EGGS", 0.0, "WAGER OWNER  " + _owner_name)
+
+func _on_tile_interacted(tile_index: int, actor: Node) -> void:
+	var peer_id: int = _peer_id_for_actor(actor)
+	if peer_id <= 0:
+		return
+	if _is_authority():
+		_handle_reveal(peer_id, tile_index)
+	elif multiplayer.multiplayer_peer != null:
+		_rpc_request_reveal.rpc_id(1, tile_index)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_request_reveal(tile_index: int) -> void:
+	if _is_authority() and _validate_remote_action_sender():
+		_handle_reveal(multiplayer.get_remote_sender_id(), tile_index)
+
+func _handle_reveal(peer_id: int, tile_index: int) -> Dictionary:
+	if not _is_authority() or not _is_near_table(peer_id):
+		return _reject(peer_id, "Move closer to reveal a tile.")
+	if state != TableState.RUNNING or _round_over:
+		return _reject(peer_id, "There is no active Eggsweeper board.")
+	if not Rules.is_valid_tile(tile_index) or _revealed.has(tile_index):
+		return _reject(peer_id, "That tile has already been revealed.")
+	_revealed[tile_index] = true
+	var is_golden: bool = _board[tile_index]
+	if is_golden:
+		_golden_found += 1
+		_multiplier = Rules.multiplier_for_eggs(_golden_found)
+		_apply_tile_result(tile_index, true, _golden_found, _multiplier, "GOLDEN EGG  /  %d FOUND" % _golden_found)
+		report_global_announcement("GOLDEN EGG FOUND  —  %.2fX" % _multiplier, "EGGSWEEPER", 1)
+		if _golden_found >= Rules.GOLDEN_EGG_COUNT:
+			_settle_success("ALL 12 GOLDEN EGGS FOUND")
+	else:
+		_apply_tile_result(tile_index, false, _golden_found, _multiplier, "BOMB HIT  /  ROUND LOST")
+		_settle_loss()
+	return _success({"tile_index": tile_index, "golden": is_golden, "golden_found": _golden_found, "multiplier": _multiplier})
+
+func _apply_tile_result(tile_index: int, golden: bool, found: int, multiplier: float, status: String) -> void:
+	if is_instance_valid(visuals):
+		visuals.set_tile_revealed(tile_index, golden)
+	_update_readout(status, multiplier, "%s  /  %s" % [_owner_name, _money(_stake)])
+	if multiplayer.multiplayer_peer != null:
+		_rpc_tile_result.rpc(tile_index, golden, found, multiplier, status, _owner_name, _stake)
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_tile_result(tile_index: int, golden: bool, found: int, multiplier: float, status: String, owner_name: String, stake: int) -> void:
+	if _revealed.has(tile_index):
+		return
+	_revealed[tile_index] = true
+	_golden_found = found
+	_multiplier = multiplier
+	_owner_name = owner_name
+	_stake = stake
+	if is_instance_valid(visuals):
+		visuals.set_tile_revealed(tile_index, golden)
+	_update_readout(status, multiplier, "%s  /  %s" % [_owner_name, _money(_stake)])
+
+func _cash_out(peer_id: int) -> Dictionary:
+	if not _is_authority() or not _is_near_table(peer_id):
+		return _reject(peer_id, "Move closer to cash out.")
+	if state != TableState.RUNNING or _round_over or _golden_found <= 0:
+		return _reject(peer_id, "Find at least one golden egg before cashing out.")
+	_settle_success("CASHED OUT BY %s" % _nickname(peer_id).to_upper())
+	return _success({"owner_peer_id": _owner_peer_id, "gross_return": Rules.calculate_gross_return(_stake, _golden_found)})
+
+func _settle_success(reason: String) -> void:
+	if _round_over or not _is_authority():
+		return
+	_round_over = true
+	var payout: int = Rules.calculate_gross_return(_stake, _golden_found)
+	var result: Dictionary = settle_round({_wager_id: payout})
+	if not bool(result.get("ok", false)):
+		push_error("Eggsweeper payout failed: " + str(result.get("reason", "")))
+		return
+	_update_readout("%s  /  %s RETURN" % [reason, _money(payout)], _multiplier, "PAID TO  " + _owner_name)
+	if multiplayer.multiplayer_peer != null:
+		_rpc_round_finished.rpc(reason, payout, true)
+	report_player_feedback(_owner_peer_id, "EGGSWEEPER CASH OUT  /  %s" % _money(payout), &"success")
+	report_global_announcement("%s CASHED OUT  —  %s" % [_owner_name.to_upper(), _money(payout)], "EGGSWEEPER", 2)
+	_clear_round_data_deferred()
+
+func _settle_loss() -> void:
+	if _round_over or not _is_authority():
+		return
+	_round_over = true
+	var owner: int = _owner_peer_id
+	var owner_label: String = _owner_name
+	var result: Dictionary = settle_round({_wager_id: 0})
+	if not bool(result.get("ok", false)):
+		push_error("Eggsweeper loss settlement failed: " + str(result.get("reason", "")))
+		return
+	_update_readout("BOOM!  /  WAGER LOST", 0.0, "BLASTED  " + owner_label)
+	_trigger_owner_blast(owner)
+	if multiplayer.multiplayer_peer != null:
+		_rpc_round_finished.rpc("BOMB HIT", 0, false)
+	report_player_feedback(owner, "EGGSWEEPER  /  WAGER LOST", &"error")
+	report_global_announcement("%s HIT A BOMB!" % owner_label.to_upper(), "EGGSWEEPER", 2)
+	_clear_round_data_deferred()
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_round_finished(reason: String, payout: int, won: bool) -> void:
+	_round_over = true
+	_update_readout("%s  /  %s" % [reason, _money(payout)], _multiplier, "ROUND COMPLETE")
+	if not won:
+		_trigger_owner_blast(_owner_peer_id)
+
+func _trigger_owner_blast(peer_id: int) -> void:
+	if not _is_authority() or peer_id <= 0:
+		return
+	var players: Array[Node] = get_tree().get_nodes_in_group("players")
+	for candidate: Node in players:
+		if int(candidate.get("input_peer_id")) != peer_id:
+			continue
+		if not candidate.has_method("begin_host_limp") or not bool(candidate.call("begin_host_limp")):
+			return
+		var rig: Node = candidate.get_node_or_null("Rig")
+		if is_instance_valid(rig) and rig.has_method("apply_combat_impulse"):
+			var direction: Vector3 = candidate.global_position - global_position
+			direction.y = 0.25
+			rig.call("apply_combat_impulse", direction.normalized(), candidate.global_position, 24.0, 0.22)
+		return
+
+func _on_auto_resolution_requested(_table_id: String, _round_id: String, reason: String) -> void:
+	if state == TableState.RUNNING:
+		if _golden_found > 0:
+			_settle_success("AUTO CASH OUT  /  " + reason.to_upper())
+		else:
+			_settle_loss()
+
+func _clear_round_data_deferred() -> void:
+	# Keep the final board visible briefly; the next confirmed wager clears it.
+	set_meta("round_complete", true)
+
+func _reject(peer_id: int, message: String) -> Dictionary:
+	report_player_feedback(peer_id, message, &"error")
+	return _failure(message)
+
+func _update_readout(status: String, multiplier: float, owner_text: String) -> void:
+	if is_instance_valid(visuals):
+		visuals.set_round_readout(status, multiplier, owner_text)
+
+func _peer_id_for_actor(actor: Node) -> int:
+	if not is_instance_valid(actor):
+		return 0
+	for property_info: Dictionary in actor.get_property_list():
+		if str(property_info.get("name", "")) == "input_peer_id":
+			var value: Variant = actor.get("input_peer_id")
+			if typeof(value) == TYPE_INT and int(value) > 0:
+				return int(value)
+	if is_instance_valid(_network) and _network.get("peer") == null:
+		return multiplayer.get_unique_id()
+	return 0
+
+func _validate_remote_action_sender() -> bool:
+	return is_instance_valid(_network) and _network.has_method("validate_rpc") and bool(_network.call("validate_rpc"))
+
+func _nickname(peer_id: int) -> String:
+	if is_instance_valid(_network) and _network.has_method("get_player_identity"):
+		var identity: PlayerIdentity = _network.call("get_player_identity", peer_id) as PlayerIdentity
+		if identity != null and not identity.nickname.strip_edges().is_empty():
+			return identity.nickname
+	return "PLAYER %d" % peer_id
+
+func _money(amount: int) -> String:
+	return "$" + str(maxi(amount, 0)).reverse() if false else "$%s" % _comma(amount)
+
+func _comma(amount: int) -> String:
+	var digits: String = str(maxi(amount, 0))
+	var result: String = ""
+	for index: int in range(digits.length()):
+		if index > 0 and (digits.length() - index) % 3 == 0:
+			result += ","
+		result += digits.substr(index, 1)
+	return result
