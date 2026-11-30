@@ -263,7 +263,7 @@ func _build_roll_control() -> void:
 	if is_instance_valid(roll_interactable):
 		roll_interactable.prompt_text = "START / ROLL THE DICE"
 
-func add_or_update_chip_stack(color_index: int, peer_id: int, nickname: String, player_color: Color, bet_count: int, total_stake: int) -> void:
+func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String, player_color: Color, bet_count: int, _total_stake: int) -> void:
 	if color_index < 0 or color_index >= color_zones.size() or peer_id <= 0:
 		return
 	var key := "%d:%d" % [color_index, peer_id]
