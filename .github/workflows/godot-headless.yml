@@ -54,6 +54,6 @@ jobs:
             perya_table_scene_test.gd
           do
             echo "::group::${test_script}"
-            "${GODOT_BIN}" --headless --path fowl-play --script "res://tests/${test_script}"
+            timeout --signal=TERM --kill-after=10s 120s "${GODOT_BIN}" --headless --path fowl-play --script "res://tests/${test_script}"
             echo "::endgroup::"
           done
