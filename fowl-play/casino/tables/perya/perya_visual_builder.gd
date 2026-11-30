@@ -504,7 +504,7 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		if still_frames >= 24:
 			break
 	var result := get_dice_top_colors()
-	var valid_landing := _is_valid_physical_landing()
+	var valid_landing := still_frames >= 24 and _is_valid_physical_landing()
 	for die in _dice:
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
