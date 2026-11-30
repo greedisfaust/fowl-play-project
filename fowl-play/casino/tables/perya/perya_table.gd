@@ -332,7 +332,10 @@ func _rpc_finish_roll(dice: Array[int], transforms: Array[Transform3D], serial: 
 func _play_roll_and_settle(serial: int) -> void:
 	if serial != _round_serial or not _rolling or not is_instance_valid(visuals):
 		return
-	var dice: Array[int] = await visuals.roll_dice_with_physics(_rng)
+	var dice_result: Array = await visuals.roll_dice_with_physics(_rng)
+	var dice: Array[int] = []
+	for color_value: Variant in dice_result:
+		dice.append(int(color_value))
 	if serial != _round_serial or not _rolling:
 		return
 	if not Rules.is_valid_dice(dice):
