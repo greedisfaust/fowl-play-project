@@ -76,15 +76,18 @@ func _build_cabinet() -> void:
 	_add_box(_generated, "Cabinet_Lower_Plinth", Vector3(4.56, 0.42, 4.76), Vector3(0, 0.19, 0.30), obsidian)
 	_add_box(_generated, "Cabinet_Walnut_Body", Vector3(4.42, 0.58, 4.62), Vector3(0, 0.54, 0.30), walnut)
 	_add_box(_generated, "Continuous_Tabletop", Vector3(4.52, 0.20, 4.78), Vector3(0, 0.88, 0.30), obsidian)
-	_add_box(_generated, "Tabletop_Brass_Edge", Vector3(4.56, 0.035, 4.82), Vector3(0, 0.985, 0.30), brass)
+	_add_box(_generated, "Tabletop_Edge_Front", Vector3(4.56, 0.035, 0.045), Vector3(0, 0.985, 2.67), brass)
+	_add_box(_generated, "Tabletop_Edge_Back", Vector3(4.56, 0.035, 0.045), Vector3(0, 0.985, -2.07), brass)
+	_add_box(_generated, "Tabletop_Edge_Left", Vector3(0.045, 0.035, 4.74), Vector3(-2.24, 0.985, 0.30), brass)
+	_add_box(_generated, "Tabletop_Edge_Right", Vector3(0.045, 0.035, 4.74), Vector3(2.24, 0.985, 0.30), brass)
 
 	# Recessed control-field inlay, aligned beneath the existing START and
 	# CASH OUT keys without moving or rotating either button.
-	_add_box(_generated, "Control_Field_Inlay", Vector3(3.72, 0.026, 0.78), Vector3(0, 1.002, 2.05), emerald)
-	_add_box(_generated, "Control_Field_Border_Front", Vector3(3.82, 0.025, 0.035), Vector3(0, 1.012, 2.46), brass_dark)
-	_add_box(_generated, "Control_Field_Border_Back", Vector3(3.82, 0.025, 0.035), Vector3(0, 1.012, 1.64), brass_dark)
-	_add_box(_generated, "Control_Field_Border_Left", Vector3(0.035, 0.025, 0.82), Vector3(-1.91, 1.012, 2.05), brass_dark)
-	_add_box(_generated, "Control_Field_Border_Right", Vector3(0.035, 0.025, 0.82), Vector3(1.91, 1.012, 2.05), brass_dark)
+	_add_box(_generated, "Control_Field_Inlay", Vector3(3.72, 0.026, 0.78), Vector3(0, 0.976, 2.05), emerald)
+	_add_box(_generated, "Control_Field_Border_Front", Vector3(3.82, 0.025, 0.035), Vector3(0, 0.986, 2.46), brass_dark)
+	_add_box(_generated, "Control_Field_Border_Back", Vector3(3.82, 0.025, 0.035), Vector3(0, 0.986, 1.64), brass_dark)
+	_add_box(_generated, "Control_Field_Border_Left", Vector3(0.035, 0.025, 0.82), Vector3(-1.91, 0.986, 2.05), brass_dark)
+	_add_box(_generated, "Control_Field_Border_Right", Vector3(0.035, 0.025, 0.82), Vector3(1.91, 0.986, 2.05), brass_dark)
 
 	# Playfield felt and its slim illuminated perimeter remain in their
 	# original positions, preserving the board/button layout.
