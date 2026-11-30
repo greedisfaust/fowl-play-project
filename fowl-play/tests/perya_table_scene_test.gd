@@ -56,6 +56,8 @@ func _run() -> void:
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
 		_check(is_instance_valid(visuals.roll_button) and str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays ROLL")
+		_check(is_instance_valid(visuals.roll_button) and (visuals.roll_button as Node3D).scale.x >= 2.0, "ROLL control is large enough to read and target")
+		_check(is_instance_valid(visuals.roll_interactable) and visuals.roll_interactable.enabled, "ROLL control has a live enabled interaction target")
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision")), "the slanted ramp is fixed and physically collidable")
