@@ -21,9 +21,9 @@ var _rolling: bool = false
 var _roll_recovery_attempts: int = 0
 var _round_serial: int = 0
 var _last_result_line: String = ""
-var _last_settled_serial: int = 0
-var _last_result_serial: int = 0
-var _last_announced_serial: int = 0
+var _last_settled_serial: int = -1
+var _last_result_serial: int = -1
+var _last_announced_serial: int = -1
 
 func _ready() -> void:
 	super._ready()
