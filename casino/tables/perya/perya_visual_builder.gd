@@ -89,6 +89,10 @@ func _build_table() -> void:
 	_box(root, "TableApron", Vector3(4.8, 0.72, 2.35), Vector3(0, 0.58, 0.12), dark)
 	_box(root, "TableTop", Vector3(4.92, 0.13, 2.48), Vector3(0, 0.99, 0.12), bronze)
 	_box(root, "FeltSurface", Vector3(4.72, 0.035, 2.28), Vector3(0, 1.075, 0.12), felt)
+	_box(root, "TableFrontBrassTrim", Vector3(4.92, 0.035, 0.035), Vector3(0, 1.065, 1.36), bronze)
+	_box(root, "TableBackBrassTrim", Vector3(4.92, 0.035, 0.035), Vector3(0, 1.065, -1.12), bronze)
+	_box(root, "TableLeftBrassTrim", Vector3(0.035, 0.035, 2.48), Vector3(-2.46, 1.065, 0.12), bronze)
+	_box(root, "TableRightBrassTrim", Vector3(0.035, 0.035, 2.48), Vector3(2.46, 1.065, 0.12), bronze)
 	for x in [-2.05, 2.05]:
 		for z in [-0.78, 0.96]:
 			_box(root, "Leg_%s_%s" % [str(x), str(z)], Vector3(0.16, 0.92, 0.16), Vector3(x, 0.46, z), dark)
@@ -139,7 +143,7 @@ func _build_color_board() -> void:
 		tile.add_child(interactable)
 		tile.add_child(zone)
 		color_zones.append(zone)
-		# Chip stacks sit inside the square pad, leaving the color name visible.
+		# Chip stacks sit inside each wide rectangular pad, leaving the color name visible.
 		var stack_anchor := Node3D.new()
 		stack_anchor.name = "ChipStacks"
 		stack_anchor.position = Vector3(0, 0.065, 0.10)
@@ -166,6 +170,10 @@ func _build_dice_station() -> void:
 	# Suitcase-like wooden body with a deep, fully enclosed landing tray.
 	_box(station, "WoodenBase", Vector3(1.92, 0.18, 2.34), Vector3(0, 0.02, 0.16), walnut)
 	_box(station, "BaseTopLacquer", Vector3(1.84, 0.055, 2.25), Vector3(0, 0.12, 0.16), lacquer)
+	for x in [-0.78, 0.78]:
+		for z in [-0.88, 1.20]:
+			_box(station, "BrassCornerCap_%s_%s" % [str(x), str(z)], Vector3(0.22, 0.035, 0.18), Vector3(x, 0.16, z), brass)
+			_cylinder(station, "CornerRivet_%s_%s" % [str(x), str(z)], 0.025, 0.025, Vector3(x, 0.19, z), walnut_dark)
 	_box(station, "TrayOuter", Vector3(1.78, 0.16, 1.12), Vector3(0, 0.17, 0.91), lacquer)
 	_box(station, "TrayFelt", Vector3(1.60, 0.025, 0.94), Vector3(0, 0.265, 0.91), felt)
 	_box(station, "TrayFrontWall", Vector3(1.78, 0.48, 0.10), Vector3(0, 0.43, 1.42), lacquer_light)
