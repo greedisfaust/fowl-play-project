@@ -23,6 +23,7 @@ var _roll_light: OmniLight3D
 var _release_holder: Node3D
 var _holder_tween: Tween
 var _tray_collision: StaticBody3D
+var _holder_collision: AnimatableBody3D
 var _chip_stacks: Dictionary = {}
 var _stack_tweens: Dictionary = {}
 var _color_tweens: Dictionary = {}
@@ -99,8 +100,9 @@ func _bind_scene() -> void:
 		return
 	_release_holder = station.get_node_or_null("ReleaseHolder") as Node3D
 	_tray_collision = station.get_node_or_null("DiceTrayCollision") as StaticBody3D
+	_holder_collision = station.get_node_or_null("ReleaseHolder/HolderCollision") as AnimatableBody3D
 	_roll_light = station.get_node_or_null("RollGlow") as OmniLight3D
-	if not is_instance_valid(_release_holder) or not is_instance_valid(_tray_collision):
+	if not is_instance_valid(_release_holder) or not is_instance_valid(_tray_collision) or not is_instance_valid(_holder_collision):
 		push_error("Perya dice station is missing its release holder or landing-tray collision.")
 		return
 	_create_dice(station)
@@ -327,6 +329,7 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
 		_holder_tween.kill()
 	_release_holder.rotation.x = 0.46
+	_holder_collision.collision_layer = 1
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		var die_z := -0.82
@@ -341,6 +344,10 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 	_holder_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_holder_tween.tween_property(_release_holder, "rotation:x", -1.18, 0.62)
 	await _holder_tween.finished
+	# Dice are frozen while the retaining frame opens. Remove its collision
+	# before releasing them so a moving AnimatableBody cannot trap a die.
+	_holder_collision.collision_layer = 0
+	await get_tree().physics_frame
 	for die in _dice:
 		die.freeze = false
 		die.apply_central_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.01, 0.025), rng.randf_range(0.12, 0.20)))
@@ -376,6 +383,7 @@ func play_remote_roll_preview(rng: RandomNumberGenerator) -> void:
 	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
 		_holder_tween.kill()
 	_release_holder.rotation.x = 0.46
+	_holder_collision.collision_layer = 1
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		var die_z := -0.82
@@ -392,6 +400,8 @@ func play_remote_roll_preview(rng: RandomNumberGenerator) -> void:
 	_holder_tween.tween_callback(_release_preview_dice.bind(rng))
 
 func _release_preview_dice(rng: RandomNumberGenerator) -> void:
+	if is_instance_valid(_holder_collision):
+		_holder_collision.collision_layer = 0
 	for die in _dice:
 		if not is_instance_valid(die):
 			continue
@@ -447,6 +457,8 @@ func apply_authoritative_dice_result(results: Array[int], transforms: Array[Tran
 		_holder_tween.kill()
 	if is_instance_valid(_release_holder):
 		_release_holder.rotation.x = -1.18
+	if is_instance_valid(_holder_collision):
+		_holder_collision.collision_layer = 0
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		die.freeze = true
@@ -462,6 +474,8 @@ func preserve_dice_result() -> void:
 		_holder_tween.kill()
 	if is_instance_valid(_release_holder):
 		_release_holder.rotation.x = -1.18
+	if is_instance_valid(_holder_collision):
+		_holder_collision.collision_layer = 0
 	for die in _dice:
 		if not is_instance_valid(die):
 			continue
@@ -480,6 +494,8 @@ func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 		_holder_tween.kill()
 	if is_instance_valid(_release_holder):
 		_release_holder.rotation.x = 0.46
+	if is_instance_valid(_holder_collision):
+		_holder_collision.collision_layer = 1
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		if not is_instance_valid(die):
