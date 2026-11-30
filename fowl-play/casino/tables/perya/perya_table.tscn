@@ -1,44 +1,65 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://bugm4028httkr"]
 
-[ext_resource type="Script" path="res://casino/tables/perya/perya_table.gd" id="1_table"]
-[ext_resource type="Script" path="res://casino/tables/perya/perya_visual_builder.gd" id="2_visual"]
-[ext_resource type="Script" path="res://casino/terminals/display/betting_terminal_display.gd" id="3_display"]
+[ext_resource type="Script" uid="uid://bfy2oloybhftk" path="res://casino/tables/perya/perya_table.gd" id="1_table"]
+[ext_resource type="Script" uid="uid://bp5hcpch14urp" path="res://casino/tables/perya/perya_visual_builder.gd" id="2_visual"]
+[ext_resource type="Script" uid="uid://dmvo854545ehc" path="res://casino/terminals/display/betting_terminal_display.gd" id="3_display"]
 [ext_resource type="Resource" path="res://casino/tables/perya/perya_terminal_profile.tres" id="4_profile"]
-[ext_resource type="PackedScene" path="res://environment/kit/slim_world_screen.tscn" id="5_screen"]
-[ext_resource type="PackedScene" path="res://casino/terminals/components/betting_keypad.tscn" id="6_keypad"]
+[ext_resource type="PackedScene" uid="uid://bohm84tw787n0" path="res://environment/kit/slim_world_screen.tscn" id="5_screen"]
+[ext_resource type="PackedScene" uid="uid://mwappxxqs7en" path="res://casino/terminals/components/betting_keypad.tscn" id="6_keypad"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(4.8, 0.72, 2.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+size = Vector3(4.72, 0.035, 2.28)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_proximity"]
 radius = 3.4
 
-[node name="PeryaTable" type="Node3D" node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display")]
+[node name="PeryaTable" type="Node3D" unique_id=832414219 node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display")]
 script = ExtResource("1_table")
-table_id = "perya_main"
-game_id = "perya"
-max_participants = 4
 proximity_area = NodePath("ProximityArea")
 visuals = NodePath("Visuals")
 terminal_display = NodePath("BettingTerminalDisplay")
+table_id = "perya_main"
+game_id = "perya"
 
-[node name="Visuals" type="Node3D" parent="."]
+[node name="Visuals" type="Node3D" parent="." unique_id=1875330949]
 script = ExtResource("2_visual")
 
-[node name="ProximityArea" type="Area3D" parent="."]
-position = Vector3(0, 1.0, 0.1)
+[node name="PeryaAssembly_New" type="Node3D" parent="Visuals" unique_id=1293049033]
+
+[node name="TableBody" type="Node3D" parent="Visuals/PeryaAssembly_New" unique_id=1115675160]
+
+[node name="TableApron" type="MeshInstance3D" parent="Visuals/PeryaAssembly_New/TableBody" unique_id=297308093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.12)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="FeltSurface" type="MeshInstance3D" parent="Visuals/PeryaAssembly_New/TableBody" unique_id=1767868238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.12)
+mesh = SubResource("BoxMesh_yf5fn")
+
+[node name="BettingBoard" type="Node3D" parent="Visuals/PeryaAssembly_New" unique_id=624070135]
+
+[node name="DiceStation" type="Node3D" parent="Visuals/PeryaAssembly_New" unique_id=1456747195]
+
+[node name="RollControlAnchor" type="Node3D" parent="Visuals/PeryaAssembly_New" unique_id=3035457]
+
+[node name="ProximityArea" type="Area3D" parent="." unique_id=343963014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.1)
 collision_layer = 0
 collision_mask = 16
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=148618329]
 shape = SubResource("SphereShape3D_proximity")
 
-[node name="SlimWorldScreen" parent="." instance=ExtResource("5_screen")]
-position = Vector3(0.0, 2.65, -1.25)
+[node name="SlimWorldScreen" parent="." unique_id=1337700842 instance=ExtResource("5_screen")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, -1.25)
 
-[node name="BettingKeypad" parent="." instance=ExtResource("6_keypad")]
-position = Vector3(-1.82, 1.16, 1.08)
-rotation = Vector3(1.1519173, 0.2617994, 0.0)
-scale = Vector3(0.9, 0.9, 0.9)
+[node name="BettingKeypad" parent="." unique_id=151602467 instance=ExtResource("6_keypad")]
+transform = Transform3D(0.8693332, 0.21279867, 0.094744064, 0, 0.36606294, -0.82219094, -0.23293713, 0.7941754, 0.35358965, -1.82, 1.16, 1.08)
 
-[node name="BettingTerminalDisplay" type="Node" parent="." node_paths=PackedStringArray("table", "screen_text")]
+[node name="BettingTerminalDisplay" type="Node" parent="." unique_id=8706207 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("3_display")
 table = NodePath("..")
 screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
