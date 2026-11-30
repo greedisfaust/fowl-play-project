@@ -18,8 +18,20 @@ func _run() -> void:
 
 	var visuals := table.get_node_or_null("Visuals") as PeryaVisualBuilder
 	_check(is_instance_valid(visuals), "visual builder is present")
+	var authored_assembly := table.get_node_or_null("Visuals/PeryaAssembly") as Node3D
+	_check(is_instance_valid(authored_assembly), "static Perya assembly is authored in the scene")
+	_check(table.get_node_or_null("Visuals/PeryaAssembly_New") == null, "obsolete placeholder assembly is retired")
+	var felt_surface := table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FeltSurface") as MeshInstance3D
+	_check(is_instance_valid(felt_surface) and is_equal_approx(felt_surface.position.y, 1.075), "felt surface is positioned above the authored tabletop")
+	_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision")), "table collision is part of the authored assembly")
 	if is_instance_valid(visuals):
-		_check(visuals.color_zones.size() == 6, "exactly six physical color betting pads are built")
+		var assembly_instance_id := authored_assembly.get_instance_id() if is_instance_valid(authored_assembly) else 0
+		visuals.build()
+		await process_frame
+		_check(is_instance_valid(authored_assembly) and authored_assembly.get_instance_id() == assembly_instance_id, "rebinding visuals never deletes the authored assembly")
+		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/Die_1") is RigidBody3D, "rebinding does not remove or duplicate the runtime dice")
+		_check(table.get_node_or_null("Visuals/PeryaAssembly/RollControl/StartRollTerminalButton") != null, "ROLL terminal remains attached to its authored anchor")
+		_check(visuals.color_zones.size() == 6, "exactly six physical color betting pads are bound")
 		var color_board := table.get_node("Visuals/PeryaAssembly/ColorBoard") as Node3D
 		_check(is_instance_valid(color_board.get_node_or_null("BoardInstruction")), "color board explains the betting interaction")
 		_check(is_instance_valid(color_board.get_node_or_null("BoardRearBrassTrim")) and is_instance_valid(color_board.get_node_or_null("BoardFrontBrassTrim")), "color board has a clear framed boundary")
