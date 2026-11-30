@@ -4,7 +4,7 @@ Status: table scene, controller, visual builder, terminal profile, casino regist
 
 ## Physical table and interaction
 - Six large square betting pads—red, blue, yellow, green, white, and pink—are arranged in two columns and three rows on the left side of the table.
-- A transparent-sided dice-drop tower sits above the landing tray. Three actual RigidBody3D dice fall from the top, strike three alternating zigzag ramps, collide with one another, and tumble into the tray. The six upward-facing colors determine the result.
+- A simple open yellow chute slopes down into a shallow rectangular yellow landing tray, matching the familiar physical Perya apparatus. Three actual RigidBody3D dice are released above the chute, tumble down its inclined floor, bump over two low deflectors, collide with one another, and land in the tray.
 - Players enter an amount on the physical betting keypad and press CONFIRM. This only selects their chip value; it does not reserve money or place a bet.
 - After selecting an amount, players click any color space to place a separate wager of that amount on that color. Repeated clicks create additional independent wagers. Players may change the selected amount and bet on any color again.
 - A placed wager reserves its stake immediately. The only amount restriction is the player's remaining shared-wallet balance; Perya does not impose a profile maximum or extra per-color wager cap.
@@ -26,8 +26,9 @@ The theoretical house edge is 17/216 = 7.8704%.
 ## Presentation
 - Color pads use the shared Interactable focus outline and animate on selection.
 - Chip stacks pop into place and update in place rather than spawning an unbounded object per wager.
-- The shared terminal button uses its standard physical press animation. On roll, all three six-color rigidbody dice drop through the tower, hit the staggered ramps, then bounce and settle in the landing tray. The host reads the upward-facing color on each die to determine the round result. Decorative table headings and accent strips are omitted; color pads lock during the roll and reopen after settlement. Winning colors receive a short pulse.
-- The terminal retains the latest dice result and explains the wager flow and gross-return multipliers.
+- The shared terminal button uses its standard physical press animation. On roll, all three six-color rigidbody dice fall down the open inclined chute, strike its deflectors, and bounce into the tray. Dice are validated for a level, in-tray landing; an invalid landing is physically re-dropped rather than replaced with a random result.
+- After settlement, the three dice remain frozen at their actual landing positions until the next roll. Remote clients receive the host's final die transforms and colors, rather than snapping to a staging point.
+- Every color that appears on the dice receives a bright pulse and a small count badge (for example, x2). Colors absent from the dice are not marked. The terminal retains the latest dice result, and each bettor receives a clear win/loss message with matching colors, gross return, and net gain or loss.
 
 ## Multiplayer and authority
 - The host runs the authoritative dice physics simulation and reads the three upward-facing colors only after the dice settle. It also validates every bet.
@@ -39,6 +40,6 @@ The theoretical house edge is 17/216 = 7.8704%.
 ## Performance
 - Chip cylinder/rim meshes and materials are reused; each player/color stack uses two MultiMesh instances and is aggregated rather than spawning one node per bet. Player stacks are laid out from actual peer IDs rather than assuming network IDs are consecutive.
 - Static table geometry is built once. Only three rigidbody dice, selected color surfaces, and active chip stacks animate.
-- Dice settling is checked only during a roll and stops after all three bodies remain below low linear/angular velocity thresholds for a short stable window (with a bounded timeout). Tower walls and ramp colliders are static and built once.
+- Dice settling is checked only during a roll and stops after all three bodies remain below low linear/angular velocity thresholds for a short stable window (with a bounded timeout and physical re-drop attempts for invalid landings). The chute and tray colliders are static and built once.
 - Repeated color clicks coalesce to one active animation per color; completed chip-stack tweens are released.
 - No per-frame polling is used for betting, terminal, or chip state.
