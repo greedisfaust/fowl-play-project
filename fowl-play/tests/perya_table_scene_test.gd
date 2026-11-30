@@ -27,6 +27,11 @@ func _run() -> void:
 		_check(visuals.get_dice_top_colors() == [1, 2, 3], "host reads the color of each physically upward-facing die face")
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceDropTower")), "physical dice drop tower is built")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DropTowerCollision")), "drop tower has collision walls")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DropRamp_Upper_Collision")), "upper zigzag ramp has collision")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DropRamp_Middle_Collision")), "middle zigzag ramp has collision")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DropRamp_Lower_Collision")), "lower zigzag ramp has collision")
 		_check(is_equal_approx(first_die.rotation.x, PI), "early cleanup snaps the first die to its final host result")
 		_check(is_equal_approx(first_die.position.y, 0.20), "early cleanup restores the die to the tray floor resting height")
 		for zone in visuals.color_zones:
@@ -66,9 +71,8 @@ func _run() -> void:
 		visuals.add_or_update_chip_stack(0, 9, "PLAYER 9", Color("#42a5f5"), 7, 700)
 		var aggregated_stack := stack_anchor.get_node("PlayerStack_9") as Node3D
 		var aggregated_chips := aggregated_stack.get_node("ChipStack") as MultiMeshInstance3D
-		var stack_label := aggregated_stack.get_node("StackLabel") as MeshInstance3D
 		_check(aggregated_chips.multimesh.instance_count == 4 and aggregated_chips.multimesh.visible_instance_count == 4, "large bet counts remain bounded to four rendered chip instances")
-		_check((stack_label.mesh as TextMesh).text.ends_with("x7"), "chip stack label retains the full wager count")
+		_check(aggregated_stack.get_node_or_null("StackLabel") == null and aggregated_stack.get_node_or_null("AmountLabel") == null, "chip stacks stay uncluttered without decorative text")
 	_check(table.has_method("_rpc_request_selected_wager"), "client keypad selections are validated and routed through the host")
 	_check(table.has_method("_rpc_request_color_bet"), "client color wagers are validated and routed through the host")
 	_check(table.has_method("_rpc_request_start_roll"), "client roll requests are validated and routed through the host")
