@@ -255,7 +255,7 @@ func _build_dice_station() -> void:
 	for index in range(Rules.DICE_COUNT):
 		var die := RigidBody3D.new()
 		die.name = "Die_%d" % (index + 1)
-		var die_z := -0.82 + float(index % 2) * 0.06
+		var die_z := -0.82
 		var surface_y := RAMP_CENTER_Y - sin(RAMP_ANGLE) * (die_z - RAMP_CENTER_Z) + 0.045
 		die.position = Vector3((float(index) - 1.0) * 0.36, surface_y + 0.16, die_z)
 		die.mass = 0.24
@@ -485,7 +485,7 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 	_release_holder.rotation.x = 0.46
 	for index in range(_dice.size()):
 		var die := _dice[index]
-		var die_z := -0.82 + float(index % 2) * 0.06
+		var die_z := -0.82
 		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
 		die.freeze = true
 		die.sleeping = false
@@ -534,7 +534,7 @@ func play_remote_roll_preview(rng: RandomNumberGenerator) -> void:
 	_release_holder.rotation.x = 0.46
 	for index in range(_dice.size()):
 		var die := _dice[index]
-		var die_z := -0.82 + float(index % 2) * 0.06
+		var die_z := -0.82
 		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
 		die.freeze = true
 		die.sleeping = false
@@ -640,7 +640,7 @@ func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 		var die := _dice[index]
 		if not is_instance_valid(die):
 			continue
-		var die_z := -0.82 + float(index % 2) * 0.06
+		var die_z := -0.82
 		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
 		die.freeze = true
 		die.linear_velocity = Vector3.ZERO
