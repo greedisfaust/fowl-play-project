@@ -4,7 +4,7 @@ Status: table scene, controller, visual builder, terminal profile, casino regist
 
 ## Physical table and interaction
 - Six large square betting pads—red, blue, yellow, green, white, and pink—are arranged in two columns and three rows on the left side of the table.
-- A simple open yellow chute slopes down into a shallow rectangular yellow landing tray, matching the familiar physical Perya apparatus. Three actual RigidBody3D dice are released above the chute, tumble down its inclined floor, bump over two low deflectors, collide with one another, and land in the tray.
+- A broad yellow rectangular panel is hinged above a deep, enclosed landing tray. The three dice are loaded onto the level panel; when ROLL is pressed, the panel tips up and the dice slide/tumble down its single flat surface into the tray. This is a hinged drop-board mechanism, not a narrow chute or multi-ramp tower.
 - Players enter an amount on the physical betting keypad and press CONFIRM. This only selects their chip value; it does not reserve money or place a bet.
 - After selecting an amount, players click any color space to place a separate wager of that amount on that color. Repeated clicks create additional independent wagers. Players may change the selected amount and bet on any color again.
 - A placed wager reserves its stake immediately. The only amount restriction is the player's remaining shared-wallet balance; Perya does not impose a profile maximum or extra per-color wager cap.
@@ -40,6 +40,6 @@ The theoretical house edge is 17/216 = 7.8704%.
 ## Performance
 - Chip cylinder/rim meshes and materials are reused; each player/color stack uses two MultiMesh instances and is aggregated rather than spawning one node per bet. Player stacks are laid out from actual peer IDs rather than assuming network IDs are consecutive.
 - Static table geometry is built once. Only three rigidbody dice, selected color surfaces, and active chip stacks animate.
-- Dice settling is checked only during a roll and stops after all three bodies remain below low linear/angular velocity thresholds for a short stable window (with a bounded timeout and physical re-drop attempts for invalid landings). The chute and tray colliders are static and built once.
+- Dice settling is checked only during a roll and stops after all three bodies remain below low linear/angular velocity thresholds for a short stable window with a bounded timeout. The hinged panel and catch-tray colliders are built once. Recovery is bounded; there is no recursive infinite roll loop.
 - Repeated color clicks coalesce to one active animation per color; completed chip-stack tweens are released.
 - No per-frame polling is used for betting, terminal, or chip state.
