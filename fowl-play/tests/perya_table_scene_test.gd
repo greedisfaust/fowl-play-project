@@ -44,6 +44,7 @@ func _run() -> void:
 		var apron_left := table.get_node("Visuals/PeryaAssembly/TableBody/TableApronLeft") as MeshInstance3D
 		var apron_right := table.get_node("Visuals/PeryaAssembly/TableBody/TableApronRight") as MeshInstance3D
 		_check(is_equal_approx((apron_front.mesh as BoxMesh).size.x, 4.72) and is_equal_approx((apron_back.mesh as BoxMesh).size.x, 4.72), "front and rear apron panels span the full table width")
+		_check(is_equal_approx((apron_front.mesh as BoxMesh).size.y, 0.40) and is_equal_approx((apron_back.mesh as BoxMesh).size.y, 0.40), "slim apron exposes more of the tapered table legs")
 		_check(is_equal_approx((apron_left.mesh as BoxMesh).size.z, 2.54) and is_equal_approx((apron_right.mesh as BoxMesh).size.z, 2.54), "side apron panels meet the front and rear panels without gaps")
 		_check(absf(apron_front.position.x) < 0.001 and absf(apron_back.position.x) < 0.001, "front and rear apron panels are centered on the table frame")
 		for panel_name in ["FrontApronInsetPanel", "RearApronInsetPanel", "LeftApronInsetPanel", "RightApronInsetPanel"]:
