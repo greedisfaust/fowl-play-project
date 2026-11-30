@@ -178,6 +178,10 @@ func _run() -> void:
 		_check(bool(keypad_controller.get("selection_only")), "keypad confirmation selects a chip value without placing a bet")
 		_check(not bool(keypad_controller.get("one_wager_per_player")), "multiple independent wagers per player are enabled")
 
+	# Winning-color pulse tweens must release their tracked references after finishing.
+	await create_timer(1.2).timeout
+	var remaining_color_tweens: Dictionary = visuals.get("_color_tweens") if is_instance_valid(visuals) else {}
+	_check(remaining_color_tweens.is_empty(), "completed winning-color and selection animations release their tween references")
 	table.queue_free()
 	await process_frame
 	if _failed:
