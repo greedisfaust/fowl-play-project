@@ -158,8 +158,10 @@ func _create_dice(station: Node3D) -> void:
 		die.add_child(collision)
 		_add_die_face(die, 0, Vector3(0, 0.156, 0), Vector3.ZERO)
 		_add_die_face(die, 1, Vector3(0, -0.156, 0), Vector3(PI, 0, 0))
-		_add_die_face(die, 2, Vector3(0, 0, 0.156), Vector3(-PI * 0.5, 0, 0))
-		_add_die_face(die, 3, Vector3(0, 0, -0.156), Vector3(PI * 0.5, 0, 0))
+		# Face meshes are authored in the local XZ plane with +Y as their normal.
+		# Rotate each side face so its visible normal matches get_dice_top_colors().
+		_add_die_face(die, 2, Vector3(0, 0, 0.156), Vector3(PI * 0.5, 0, 0))
+		_add_die_face(die, 3, Vector3(0, 0, -0.156), Vector3(-PI * 0.5, 0, 0))
 		_add_die_face(die, 4, Vector3(0.156, 0, 0), Vector3(0, 0, -PI * 0.5))
 		_add_die_face(die, 5, Vector3(-0.156, 0, 0), Vector3(0, 0, PI * 0.5))
 		_dice.append(die)
