@@ -34,8 +34,9 @@ shape = SubResource("SphereShape3D_proximity")
 position = Vector3(0.0, 2.65, -1.25)
 
 [node name="BettingKeypad" parent="." instance=ExtResource("6_keypad")]
-position = Vector3(-1.85, 1.22, 1.35)
+position = Vector3(-1.82, 1.16, 1.08)
 rotation = Vector3(1.1519173, 0.2617994, 0.0)
+scale = Vector3(0.9, 0.9, 0.9)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("3_display")
