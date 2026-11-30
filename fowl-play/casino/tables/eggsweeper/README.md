@@ -1,14 +1,14 @@
 # Eggsweeper
 
-Eggsweeper is a cooperative, shared-board casino game. One player confirms and owns the wager; every nearby player can reveal tiles or trigger cash-out.
+Eggsweeper is a solo casino game. One player owns the round, wager, reveals and cash-out; no other player can join the active round or interact with its board.
 
 ## Locked game rules
 
 - One 6 × 5 board (30 tiles) per round.
 - Exactly 12 golden eggs and 18 bombs, placed by the host.
-- Any nearby player may reveal an unrevealed tile.
+- Only the wager owner may reveal an unrevealed tile.
 - A golden egg advances the shared count and raises the gross-return multiplier.
-- Any nearby player may cash out after at least one golden egg.
+- Only the wager owner may cash out after at least one golden egg.
 - The wager and payout belong only to the player who confirmed the wager.
 - A bomb settles the owner's wager at zero and triggers the existing network ragdoll lifecycle on the player who revealed the bomb.
 - Finding all 12 eggs automatically settles the maximum round return.
@@ -16,8 +16,9 @@ Eggsweeper is a cooperative, shared-board casino game. One player confirms and o
 ## Physical controls
 
 - **MIN / 1/2 / MAX** choose a wager draft.
-- **CONFIRM** reserves the draft and starts a round for the confirming player.
-- **CASH OUT** is a shared action available to any nearby player once the board has a safe reveal.
+- **CONFIRM** saves the selected wager as a draft; it does not deduct the wager or start the round.
+- **START** reserves the saved wager and begins the round.
+- **CASH OUT** is available only to the player who started the round, after at least one golden egg is revealed.
 - The 30 tile faces are individually interactable. Unrevealed faces stay blank; only revealed tiles display their GOLD or BOMB result.
 
 The control deck uses high-contrast status, multiplier and wager-owner readouts. Unrevealed tiles remain blank with a neutral amber finish; golden eggs reveal in warm gold; bombs reveal in dark crimson. The physical tile face and the persistent round readout both communicate the outcome.
