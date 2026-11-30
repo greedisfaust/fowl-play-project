@@ -179,7 +179,7 @@ func _build_dice_station() -> void:
 		die.gravity_scale = 1.35
 		die.linear_damp = 0.35
 		die.angular_damp = 0.3
-		die.collision_layer = 0
+		die.collision_layer = 1
 		die.collision_mask = 1
 		die.continuous_cd = true
 		die.freeze = true
