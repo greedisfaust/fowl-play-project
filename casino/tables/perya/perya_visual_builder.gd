@@ -526,6 +526,35 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		die.sleeping = true
 	return result if valid_landing else []
 
+func play_remote_roll_preview(rng: RandomNumberGenerator) -> void:
+	if _dice.size() != Rules.DICE_COUNT or not is_instance_valid(_release_holder):
+		return
+	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
+		_holder_tween.kill()
+	_release_holder.rotation.x = 0.46
+	for index in range(_dice.size()):
+		var die := _dice[index]
+		var die_z := -0.82 + float(index % 2) * 0.06
+		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
+		die.freeze = true
+		die.sleeping = false
+		die.linear_velocity = Vector3.ZERO
+		die.angular_velocity = Vector3.ZERO
+		die.position = Vector3((float(index) - 1.0) * 0.36 + rng.randf_range(-0.018, 0.018), surface_y + 0.16, die_z + rng.randf_range(-0.018, 0.018))
+		die.rotation = Vector3(rng.randf_range(-0.10, 0.10), rng.randf_range(-PI, PI), rng.randf_range(-0.10, 0.10))
+	_holder_tween = create_tween()
+	_holder_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_holder_tween.tween_property(_release_holder, "rotation:x", -0.78, 0.62)
+	_holder_tween.tween_callback(_release_preview_dice.bind(rng))
+
+func _release_preview_dice(rng: RandomNumberGenerator) -> void:
+	for die in _dice:
+		if not is_instance_valid(die):
+			continue
+		die.freeze = false
+		die.apply_central_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.01, 0.025), rng.randf_range(0.12, 0.20)))
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.28, 0.28), rng.randf_range(-0.24, 0.24), rng.randf_range(-0.28, 0.28)))
+
 func _is_valid_physical_landing() -> bool:
 	if not is_instance_valid(_tray_collision) or _dice.size() != Rules.DICE_COUNT:
 		return false
