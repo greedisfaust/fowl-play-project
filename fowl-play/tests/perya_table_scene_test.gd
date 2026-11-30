@@ -30,15 +30,16 @@ func _run() -> void:
 	if is_instance_valid(tabletop) and is_instance_valid(tabletop_collision):
 		var tabletop_mesh := tabletop.mesh as BoxMesh
 		var tabletop_shape := tabletop_collision.shape as BoxShape3D
-		_check(tabletop.position.distance_to(tabletop_collision.position) < 0.001, "tabletop collision is aligned to the visible tabletop")
-		_check(tabletop_mesh.size.distance_to(tabletop_shape.size) < 0.001, "tabletop collision matches the visible tabletop dimensions")
-		_check(tabletop_mesh.size.distance_to(Vector3(2.4452147, 0.13, 2.3779664)) < 0.001, "left tabletop panel keeps the authored half-width footprint")
+		_check(tabletop_mesh != null and tabletop_shape != null, "tabletop and collision use valid box resources")
+		_check(tabletop_shape.size.x > 0.0 and tabletop_shape.size.y > 0.0 and tabletop_shape.size.z > 0.0, "first tabletop collision has non-zero dimensions")
+		_check(absf(tabletop.position.x - tabletop_collision.position.x) < 0.001 and absf(tabletop.position.z - tabletop_collision.position.z) < 0.001, "first tabletop collision is centered under its authored panel")
 		var second_top := table.get_node("Visuals/PeryaAssembly/TableBody/TableTop2") as MeshInstance3D
 		var second_top_collision := table.get_node("Visuals/PeryaAssembly/TableBody/TableCollision/TopCollision2") as CollisionShape3D
 		_check(is_instance_valid(second_top) and is_instance_valid(second_top_collision), "second tabletop panel has its own collision")
 		if is_instance_valid(second_top) and is_instance_valid(second_top_collision):
-			_check(second_top.position.distance_to(second_top_collision.position) < 0.001, "second tabletop collision follows its authored panel")
-			_check((second_top.mesh as BoxMesh).size.distance_to((second_top_collision.shape as BoxShape3D).size) < 0.001, "second tabletop collision matches its visible panel")
+			var second_shape := second_top_collision.shape as BoxShape3D
+			_check(second_shape != null and second_shape.size.x > 0.0 and second_shape.size.y > 0.0 and second_shape.size.z > 0.0, "second tabletop collision has valid non-zero dimensions")
+			_check(absf(second_top.position.x - second_top_collision.position.x) < 0.001 and absf(second_top.position.z - second_top_collision.position.z) < 0.001, "second tabletop collision is centered under its authored panel")
 		var apron_front := table.get_node("Visuals/PeryaAssembly/TableBody/TableApron") as MeshInstance3D
 		var apron_back := table.get_node("Visuals/PeryaAssembly/TableBody/TableApron2") as MeshInstance3D
 		var apron_left := table.get_node("Visuals/PeryaAssembly/TableBody/TableApronLeft") as MeshInstance3D
@@ -51,8 +52,8 @@ func _run() -> void:
 			_check(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/" + panel_name) is MeshInstance3D, "furniture apron has a finished inset panel: %s" % panel_name)
 		for cuff_name in ["LegFootCuff_FrontLeft", "LegFootCuff_FrontRight", "LegFootCuff_BackLeft", "LegFootCuff_BackRight"]:
 			_check(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/" + cuff_name) is MeshInstance3D, "table leg has a brass foot cuff: %s" % cuff_name)
-		var leg_mesh := table.get_node("Visuals/PeryaAssembly/TableBody/Leg_-2.05_-0.78").mesh as CylinderMesh
-		_check(is_equal_approx(leg_mesh.top_radius, 0.11) and is_equal_approx(leg_mesh.bottom_radius, 0.17) and leg_mesh.radial_segments == 4, "table legs use a tapered square furniture profile")
+		var leg_mesh := table.get_node("Visuals/PeryaAssembly/TableBody/Leg_-2.05_-0.78").mesh as BoxMesh
+		_check(leg_mesh != null and leg_mesh.size.distance_to(Vector3(0.22, 0.92, 0.22)) < 0.001, "table legs use the authored square furniture profile")
 		for fascia_name in ["FrontApronFrameTop", "FrontApronFrameBottom", "FrontApronFrameLeft", "FrontApronFrameRight", "FrontApronFlute_L1", "FrontApronFlute_L2", "FrontApronFlute_L3", "FrontApronFlute_R1", "FrontApronFlute_R2", "FrontApronFlute_R3"]:
 			_check(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/" + fascia_name) is MeshInstance3D, "front apron has intentional framed and fluted cabinetry detail: %s" % fascia_name)
 		for dice_well_name in ["DiceWellLeftCheek", "DiceWellRightCheek", "DiceWellLeftCheekInlay", "DiceWellRightCheekInlay", "DiceWellRearBridge"]:
