@@ -141,7 +141,8 @@ func _run() -> void:
 		table.set("_last_result_line", "")
 		var result_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		var landed_position := result_die.position
-		table.call("_clear_round_visuals_local", [1, 2, 3])
+		var final_dice: Array[int] = [1, 2, 3]
+		table.call("_clear_round_visuals_local", final_dice)
 		_check(result_die.position.distance_to(landed_position) < 0.001, "round cleanup preserves the dice at their actual landing positions")
 		_check(terminal_profile.game_description.contains("LAST ROLL"), "early settlement preserves dice result feedback inside the shared betting terminal")
 		_check(terminal_profile.game_description.contains("1=2X") and terminal_profile.game_description.contains("3=4X"), "gross-return multipliers remain visible on the terminal")
