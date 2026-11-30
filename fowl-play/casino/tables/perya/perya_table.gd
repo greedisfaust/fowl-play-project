@@ -21,6 +21,9 @@ var _rolling: bool = false
 var _roll_recovery_attempts: int = 0
 var _round_serial: int = 0
 var _last_result_line: String = ""
+var _last_settled_serial: int = -1
+var _last_result_serial: int = -1
+var _last_announced_serial: int = -1
 
 func _ready() -> void:
 	super._ready()
@@ -251,6 +254,8 @@ func _rpc_sync_bet(record: Dictionary) -> void:
 func _apply_bet_presentation(record: Dictionary) -> void:
 	if _bet_visual_totals.is_empty():
 		_last_result_line = ""
+		if is_instance_valid(visuals):
+			visuals.clear_round_result()
 	var peer_id := int(record.get("peer_id", 0))
 	var color_index := int(record.get("color_index", -1))
 	if peer_id <= 0 or color_index < 0 or color_index >= Rules.COLOR_COUNT:
@@ -313,7 +318,7 @@ func _rpc_begin_roll(serial: int) -> void:
 	_update_terminal_status()
 	if is_instance_valid(visuals):
 		visuals.animate_roll_button()
-		await visuals.roll_dice_with_physics(_rng)
+		visuals.play_remote_roll_preview(_rng)
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_finish_roll(dice: Array[int], transforms: Array[Transform3D], serial: int) -> void:
@@ -385,7 +390,7 @@ func _refund_failed_physical_roll(serial: int) -> void:
 	_update_terminal_status()
 
 func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
-	if serial != _round_serial or not _rolling:
+	if serial != _round_serial or not _rolling or serial <= _last_settled_serial:
 		return
 	if _last_result_line.is_empty():
 		_show_result(dice)
@@ -421,6 +426,7 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 	if not bool(settlement.get("ok", false)):
 		push_error("Perya settlement failed for %s: %s" % [current_round_id, str(settlement.get("reason", ""))])
 		return
+	_last_settled_serial = serial
 	for peer_value: Variant in player_totals.keys():
 		var settled_peer_id := int(peer_value)
 		var player_result: Dictionary = player_totals[settled_peer_id]
@@ -454,7 +460,9 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 	var result_names := PackedStringArray()
 	for color_index in dice:
 		result_names.append(Rules.COLOR_NAMES[color_index])
-	report_global_announcement("PERYA ROLL  /  %s" % "  •  ".join(result_names), "PERYA COLOR GAME", 1)
+	if _last_announced_serial != serial:
+		_last_announced_serial = serial
+		report_global_announcement("PERYA ROLL  /  %s" % "  •  ".join(result_names), "PERYA COLOR GAME", 1)
 	var final_dice := dice.duplicate()
 	_rolling = false
 	_selected_wagers.clear()
@@ -490,6 +498,9 @@ func _clear_round_visuals_local(final_dice: Array[int] = []) -> void:
 	_update_terminal_status()
 
 func _show_result(dice: Array[int]) -> void:
+	if _round_serial == _last_result_serial:
+		return
+	_last_result_serial = _round_serial
 	var totals: Dictionary = {}
 	for color_index in dice:
 		totals[color_index] = int(totals.get(color_index, 0)) + 1
