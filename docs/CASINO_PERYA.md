@@ -9,7 +9,7 @@ Status: table scene, controller, visual builder, terminal profile, casino regist
 - After selecting an amount, players click any color space to place a separate wager of that amount on that color. Repeated clicks create additional independent wagers. Players may change the selected amount and bet on any color again.
 - A placed wager reserves its stake immediately. The only amount restriction is the player's remaining shared-wallet balance; Perya does not impose a profile maximum or extra per-color wager cap.
 - The felt shows compact physical chip stacks with the player's identity-color rims. Decorative labels are removed to keep the betting surface clear. Individual bets remain separate in the shared wallet for attribution and settlement.
-- The shared rectangular TerminalButton ROLL control locks every wager and begins the three-die physics roll. The keypad selection and all color spaces are locked until settlement.
+- The shared rectangular TerminalButton ROLL control locks every wager and lifts the square retaining frame to release the three dice. The keypad selection and all color spaces are locked until settlement.
 - Losing-color wagers receive 0x and are not refunded. Winning-color wagers settle independently.
 
 ## Payouts
@@ -34,7 +34,7 @@ The theoretical house edge is 17/216 = 7.8704%.
 - The host runs the authoritative dice physics simulation and reads the three upward-facing colors only after the dice settle. Round settlement, result presentation, and the global result announcement are guarded by the roll serial so a repeated callback cannot pay or announce the same result more than once. It also validates every bet.
 - Every bet is a separate shared-wallet wager with bettor peer ID, color index, and selected stake.
 - The host locks the single table round before rolling and settles every locked wager exactly once from the same authoritative dice result.
-- Keypad chip-value selections, color bets, and roll requests are sent to the host for validation; accepted selections, the settled host dice result, and chip-stack presentation records are replicated to clients. Clients may run local physics for visual motion, but their local dice results never determine payouts.
+- Keypad chip-value selections, color bets, and roll requests are sent to the host for validation; accepted selections, the settled host dice result, and chip-stack presentation records are replicated to clients. Remote clients play a visual-only local physics preview, then apply the host's final die transforms. Only the host waits for settling, validates tray contact and orientation, and chooses the official result; client simulations never determine payouts.
 - Pre-start departure refunds are reflected in the physical chip stacks. An in-progress physics roll is allowed to finish and then settles from the host's actual upward-facing dice colors.
 
 ## Performance
