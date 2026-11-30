@@ -55,6 +55,7 @@ func _run() -> void:
 			if is_instance_valid(die):
 				_check(die is RigidBody3D, "die %d uses physics simulation" % (die_index + 1))
 				_check(die.get_node_or_null("CollisionShape3D") is CollisionShape3D, "die %d has a physical collision shape" % (die_index + 1))
+				_check(die.contact_monitor and die.max_contacts_reported >= 1, "die %d reports tray contact for landing validation" % (die_index + 1))
 				var face_count := 0
 				for face in die.get_children():
 					if str(face.name).begins_with("Face_"):
