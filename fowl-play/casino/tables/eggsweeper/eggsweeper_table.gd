@@ -120,6 +120,7 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 @rpc("authority", "call_remote", "reliable")
 func _rpc_sync_selected_wager(peer_id: int, amount: int) -> void:
 	_drafts[peer_id] = amount
+	_last_selected_peer_id = peer_id
 	_update_terminal_status()
 
 func get_selected_wager(peer_id: int = 0) -> int:
@@ -217,7 +218,8 @@ func _confirm_wager(peer_id: int, amount: int) -> Dictionary:
 	_golden_found = 0
 	_multiplier = 0.0
 	_round_over = false
-	_drafts.erase(peer_id)
+	_drafts.clear()
+	_last_selected_peer_id = 0
 	_update_readout("ROUND LIVE  /  FIND GOLDEN EGGS", 0.0, "WAGER OWNER  " + _owner_name)
 	if multiplayer.multiplayer_peer != null:
 		_rpc_round_started.rpc(_owner_peer_id, _owner_name, _stake)
@@ -229,6 +231,8 @@ func _rpc_round_started(owner_peer_id: int, owner_name: String, stake: int) -> v
 	_owner_peer_id = owner_peer_id
 	_owner_name = owner_name
 	_stake = stake
+	_drafts.clear()
+	_last_selected_peer_id = 0
 	_revealed.clear()
 	_golden_found = 0
 	_multiplier = 0.0
