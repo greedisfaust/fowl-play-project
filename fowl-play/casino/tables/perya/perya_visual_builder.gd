@@ -29,6 +29,7 @@ var _color_tweens: Dictionary = {}
 var _materials: Dictionary = {}
 var _chip_mesh: CylinderMesh
 var _chip_rim_mesh: TorusMesh
+var _chip_center_mesh: CylinderMesh
 var _die_body_mesh: BoxMesh
 var _die_face_mesh: BoxMesh
 var roll_button: Node3D
@@ -54,8 +55,15 @@ func _initialize_runtime_meshes() -> void:
 	_chip_rim_mesh = TorusMesh.new()
 	_chip_rim_mesh.inner_radius = 0.048
 	_chip_rim_mesh.outer_radius = 0.062
+	_chip_rim_mesh.inner_radius = 0.052
+	_chip_rim_mesh.outer_radius = 0.064
 	_chip_rim_mesh.rings = 8
 	_chip_rim_mesh.ring_segments = 32
+	_chip_center_mesh = CylinderMesh.new()
+	_chip_center_mesh.top_radius = 0.034
+	_chip_center_mesh.bottom_radius = 0.034
+	_chip_center_mesh.height = 0.006
+	_chip_center_mesh.radial_segments = 24
 	_die_body_mesh = BoxMesh.new()
 	_die_body_mesh.size = Vector3(0.30, 0.30, 0.30)
 	_die_face_mesh = BoxMesh.new()
@@ -182,8 +190,9 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 		stack.name = "PlayerStack_%d" % peer_id
 		anchor.add_child(stack)
 		_chip_stacks[key] = stack
-		var chip_material := _mat(Color("#202833"), 0.8, 0.22)
-		var rim_material := _mat(player_color, 0.24, 0.25, player_color, 1.15)
+		var chip_material := _mat(Color("#17212b"), 0.72, 0.24)
+		var rim_material := _mat(Color("#d6ad62"), 0.88, 0.2, Color("#d6ad62"), 0.35)
+		var center_material := _mat(player_color, 0.28, 0.24, player_color, 0.45)
 		var chip_multimesh := MultiMesh.new()
 		chip_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 		chip_multimesh.mesh = _chip_mesh
@@ -192,7 +201,11 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 		rim_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 		rim_multimesh.mesh = _chip_rim_mesh
 		rim_multimesh.instance_count = 4
-		var rim_basis := Basis.IDENTITY
+		var center_multimesh := MultiMesh.new()
+		center_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+		center_multimesh.mesh = _chip_center_mesh
+		center_multimesh.instance_count = 4
+		var rim_basis := Basis.from_euler(Vector3(PI * 0.5, 0.0, 0.0))
 		for chip_index in range(4):
 			chip_multimesh.set_instance_transform(
 				chip_index,
@@ -200,7 +213,11 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 			)
 			rim_multimesh.set_instance_transform(
 				chip_index,
-				Transform3D(rim_basis, Vector3(0, 0.045 + float(chip_index) * 0.032, 0))
+				Transform3D(rim_basis, Vector3(0, 0.013 + float(chip_index) * 0.032, 0))
+			)
+			center_multimesh.set_instance_transform(
+				chip_index,
+				Transform3D(Basis.IDENTITY, Vector3(0, 0.029 + float(chip_index) * 0.032, 0))
 			)
 		var chips := MultiMeshInstance3D.new()
 		chips.name = "ChipStack"
@@ -214,12 +231,21 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 		rims.material_override = rim_material
 		rims.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		stack.add_child(rims)
+		var medallions := MultiMeshInstance3D.new()
+		medallions.name = "PlayerColorMedallions"
+		medallions.multimesh = center_multimesh
+		medallions.material_override = center_material
+		medallions.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		stack.add_child(medallions)
 	var chips := stack.get_node_or_null("ChipStack") as MultiMeshInstance3D
 	var rims := stack.get_node_or_null("PlayerColorRims") as MultiMeshInstance3D
+	var medallions := stack.get_node_or_null("PlayerColorMedallions") as MultiMeshInstance3D
 	if is_instance_valid(chips) and is_instance_valid(chips.multimesh):
 		chips.multimesh.visible_instance_count = mini(bet_count, 4)
 	if is_instance_valid(rims) and is_instance_valid(rims.multimesh):
 		rims.multimesh.visible_instance_count = mini(bet_count, 4)
+	if is_instance_valid(medallions) and is_instance_valid(medallions.multimesh):
+		medallions.multimesh.visible_instance_count = mini(bet_count, 4)
 	_reposition_color_stacks(color_index)
 	stack.scale = Vector3.ONE * 0.72
 	var previous_tween := _stack_tweens.get(key) as Tween
