@@ -443,18 +443,21 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 			win_parts.append("%s x%d" % [Rules.COLOR_NAMES[color_index], int(winning_colors[color_value])])
 		win_parts.sort()
 		var feedback := ""
+		var winning_summary := " + ".join(win_parts) if not win_parts.is_empty() else "NO MATCHING COLORS"
 		if net > 0:
-			feedback = "NET WIN +%s  /  %s  /  RETURN %s" % [
-				_format_money(net), " + ".join(win_parts), _format_money(returned)
+			feedback = "YOU WON  /  +%s NET  /  %s  /  %s RETURNED" % [
+				_format_money(net), winning_summary, _format_money(returned)
 			]
-		elif net == 0:
-			feedback = "BREAK EVEN  /  %s  /  RETURN %s" % [" + ".join(win_parts), _format_money(returned)]
+		elif net == 0 and returned > 0:
+			feedback = "BREAK EVEN  /  %s RETURNED  /  %s" % [
+				_format_money(returned), winning_summary
+			]
 		elif returned > 0:
-			feedback = "NET LOSS -%s  /  %s  /  RETURN %s" % [
-				_format_money(absi(net)), " + ".join(win_parts), _format_money(returned)
+			feedback = "YOU LOST  /  -%s NET  /  %s WON  /  %s RETURNED" % [
+				_format_money(absi(net)), winning_summary, _format_money(returned)
 			]
 		else:
-			feedback = "NO WIN  /  LOST %s" % _format_money(staked)
+			feedback = "NO WIN  /  YOU LOST %s  /  NONE OF YOUR COLORS MATCHED" % _format_money(staked)
 		report_player_feedback(
 			settled_peer_id,
 			feedback,
