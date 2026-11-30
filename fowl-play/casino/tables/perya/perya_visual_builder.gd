@@ -10,10 +10,6 @@ const COLOR_VALUES: Array[Color] = [
 	Color("#e53935"), Color("#2878d0"), Color("#f5c842"),
 	Color("#35a765"), Color("#f2eee2"), Color("#ed65a5")
 ]
-const COLOR_DARK: Array[Color] = [
-	Color("#781d20"), Color("#173d70"), Color("#78601c"),
-	Color("#1a5736"), Color("#77746a"), Color("#762d50")
-]
 const COLOR_NAMES: Array[String] = ["RED", "BLUE", "YELLOW", "GREEN", "WHITE", "PINK"]
 const RAMP_ANGLE: float = 0.46
 const RAMP_CENTER_Y: float = 0.78
@@ -589,27 +585,7 @@ func _box(parent: Node3D, node_name: String, size: Vector3, position: Vector3, m
 	parent.add_child(instance)
 	return instance
 
-func _cylinder(parent: Node3D, node_name: String, radius: float, height: float, position: Vector3, material: Material) -> MeshInstance3D:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius
-	mesh.height = height
-	mesh.radial_segments = 32
-	var instance := MeshInstance3D.new()
-	instance.name = node_name
-	instance.mesh = mesh
-	instance.position = position
-	instance.material_override = material
-	parent.add_child(instance)
-	return instance
 
-func _collision(parent: PhysicsBody3D, size: Vector3, position: Vector3) -> void:
-	var shape := BoxShape3D.new()
-	shape.size = size
-	var collision := CollisionShape3D.new()
-	collision.shape = shape
-	collision.position = position
-	parent.add_child(collision)
 
 func _text(parent: Node3D, node_name: String, value: String, position: Vector3, pixel_size: float, color: Color) -> void:
 	var label := _make_text_mesh(value, pixel_size, color)
