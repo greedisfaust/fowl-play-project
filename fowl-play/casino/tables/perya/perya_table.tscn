@@ -51,7 +51,7 @@ size = Vector3(0.16, 0.92, 0.16)
 size = Vector3(4.8, 0.72, 2.35)
 
 [sub_resource type="BoxShape3D" id="Shape_table_top"]
-size = Vector3(4.92, 0.13, 2.48)
+size = Vector3(2.0879297, 0.13, 2.48)
 
 [sub_resource type="StandardMaterial3D" id="Mat_board_frame"]
 albedo_color = Color(0.14902, 0.196078, 0.235294, 1)
@@ -296,7 +296,7 @@ size = Vector3(1.5, 0.045, 2.483667)
 size = Vector3(0.045, 0.012, 1.78)
 
 [sub_resource type="BoxMesh" id="Mesh_ramp_rail"]
-size = Vector3(0.1, 0.22, 1.95)
+size = Vector3(0.1, 0.22, 2.483667)
 
 [sub_resource type="BoxMesh" id="Mesh_ramp_trim"]
 size = Vector3(0.025, 0.018, 1.88)
@@ -309,7 +309,7 @@ bounce = 0.07
 size = Vector3(1.5, 0.12, 1.95)
 
 [sub_resource type="BoxShape3D" id="Shape_ramp_rail"]
-size = Vector3(0.1, 0.22, 1.95)
+size = Vector3(0.1, 0.22, 2.483667)
 
 [sub_resource type="BoxMesh" id="Mesh_holder_hinge"]
 size = Vector3(1.48, 0.13, 0.14)
@@ -376,7 +376,7 @@ material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_apron")
 
 [node name="TableTop" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=1085581889]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4160352, 0.8984437, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4160352, 0.99, 0.12)
 material_override = SubResource("Mat_walnut_top")
 mesh = SubResource("Mesh_tabletop")
 
@@ -433,7 +433,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.12)
 shape = SubResource("Shape_table_apron")
 
 [node name="TopCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" unique_id=195433455]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4160352, 0.99, 0.12)
 shape = SubResource("Shape_table_top")
 
 [node name="ColorBoard" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=624070135]
@@ -507,7 +507,7 @@ material_override = SubResource("Mat_red_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED" unique_id=1931546279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1147604, 0.03999996, 0.44601214)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0)
 material_override = SubResource("Mat_red")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -541,7 +541,7 @@ material_override = SubResource("Mat_blue_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE" unique_id=1298269472]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05528772, 0.03999996, 0.49951464)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0)
 material_override = SubResource("Mat_blue")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -575,7 +575,7 @@ material_override = SubResource("Mat_yellow_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW" unique_id=1889488147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0.43155378)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0)
 material_override = SubResource("Mat_yellow")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -609,7 +609,7 @@ material_override = SubResource("Mat_green_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN" unique_id=1630375090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14158726, 0.03999996, 0.6042218)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0)
 material_override = SubResource("Mat_green")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -643,7 +643,7 @@ material_override = SubResource("Mat_white_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE" unique_id=780318827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08924413, 0.03999996, 0.6069727)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0)
 material_override = SubResource("Mat_white")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -677,7 +677,7 @@ material_override = SubResource("Mat_pink_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK" unique_id=31010758]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0.5934831)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0)
 material_override = SubResource("Mat_pink")
 mesh = SubResource("Mesh_pad_inlay")
 
