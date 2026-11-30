@@ -11,7 +11,11 @@ func _run() -> void:
 	var table: Node3D = TableScene.instantiate() as Node3D
 	root.add_child(table)
 	await process_frame
-	var visuals: Node = table.get_node("Visuals")
+	var visuals: Node3D = table.get_node("Visuals") as Node3D
+	_check(visuals.scale.is_equal_approx(Vector3(0.85, 0.85, 0.85)), "Furniture footprint is reduced by 15 percent")
+	var cabinet_collision: StaticBody3D = visuals.get_node_or_null("CabinetCollision") as StaticBody3D
+	_check(is_instance_valid(cabinet_collision), "Furniture has a physical StaticBody3D")
+	_check(cabinet_collision != null and cabinet_collision.get_node_or_null("CollisionShape3D") != null, "Furniture collision body has a collision shape")
 	_check(table.get_node_or_null("BettingKeypad") != null, "Shared physical betting keypad is instanced")
 	_check(table.get_node_or_null("SlimWorldScreen") != null, "Shared world terminal is instanced")
 	_check(table.get_node_or_null("BettingTerminalDisplay") != null, "Shared betting terminal display is configured")
