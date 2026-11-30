@@ -1,9 +1,9 @@
 # Perya — Filipino Color Game
 
-Status: table scene, controller, visual builder, terminal profile, casino registration, and payout checks implemented; Godot runtime verification remains pending.
+Status: the static table, betting board, dice ramp/tray/release-holder geometry, and collision structures are authored in `perya_table.tscn`; `PeryaVisualBuilder` binds that scene and owns runtime dice actors, chips, animations, and result effects. Betting, settlement, terminal profile, casino registration, and payout checks are implemented in source. Godot runtime verification remains pending.
 
 ## Physical table and interaction
-- Six wide rectangular betting pads—red, blue, yellow, green, white, and pink—are arranged in two columns and three rows on the left side of the table.
+- Six wide rectangular betting pads—red, blue, yellow, green, white, and pink—are arranged in three columns and two rows on the left side of the table.
 - A fixed, diagonal lacquered wooden ramp with raised side rails feeds into a deep, enclosed landing tray. Three dice sit side by side in three shallow lanes inside a square hinged retaining frame at the top. Pressing ROLL lifts only that frame; the fixed ramp stays still while gravity carries the dice down into the open-entry landing tray. This is a gravity-release frame, not a tilting ramp, enclosed tower, or narrow chute.
 - Players enter an amount on the physical betting keypad and press CONFIRM. This only selects their chip value; it does not reserve money or place a bet.
 - After selecting an amount, players click any color space to place a separate wager of that amount on that color. Repeated clicks create additional independent wagers. Players may change the selected amount and bet on any color again.
@@ -39,7 +39,7 @@ The theoretical house edge is 17/216 = 7.8704%.
 
 ## Performance
 - Chip cylinder/rim meshes and materials are reused; each player/color stack uses two MultiMesh instances and is aggregated rather than spawning one node per bet. Player stacks are laid out from actual peer IDs rather than assuming network IDs are consecutive.
-- Static table geometry is built once. Only three rigidbody dice, selected color surfaces, and active chip stacks animate.
+- Static table geometry and collision structures are authored in `perya_table.tscn`; the visual controller binds named scene nodes and does not clear or rebuild the assembly. Only three runtime rigidbody dice, selected color surfaces, active chip stacks, and result indicators animate.
 - Dice settling is checked only during a roll and stops after all three bodies remain below low linear/angular velocity thresholds for a short stable window with a bounded timeout. The fixed ramp, hinged retaining-frame colliders, and catch-tray colliders are built once. Both physics settle time and recovery attempts are bounded; there is no recursive infinite roll loop.
 - Repeated color clicks coalesce to one active animation per color; completed chip-stack tweens are released.
 - No per-frame polling is used for betting, terminal, or chip state.
