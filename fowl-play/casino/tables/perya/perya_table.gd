@@ -111,7 +111,11 @@ func _apply_chip_snapshot(records: Array[Dictionary]) -> void:
 	if is_instance_valid(visuals):
 		visuals.clear_chip_stacks()
 	for record in records:
-		_apply_bet_presentation(record)
+		_apply_bet_presentation(record, false)
+	# Rebuild all chip visuals first, then refresh the terminal and interaction
+	# state once. A snapshot can contain many wagers and should not redraw the
+	# full WorldScreen once per chip record.
+	_update_terminal_status()
 
 func _on_round_cancelled(_table_id: String, _round_id: String, _refund_total: int) -> void:
 	var no_dice: Array[int] = []
@@ -251,7 +255,7 @@ func _build_bet_presentation(peer_id: int, color_index: int, stake: int, wager_i
 func _rpc_sync_bet(record: Dictionary) -> void:
 	_apply_bet_presentation(record)
 
-func _apply_bet_presentation(record: Dictionary) -> void:
+func _apply_bet_presentation(record: Dictionary, refresh_status: bool = true) -> void:
 	if _bet_visual_totals.is_empty():
 		_last_result_line = ""
 		if is_instance_valid(visuals):
@@ -272,7 +276,8 @@ func _apply_bet_presentation(record: Dictionary) -> void:
 			color_index, peer_id, str(record.get("nickname", "PLAYER")),
 			player_color, int(totals["count"]), int(totals["stake"])
 		)
-	_update_terminal_status()
+	if refresh_status:
+		_update_terminal_status()
 
 func start_roll(peer_id: int) -> Dictionary:
 	if multiplayer.is_server():
