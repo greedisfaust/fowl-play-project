@@ -60,7 +60,7 @@ func _bind_authored_buttons() -> void:
 			continue
 		button.set("display_text", "")
 		interactable.set("prompt_text", "REVEAL EGG")
-		button.button_activated.connect(_on_tile_button_activated.bind(index))
+		button.connect("button_activated", _on_tile_button_activated.bind(index))
 		tile_buttons.append(button)
 		tile_key_meshes.append(key)
 		key.material_override = _idle_material
@@ -79,7 +79,7 @@ func _bind_authored_buttons() -> void:
 			continue
 		var action := StringName(button.get("button_id"))
 		interactable.set("prompt_text", str(button.get("display_text")))
-		button.button_activated.connect(_on_control_button_activated)
+		button.connect("button_activated", _on_control_button_activated)
 		control_interactables[action] = interactable
 
 func _on_tile_button_activated(_button_id: StringName, peer_id: int, tile_index: int) -> void:
