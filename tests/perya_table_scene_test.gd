@@ -29,6 +29,10 @@ func _run() -> void:
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision")), "the square holder has its own moving collision frame")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderReleaseBar")), "the release frame visibly retains the dice before the roll")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder")), "square dice release holder is built separately from the fixed ramp")
+		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform") == null, "the obsolete tilting deck is no longer present")
+		var ramp := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp") as Node3D
+		_check(is_equal_approx(ramp.rotation.x, 0.46), "the wooden ramp stays at a fixed diagonal angle")
+		_check(table.get_node("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision") is AnimatableBody3D, "the moving release frame uses an animatable physics body")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface")), "ramp has a broad rolling surface")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampLeftRail")), "left ramp safety rail is visible")
@@ -118,6 +122,12 @@ func _run() -> void:
 		_check(result_die.position.distance_to(landed_position) < 0.001, "round cleanup preserves the dice at their actual landing positions")
 		_check(terminal_profile.game_description.contains("LAST ROLL"), "early settlement preserves dice result feedback inside the shared betting terminal")
 		_check(terminal_profile.game_description.contains("1=2X") and terminal_profile.game_description.contains("3=4X"), "gross-return multipliers remain visible on the terminal")
+	table.set("_round_serial", 10)
+	table.set("_last_result_serial", -1)
+	table.call("_show_result", [0, 0, 2])
+	var first_result_line: String = str(table.get("_last_result_line"))
+	table.call("_show_result", [1, 1, 1])
+	_check(str(table.get("_last_result_line")) == first_result_line, "duplicate result callbacks cannot replace or repeat the same roll output")
 	var keypad_controller := table.get_node_or_null("BettingKeypad/BettingKeypadController")
 	_check(is_instance_valid(keypad_controller), "shared betting keypad controller is attached")
 	if is_instance_valid(keypad_controller):
