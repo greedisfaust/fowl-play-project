@@ -92,6 +92,7 @@ func _run() -> void:
 	_check(table.has_method("_rpc_request_selected_wager"), "client keypad selections are validated and routed through the host")
 	_check(table.has_method("_rpc_request_color_bet"), "client color wagers are validated and routed through the host")
 	_check(table.has_method("_rpc_request_start_roll"), "client roll requests are validated and routed through the host")
+	_check(is_instance_valid(visuals) and visuals.has_method("play_remote_roll_preview"), "remote peers play a visual-only preview and never resolve their own dice result")
 	_check(table.has_method("_refund_failed_physical_roll"), "invalid physical rolls have a bounded wager-refund path")
 	_check(table.get("_roll_recovery_attempts") == 0, "roll recovery counter starts clean for each round")
 	if is_instance_valid(visuals):
