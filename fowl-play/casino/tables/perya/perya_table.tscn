@@ -518,7 +518,7 @@ cast_shadow = 0
 mesh = SubResource("Text_red_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED" unique_id=1184055534]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0325, 0.1)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED" unique_id=217610716]
 script = ExtResource("7_interactable")
@@ -552,7 +552,7 @@ cast_shadow = 0
 mesh = SubResource("Text_blue_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE" unique_id=1401714441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0325, 0.1)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE" unique_id=2074607404]
 script = ExtResource("7_interactable")
@@ -586,7 +586,7 @@ cast_shadow = 0
 mesh = SubResource("Text_yellow_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW" unique_id=2128358991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0325, 0.1)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW" unique_id=1927886307]
 script = ExtResource("7_interactable")
@@ -620,7 +620,7 @@ cast_shadow = 0
 mesh = SubResource("Text_green_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN" unique_id=1193359320]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0325, 0.1)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN" unique_id=992793108]
 script = ExtResource("7_interactable")
@@ -654,7 +654,7 @@ cast_shadow = 0
 mesh = SubResource("Text_white_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE" unique_id=641115277]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0325, 0.1)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE" unique_id=484973391]
 script = ExtResource("7_interactable")
@@ -688,7 +688,7 @@ cast_shadow = 0
 mesh = SubResource("Text_pink_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK" unique_id=85151585]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0325, 0.1)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK" unique_id=2098651026]
 script = ExtResource("7_interactable")
