@@ -23,17 +23,22 @@ func _run() -> void:
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
 		_check(is_instance_valid(visuals.roll_button) and str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays ROLL")
-		visuals.cancel_dice_animation([1, 2, 3])
-		_check(visuals.get_dice_top_colors() == [1, 2, 3], "host reads the color of each physically upward-facing die face")
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceDropTower")), "physical dice drop tower is built")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DropTowerCollision")), "drop tower has collision walls")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DropRamp_Upper_Collision")), "upper zigzag ramp has collision")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DropRamp_Middle_Collision")), "middle zigzag ramp has collision")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DropRamp_Lower_Collision")), "lower zigzag ramp has collision")
-		_check(is_equal_approx(first_die.rotation.x, PI), "early cleanup snaps the first die to its final host result")
-		_check(is_equal_approx(first_die.position.y, 0.20), "early cleanup restores the die to the tray floor resting height")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute")), "open inclined dice chute is built")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute/ChuteCollision")), "chute floor and rails have matching collision")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute/ChuteFloor")), "chute has a continuous sloped floor")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute/ChuteDeflector_Upper")), "upper chute deflector is visible")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute/ChuteDeflector_Lower")), "lower chute deflector is visible")
+		var resting_position := first_die.position
+		visuals.preserve_dice_result()
+		_check(first_die.position.distance_to(resting_position) < 0.001, "settled dice stay at their actual landing position")
+		_check(visuals.get_dice_top_colors().size() == 3, "host reads all three upward-facing die colors")
+		visuals.show_round_result([0, 0, 2])
+		_check(is_instance_valid(visuals.color_zones[0].get_parent().get_node_or_null("ResultBadge")), "result badge shows two matching dice on the winning color")
+		_check(is_instance_valid(visuals.color_zones[2].get_parent().get_node_or_null("ResultBadge")), "each rolled color receives a result indicator")
+		_check(visuals.color_zones[1].get_parent().get_node_or_null("ResultBadge") == null, "colors absent from the dice are not marked as winners")
 		for zone in visuals.color_zones:
 			var tile_base := zone.get_parent().get_node("TileBase") as MeshInstance3D
 			var pad_size := (tile_base.mesh as BoxMesh).size
