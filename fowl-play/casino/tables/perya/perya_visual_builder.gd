@@ -557,6 +557,12 @@ func get_dice_transforms() -> Array[Transform3D]:
 func apply_authoritative_dice_result(results: Array[int], transforms: Array[Transform3D]) -> void:
 	if not Rules.is_valid_dice(results) or transforms.size() != _dice.size():
 		return
+	# The host's transforms are relative to this tilted platform. Finish the
+	# local hinge animation before applying them so the parent cannot move later.
+	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
+		_tilt_tween.kill()
+	if is_instance_valid(_tilt_platform):
+		_tilt_platform.rotation.x = 0.96
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		die.freeze = true
@@ -569,7 +575,7 @@ func apply_authoritative_dice_result(results: Array[int], transforms: Array[Tran
 	if is_instance_valid(_roll_light):
 		_roll_light.light_energy = 1.1
 
-## Keep the landed dice in place. Only the next roll releases them back into the chute.
+## Keep the landed dice in place. Only the next roll reloads the hinged panel.
 func preserve_dice_result() -> void:
 	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
 		_tilt_tween.kill()
