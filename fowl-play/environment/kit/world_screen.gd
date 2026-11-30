@@ -74,8 +74,8 @@ var _missing_overlay_warning_sent: bool = false
 		auto_scale_font_size = value
 		_apply_configuration()
 
-## Font size as a proportion of viewport height. 0.0764 gives ~88 px at 1152 px tall.
-@export_range(0.01, 0.2, 0.001) var font_size_ratio: float = 0.0764:
+## Font size as a proportion of viewport height. 0.09 gives ~104 px at 1152 px tall.
+@export_range(0.01, 0.2, 0.001) var font_size_ratio: float = 0.09:
 	set(value):
 		font_size_ratio = clampf(value, 0.01, 0.2)
 		_apply_configuration()
