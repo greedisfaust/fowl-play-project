@@ -9,6 +9,7 @@ Base docs: PROJECT_OVERVIEW.md, PROJECT_STATE.md, CASINO_PERYA.md
 ## Current state
 - [VERIFIED IN SOURCE] `perya_table.tscn` now owns the static tabletop, walnut/felt/brass meshes and materials, six color-pad nodes, interaction components, collision shapes, fixed ramp, landing tray, hinged retaining frame, and roll-control anchor.
 - [VERIFIED IN SOURCE] The assembly path is `Visuals/PeryaAssembly`; the former empty `PeryaAssembly_New` placeholder is retired.
+- [VERIFIED IN SOURCE] Existing scene `unique_id` values and exported `node_paths` metadata were preserved for the original table root, authored assembly nodes, proximity sensor, screen, keypad, and terminal display.
 - [VERIFIED IN SOURCE] `perya_visual_builder.gd` binds named authored nodes. Its compatibility `build()` method is idempotent and no longer queues/free-deletes scene children.
 - [VERIFIED IN SOURCE] Runtime-only responsibilities remain in the visual controller: three rigidbody dice and their colored faces, shared TerminalButton instance, pooled MultiMesh chip stacks, animations, and result badges.
 - [VERIFIED IN SOURCE] `perya_table.gd` betting, wallet reservation, payout, host-authoritative dice settlement, RPCs, proximity and keypad wiring were not changed.
