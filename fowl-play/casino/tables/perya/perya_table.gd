@@ -198,6 +198,8 @@ func _handle_color_bet(peer_id: int, color_index: int) -> Dictionary:
 		return _reject(peer_id, "Move closer to the Perya table to place a bet.")
 	if state == TableState.IDLE:
 		_last_result_line = ""
+		if is_instance_valid(visuals):
+			visuals.clear_round_result()
 		var opened := open_round(peer_id)
 		if not bool(opened.get("ok", false)):
 			return _reject(peer_id, str(opened.get("reason", "Could not open betting.")))
@@ -312,12 +314,12 @@ func _rpc_begin_roll(serial: int) -> void:
 		await visuals.roll_dice_with_physics(_rng)
 
 @rpc("authority", "call_remote", "reliable")
-func _rpc_finish_roll(dice: Array[int], serial: int) -> void:
+func _rpc_finish_roll(dice: Array[int], transforms: Array[Transform3D], serial: int) -> void:
 	if serial != _round_serial or not _rolling or not Rules.is_valid_dice(dice):
 		return
 	_round_dice = dice.duplicate()
 	if is_instance_valid(visuals):
-		visuals.snap_dice_to_results(_round_dice)
+		visuals.apply_authoritative_dice_result(_round_dice, transforms)
 	_show_result(_round_dice)
 
 func _play_roll_and_settle(serial: int) -> void:
@@ -327,10 +329,11 @@ func _play_roll_and_settle(serial: int) -> void:
 	if serial != _round_serial or not _rolling or not Rules.is_valid_dice(dice):
 		return
 	_round_dice = dice.duplicate()
+	var final_transforms: Array[Transform3D] = visuals.get_dice_transforms()
 	if multiplayer.multiplayer_peer != null:
-		_rpc_finish_roll.rpc(_round_dice, serial)
+		_rpc_finish_roll.rpc(_round_dice, final_transforms, serial)
 	else:
-		_rpc_finish_roll(_round_dice, serial)
+		_rpc_finish_roll(_round_dice, final_transforms, serial)
 	_settle_round_from_dice(_round_dice, serial)
 
 func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
@@ -348,10 +351,22 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 		if not payouts.has(wager_id):
 			continue
 		var peer_id := int(wager.get("peer_id", 0))
-		var totals: Dictionary = player_totals.get(peer_id, {"stake": 0, "gross_return": 0, "bet_count": 0})
+		var payload: Dictionary = wager.get("payload", {})
+		var color_index := int(payload.get("color_index", -1))
+		var match_count := Rules.count_matches(dice, color_index)
+		var totals: Dictionary = player_totals.get(peer_id, {
+			"stake": 0,
+			"gross_return": 0,
+			"bet_count": 0,
+			"winning_colors": {},
+		})
 		totals["stake"] = int(totals["stake"]) + int(wager.get("stake", 0))
 		totals["gross_return"] = int(totals["gross_return"]) + int(payouts[wager_id])
 		totals["bet_count"] = int(totals["bet_count"]) + 1
+		if match_count > 0:
+			var wins: Dictionary = totals["winning_colors"]
+			wins[color_index] = maxi(int(wins.get(color_index, 0)), match_count)
+			totals["winning_colors"] = wins
 		player_totals[peer_id] = totals
 	var settlement := settle_round(payouts)
 	if not bool(settlement.get("ok", false)):
@@ -360,10 +375,25 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 	for peer_value: Variant in player_totals.keys():
 		var settled_peer_id := int(peer_value)
 		var player_result: Dictionary = player_totals[settled_peer_id]
+		var staked := int(player_result["stake"])
 		var returned := int(player_result["gross_return"])
+		var net := returned - staked
+		var win_parts := PackedStringArray()
+		var winning_colors: Dictionary = player_result["winning_colors"]
+		for color_value: Variant in winning_colors.keys():
+			var color_index := int(color_value)
+			win_parts.append("%s x%d" % [Rules.COLOR_NAMES[color_index], int(winning_colors[color_value])])
+		win_parts.sort()
+		var feedback := ""
+		if returned > 0:
+			feedback = "WIN! %s  /  RETURN %s  /  NET +%s" % [
+				" + ".join(win_parts), _format_money(returned), _format_money(net)
+			]
+		else:
+			feedback = "NO WIN  /  LOST %s" % _format_money(staked)
 		report_player_feedback(
 			settled_peer_id,
-			"PERYA SETTLED  /  STAKED %s  /  RETURN %s" % [_format_money(int(player_result["stake"])), _format_money(returned)],
+			feedback,
 			&"success" if returned > 0 else &"warning"
 		)
 	var result_names := PackedStringArray()
@@ -392,7 +422,10 @@ func _clear_round_visuals_local(final_dice: Array[int] = []) -> void:
 	if Rules.is_valid_dice(final_dice) and _last_result_line.is_empty():
 		_show_result(final_dice)
 	if is_instance_valid(visuals):
-		visuals.cancel_dice_animation(final_dice)
+		if Rules.is_valid_dice(final_dice):
+			visuals.preserve_dice_result()
+		else:
+			visuals.cancel_dice_animation()
 	_round_dice.clear()
 	_selected_wagers.clear()
 	_last_selected_peer_id = 0
@@ -405,9 +438,8 @@ func _show_result(dice: Array[int]) -> void:
 	var totals: Dictionary = {}
 	for color_index in dice:
 		totals[color_index] = int(totals.get(color_index, 0)) + 1
-	for color_value in totals.keys():
-		if is_instance_valid(visuals):
-			visuals.highlight_winning_color(int(color_value))
+	if is_instance_valid(visuals):
+		visuals.show_round_result(dice)
 	var parts: PackedStringArray = []
 	for color_index in range(Rules.COLOR_COUNT):
 		if totals.has(color_index):
