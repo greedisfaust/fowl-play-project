@@ -10,7 +10,7 @@ Eggsweeper is a cooperative, shared-board casino game. One player confirms and o
 - A golden egg advances the shared count and raises the gross-return multiplier.
 - Any nearby player may cash out after at least one golden egg.
 - The wager and payout belong only to the player who confirmed the wager.
-- A bomb settles the owner's wager at zero and triggers the existing network ragdoll lifecycle on that owner.
+- A bomb settles the owner's wager at zero and triggers the existing network ragdoll lifecycle on the player who revealed the bomb.
 - Finding all 12 eggs automatically settles the maximum round return.
 
 ## Physical controls
@@ -18,9 +18,9 @@ Eggsweeper is a cooperative, shared-board casino game. One player confirms and o
 - **MIN / 1/2 / MAX** choose a wager draft.
 - **CONFIRM** reserves the draft and starts a round for the confirming player.
 - **CASH OUT** is a shared action available to any nearby player once the board has a safe reveal.
-- The 30 numbered tile faces are individually interactable and reveal in place.
+- The 30 tile faces are individually interactable. Unrevealed faces stay blank; only revealed tiles display their GOLD or BOMB result.
 
-The control deck uses high-contrast status, multiplier and wager-owner readouts. Unrevealed tiles are red; golden eggs reveal in warm gold; bombs reveal in dark crimson. The physical tile face and the persistent round readout both communicate the outcome.
+The control deck uses high-contrast status, multiplier and wager-owner readouts. Unrevealed tiles remain blank with a neutral amber finish; golden eggs reveal in warm gold; bombs reveal in dark crimson. The physical tile face and the persistent round readout both communicate the outcome.
 
 ## Payout model
 
