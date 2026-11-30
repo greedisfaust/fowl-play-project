@@ -96,7 +96,13 @@ func _run() -> void:
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
 		_check(is_instance_valid(visuals.roll_button) and str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays ROLL")
-		_check(is_instance_valid(visuals.roll_button) and (visuals.roll_button as Node3D).scale.x >= 2.0, "ROLL control is large enough to read and target")
+		_check(is_instance_valid(visuals.roll_button) and (visuals.roll_button as Node3D).scale.x >= 3.2, "ROLL control fills the right-hand action pedestal instead of appearing as a small generic key")
+		var roll_housing := visuals.roll_button.get_node("Visuals/ButtonHousing") as MeshInstance3D
+		var roll_housing_mesh := roll_housing.mesh as BoxMesh
+		var roll_pedestal := table.get_node("Visuals/PeryaAssembly/RollControlPedestal") as MeshInstance3D
+		var roll_pedestal_mesh := roll_pedestal.mesh as BoxMesh
+		var roll_button_width := roll_housing_mesh.size.x * (visuals.roll_button as Node3D).scale.x
+		_check(roll_button_width > 0.45 and roll_button_width < roll_pedestal_mesh.size.x, "ROLL button occupies most of the pedestal top while retaining a visible border")
 		_check(is_instance_valid(visuals.roll_interactable) and visuals.roll_interactable.enabled, "ROLL control has a live enabled interaction target")
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
