@@ -145,7 +145,7 @@ emission = Color(0.898039, 0.223529, 0.207843, 1)
 emission_energy_multiplier = 0.45
 
 [sub_resource type="BoxMesh" id="Mesh_pad_inlay"]
-size = Vector3(0.6, 0.012, 0.6)
+size = Vector3(0.54, 0.012, 0.48)
 
 [sub_resource type="TextMesh" id="Text_red_label"]
 text = "RED"
