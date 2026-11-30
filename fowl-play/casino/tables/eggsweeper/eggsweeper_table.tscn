@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://casino/tables/eggsweeper/eggsweeper_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://casino/tables/eggsweeper/eggsweeper_visual_builder.gd" id="2_visual"]
+
+[sub_resource type="BoxShape3D" id="ProximityShape"]
+size = Vector3(8.0, 4.0, 8.0)
+
+[node name="EggsweeperTable" type="Node3D"]
+script = ExtResource("1_table")
+table_id = "eggsweeper_main"
+game_id = "eggsweeper"
+max_participants = 1
+
+[node name="ProximityArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea"]
+shape = SubResource("ProximityShape")
+
+[node name="Visuals" type="Node3D" parent="."]
+script = ExtResource("2_visual")
