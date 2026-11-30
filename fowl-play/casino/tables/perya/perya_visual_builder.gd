@@ -123,12 +123,14 @@ func _bind_scene() -> void:
 	roll_button = TERMINAL_BUTTON_SCENE.instantiate() as Node3D
 	roll_button.name = "StartRollTerminalButton"
 	roll_button.position = Vector3.ZERO
-	# Match the button's local plane to the deliberately slanted pedestal.
-	# The authored RollControl anchor is centered on the button seat; only its
-	# orientation was missing. Keep the prefab at its original authored scale.
+	# The authored pedestal is a 0.12 m thick plate. The button housing is
+	# 0.025 m thick and scaled 2x, so lift its center 0.085 m along the
+	# pedestal normal: 0.06 m to clear the plate + 0.025 m for the housing half.
+	# The previous anchor sat below the pedestal's top face, embedding the key.
 	var roll_pedestal := assembly.get_node_or_null("RollControlPedestal") as MeshInstance3D
 	if is_instance_valid(roll_pedestal):
 		roll_anchor.basis = roll_pedestal.transform.basis
+		roll_anchor.position = roll_pedestal.position + roll_pedestal.transform.basis * Vector3(0.0, 0.085, 0.0)
 	roll_button.scale = Vector3.ONE * 2.0
 	roll_button.set("button_id", &"ROLL")
 	roll_button.set("display_text", "ROLL")
