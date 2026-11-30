@@ -377,9 +377,10 @@ func _refund_failed_physical_roll(serial: int) -> void:
 	_round_dice.clear()
 	_bet_visual_totals.clear()
 	_last_result_line = "LAST ROLL VOID / BETS REFUNDED"
+	var no_dice: Array[int] = []
 	if multiplayer.multiplayer_peer != null:
-		_rpc_clear_round_visuals.rpc([])
-	_clear_round_visuals_local([])
+		_rpc_clear_round_visuals.rpc(no_dice)
+	_clear_round_visuals_local(no_dice)
 	_publish_keypad_snapshot()
 	_update_terminal_status()
 
