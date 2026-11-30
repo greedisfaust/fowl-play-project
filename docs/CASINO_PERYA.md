@@ -9,7 +9,7 @@ Status: table scene, controller, visual builder, terminal profile, casino regist
 - After selecting an amount, players click any color space to place a separate wager of that amount on that color. Repeated clicks create additional independent wagers. Players may change the selected amount and bet on any color again.
 - A placed wager reserves its stake immediately. The only amount restriction is the player's remaining shared-wallet balance; Perya does not impose a profile maximum or extra per-color wager cap.
 - The felt shows one compact physical chip stack per player per color. Each stack uses the player's identity-color rim, a visible chip count, and an aggregate stake label. Individual bets remain separate in the shared wallet for attribution and settlement.
-- The shared rectangular TerminalButton START / ROLL control locks every wager and begins the three-die physics roll. The keypad selection and all color spaces are locked until settlement.
+- The shared rectangular TerminalButton ROLL control locks every wager and begins the three-die physics roll. The keypad selection and all color spaces are locked until settlement.
 - Losing-color wagers receive 0x and are not refunded. Winning-color wagers settle independently.
 
 ## Payouts

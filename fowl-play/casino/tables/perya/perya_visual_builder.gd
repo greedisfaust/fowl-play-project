@@ -229,7 +229,7 @@ func _build_roll_control() -> void:
 	roll_button.position = Vector3.ZERO
 	roll_button.scale = Vector3(2.0, 2.0, 2.0)
 	roll_button.set("button_id", &"ROLL")
-	roll_button.set("display_text", "START / ROLL")
+	roll_button.set("display_text", "ROLL")
 	control.add_child(roll_button)
 	roll_interactable = roll_button.get("interactable") as Interactable
 	if is_instance_valid(roll_interactable):

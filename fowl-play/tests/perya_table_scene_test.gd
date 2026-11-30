@@ -22,7 +22,7 @@ func _run() -> void:
 		_check(visuals.color_zones.size() == 6, "exactly six physical color betting pads are built")
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
-		_check(str(visuals.roll_button.get("display_text")) == "START / ROLL", "shared terminal button displays START / ROLL")
+		_check(str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays START / ROLL")
 		visuals.cancel_dice_animation([1, 2, 3])
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
