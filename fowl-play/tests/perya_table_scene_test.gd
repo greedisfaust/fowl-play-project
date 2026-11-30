@@ -61,6 +61,7 @@ func _run() -> void:
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision")), "the slanted ramp is fixed and physically collidable")
+		var ramp := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp") as Node3D
 		var ramp_surface_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/RampSurfaceCollision") as CollisionShape3D
 		var ramp_collision_box := ramp_surface_collision.shape as BoxShape3D
 		var ramp_surface_box := ramp.get_node("RampRollingSurface").mesh as BoxMesh
@@ -72,9 +73,7 @@ func _run() -> void:
 		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TrayBackWall") == null, "the ramp entry into the landing tray stays open")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder")), "square dice release holder is built separately from the fixed ramp")
 		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform") == null, "the obsolete tilting deck is no longer present")
-		var ramp := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp") as Node3D
-		var ramp_for_angle := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp") as Node3D
-		_check(absf(ramp_for_angle.rotation.x - atan2(0.7197867, 0.6941954)) < 0.001, "dice spawn logic follows the actual authored ramp angle")
+		_check(absf(ramp.rotation.x - atan2(0.7197867, 0.6941954)) < 0.001, "dice spawn logic follows the actual authored ramp angle")
 		_check(table.get_node("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision") is AnimatableBody3D, "the moving release frame uses an animatable physics body")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
 		var tray_lip := table.get_node("Visuals/PeryaAssembly/DiceCage/TrayFrontLip") as MeshInstance3D
