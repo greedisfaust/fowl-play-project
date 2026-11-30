@@ -129,7 +129,9 @@ func _bind_scene() -> void:
 	if is_instance_valid(roll_interactable):
 		roll_interactable.prompt_text = "START / ROLL THE DICE"
 	_bound = true
-\n\nfunc _style_roll_button() -> void:
+
+
+func _style_roll_button() -> void:
 	if not is_instance_valid(roll_button):
 		return
 	var root := roll_button.get_node_or_null("Visuals") as Node3D
@@ -225,7 +227,15 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 		var chip_multimesh := MultiMesh.new()
 		chip_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 		chip_multimesh.mesh = _chip_mesh
-\t\tchip_multimesh.instance_count = 0\n\t\tvar rim_multimesh := MultiMesh.new()\n\t\trim_multimesh.transform_format = MultiMesh.TRANSFORM_3D\n\trim_multimesh.mesh = _chip_rim_mesh\n\trim_multimesh.instance_count = 0\n\t\tvar center_multimesh := MultiMesh.new()\n\t\tcenter_multimesh.transform_format = MultiMesh.TRANSFORM_3D\n\t\tcenter_multimesh.mesh = _chip_center_mesh\n\t\tcenter_multimesh.instance_count = 0
+		chip_multimesh.instance_count = 0
+		var rim_multimesh := MultiMesh.new()
+		rim_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	rim_multimesh.mesh = _chip_rim_mesh
+	rim_multimesh.instance_count = 0
+		var center_multimesh := MultiMesh.new()
+		center_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+		center_multimesh.mesh = _chip_center_mesh
+		center_multimesh.instance_count = 0
 		var chips := MultiMeshInstance3D.new()
 		chips.name = "ChipStack"
 		chips.multimesh = chip_multimesh
@@ -247,7 +257,13 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 	var chips := stack.get_node_or_null("ChipStack") as MultiMeshInstance3D
 	var rims := stack.get_node_or_null("PlayerColorRims") as MultiMeshInstance3D
 	var medallions := stack.get_node_or_null("PlayerColorMedallions") as MultiMeshInstance3D
-\tvar visible_chips := maxi(bet_count, 0)\n\tif is_instance_valid(chips) and is_instance_valid(chips.multimesh):\n\t\t_resize_chip_multimesh(chips.multimesh, visible_chips)\n\tif is_instance_valid(rims) and is_instance_valid(rims.multimesh):\n\t\t_resize_chip_multimesh(rims.multimesh, visible_chips)\n\tif is_instance_valid(medallions) and is_instance_valid(medallions.multimesh):\n\t\t_resize_chip_multimesh(medallions.multimesh, visible_chips, true)
+	var visible_chips := maxi(bet_count, 0)
+	if is_instance_valid(chips) and is_instance_valid(chips.multimesh):
+		_resize_chip_multimesh(chips.multimesh, visible_chips)
+	if is_instance_valid(rims) and is_instance_valid(rims.multimesh):
+		_resize_chip_multimesh(rims.multimesh, visible_chips)
+	if is_instance_valid(medallions) and is_instance_valid(medallions.multimesh):
+		_resize_chip_multimesh(medallions.multimesh, visible_chips, true)
 	_reposition_color_stacks(color_index)
 	stack.scale = Vector3.ONE * 0.72
 	var previous_tween := _stack_tweens.get(key) as Tween
@@ -258,7 +274,17 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 	tween.tween_property(stack, "scale", Vector3.ONE, 0.22)
 	_stack_tweens[key] = tween
 	tween.finished.connect(_on_stack_tween_finished.bind(key, tween), CONNECT_ONE_SHOT)
-\nfunc _resize_chip_multimesh(multimesh: MultiMesh, chip_count: int, is_center: bool = false) -> void:\n\tmultimesh.instance_count = chip_count\n\tmultimesh.visible_instance_count = chip_count\n\tfor chip_index in range(chip_count):\n\t\tvar height := 0.013 + float(chip_index) * 0.032\n\t\tif is_center:\n\t\t\theight += 0.016\n\t\tmultimesh.set_instance_transform(chip_index, Transform3D(Basis.IDENTITY, Vector3(0, height, 0)))\n\nfunc _reposition_color_stacks(color_index: int) -> void:
+
+func _resize_chip_multimesh(multimesh: MultiMesh, chip_count: int, is_center: bool = false) -> void:
+	multimesh.instance_count = chip_count
+	multimesh.visible_instance_count = chip_count
+	for chip_index in range(chip_count):
+		var height := 0.013 + float(chip_index) * 0.032
+		if is_center:
+			height += 0.016
+		multimesh.set_instance_transform(chip_index, Transform3D(Basis.IDENTITY, Vector3(0, height, 0)))
+
+func _reposition_color_stacks(color_index: int) -> void:
 	# Reposition every stack when membership changes; network peer IDs are not
 	# guaranteed to arrive in ascending order or be consecutive.
 	var peer_ids: Array[int] = []
@@ -589,7 +615,10 @@ func clear_round_result() -> void:
 			var material := inlay.material_override as StandardMaterial3D
 			if is_instance_valid(material):
 				material.emission_energy_multiplier = 0.45
-		var old_frame := tile.get_node_or_null("WinningFrame")\n\t\tif is_instance_valid(old_frame):\n\t\t\ttile.remove_child(old_frame)\n\t\t\told_frame.queue_free()
+		var old_frame := tile.get_node_or_null("WinningFrame")
+		if is_instance_valid(old_frame):
+			tile.remove_child(old_frame)
+			old_frame.queue_free()
 
 func show_round_result(dice: Array[int]) -> void:
 	if not Rules.is_valid_dice(dice):
@@ -598,8 +627,13 @@ func show_round_result(dice: Array[int]) -> void:
 	var counts: Dictionary = {}
 	for color_index in dice:
 		counts[color_index] = int(counts.get(color_index, 0)) + 1
-\tfor color_value in counts.keys():\n\t\tvar color_index := int(color_value)\n\t\thighlight_winning_color(color_index)\n\t\t_create_winning_frame(color_index, int(counts[color_index]))
-\n\nfunc _create_winning_frame(color_index: int, match_count: int) -> void:
+	for color_value in counts.keys():
+		var color_index := int(color_value)
+		highlight_winning_color(color_index)
+		_create_winning_frame(color_index, int(counts[color_index]))
+
+
+func _create_winning_frame(color_index: int, match_count: int) -> void:
 	if color_index < 0 or color_index >= color_zones.size():
 		return
 	var tile := color_zones[color_index].get_parent() as Node3D
