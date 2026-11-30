@@ -397,7 +397,7 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 				_format_money(net), " + ".join(win_parts), _format_money(returned)
 			]
 		elif net == 0:
-			feedback = "BREAK EVEN  /  RETURN %s" % _format_money(returned)
+			feedback = "BREAK EVEN  /  %s  /  RETURN %s" % [" + ".join(win_parts), _format_money(returned)]
 		elif returned > 0:
 			feedback = "NET LOSS -%s  /  %s  /  RETURN %s" % [
 				_format_money(absi(net)), " + ".join(win_parts), _format_money(returned)
@@ -407,7 +407,7 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 		report_player_feedback(
 			settled_peer_id,
 			feedback,
-			&"success" if returned > 0 else &"warning"
+			&"success" if net > 0 else &"warning"
 		)
 	var result_names := PackedStringArray()
 	for color_index in dice:
