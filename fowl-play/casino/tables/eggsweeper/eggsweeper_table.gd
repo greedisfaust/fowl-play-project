@@ -13,6 +13,7 @@ var _rng := RandomNumberGenerator.new()
 var _board: Array[bool] = []
 var _revealed: Dictionary = {}
 var _drafts: Dictionary = {}
+var _last_selected_peer_id: int = 0
 var _owner_peer_id: int = 0
 var _owner_name: String = ""
 var _stake: int = 0
@@ -110,6 +111,7 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 	if amount < int(limits.get("minimum", 0)) or amount > int(limits.get("maximum", 0)):
 		return _reject(peer_id, "Choose a wager within your available wallet balance.")
 	_drafts[peer_id] = amount
+	_last_selected_peer_id = peer_id
 	_update_terminal_status()
 	if multiplayer.multiplayer_peer != null:
 		_rpc_sync_selected_wager.rpc(peer_id, amount)
@@ -119,6 +121,18 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 func _rpc_sync_selected_wager(peer_id: int, amount: int) -> void:
 	_drafts[peer_id] = amount
 	_update_terminal_status()
+
+func get_selected_wager(peer_id: int = 0) -> int:
+	return int(_drafts.get(peer_id, 0))
+
+func get_shared_selected_wager() -> int:
+	if _drafts.has(_last_selected_peer_id):
+		return int(_drafts[_last_selected_peer_id])
+	if _drafts.is_empty():
+		return 0
+	var peer_ids: Array = _drafts.keys()
+	peer_ids.sort()
+	return int(_drafts[peer_ids[0]])
 
 func confirm_selected_wager(peer_id: int) -> Dictionary:
 	if not _is_authority():
@@ -375,7 +389,7 @@ func _update_readout(status: String, multiplier: float, owner_text: String) -> v
 		terminal_display.call("refresh_display")
 
 func _update_terminal_status() -> void:
-	var amount: int = int(_drafts.get(multiplayer.get_unique_id(), 0))
+	var amount: int = get_shared_selected_wager()
 	var status: String = "WAGER SELECTED  /  %s" % _money(amount) if amount > 0 else "ENTER WAGER ON THE KEYPAD"
 	_update_readout(status, _multiplier, "OWNER  " + (_owner_name if not _owner_name.is_empty() else "UNASSIGNED"))
 
