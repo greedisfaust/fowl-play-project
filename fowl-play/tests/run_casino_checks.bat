@@ -40,7 +40,15 @@ echo.
 echo Running Chicken Cross table checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/chicken_cross_table_test.gd
 if errorlevel 1 goto failed
-echo Running Eggsweeper rules checks...\n"%GODOT%" --headless --path "%PROJECT%" --script res://tests/eggsweeper_rules_test.gd\nif errorlevel 1 goto failed\necho.\necho Running Eggsweeper table scene checks...\n"%GODOT%" --headless --path "%PROJECT%" --script res://tests/eggsweeper_table_scene_test.gd\nif errorlevel 1 goto failed\necho.\necho Running Perya rules checks...
+echo Running Eggsweeper rules checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/eggsweeper_rules_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running Eggsweeper table scene checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/eggsweeper_table_scene_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running Perya rules checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/perya_rules_test.gd
 if errorlevel 1 goto failed
 echo.
