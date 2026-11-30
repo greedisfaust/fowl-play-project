@@ -346,7 +346,7 @@ radius = 3.4
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="7_interactable"]
 [ext_resource type="Font" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="8_font"]
 
-[node name="PeryaTable" type="Node3D" parent="."]
+[node name="PeryaTable" type="Node3D"]
 script = ExtResource("1_table")
 proximity_area = NodePath("ProximityArea")
 visuals = NodePath("Visuals")
@@ -951,12 +951,10 @@ collision_mask = 16
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea"]
 shape = SubResource("SphereShape3D_proximity")
 
-[node name="SlimWorldScreen" type="Node3D" parent="."]
-instance = ExtResource("5_screen")
+[node name="SlimWorldScreen" parent="." instance=ExtResource("5_screen")]
 position = Vector3(0, 2.65, -1.25)
 
-[node name="BettingKeypad" type="Node3D" parent="."]
-instance = ExtResource("6_keypad")
+[node name="BettingKeypad" parent="." instance=ExtResource("6_keypad")]
 transform = Transform3D(0.8693332, 0.21279867, 0.094744064, 0, 0.36606294, -0.82219094, -0.23293713, 0.7941754, 0.35358965, -1.82, 1.16, 1.08)
 
 [node name="BettingTerminalDisplay" type="Node" parent="."]
