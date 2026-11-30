@@ -123,7 +123,9 @@ func _bind_scene() -> void:
 	roll_button = TERMINAL_BUTTON_SCENE.instantiate() as Node3D
 	roll_button.name = "StartRollTerminalButton"
 	roll_button.position = Vector3.ZERO
-	roll_button.scale = Vector3.ONE * 2.0
+	# The prefab key is only 0.155 m wide. At 3.2x it fills most of the
+	# authored 0.619 x 0.72 m pedestal without touching the brass edge.
+	roll_button.scale = Vector3.ONE * 3.2
 	roll_button.set("button_id", &"ROLL")
 	roll_button.set("display_text", "ROLL")
 	roll_anchor.add_child(roll_button)
