@@ -4,6 +4,7 @@ extends Node3D
 class_name PeryaVisualBuilder
 
 const Rules = preload("res://casino/tables/perya/perya_rules.gd")
+const TERMINAL_BUTTON_SCENE: PackedScene = preload("res://casino/terminals/components/terminal_button.tscn")
 const Layers = preload("res://core/layers.gd")
 const TERMINAL_FONT: Font = preload("res://assets/fonts/JetBrainsMonoNL-Regular.ttf")
 const COLOR_VALUES: Array[Color] = [
@@ -18,7 +19,7 @@ const COLOR_NAMES: Array[String] = ["RED", "BLUE", "YELLOW", "GREEN", "WHITE", "
 
 var color_zones: Array[StaticBody3D] = []
 var roll_interactable: Interactable
-var _dice: Array[Node3D] = []
+var _dice: Array[RigidBody3D] = []
 var _dice_tweens: Array[Tween] = []
 var _dice_animation_serial: int = 0
 var _roll_light: OmniLight3D
@@ -30,6 +31,7 @@ var _chip_mesh: CylinderMesh
 var _chip_rim_mesh: TorusMesh
 var _die_body_mesh: BoxMesh
 var _die_face_mesh: BoxMesh
+var roll_button: Node3D
 
 
 func _ready() -> void:
@@ -65,9 +67,9 @@ func build() -> void:
 	_chip_rim_mesh.rings = 8
 	_chip_rim_mesh.ring_segments = 24
 	_die_body_mesh = BoxMesh.new()
-	_die_body_mesh.size = Vector3(0.34, 0.34, 0.34)
+	_die_body_mesh.size = Vector3(0.30, 0.30, 0.30)
 	_die_face_mesh = BoxMesh.new()
-	_die_face_mesh.size = Vector3(0.23, 0.012, 0.23)
+	_die_face_mesh.size = Vector3(0.22, 0.01, 0.22)
 	_build_table()
 	_build_color_board()
 	_build_dice_station()
@@ -102,14 +104,14 @@ func _build_color_board() -> void:
 	board.position = Vector3(-1.18, 1.11, 0.05)
 	root.add_child(board)
 	var frame := _mat(Color("#26323c"), 0.82, 0.26)
-	_box(board, "BoardBase", Vector3(2.05, 0.045, 1.78), Vector3.ZERO, frame)
+	_box(board, "BoardBase", Vector3(1.55, 0.045, 1.98), Vector3.ZERO, frame)
 	var felt := _mat(Color("#071a1b"), 0.08, 0.78)
-	_box(board, "BoardInset", Vector3(1.96, 0.018, 1.69), Vector3(0, 0.031, 0), felt)
+	_box(board, "BoardInset", Vector3(1.46, 0.018, 1.89), Vector3(0, 0.031, 0), felt)
 	for index in range(Rules.COLOR_COUNT):
 		var col := index % 2
 		var row := index / 2
-		var x := -0.48 + float(col) * 0.98
-		var z := -0.52 + float(row) * 0.52
+		var x := -0.36 + float(col) * 0.72
+		var z := -0.61 + float(row) * 0.61
 		var color := COLOR_VALUES[index]
 		var tile := Node3D.new()
 		tile.name = "Color_%s" % COLOR_NAMES[index]
@@ -117,10 +119,10 @@ func _build_color_board() -> void:
 		board.add_child(tile)
 		var tile_mat := _mat(COLOR_DARK[index], 0.28, 0.38)
 		var inset_mat := _mat(color, 0.18, 0.3, color, 0.45)
-		_box(tile, "TileBase", Vector3(0.88, 0.065, 0.43), Vector3.ZERO, tile_mat)
-		_box(tile, "ColorInlay", Vector3(0.79, 0.012, 0.34), Vector3(0, 0.04, 0), inset_mat)
-		_box(tile, "TopAccent", Vector3(0.73, 0.009, 0.018), Vector3(0, 0.049, -0.15), _mat(Color("#fff0c8"), 0.2, 0.28, Color("#fff0c8"), 0.4))
-		_text(tile, "ColorLabel", COLOR_NAMES[index], Vector3(-0.34, 0.052, 0.07), 0.0023, Color("#fff8e8"))
+		_box(tile, "TileBase", Vector3(0.62, 0.065, 0.62), Vector3.ZERO, tile_mat)
+		_box(tile, "ColorInlay", Vector3(0.52, 0.012, 0.52), Vector3(0, 0.04, 0), inset_mat)
+		_box(tile, "TopAccent", Vector3(0.42, 0.009, 0.018), Vector3(0, 0.049, -0.22), _mat(Color("#fff0c8"), 0.2, 0.28, Color("#fff0c8"), 0.4))
+		_text(tile, "ColorLabel", COLOR_NAMES[index], Vector3(-0.25, 0.052, 0.12), 0.0023, Color("#fff8e8"))
 		var zone := StaticBody3D.new()
 		zone.name = "ColorZone_%s" % COLOR_NAMES[index]
 		zone.position = Vector3(0, 0.07, 0)
@@ -128,7 +130,7 @@ func _build_color_board() -> void:
 		zone.collision_mask = 0
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()
-		box.size = Vector3(0.88, 0.16, 0.43)
+		box.size = Vector3(0.62, 0.16, 0.62)
 		shape.shape = box
 		zone.add_child(shape)
 		var interactable := Interactable.new()
@@ -138,10 +140,10 @@ func _build_color_board() -> void:
 		tile.add_child(interactable)
 		tile.add_child(zone)
 		color_zones.append(zone)
-		# Dedicated shallow recess for each color's player chip stacks.
+		# Chip stacks sit inside the square pad, leaving the color name visible.
 		var stack_anchor := Node3D.new()
 		stack_anchor.name = "ChipStacks"
-		stack_anchor.position = Vector3(0, 0.065, 0.12)
+		stack_anchor.position = Vector3(0, 0.065, 0.10)
 		tile.add_child(stack_anchor)
 
 func _build_dice_station() -> void:
@@ -152,16 +154,35 @@ func _build_dice_station() -> void:
 	root.add_child(station)
 	var cage_dark := _mat(Color("#111923"), 0.82, 0.24)
 	var gold := _mat(Color("#b58a4a"), 0.82, 0.2, Color("#a56d27"), 0.55)
-	_box(station, "CageBase", Vector3(1.72, 0.09, 1.12), Vector3(0, 0, 0), cage_dark)
-	_box(station, "CageBack", Vector3(1.72, 0.72, 0.055), Vector3(0, 0.38, -0.54), gold)
-	_box(station, "CageLeft", Vector3(0.055, 0.72, 1.12), Vector3(-0.83, 0.38, 0), gold)
-	_box(station, "CageRight", Vector3(0.055, 0.72, 1.12), Vector3(0.83, 0.38, 0), gold)
-	_box(station, "CageTop", Vector3(1.72, 0.055, 1.12), Vector3(0, 0.74, 0), gold)
-	# Open-front cage: three dice remain clearly visible from the player side.
+	var glass_edge := _mat(Color("#536575"), 0.68, 0.22)
+	_box(station, "TrayFloor", Vector3(1.72, 0.09, 1.12), Vector3(0, 0, 0), cage_dark)
+	_box(station, "TrayBack", Vector3(1.72, 0.72, 0.055), Vector3(0, 0.38, -0.54), gold)
+	_box(station, "TrayLeft", Vector3(0.055, 0.72, 1.12), Vector3(-0.83, 0.38, 0), gold)
+	_box(station, "TrayRight", Vector3(0.055, 0.72, 1.12), Vector3(0.83, 0.38, 0), gold)
+	_box(station, "TrayFrontLip", Vector3(1.72, 0.18, 0.055), Vector3(0, 0.10, 0.54), glass_edge)
+	var tray_collision := StaticBody3D.new()
+	tray_collision.name = "DiceTrayCollision"
+	tray_collision.collision_layer = 1
+	tray_collision.collision_mask = 0
+	station.add_child(tray_collision)
+	_collision(tray_collision, Vector3(1.72, 0.09, 1.12), Vector3(0, 0, 0))
+	_collision(tray_collision, Vector3(1.72, 0.72, 0.055), Vector3(0, 0.38, -0.54))
+	_collision(tray_collision, Vector3(0.055, 0.72, 1.12), Vector3(-0.83, 0.38, 0))
+	_collision(tray_collision, Vector3(0.055, 0.72, 1.12), Vector3(0.83, 0.38, 0))
+	_collision(tray_collision, Vector3(1.72, 0.18, 0.055), Vector3(0, 0.10, 0.54))
+	# Three actual rigid bodies tumble against the tray floor and walls.
 	for index in range(Rules.DICE_COUNT):
-		var die := Node3D.new()
+		var die := RigidBody3D.new()
 		die.name = "Die_%d" % (index + 1)
-		die.position = Vector3((float(index) - 1.0) * 0.48, 0.22, 0.0)
+		die.position = Vector3((float(index) - 1.0) * 0.43, 0.24, 0.0)
+		die.mass = 0.18
+		die.gravity_scale = 1.35
+		die.linear_damp = 0.35
+		die.angular_damp = 0.3
+		die.collision_layer = 0
+		die.collision_mask = 1
+		die.continuous_cd = true
+		die.freeze = true
 		station.add_child(die)
 		var body := MeshInstance3D.new()
 		body.name = "DieBody"
@@ -169,12 +190,17 @@ func _build_dice_station() -> void:
 		body.material_override = _mat(Color("#eee9dc"), 0.08, 0.3)
 		body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		die.add_child(body)
-		_add_die_face(die, 0, Vector3(0, 0.177, 0), Vector3.ZERO)
-		_add_die_face(die, 1, Vector3(0, -0.177, 0), Vector3(PI, 0, 0))
-		_add_die_face(die, 2, Vector3(0, 0, 0.177), Vector3(-PI * 0.5, 0, 0))
-		_add_die_face(die, 3, Vector3(0, 0, -0.177), Vector3(PI * 0.5, 0, 0))
-		_add_die_face(die, 4, Vector3(0.177, 0, 0), Vector3(0, 0, -PI * 0.5))
-		_add_die_face(die, 5, Vector3(-0.177, 0, 0), Vector3(0, 0, PI * 0.5))
+		var collision := CollisionShape3D.new()
+		var die_shape := BoxShape3D.new()
+		die_shape.size = Vector3(0.30, 0.30, 0.30)
+		collision.shape = die_shape
+		die.add_child(collision)
+		_add_die_face(die, 0, Vector3(0, 0.156, 0), Vector3.ZERO)
+		_add_die_face(die, 1, Vector3(0, -0.156, 0), Vector3(PI, 0, 0))
+		_add_die_face(die, 2, Vector3(0, 0, 0.156), Vector3(-PI * 0.5, 0, 0))
+		_add_die_face(die, 3, Vector3(0, 0, -0.156), Vector3(PI * 0.5, 0, 0))
+		_add_die_face(die, 4, Vector3(0.156, 0, 0), Vector3(0, 0, -PI * 0.5))
+		_add_die_face(die, 5, Vector3(-0.156, 0, 0), Vector3(0, 0, PI * 0.5))
 		_dice.append(die)
 	_roll_light = OmniLight3D.new()
 	_roll_light.name = "RollGlow"
@@ -184,7 +210,7 @@ func _build_dice_station() -> void:
 	_roll_light.omni_range = 2.8
 	_roll_light.shadow_enabled = false
 	station.add_child(_roll_light)
-	_text(station, "CageLabel", "ROLL", Vector3(-0.19, 0.8, -0.56), 0.0024, Color("#f4d28a"))
+	_text(station, "CageLabel", "SHAKE  /  ROLL", Vector3(-0.31, 0.8, -0.56), 0.0024, Color("#f4d28a"))
 
 func _build_roll_control() -> void:
 	var root := get_node("PeryaAssembly") as Node3D
@@ -192,25 +218,16 @@ func _build_roll_control() -> void:
 	control.name = "RollControl"
 	control.position = Vector3(1.0, 1.13, 1.02)
 	root.add_child(control)
-	_cylinder(control, "StartButtonBase", 0.25, 0.12, Vector3.ZERO, _mat(Color("#6f4a22"), 0.82, 0.22))
-	_cylinder(control, "StartButtonCap", 0.19, 0.10, Vector3(0, 0.105, 0), _mat(Color("#d9a33d"), 0.3, 0.22, Color("#ffbd45"), 1.1))
-	_text(control, "StartText", "START / ROLL", Vector3(-0.34, 0.18, -0.19), 0.0021, Color("#ffe4aa"))
-	var body := StaticBody3D.new()
-	body.name = "RollButtonBody"
-	body.collision_layer = 1
-	body.collision_mask = 0
-	var shape := CollisionShape3D.new()
-	var sphere := CylinderShape3D.new()
-	sphere.radius = 0.26
-	sphere.height = 0.28
-	shape.shape = sphere
-	shape.position.y = 0.09
-	body.add_child(shape)
-	control.add_child(body)
-	roll_interactable = Interactable.new()
-	roll_interactable.name = "Interactable"
-	roll_interactable.prompt_text = "START / ROLL THE DICE"
-	control.add_child(roll_interactable)
+	roll_button = TERMINAL_BUTTON_SCENE.instantiate() as Node3D
+	roll_button.name = "StartRollTerminalButton"
+	roll_button.position = Vector3.ZERO
+	roll_button.scale = Vector3(2.0, 2.0, 2.0)
+	roll_button.set("button_id", &"ROLL")
+	roll_button.set("display_text", "START / ROLL")
+	control.add_child(roll_button)
+	roll_interactable = roll_button.get("interactable") as Interactable
+	if is_instance_valid(roll_interactable):
+		roll_interactable.prompt_text = "START / ROLL THE DICE"
 
 func add_or_update_chip_stack(color_index: int, peer_id: int, nickname: String, player_color: Color, bet_count: int, total_stake: int) -> void:
 	if color_index < 0 or color_index >= color_zones.size() or peer_id <= 0:
@@ -299,7 +316,7 @@ func _reposition_color_stacks(color_index: int) -> void:
 		if stack_key.begins_with(color_prefix):
 			peer_ids.append(int(stack_key.get_slice(":", 1)))
 	peer_ids.sort()
-	var slot_x := [-0.30, -0.10, 0.10, 0.30]
+	var slot_x := [-0.14, -0.047, 0.047, 0.14]
 	for slot_index in range(mini(peer_ids.size(), slot_x.size())):
 		var key := "%d:%d" % [color_index, peer_ids[slot_index]]
 		var player_stack := _chip_stacks.get(key) as Node3D
@@ -346,25 +363,13 @@ func _on_color_tween_finished(color_index: int) -> void:
 		_color_tweens.erase(color_index)
 
 func set_roll_ready(ready: bool, rolling: bool = false) -> void:
-	var cap := get_node_or_null("PeryaAssembly/RollControl/StartButtonCap") as MeshInstance3D
-	if is_instance_valid(cap):
-		var material := cap.material_override as StandardMaterial3D
-		if is_instance_valid(material):
-			material.emission_enabled = true
-			material.emission = Color("#ffbd45")
-			material.emission_energy_multiplier = 0.25 if not ready else 2.0
 	if is_instance_valid(roll_interactable):
 		roll_interactable.enabled = not rolling
 		roll_interactable.prompt_text = "DICE ARE ROLLING" if rolling else ("START / ROLL THE DICE" if ready else "PLACE A COLOR BET FIRST")
 
 func animate_roll_button() -> void:
-	var cap := get_node_or_null("PeryaAssembly/RollControl/StartButtonCap") as MeshInstance3D
-	if not is_instance_valid(cap):
-		return
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(cap, "position:y", 0.045, 0.07)
-	tween.tween_property(cap, "position:y", 0.105, 0.18).set_trans(Tween.TRANS_BACK)
+	# The shared TerminalButton prefab owns its own press-down and return animation.
+	pass
 
 func clear_chip_stacks() -> void:
 	for tween_value: Variant in _stack_tweens.values():
@@ -398,43 +403,76 @@ func _face_up_rotation(color_index: int) -> Vector3:
 		5: return Vector3(0, 0, -PI * 0.5)
 	return Vector3.ZERO
 
-func animate_dice(results: Array[int], duration: float = 2.25) -> void:
-	if results.size() != Rules.DICE_COUNT or _dice.size() != Rules.DICE_COUNT:
-		return
+func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
+	if _dice.size() != Rules.DICE_COUNT:
+		return []
 	cancel_dice_animation()
-	var animation_serial := _dice_animation_serial
-	var total_duration := maxf(duration, 0.5)
 	if is_instance_valid(_roll_light):
-		var light_tween := create_tween()
-		light_tween.tween_property(_roll_light, "light_energy", 3.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		light_tween.tween_property(_roll_light, "light_energy", 1.1, total_duration * 0.72)
-	for index in range(Rules.DICE_COUNT):
+		var glow := create_tween()
+		glow.tween_property(_roll_light, "light_energy", 3.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		glow.tween_property(_roll_light, "light_energy", 1.1, 1.1)
+	for index in range(_dice.size()):
 		var die := _dice[index]
-		var home_x := (float(index) - 1.0) * 0.48
-		var target_rotation := _face_up_rotation(results[index])
-		var spin := Vector3(TAU * (2 + index), TAU * (3 + index), TAU * (2 + index))
-		var side_shift := 0.075 if index != 1 else -0.075
-		var tween := create_tween()
-		_dice_tweens.append(tween)
-		# A slight stagger makes the dice feel hand-tumbled instead of mechanically synchronized.
-		tween.tween_interval(float(index) * 0.055)
-		tween.chain()
-		tween.set_parallel(true)
-		tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.tween_property(die, "rotation", target_rotation + spin, total_duration * 0.56)
-		tween.tween_property(die, "position:y", 0.48, total_duration * 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tween.tween_property(die, "position:x", home_x + side_shift, total_duration * 0.56)
-		# Two quick impacts and a squash give each die a more tactile landing.
-		tween.chain()
-		tween.tween_property(die, "position:y", 0.31, 0.09).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-		tween.tween_property(die, "position:y", 0.22, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tween.parallel().tween_property(die, "rotation", target_rotation, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.parallel().tween_property(die, "position:x", home_x, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.parallel().tween_property(die, "scale", Vector3(1.07, 0.91, 1.07), 0.06)
-		tween.tween_property(die, "scale", Vector3.ONE, 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	await get_tree().create_timer(total_duration).timeout
-	if animation_serial == _dice_animation_serial:
-		_dice_tweens.clear()
+		die.freeze = true
+		die.linear_velocity = Vector3.ZERO
+		die.angular_velocity = Vector3.ZERO
+		die.position = Vector3((float(index) - 1.0) * 0.43, 0.52 + rng.randf_range(0.0, 0.08), rng.randf_range(-0.13, 0.13))
+		die.rotation = Vector3(rng.randf_range(-PI, PI), rng.randf_range(-PI, PI), rng.randf_range(-PI, PI))
+		die.freeze = false
+		die.sleeping = false
+		die.apply_central_impulse(Vector3(rng.randf_range(-0.8, 0.8), rng.randf_range(1.7, 2.35), rng.randf_range(-1.0, 1.0)))
+		die.apply_torque_impulse(Vector3(rng.randf_range(-4.8, 4.8), rng.randf_range(-4.8, 4.8), rng.randf_range(-4.8, 4.8)))
+	var still_frames := 0
+	for _physics_frame in range(600):
+		await get_tree().physics_frame
+		var all_still := true
+		for die in _dice:
+			if die.linear_velocity.length() > 0.075 or die.angular_velocity.length() > 0.12:
+				all_still = false
+				break
+		if all_still:
+			still_frames += 1
+		else:
+			still_frames = 0
+		if still_frames >= 18:
+			break
+	for die in _dice:
+		die.linear_velocity = Vector3.ZERO
+		die.angular_velocity = Vector3.ZERO
+		die.freeze = true
+	return get_dice_top_colors()
+
+func get_dice_top_colors() -> Array[int]:
+	var results: Array[int] = []
+	const LOCAL_NORMALS: Array[Vector3] = [
+		Vector3.UP, Vector3.DOWN, Vector3.FORWARD,
+		Vector3.BACK, Vector3.RIGHT, Vector3.LEFT
+	]
+	for die in _dice:
+		var best_color := 0
+		var best_dot := -INF
+		for color_index in range(LOCAL_NORMALS.size()):
+			var world_normal: Vector3 = die.global_basis * LOCAL_NORMALS[color_index]
+			var up_dot := world_normal.normalized().dot(Vector3.UP)
+			if up_dot > best_dot:
+				best_dot = up_dot
+				best_color = color_index
+		results.append(best_color)
+	return results
+
+func snap_dice_to_results(results: Array[int]) -> void:
+	if not Rules.is_valid_dice(results):
+		return
+	for index in range(_dice.size()):
+		var die := _dice[index]
+		die.freeze = true
+		die.linear_velocity = Vector3.ZERO
+		die.angular_velocity = Vector3.ZERO
+		die.position = Vector3((float(index) - 1.0) * 0.43, 0.22, 0.0)
+		die.rotation = _face_up_rotation(results[index])
+		die.sleeping = true
+	if is_instance_valid(_roll_light):
+		_roll_light.light_energy = 1.1
 
 func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 	_dice_animation_serial += 1
@@ -446,9 +484,12 @@ func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 		var die := _dice[index]
 		if not is_instance_valid(die):
 			continue
+		die.freeze = true
+		die.linear_velocity = Vector3.ZERO
+		die.angular_velocity = Vector3.ZERO
 		var color_index := final_dice[index] if Rules.is_valid_dice(final_dice) else 0
 		die.rotation = _face_up_rotation(color_index)
-		die.position = Vector3((float(index) - 1.0) * 0.48, 0.22, 0.0)
+		die.position = Vector3((float(index) - 1.0) * 0.43, 0.22, 0.0)
 		die.scale = Vector3.ONE
 	if is_instance_valid(_roll_light):
 		_roll_light.light_energy = 1.1

@@ -288,38 +288,50 @@ func _handle_start_roll(peer_id: int) -> Dictionary:
 	var start_result := super.start_round(peer_id)
 	if not bool(start_result.get("ok", false)):
 		return _reject(peer_id, str(start_result.get("reason", "The round could not start.")))
-	_round_dice = Rules.roll_dice(_rng)
+	_round_dice.clear()
 	_round_serial += 1
 	_rolling = true
 	_update_terminal_status()
 	if is_instance_valid(visuals):
 		visuals.animate_roll_button()
 	if multiplayer.multiplayer_peer != null:
-		_rpc_begin_roll.rpc(_round_dice, _round_serial)
-	call_deferred("_play_roll_and_settle", _round_dice.duplicate(), _round_serial)
-	return _success({"dice": _round_dice.duplicate()})
+		_rpc_begin_roll.rpc(_round_serial)
+	call_deferred("_play_roll_and_settle", _round_serial)
+	return _success({"rolling": true, "serial": _round_serial})
 
 @rpc("authority", "call_remote", "reliable")
-func _rpc_begin_roll(dice: Array[int], serial: int) -> void:
-	if not Rules.is_valid_dice(dice) or serial <= _round_serial:
+func _rpc_begin_roll(serial: int) -> void:
+	if serial <= _round_serial:
 		return
 	_round_serial = serial
-	_round_dice = dice.duplicate()
+	_round_dice.clear()
 	_rolling = true
 	_update_terminal_status()
 	if is_instance_valid(visuals):
 		visuals.animate_roll_button()
-		await visuals.animate_dice(_round_dice, 2.45)
-	if serial != _round_serial or not _rolling:
+		await visuals.roll_dice_with_physics(_rng)
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_finish_roll(dice: Array[int], serial: int) -> void:
+	if serial != _round_serial or not _rolling or not Rules.is_valid_dice(dice):
 		return
+	_round_dice = dice.duplicate()
+	if is_instance_valid(visuals):
+		visuals.snap_dice_to_results(_round_dice)
 	_show_result(_round_dice)
 
-func _play_roll_and_settle(dice: Array[int], serial: int) -> void:
-	if serial != _round_serial or not _rolling:
+func _play_roll_and_settle(serial: int) -> void:
+	if serial != _round_serial or not _rolling or not is_instance_valid(visuals):
 		return
-	if is_instance_valid(visuals):
-		await visuals.animate_dice(dice, 2.45)
-	_settle_round_from_dice(dice, serial)
+	var dice: Array[int] = await visuals.roll_dice_with_physics(_rng)
+	if serial != _round_serial or not _rolling or not Rules.is_valid_dice(dice):
+		return
+	_round_dice = dice.duplicate()
+	if multiplayer.multiplayer_peer != null:
+		_rpc_finish_roll.rpc(_round_dice, serial)
+	else:
+		_rpc_finish_roll(_round_dice, serial)
+	_settle_round_from_dice(_round_dice, serial)
 
 func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 	if serial != _round_serial or not _rolling:
@@ -406,8 +418,9 @@ func _show_result(dice: Array[int]) -> void:
 
 func _on_auto_resolution_requested(_table_id: String, _round_id: String, _reason: String) -> void:
 	if _is_authority() and _rolling and Rules.is_valid_dice(_round_dice):
-		# Day-end cleanup cannot wait on presentation. Settle the already-fixed host result now;
-		# the regular animation coroutine observes _rolling=false and exits without double-paying.
+		# If a day-end arrives after the dice have settled but before the normal coroutine
+		# finishes, settle immediately. Otherwise the physics coroutine completes the roll
+		# and performs the single authoritative settlement as soon as the bodies come to rest. 
 		_settle_round_from_dice(_round_dice.duplicate(), _round_serial)
 
 func _on_color_interacted(actor: Node, action: StringName, color_index: int) -> void:
