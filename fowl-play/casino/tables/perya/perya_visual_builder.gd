@@ -48,15 +48,15 @@ func build() -> void:
 
 func _initialize_runtime_meshes() -> void:
 	_chip_mesh = CylinderMesh.new()
-	_chip_mesh.top_radius = 0.105
-	_chip_mesh.bottom_radius = 0.105
-	_chip_mesh.height = 0.045
-	_chip_mesh.radial_segments = 24
+	_chip_mesh.top_radius = 0.056
+	_chip_mesh.bottom_radius = 0.062
+	_chip_mesh.height = 0.026
+	_chip_mesh.radial_segments = 32
 	_chip_rim_mesh = TorusMesh.new()
-	_chip_rim_mesh.inner_radius = 0.082
-	_chip_rim_mesh.outer_radius = 0.105
+	_chip_rim_mesh.inner_radius = 0.048
+	_chip_rim_mesh.outer_radius = 0.062
 	_chip_rim_mesh.rings = 8
-	_chip_rim_mesh.ring_segments = 24
+	_chip_rim_mesh.ring_segments = 32
 	_die_body_mesh = BoxMesh.new()
 	_die_body_mesh.size = Vector3(0.30, 0.30, 0.30)
 	_die_face_mesh = BoxMesh.new()
@@ -196,7 +196,7 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 		for chip_index in range(4):
 			chip_multimesh.set_instance_transform(
 				chip_index,
-				Transform3D(Basis.IDENTITY, Vector3(0, 0.0225 + float(chip_index) * 0.032, 0))
+				Transform3D(Basis.IDENTITY, Vector3(0, 0.013 + float(chip_index) * 0.032, 0))
 			)
 			rim_multimesh.set_instance_transform(
 				chip_index,
@@ -241,7 +241,7 @@ func _reposition_color_stacks(color_index: int) -> void:
 		if stack_key.begins_with(color_prefix):
 			peer_ids.append(int(stack_key.get_slice(":", 1)))
 	peer_ids.sort()
-	var slot_x := [-0.19, -0.065, 0.065, 0.19]
+	var slot_x := [-0.195, -0.065, 0.065, 0.195]
 	for slot_index in range(mini(peer_ids.size(), slot_x.size())):
 		var key := "%d:%d" % [color_index, peer_ids[slot_index]]
 		var player_stack := _chip_stacks.get(key) as Node3D
