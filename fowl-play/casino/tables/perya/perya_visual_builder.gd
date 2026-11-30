@@ -125,7 +125,10 @@ func _bind_scene() -> void:
 	roll_button.position = Vector3.ZERO
 	roll_button.scale = Vector3.ONE * 2.0
 	roll_button.set("button_id", &"ROLL")
-\troll_button.set("display_text", "ROLL")\n\troll_anchor.add_child(roll_button)\n\t_style_roll_button()\n\troll_interactable = roll_button.get("interactable") as Interactable
+	roll_button.set("display_text", "ROLL")
+	roll_anchor.add_child(roll_button)
+	_style_roll_button()
+	roll_interactable = roll_button.get("interactable") as Interactable
 	if is_instance_valid(roll_interactable):
 		roll_interactable.prompt_text = "START / ROLL THE DICE"
 	_bound = true
