@@ -462,7 +462,8 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 			return result
 		if attempt < 4:
 			await get_tree().create_timer(0.18).timeout
-	return get_dice_top_colors()
+	# The caller must request another physical drop; never accept a tilted result.
+	return []
 
 func _release_dice_into_chute(rng: RandomNumberGenerator, attempt: int) -> void:
 	for index in range(_dice.size()):
