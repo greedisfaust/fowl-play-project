@@ -15,7 +15,26 @@ metallic = 0.22
 roughness = 0.42
 
 [sub_resource type="BoxMesh" id="Mesh_apron"]
-size = Vector3(2.4487062, 0.6, 2.35)
+size = Vector3(3.82, 0.58, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_apron_side"]
+size = Vector3(0.14, 0.58, 2.40)
+
+[sub_resource type="BoxShape3D" id="Shape_apron_side"]
+size = Vector3(0.14, 0.58, 2.40)
+
+[sub_resource type="BoxShape3D" id="Shape_apron_back"]
+size = Vector3(3.82, 0.58, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_brand_plaque"]
+size = Vector3(1.42, 0.22, 0.045)
+
+[sub_resource type="TextMesh" id="Text_table_brand"]
+text = "PERYA  /  DICE & COLOR"
+font = ExtResource("8_font")
+font_size = 22
+pixel_size = 0.0022
+depth = 0.0008
 
 [sub_resource type="StandardMaterial3D" id="Mat_walnut_top"]
 albedo_color = Color(0.227451, 0.141176, 0.094118, 1)
@@ -23,7 +42,7 @@ metallic = 0.28
 roughness = 0.34
 
 [sub_resource type="BoxMesh" id="Mesh_tabletop"]
-size = Vector3(2.0879297, 0.13, 2.48)
+size = Vector3(4.95, 0.13, 2.85)
 
 [sub_resource type="StandardMaterial3D" id="Mat_green_felt"]
 albedo_color = Color(0.070588, 0.235294, 0.207843, 1)
@@ -39,19 +58,19 @@ metallic = 0.84
 roughness = 0.24
 
 [sub_resource type="BoxMesh" id="Mesh_trim_long"]
-size = Vector3(2.648965, 0.035, 0.035)
+size = Vector3(4.95, 0.035, 0.035)
 
 [sub_resource type="BoxMesh" id="Mesh_trim_side"]
-size = Vector3(0.035, 0.035, 2.48)
+size = Vector3(0.035, 0.035, 2.85)
 
 [sub_resource type="BoxMesh" id="Mesh_leg"]
 size = Vector3(0.16, 0.92, 0.16)
 
 [sub_resource type="BoxShape3D" id="Shape_table_apron"]
-size = Vector3(4.8, 0.72, 2.35)
+size = Vector3(3.82, 0.58, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_table_top"]
-size = Vector3(2.0879297, 0.13, 2.48)
+size = Vector3(4.95, 0.13, 2.85)
 
 [sub_resource type="StandardMaterial3D" id="Mat_board_frame"]
 albedo_color = Color(0.14902, 0.196078, 0.235294, 1)
@@ -366,17 +385,37 @@ script = ExtResource("2_visual")
 [node name="TableBody" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=1115675160]
 
 [node name="TableApron" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=297308093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.175647, 0.58, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.39)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_apron")
 
 [node name="TableApron2" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=761857956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0849686, 0.30593854, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -1.15)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_apron")
 
+[node name="TableApronLeft" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.36, 0.58, 0.12)
+material_override = SubResource("Mat_walnut")
+mesh = SubResource("Mesh_apron_side")
+
+[node name="TableApronRight" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36, 0.58, 0.12)
+material_override = SubResource("Mat_walnut")
+mesh = SubResource("Mesh_apron_side")
+
+[node name="FrontBrandPlaque" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.474)
+material_override = SubResource("Mat_brass")
+mesh = SubResource("Mesh_brand_plaque")
+
+[node name="FrontBrandText" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61, 0.55, 1.499)
+material_override = SubResource("Mat_text_ivory")
+mesh = SubResource("Text_table_brand")
+
 [node name="TableTop" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=1085581889]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4160352, 0.99, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0.12)
 material_override = SubResource("Mat_walnut_top")
 mesh = SubResource("Mesh_tabletop")
 
@@ -386,12 +425,12 @@ material_override = SubResource("Mat_green_felt")
 mesh = SubResource("Mesh_felt")
 
 [node name="TableFrontBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=900865520]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1355176, 1.065, 1.36)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.065, 1.545)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_trim_long")
 
 [node name="TableBackBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=1382689590]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.065, -1.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.065, -1.305)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_trim_long")
 
@@ -401,27 +440,27 @@ material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_trim_side")
 
 [node name="TableRightBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=509016102]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, 0.42036426, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, 1.065, 0.12)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_trim_side")
 
 [node name="Leg_-2.05_-0.78" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=1131368879]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.46, -0.78)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.46, -1.02)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_leg")
 
 [node name="Leg_-2.05_0.96" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=1801805779]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.46, 0.96)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.46, 1.26)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_leg")
 
 [node name="Leg_2.05_-0.78" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=206471028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.46, -0.78)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.46, -1.02)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_leg")
 
 [node name="Leg_2.05_0.96" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=1839274616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.46, 0.96)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.46, 1.26)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_leg")
 
@@ -429,12 +468,24 @@ mesh = SubResource("Mesh_leg")
 collision_mask = 0
 
 [node name="ApronCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" unique_id=835166990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.39)
 shape = SubResource("Shape_table_apron")
 
 [node name="TopCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" unique_id=195433455]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4160352, 0.99, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0.12)
 shape = SubResource("Shape_table_top")
+
+[node name="BackApronCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -1.15)
+shape = SubResource("Shape_apron_back")
+
+[node name="LeftApronCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.36, 0.58, 0.12)
+shape = SubResource("Shape_apron_side")
+
+[node name="RightApronCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36, 0.58, 0.12)
+shape = SubResource("Shape_apron_side")
 
 [node name="ColorBoard" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=624070135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 1.11, -0.12)
@@ -968,10 +1019,10 @@ collision_mask = 16
 shape = SubResource("SphereShape3D_proximity")
 
 [node name="SlimWorldScreen" parent="." unique_id=1337700842 instance=ExtResource("5_screen")]
-transform = Transform3D(0.96994984, 0, 0.24330501, 0, 1, 0, -0.24330501, 0, 0.96994984, -1.9251161, 2.0409799, -0.5938046)
+transform = Transform3D(0.96994984, 0, 0.24330501, 0, 1, 0, -0.24330501, 0, 0.96994984, -1.12, 1.94, -1.04)
 
 [node name="BettingKeypad" parent="." unique_id=151602467 instance=ExtResource("6_keypad")]
-transform = Transform3D(0.5963655, 0.61577845, 0.2741622, 0, 0.3660629, -0.8221909, -0.6740534, 0.54480696, 0.2425637, -2.6312468, 1.7333988, 1.08)
+transform = Transform3D(0.5963655, 0.61577845, 0.2741622, 0, 0.3660629, -0.8221909, -0.6740534, 0.54480696, 0.2425637, -1.92, 1.48, 1.08)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." unique_id=8706207 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("3_display")
