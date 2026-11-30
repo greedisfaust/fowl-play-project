@@ -61,6 +61,11 @@ func _run() -> void:
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision")), "the slanted ramp is fixed and physically collidable")
+		var ramp_surface_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/RampSurfaceCollision") as CollisionShape3D
+		var ramp_collision_box := ramp_surface_collision.shape as BoxShape3D
+		var ramp_surface_box := ramp.get_node("RampRollingSurface").mesh as BoxMesh
+		_check(is_equal_approx(ramp_collision_box.size.x, ramp_surface_box.size.x) and is_equal_approx(ramp_collision_box.size.z, ramp_surface_box.size.z), "ramp collision covers the full visible rolling surface")
+		_check(is_equal_approx(ramp_surface_collision.position.y + ramp_collision_box.size.y * 0.5, (ramp.get_node("RampRollingSurface") as MeshInstance3D).position.y + ramp_surface_box.size.y * 0.5), "ramp collision top is flush with the visible rolling surface")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision")), "the square holder has its own moving collision frame")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderReleaseBar")), "the release frame visibly retains the dice before the roll")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderDividerLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderDividerRight")), "the holder separates the three dice into individual lanes")
