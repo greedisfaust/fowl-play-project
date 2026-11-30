@@ -50,6 +50,9 @@ jobs:
             chicken_cross_rules_test.gd \
             betting_keypad_test.gd \
             chicken_cross_table_test.gd \
+            egg_plinko_rules_test.gd \
+            egg_plinko_table_test.gd \
+            cluckpot_table_test.gd \
             perya_rules_test.gd \
             perya_table_scene_test.gd
           do
