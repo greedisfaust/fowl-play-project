@@ -114,8 +114,15 @@ func _handle_control(peer_id: int, action: StringName) -> Dictionary:
 	if maximum <= 0:
 		return _reject(peer_id, "There are no available funds to wager.")
 	_drafts[peer_id] = clampi(current, minimum, maximum)
-	_update_readout("DRAFT  %s  /  PRESS CONFIRM" % _money(int(_drafts[peer_id])), 0.0, "READY TO PLAY")
+	var draft_status: String = "DRAFT  %s  /  PRESS CONFIRM" % _money(int(_drafts[peer_id]))
+	_update_readout(draft_status, 0.0, "READY TO PLAY")
+	if multiplayer.multiplayer_peer != null:
+		_rpc_sync_draft_status.rpc(draft_status)
 	return _success({"draft": int(_drafts[peer_id])})
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_sync_draft_status(status: String) -> void:
+	_update_readout(status, 0.0, "READY TO PLAY")
 
 func _confirm_wager(peer_id: int, amount: int) -> Dictionary:
 	if state != TableState.IDLE or not _is_near_table(peer_id):
