@@ -55,26 +55,26 @@ func _rebuild() -> void:
 	_build_readout()
 
 func _create_materials() -> void:
-	_idle_material = _mat(Color("#8d2338"), 0.28, 0.3, Color("#ff173d"), 0.75)
-	_safe_material = _mat(Color("#c18b25"), 0.45, 0.24, Color("#ffc43d"), 0.9)
-	_danger_material = _mat(Color("#4d172b"), 0.38, 0.25, Color("#ff183b"), 1.8)
-	_gold_material = _mat(Color("#f6c64b"), 0.72, 0.17, Color("#ffbd32"), 2.0)
-	_bomb_material = _mat(Color("#222637"), 0.65, 0.22, Color("#fa2453"), 1.2)
+	_idle_material = _mat(Color("#173b35"), 0.42, 0.32, Color("#1d5546"), 0.18)
+	_safe_material = _mat(Color("#b78a32"), 0.62, 0.24, Color("#e8b84b"), 1.0)
+	_danger_material = _mat(Color("#4a2028"), 0.5, 0.28, Color("#b52d42"), 1.1)
+	_gold_material = _mat(Color("#f4c85b"), 0.82, 0.18, Color("#ffc94d"), 1.7)
+	_bomb_material = _mat(Color("#261c25"), 0.58, 0.24, Color("#a83245"), 0.9)
 
 func _build_cabinet() -> void:
 	var black := _mat(Color("#101522"), 0.72, 0.25)
-	var plum := _mat(Color("#35152f"), 0.42, 0.28)
-	var brass := _mat(Color("#d5a84e"), 0.88, 0.2)
-	var pink := _mat(Color("#ff3e9e"), 0.25, 0.22, Color("#ff168f"), 2.2)
+	var plum := _mat(Color("#2b2424"), 0.48, 0.3)
+	var brass := _mat(Color("#c39a53"), 0.88, 0.22)
+	var gold_glow := _mat(Color("#d4aa5b"), 0.62, 0.24, Color("#d9a84d"), 0.85)
 	_add_box(_generated, "Cabinet_Base", Vector3(4.5, 0.38, 3.8), Vector3(0, 0.2, 0), black)
 	_add_box(_generated, "Cabinet_Apron", Vector3(4.38, 0.52, 0.14), Vector3(0, 0.55, 1.82), plum)
 	_add_box(_generated, "Apron_Brass_Trim", Vector3(4.4, 0.035, 0.17), Vector3(0, 0.82, 1.82), brass)
 	_add_box(_generated, "Board_Deck", Vector3(4.22, 0.2, 2.9), Vector3(0, 0.88, -0.28), black)
-	_add_box(_generated, "Board_Inner_Felt", Vector3(3.94, 0.035, 2.62), Vector3(0, 1.0, -0.30), _mat(Color("#210d25"), 0.08, 0.86))
-	_add_box(_generated, "Front_Rail_Glow", Vector3(4.2, 0.045, 0.045), Vector3(0, 1.02, 1.18), pink)
-	_add_box(_generated, "Left_Rail_Glow", Vector3(0.045, 0.045, 2.85), Vector3(-2.08, 1.02, -0.28), pink)
-	_add_box(_generated, "Right_Rail_Glow", Vector3(0.045, 0.045, 2.85), Vector3(2.08, 1.02, -0.28), pink)
-	_add_box(_generated, "Rear_Rail_Glow", Vector3(4.2, 0.045, 0.045), Vector3(0, 1.02, -1.72), pink)
+	_add_box(_generated, "Board_Inner_Felt", Vector3(3.94, 0.035, 2.62), Vector3(0, 1.0, -0.30), _mat(Color("#102d29"), 0.04, 0.9))
+	_add_box(_generated, "Front_Rail_Glow", Vector3(4.2, 0.045, 0.045), Vector3(0, 1.02, 1.18), gold_glow)
+	_add_box(_generated, "Left_Rail_Glow", Vector3(0.045, 0.045, 2.85), Vector3(-2.08, 1.02, -0.28), gold_glow)
+	_add_box(_generated, "Right_Rail_Glow", Vector3(0.045, 0.045, 2.85), Vector3(2.08, 1.02, -0.28), gold_glow)
+	_add_box(_generated, "Rear_Rail_Glow", Vector3(4.2, 0.045, 0.045), Vector3(0, 1.02, -1.72), gold_glow)
 	_add_box(_generated, "Control_Pedestal", Vector3(4.22, 0.78, 0.62), Vector3(0, 0.48, 2.05), plum)
 	_add_box(_generated, "Control_Panel", Vector3(4.0, 0.035, 0.54), Vector3(0, 0.89, 2.05), black)
 	for x in [-1.92, 1.92]:
@@ -92,11 +92,19 @@ func _build_board() -> void:
 			body.name = "Tile_%02d" % (index + 1)
 			body.position = Vector3(x, 1.13, z)
 			_generated.add_child(body)
+			var bezel := MeshInstance3D.new()
+			bezel.name = "TileBrassBezel"
+			var bezel_mesh := BoxMesh.new()
+			bezel_mesh.size = Vector3(0.615, 0.19, 0.455)
+			bezel.mesh = bezel_mesh
+			bezel.material_override = _mat(Color("#b38b4b"), 0.86, 0.23)
+			body.add_child(bezel)
 			var mesh := MeshInstance3D.new()
 			mesh.name = "TileFace"
 			var box := BoxMesh.new()
-			box.size = Vector3(0.59, 0.16, 0.43)
+			box.size = Vector3(0.575, 0.135, 0.415)
 			mesh.mesh = box
+			mesh.position.y = 0.025
 			mesh.material_override = _idle_material
 			body.add_child(mesh)
 			var shape := CollisionShape3D.new()
