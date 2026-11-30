@@ -164,6 +164,10 @@ func _build_dice_station() -> void:
 	tray_collision.name = "DiceTrayCollision"
 	tray_collision.collision_layer = 1
 	tray_collision.collision_mask = 0
+	var tray_physics := PhysicsMaterial.new()
+	tray_physics.friction = 0.62
+	tray_physics.bounce = 0.18
+	tray_collision.physics_material_override = tray_physics
 	station.add_child(tray_collision)
 	_collision(tray_collision, Vector3(1.72, 0.09, 1.12), Vector3(0, 0, 0))
 	_collision(tray_collision, Vector3(1.72, 0.72, 0.055), Vector3(0, 0.38, -0.54))
@@ -171,6 +175,9 @@ func _build_dice_station() -> void:
 	_collision(tray_collision, Vector3(0.055, 0.72, 1.12), Vector3(0.83, 0.38, 0))
 	_collision(tray_collision, Vector3(1.72, 0.18, 0.055), Vector3(0, 0.10, 0.54))
 	# Three actual rigid bodies tumble against the tray floor and walls.
+	var die_physics := PhysicsMaterial.new()
+	die_physics.friction = 0.52
+	die_physics.bounce = 0.24
 	for index in range(Rules.DICE_COUNT):
 		var die := RigidBody3D.new()
 		die.name = "Die_%d" % (index + 1)
@@ -178,7 +185,8 @@ func _build_dice_station() -> void:
 		die.mass = 0.18
 		die.gravity_scale = 1.35
 		die.linear_damp = 0.35
-		die.angular_damp = 0.3
+		die.angular_damp = 0.85
+		die.physics_material_override = die_physics
 		die.collision_layer = 1
 		die.collision_mask = 1
 		die.continuous_cd = true
@@ -420,8 +428,8 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		die.rotation = Vector3(rng.randf_range(-PI, PI), rng.randf_range(-PI, PI), rng.randf_range(-PI, PI))
 		die.freeze = false
 		die.sleeping = false
-		die.apply_central_impulse(Vector3(rng.randf_range(-0.8, 0.8), rng.randf_range(1.7, 2.35), rng.randf_range(-1.0, 1.0)))
-		die.apply_torque_impulse(Vector3(rng.randf_range(-4.8, 4.8), rng.randf_range(-4.8, 4.8), rng.randf_range(-4.8, 4.8)))
+		die.apply_central_impulse(Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.24, 0.34), rng.randf_range(-0.14, 0.14)))
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.035, 0.035), rng.randf_range(-0.035, 0.035)))
 	var still_frames := 0
 	for _physics_frame in range(600):
 		await get_tree().physics_frame
@@ -445,8 +453,8 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 func get_dice_top_colors() -> Array[int]:
 	var results: Array[int] = []
 	const LOCAL_NORMALS: Array[Vector3] = [
-		Vector3.UP, Vector3.DOWN, Vector3.FORWARD,
-		Vector3.BACK, Vector3.RIGHT, Vector3.LEFT
+		Vector3.UP, Vector3.DOWN, Vector3.BACK,
+		Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT
 	]
 	for die in _dice:
 		var best_color := 0
