@@ -23,6 +23,7 @@ var _dice: Array[RigidBody3D] = []
 var _roll_light: OmniLight3D
 var _tilt_platform: Node3D
 var _tilt_tween: Tween
+var _tray_collision: StaticBody3D
 var _chip_stacks: Dictionary = {}
 var _stack_tweens: Dictionary = {}
 var _color_tweens: Dictionary = {}
@@ -56,6 +57,7 @@ func build() -> void:
 	_roll_light = null
 	_tilt_platform = null
 	_tilt_tween = null
+	_tray_collision = null
 	_chip_stacks.clear()
 	_materials.clear()
 	_chip_mesh = CylinderMesh.new()
@@ -165,6 +167,7 @@ func _build_dice_station() -> void:
 
 	var tray_body := StaticBody3D.new()
 	tray_body.name = "DiceTrayCollision"
+	_tray_collision = tray_body
 	tray_body.collision_layer = 1
 	tray_body.collision_mask = 0
 	var tray_physics := PhysicsMaterial.new()
@@ -228,6 +231,8 @@ func _build_dice_station() -> void:
 		die.collision_layer = 1
 		die.collision_mask = 1
 		die.continuous_cd = true
+		die.contact_monitor = true
+		die.max_contacts_reported = 8
 		die.freeze = true
 		hinge.add_child(die)
 		var body := MeshInstance3D.new()
@@ -498,12 +503,13 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 			still_frames = 0
 		if still_frames >= 24:
 			break
+	var result := get_dice_top_colors()
+	var valid_landing := _is_valid_physical_landing()
 	for die in _dice:
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
 		die.freeze = true
-	var result := get_dice_top_colors()
-	if _is_valid_physical_landing():
+	if valid_landing:
 		return result
 	return []
 
@@ -513,8 +519,12 @@ func _release_dice_into_chute(_rng: RandomNumberGenerator, _attempt: int) -> voi
 		_tilt_platform.rotation.x = 0.96
 
 func _is_valid_physical_landing() -> bool:
+	if not is_instance_valid(_tray_collision):
+		return false
 	var station := _tilt_platform.get_parent() as Node3D
 	for die in _dice:
+		if not die.get_colliding_bodies().has(_tray_collision):
+			return false
 		var station_position := station.to_local(die.global_position)
 		if absf(station_position.x) > 0.78 or station_position.z < -0.62 or station_position.z > 0.62:
 			return false
