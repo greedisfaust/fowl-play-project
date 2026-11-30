@@ -169,7 +169,6 @@ func _build_dice_station() -> void:
 	_box(station, "TrayOuter", Vector3(1.78, 0.16, 1.12), Vector3(0, 0.17, 0.91), lacquer)
 	_box(station, "TrayFelt", Vector3(1.60, 0.025, 0.94), Vector3(0, 0.265, 0.91), felt)
 	_box(station, "TrayFrontWall", Vector3(1.78, 0.48, 0.10), Vector3(0, 0.43, 1.42), lacquer_light)
-	_box(station, "TrayBackWall", Vector3(1.78, 0.34, 0.10), Vector3(0, 0.36, 0.40), lacquer_light)
 	_box(station, "TrayLeftWall", Vector3(0.10, 0.48, 1.12), Vector3(-0.84, 0.43, 0.91), lacquer_light)
 	_box(station, "TrayRightWall", Vector3(0.10, 0.48, 1.12), Vector3(0.84, 0.43, 0.91), lacquer_light)
 	_box(station, "TrayFrontBrassLip", Vector3(1.62, 0.025, 0.025), Vector3(0, 0.68, 1.405), brass)
@@ -188,7 +187,6 @@ func _build_dice_station() -> void:
 	station.add_child(tray_body)
 	_collision(tray_body, Vector3(1.78, 0.16, 1.12), Vector3(0, 0.17, 0.91))
 	_collision(tray_body, Vector3(1.78, 0.48, 0.10), Vector3(0, 0.43, 1.42))
-	_collision(tray_body, Vector3(1.78, 0.34, 0.10), Vector3(0, 0.36, 0.40))
 	_collision(tray_body, Vector3(0.10, 0.48, 1.12), Vector3(-0.84, 0.43, 0.91))
 	_collision(tray_body, Vector3(0.10, 0.48, 1.12), Vector3(0.84, 0.43, 0.91))
 
@@ -296,7 +294,7 @@ func _build_roll_control() -> void:
 	var root := get_node("PeryaAssembly") as Node3D
 	var control := Node3D.new()
 	control.name = "RollControl"
-	control.position = Vector3(1.0, 1.13, 1.02)
+	control.position = Vector3(1.98, 1.13, 0.94)
 	root.add_child(control)
 	roll_button = TERMINAL_BUTTON_SCENE.instantiate() as Node3D
 	roll_button.name = "StartRollTerminalButton"
