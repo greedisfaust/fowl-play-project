@@ -550,11 +550,11 @@ func highlight_winning_color(color_index: int) -> void:
 		tween.tween_property(inlay, "scale", Vector3(1.04, 1, 1.04), 0.18)
 		tween.tween_property(inlay, "scale", Vector3.ONE, 0.18)
 	tween.tween_callback(func() -> void: material.emission_energy_multiplier = 0.45)
-	tween.finished.connect(_on_color_tween_finished.bind(color_index), CONNECT_ONE_SHOT)
+	tween.finished.connect(_on_color_tween_finished.bind(color_index, tween), CONNECT_ONE_SHOT)
 
 
 func _mat(color: Color, metallic: float, roughness: float, emission: Color = Color.BLACK, energy: float = 0.0) -> StandardMaterial3D:
-	var key := "%s:%s:%s:%s" % [color.to_html(), str(metallic), str(roughness), str(energy)]
+	var key := "%s:%s:%s:%s:%s" % [color.to_html(), str(metallic), str(roughness), emission.to_html(), str(energy)]
 	if _materials.has(key):
 		return _materials[key] as StandardMaterial3D
 	var material := StandardMaterial3D.new()
