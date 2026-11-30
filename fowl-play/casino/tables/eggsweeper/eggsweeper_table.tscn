@@ -1,38 +1,40 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c28ml73kqku0h"]
 
-[ext_resource type="Script" path="res://casino/tables/eggsweeper/eggsweeper_table.gd" id="1_table"]
-[ext_resource type="Script" path="res://casino/tables/eggsweeper/eggsweeper_visual_builder.gd" id="2_visual"]
-[ext_resource type="Script" path="res://casino/terminals/display/betting_terminal_display.gd" id="3_display"]
+[ext_resource type="Script" uid="uid://cwd0gb08g1v6g" path="res://casino/tables/eggsweeper/eggsweeper_table.gd" id="1_table"]
+[ext_resource type="Script" uid="uid://bhpdon6fs7s4r" path="res://casino/tables/eggsweeper/eggsweeper_visual_builder.gd" id="2_visual"]
+[ext_resource type="Script" uid="uid://dmvo854545ehc" path="res://casino/terminals/display/betting_terminal_display.gd" id="3_display"]
 [ext_resource type="Resource" path="res://casino/tables/eggsweeper/eggsweeper_terminal_profile.tres" id="4_profile"]
-[ext_resource type="PackedScene" path="res://environment/kit/slim_world_screen.tscn" id="5_screen"]
-[ext_resource type="PackedScene" path="res://casino/terminals/components/betting_keypad.tscn" id="6_keypad"]
+[ext_resource type="PackedScene" uid="uid://bohm84tw787n0" path="res://environment/kit/slim_world_screen.tscn" id="5_screen"]
+[ext_resource type="PackedScene" uid="uid://mwappxxqs7en" path="res://casino/terminals/components/betting_keypad.tscn" id="6_keypad"]
 
 [sub_resource type="BoxShape3D" id="ProximityShape"]
-size = Vector3(8.0, 4.0, 8.0)
+size = Vector3(8, 4, 8)
 
-[node name="EggsweeperTable" type="Node3D"]
+[node name="EggsweeperTable" type="Node3D" unique_id=55084584]
 script = ExtResource("1_table")
 table_id = "eggsweeper_main"
 game_id = "eggsweeper"
-max_participants = 4
 
-[node name="ProximityArea" type="Area3D" parent="."]
+[node name="ProximityArea" type="Area3D" parent="." unique_id=531783428]
 collision_layer = 0
-collision_mask = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=13065307]
 shape = SubResource("ProximityShape")
 
-[node name="Visuals" type="Node3D" parent="."]
+[node name="Visuals" type="Node3D" parent="." unique_id=1193639597]
+transform = Transform3D(1, 0, 0, 0, 0.97000504, -0.24308494, 0, 0.24308494, 0.97000504, 0, -0.045563817, 0)
 script = ExtResource("2_visual")
 
-[node name="SlimWorldScreen" parent="." instance=ExtResource("5_screen")]
-position = Vector3(0, 2.05, -2.1)
+[node name="_GeneratedEggsweeper" type="Node3D" parent="Visuals" unique_id=1944125214]
 
-[node name="BettingKeypad" parent="." instance=ExtResource("6_keypad")]
-position = Vector3(-2.2, 1.1, 1.9)
+[node name="SlimWorldScreen" parent="." unique_id=1846404136 instance=ExtResource("5_screen")]
+transform = Transform3D(1, 0, 0, 0, 0.97639805, -0.21597874, 0, 0.21597874, 0.97639805, 0, 2.746989, -1.7882633)
+display_size = Vector2(4.49, 2.595)
 
-[node name="BettingTerminalDisplay" type="Node" parent="." node_paths=PackedStringArray("table", "screen_text")]
+[node name="BettingKeypad" parent="." unique_id=1721445130 instance=ExtResource("6_keypad")]
+transform = Transform3D(0.72997713, 0.51816094, 0.44569352, 0, 0.6521025, -0.75813085, -0.6834716, 0.55341816, 0.4760199, -2.4310012, 1.1, 1.1266146)
+
+[node name="BettingTerminalDisplay" type="Node" parent="." unique_id=1500538394 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("3_display")
 table = NodePath("..")
 screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
