@@ -104,7 +104,7 @@ emission = Color(0.898039, 0.223529, 0.207843, 1)
 emission_energy_multiplier = 0.45
 
 [sub_resource type="BoxMesh" id="Mesh_pad_inlay"]
-size = Vector3(0.6, 0.012, 0.6)
+size = Vector3(0.52, 0.012, 0.46)
 
 [sub_resource type="TextMesh" id="Text_red_label"]
 text = "RED"
@@ -474,7 +474,7 @@ material_override = SubResource("Mat_red_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED" unique_id=1931546279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1147604, 0.03999996, 0.44601214)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 material_override = SubResource("Mat_red")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -485,7 +485,7 @@ cast_shadow = 0
 mesh = SubResource("Text_red_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED" unique_id=1184055534]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, -0.12)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED" unique_id=217610716]
 script = ExtResource("7_interactable")
@@ -508,7 +508,7 @@ material_override = SubResource("Mat_blue_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE" unique_id=1298269472]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05528772, 0.03999996, 0.49951464)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 material_override = SubResource("Mat_blue")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -519,7 +519,7 @@ cast_shadow = 0
 mesh = SubResource("Text_blue_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE" unique_id=1401714441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, -0.12)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE" unique_id=2074607404]
 script = ExtResource("7_interactable")
@@ -542,7 +542,7 @@ material_override = SubResource("Mat_yellow_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW" unique_id=1889488147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0.43155378)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 material_override = SubResource("Mat_yellow")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -553,7 +553,7 @@ cast_shadow = 0
 mesh = SubResource("Text_yellow_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW" unique_id=2128358991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, -0.12)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW" unique_id=1927886307]
 script = ExtResource("7_interactable")
@@ -576,7 +576,7 @@ material_override = SubResource("Mat_green_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN" unique_id=1630375090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14158726, 0.03999996, 0.6042218)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 material_override = SubResource("Mat_green")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -587,7 +587,7 @@ cast_shadow = 0
 mesh = SubResource("Text_green_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN" unique_id=1193359320]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, -0.12)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN" unique_id=992793108]
 script = ExtResource("7_interactable")
@@ -610,7 +610,7 @@ material_override = SubResource("Mat_white_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE" unique_id=780318827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08924413, 0.03999996, 0.6069727)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 material_override = SubResource("Mat_white")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -621,7 +621,7 @@ cast_shadow = 0
 mesh = SubResource("Text_white_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE" unique_id=641115277]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, -0.12)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE" unique_id=484973391]
 script = ExtResource("7_interactable")
@@ -644,7 +644,7 @@ material_override = SubResource("Mat_pink_base")
 mesh = SubResource("Mesh_pad_base")
 
 [node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK" unique_id=31010758]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03999996, 0.5934831)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 material_override = SubResource("Mat_pink")
 mesh = SubResource("Mesh_pad_inlay")
 
@@ -655,7 +655,7 @@ cast_shadow = 0
 mesh = SubResource("Text_pink_label")
 
 [node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK" unique_id=85151585]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.046, -0.12)
 
 [node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK" unique_id=2098651026]
 script = ExtResource("7_interactable")
