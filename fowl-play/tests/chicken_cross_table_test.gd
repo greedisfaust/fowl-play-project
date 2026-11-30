@@ -50,7 +50,13 @@ func _test_chicken_visual_asset() -> void:
 	_check(body_material.albedo_color.is_equal_approx(PlayerIdentity.color_for_index(1)), "Procedural chicken body uses its owner's assigned color")
 	_check(chicken.get_node_or_null("BodyPivot/HeadPivot/CombCrown_1") != null, "Procedural chicken has its signature comb")
 	_check(chicken.get_node_or_null("BodyPivot/LeftFoot") != null and chicken.get_node_or_null("BodyPivot/RightFoot") != null, "Procedural chicken has independently animated feet")
-	_check(chicken.get_node_or_null("BodyPivot/HeadPivot/Eye_1.0") != null, "Procedural chicken has expressive eyes")
+	var head: Node3D = chicken.get_node_or_null("BodyPivot/HeadPivot") as Node3D
+	var eye_count: int = 0
+	if is_instance_valid(head):
+		for child: Node in head.get_children():
+			if str(child.name).begins_with("Eye_") or str(child.name).begins_with("EyeWhite_"):
+				eye_count += 1
+	_check(eye_count == 4, "Procedural chicken has two expressive eyes with white surrounds and pupils")
 	chicken.queue_free()
 
 func _test_single_player_round(wallet: Node) -> void:
@@ -127,11 +133,11 @@ func _test_duplicate_bettor_rejection(wallet: Node) -> void:
 	_check_result(table.call("open_round", 1), true, "Open duplicate-bettor test round")
 	_check_result(table.call("join_table", 1), true, "Peer joins duplicate-bettor test round")
 	_check_result(table.call("place_wager", 1, 100, {}), true, "First wager is reserved")
-	_check_result(table.call("place_wager", 1, 50, {}), true, "Wallet ledger can record a second distinct wager")
+	_check_result(table.call("place_wager", 1, 100, {}), true, "Wallet ledger can record a second distinct wager")
 	var start_result: Dictionary = table.call("start_round", 1)
 	_check_result(start_result, false, "Chicken Cross rejects multiple active wagers from one player")
 	_check(int(table.get("state")) == 1, "Rejected start leaves the table OPEN")
-	_check(int(wallet.call("get_snapshot")["available_balance"]) == 850, "Rejected start does not lock or alter reserved stakes")
+	_check(int(wallet.call("get_snapshot")["available_balance"]) == 800, "Rejected start does not lock or alter reserved stakes")
 	_check_result(table.call("cancel_open_round"), true, "Invalid open round can be safely cancelled")
 	_check(int(wallet.call("get_snapshot")["available_balance"]) == 1000, "Cancelling rejected round refunds both reserved wagers")
 	table.queue_free()
