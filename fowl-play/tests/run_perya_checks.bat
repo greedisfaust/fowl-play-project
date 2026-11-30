@@ -50,6 +50,11 @@ echo [3/3] Running Perya table scene checks...
 if errorlevel 1 goto failed
 
 echo.
+echo [4/4] Running physical dice and tray-settlement checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/perya_physics_test.gd
+if errorlevel 1 goto failed
+
+echo.
 echo ==========================================
 echo   PERYA CHECKS PASSED
 echo ==========================================
