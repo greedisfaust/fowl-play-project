@@ -101,7 +101,7 @@ func _build_board() -> void:
 				button.queue_free()
 				continue
 			interactable.prompt_text = "REVEAL TILE %02d" % (index + 1)
-			button.button_activated.connect(_on_tile_button_activated.bind(index))
+			button.connect("button_activated", _on_tile_button_activated.bind(index))
 			tile_buttons.append(button)
 			tile_key_meshes.append(key_mesh)
 			tile_labels.append(label)
@@ -122,7 +122,7 @@ func _build_controls() -> void:
 		var interactable := button.get("interactable") as Interactable
 		if is_instance_valid(interactable):
 			interactable.prompt_text = str(action_data["label"])
-			button.button_activated.connect(_on_control_button_activated)
+			button.connect("button_activated", _on_control_button_activated)
 			control_interactables[action_data["id"]] = interactable
 
 func _style_terminal_button(button: Node3D, key_color: Color, glow_color: Color) -> void:
