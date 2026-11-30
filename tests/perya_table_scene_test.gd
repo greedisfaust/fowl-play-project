@@ -28,6 +28,8 @@ func _run() -> void:
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision")), "the slanted ramp is fixed and physically collidable")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision")), "the square holder has its own moving collision frame")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderReleaseBar")), "the release frame visibly retains the dice before the roll")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderDividerLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderDividerRight")), "the holder separates the three dice into individual lanes")
+		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TrayBackWall") == null, "the ramp entry into the landing tray stays open")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder")), "square dice release holder is built separately from the fixed ramp")
 		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform") == null, "the obsolete tilting deck is no longer present")
 		var ramp := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp") as Node3D
