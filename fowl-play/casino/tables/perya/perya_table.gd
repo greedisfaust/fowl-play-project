@@ -196,6 +196,14 @@ func _handle_color_bet(peer_id: int, color_index: int) -> Dictionary:
 		return _reject(peer_id, "That color is not available.")
 	if not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to the Perya table to place a bet.")
+	if state != TableState.IDLE and state != TableState.OPEN:
+		return _reject(peer_id, "Bets are locked. Wait for the dice to finish.")
+	var stake := int(_selected_wagers.get(peer_id, 0))
+	if stake <= 0:
+		return _reject(peer_id, "Enter an amount on the keypad and press CONFIRM first.")
+	var available := int(_wallet.call("get_snapshot").get("available_balance", 0))
+	if stake > available:
+		return _reject(peer_id, "Your selected amount is above your remaining wallet balance.")
 	if state == TableState.IDLE:
 		_last_result_line = ""
 		if is_instance_valid(visuals):
@@ -203,17 +211,9 @@ func _handle_color_bet(peer_id: int, color_index: int) -> Dictionary:
 		var opened := open_round(peer_id)
 		if not bool(opened.get("ok", false)):
 			return _reject(peer_id, str(opened.get("reason", "Could not open betting.")))
-	if state != TableState.OPEN:
-		return _reject(peer_id, "Bets are locked. Wait for the dice to finish.")
 	var joined := join_table(peer_id)
 	if not bool(joined.get("ok", false)):
 		return _reject(peer_id, str(joined.get("reason", "Could not join this round.")))
-	var stake := int(_selected_wagers.get(peer_id, 0))
-	if stake <= 0:
-		return _reject(peer_id, "Enter an amount on the keypad and press CONFIRM first.")
-	var available := int(_wallet.call("get_snapshot").get("available_balance", 0))
-	if stake > available:
-		return _reject(peer_id, "Your selected amount is above your remaining wallet balance.")
 	var result: Dictionary = _wallet.call("reserve_wager", peer_id, table_id, current_round_id, stake, {
 		"color_index": color_index,
 		"source": "perya_color_board",
