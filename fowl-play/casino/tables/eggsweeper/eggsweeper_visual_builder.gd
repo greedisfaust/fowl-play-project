@@ -19,6 +19,8 @@ var _owner_text: MeshInstance3D
 var _idle_material: StandardMaterial3D
 var _gold_material: StandardMaterial3D
 var _bomb_material: StandardMaterial3D
+var _start_material: StandardMaterial3D
+var _cashout_material: StandardMaterial3D
 
 func _ready() -> void:
 	_create_state_materials()
@@ -31,6 +33,8 @@ func _create_state_materials() -> void:
 	_idle_material = _make_material(Color("#d5a64e"), Color("#d5a64e"), 0.28)
 	_gold_material = _make_material(Color("#f4c85b"), Color("#ffc94d"), 1.7)
 	_bomb_material = _make_material(Color("#261c25"), Color("#a83245"), 0.9)
+	_start_material = _make_material(Color("#126b4a"), Color("#24d18b"), 1.25)
+	_cashout_material = _make_material(Color("#9b6421"), Color("#ffc45a"), 1.15)
 
 func _make_material(color: Color, emission: Color, energy: float) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
@@ -79,6 +83,12 @@ func _bind_authored_buttons() -> void:
 			continue
 		var action := StringName(button.get("button_id"))
 		interactable.set("prompt_text", str(button.get("display_text")))
+		var control_key := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
+		if is_instance_valid(control_key):
+			if action == &"START":
+				control_key.material_override = _start_material
+			elif action == &"CASH_OUT":
+				control_key.material_override = _cashout_material
 		button.connect("button_activated", _on_control_button_activated)
 		control_interactables[action] = interactable
 
