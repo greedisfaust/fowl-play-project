@@ -64,7 +64,7 @@ var _missing_overlay_warning_sent: bool = false
 		_apply_configuration()
 
 @export_group("Text Scaling")
-@export_range(0.0, 1.5, 0.05) var content_padding_ratio: float = 0.70:
+@export_range(0.0, 1.5, 0.05) var content_padding_ratio: float = 0.25:
 	set(value):
 		content_padding_ratio = clampf(value, 0.0, 1.5)
 		_apply_configuration()
