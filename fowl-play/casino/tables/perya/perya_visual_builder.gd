@@ -125,12 +125,41 @@ func _bind_scene() -> void:
 	roll_button.position = Vector3.ZERO
 	roll_button.scale = Vector3.ONE * 2.0
 	roll_button.set("button_id", &"ROLL")
-	roll_button.set("display_text", "ROLL")
-	roll_anchor.add_child(roll_button)
-	roll_interactable = roll_button.get("interactable") as Interactable
+\troll_button.set("display_text", "ROLL")\n\troll_anchor.add_child(roll_button)\n\t_style_roll_button()\n\troll_interactable = roll_button.get("interactable") as Interactable
 	if is_instance_valid(roll_interactable):
 		roll_interactable.prompt_text = "START / ROLL THE DICE"
 	_bound = true
+\n\nfunc _style_roll_button() -> void:
+	if not is_instance_valid(roll_button):
+		return
+	var root := roll_button.get_node_or_null("Visuals") as Node3D
+	if not is_instance_valid(root):
+		return
+	var housing := root.get_node_or_null("ButtonHousing") as MeshInstance3D
+	var key := root.get_node_or_null("ButtonKey/KeyMesh") as MeshInstance3D
+	var label := root.get_node_or_null("ButtonKey/ButtonLabel") as MeshInstance3D
+	if is_instance_valid(housing):
+		housing.material_override = _mat(Color("#171b25"), 0.82, 0.22)
+	if is_instance_valid(key):
+		key.material_override = _mat(Color("#b52c35"), 0.38, 0.2, Color("#ff263d"), 1.15)
+	if is_instance_valid(label):
+		label.material_override = _mat(Color("#fff0d0"), 0.12, 0.22, Color("#ffd36a"), 1.5)
+	for part in ["Bezel_Front", "Bezel_Back", "Bezel_Left", "Bezel_Right"]:
+		var bezel := root.get_node_or_null(part) as MeshInstance3D
+		if is_instance_valid(bezel):
+			bezel.material_override = _mat(Color("#d3a653"), 0.88, 0.2)
+	for part in ["Glow_Front", "Glow_Back", "Glow_Left", "Glow_Right"]:
+		var glow := root.get_node_or_null(part) as MeshInstance3D
+		if is_instance_valid(glow):
+			glow.material_override = _mat(Color("#ffc45e"), 0.12, 0.2, Color("#ff9f36"), 2.8)
+	var light := OmniLight3D.new()
+	light.name = "RollActionGlow"
+	light.position = Vector3(0, 0.15, 0)
+	light.light_color = Color("#ffb84d")
+	light.light_energy = 0.8
+	light.omni_range = 1.1
+	light.shadow_enabled = false
+	roll_button.add_child(light)
 
 
 ## Dice are runtime physics actors; their ramp, retaining frame and tray are authored in the scene.
@@ -196,29 +225,7 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 		var chip_multimesh := MultiMesh.new()
 		chip_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 		chip_multimesh.mesh = _chip_mesh
-		chip_multimesh.instance_count = 4
-		var rim_multimesh := MultiMesh.new()
-		rim_multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		rim_multimesh.mesh = _chip_rim_mesh
-		rim_multimesh.instance_count = 4
-		var center_multimesh := MultiMesh.new()
-		center_multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		center_multimesh.mesh = _chip_center_mesh
-		center_multimesh.instance_count = 4
-		var rim_basis := Basis.IDENTITY
-		for chip_index in range(4):
-			chip_multimesh.set_instance_transform(
-				chip_index,
-				Transform3D(Basis.IDENTITY, Vector3(0, 0.013 + float(chip_index) * 0.032, 0))
-			)
-			rim_multimesh.set_instance_transform(
-				chip_index,
-				Transform3D(rim_basis, Vector3(0, 0.013 + float(chip_index) * 0.032, 0))
-			)
-			center_multimesh.set_instance_transform(
-				chip_index,
-				Transform3D(Basis.IDENTITY, Vector3(0, 0.029 + float(chip_index) * 0.032, 0))
-			)
+\t\tchip_multimesh.instance_count = 0\n\t\tvar rim_multimesh := MultiMesh.new()\n\t\trim_multimesh.transform_format = MultiMesh.TRANSFORM_3D\n\trim_multimesh.mesh = _chip_rim_mesh\n\trim_multimesh.instance_count = 0\n\t\tvar center_multimesh := MultiMesh.new()\n\t\tcenter_multimesh.transform_format = MultiMesh.TRANSFORM_3D\n\t\tcenter_multimesh.mesh = _chip_center_mesh\n\t\tcenter_multimesh.instance_count = 0
 		var chips := MultiMeshInstance3D.new()
 		chips.name = "ChipStack"
 		chips.multimesh = chip_multimesh
@@ -240,12 +247,7 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 	var chips := stack.get_node_or_null("ChipStack") as MultiMeshInstance3D
 	var rims := stack.get_node_or_null("PlayerColorRims") as MultiMeshInstance3D
 	var medallions := stack.get_node_or_null("PlayerColorMedallions") as MultiMeshInstance3D
-	if is_instance_valid(chips) and is_instance_valid(chips.multimesh):
-		chips.multimesh.visible_instance_count = mini(bet_count, 4)
-	if is_instance_valid(rims) and is_instance_valid(rims.multimesh):
-		rims.multimesh.visible_instance_count = mini(bet_count, 4)
-	if is_instance_valid(medallions) and is_instance_valid(medallions.multimesh):
-		medallions.multimesh.visible_instance_count = mini(bet_count, 4)
+\tvar visible_chips := maxi(bet_count, 0)\n\tif is_instance_valid(chips) and is_instance_valid(chips.multimesh):\n\t\t_resize_chip_multimesh(chips.multimesh, visible_chips)\n\tif is_instance_valid(rims) and is_instance_valid(rims.multimesh):\n\t\t_resize_chip_multimesh(rims.multimesh, visible_chips)\n\tif is_instance_valid(medallions) and is_instance_valid(medallions.multimesh):\n\t\t_resize_chip_multimesh(medallions.multimesh, visible_chips, true)
 	_reposition_color_stacks(color_index)
 	stack.scale = Vector3.ONE * 0.72
 	var previous_tween := _stack_tweens.get(key) as Tween
@@ -256,8 +258,7 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 	tween.tween_property(stack, "scale", Vector3.ONE, 0.22)
 	_stack_tweens[key] = tween
 	tween.finished.connect(_on_stack_tween_finished.bind(key, tween), CONNECT_ONE_SHOT)
-
-func _reposition_color_stacks(color_index: int) -> void:
+\nfunc _resize_chip_multimesh(multimesh: MultiMesh, chip_count: int, is_center: bool = false) -> void:\n\tmultimesh.instance_count = chip_count\n\tmultimesh.visible_instance_count = chip_count\n\tfor chip_index in range(chip_count):\n\t\tvar height := 0.013 + float(chip_index) * 0.032\n\t\tif is_center:\n\t\t\theight += 0.016\n\t\tmultimesh.set_instance_transform(chip_index, Transform3D(Basis.IDENTITY, Vector3(0, height, 0)))\n\nfunc _reposition_color_stacks(color_index: int) -> void:
 	# Reposition every stack when membership changes; network peer IDs are not
 	# guaranteed to arrive in ascending order or be consecutive.
 	var peer_ids: Array[int] = []
@@ -588,10 +589,7 @@ func clear_round_result() -> void:
 			var material := inlay.material_override as StandardMaterial3D
 			if is_instance_valid(material):
 				material.emission_energy_multiplier = 0.45
-		var old_badge := tile.get_node_or_null("ResultBadge")
-		if is_instance_valid(old_badge):
-			tile.remove_child(old_badge)
-			old_badge.queue_free()
+		var old_frame := tile.get_node_or_null("WinningFrame")\n\t\tif is_instance_valid(old_frame):\n\t\t\ttile.remove_child(old_frame)\n\t\t\told_frame.queue_free()
 
 func show_round_result(dice: Array[int]) -> void:
 	if not Rules.is_valid_dice(dice):
@@ -600,17 +598,37 @@ func show_round_result(dice: Array[int]) -> void:
 	var counts: Dictionary = {}
 	for color_index in dice:
 		counts[color_index] = int(counts.get(color_index, 0)) + 1
-	for color_value in counts.keys():
-		var color_index := int(color_value)
-		highlight_winning_color(color_index)
-		var tile := color_zones[color_index].get_parent() as Node3D
-		var badge := Node3D.new()
-		badge.name = "ResultBadge"
-		badge.position = Vector3(0.16, 0.16, -0.17)
-		tile.add_child(badge)
-		var badge_material := _mat(Color("#f8d56b"), 0.2, 0.25, Color("#ffd65a"), 1.6)
-		_box(badge, "BadgePlate", Vector3(0.34, 0.045, 0.20), Vector3.ZERO, badge_material)
-		_text(badge, "MatchCount", "WIN x%d" % int(counts[color_index]), Vector3(-0.13, 0.03, 0.055), 0.0018, Color("#241b0a"))
+\tfor color_value in counts.keys():\n\t\tvar color_index := int(color_value)\n\t\thighlight_winning_color(color_index)\n\t\t_create_winning_frame(color_index, int(counts[color_index]))
+\n\nfunc _create_winning_frame(color_index: int, match_count: int) -> void:
+	if color_index < 0 or color_index >= color_zones.size():
+		return
+	var tile := color_zones[color_index].get_parent() as Node3D
+	var base := tile.get_node_or_null("TileBase") as MeshInstance3D
+	if not is_instance_valid(base) or not (base.mesh is BoxMesh):
+		return
+	var size: Vector3 = (base.mesh as BoxMesh).size
+	var frame := Node3D.new()
+	frame.name = "WinningFrame"
+	frame.position.y = size.y * 0.5 + 0.012
+	tile.add_child(frame)
+	var color := COLOR_VALUES[color_index]
+	var mat := _mat(color.lightened(0.12), 0.28, 0.18, color, 3.8 + float(match_count - 1) * 1.2)
+	var h := 0.018
+	var w := 0.022
+	var x := size.x * 0.5 + 0.012
+	var z := size.z * 0.5 + 0.012
+	_box(frame, "WinningEdge_Front", Vector3(size.x + 0.048, h, w), Vector3(0, 0, z), mat)
+	_box(frame, "WinningEdge_Back", Vector3(size.x + 0.048, h, w), Vector3(0, 0, -z), mat)
+	_box(frame, "WinningEdge_Left", Vector3(w, h, size.z + 0.048), Vector3(-x, 0, 0), mat)
+	_box(frame, "WinningEdge_Right", Vector3(w, h, size.z + 0.048), Vector3(x, 0, 0), mat)
+	var light := OmniLight3D.new()
+	light.name = "WinningColorGlow"
+	light.position = Vector3(0, 0.16, 0)
+	light.light_color = color
+	light.light_energy = 1.25 + float(match_count - 1) * 0.55
+	light.omni_range = 0.85
+	light.shadow_enabled = false
+	frame.add_child(light)
 
 
 func highlight_winning_color(color_index: int) -> void:
