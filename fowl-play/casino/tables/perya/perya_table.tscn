@@ -15,10 +15,10 @@ metallic = 0.22
 roughness = 0.42
 
 [sub_resource type="BoxMesh" id="Mesh_apron"]
-size = Vector3(1.8938867, 0.58, 0.14)
+size = Vector3(4.72, 0.58, 0.14)
 
 [sub_resource type="BoxMesh" id="Mesh_apron_side"]
-size = Vector3(0.14, 0.58, 2.4)
+size = Vector3(0.14, 0.58, 2.54)
 
 [sub_resource type="StandardMaterial3D" id="Mat_brass"]
 albedo_color = Color(0.721569, 0.517647, 0.243137, 1)
@@ -69,16 +69,19 @@ size = Vector3(0.035, 0.035, 2.85)
 size = Vector3(0.16, 0.92, 0.16)
 
 [sub_resource type="BoxShape3D" id="Shape_table_apron"]
-size = Vector3(1.9002343, 0.58, 0.14)
+size = Vector3(4.72, 0.58, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_table_top"]
-size = Vector3(4.95, 0.13, 2.85)
+size = Vector3(2.4452147, 0.13, 2.3779664)
+
+[sub_resource type="BoxShape3D" id="Shape_table_top_2"]
+size = Vector3(2.4452147, 0.13, 2.3779664)
 
 [sub_resource type="BoxShape3D" id="Shape_apron_back"]
-size = Vector3(3.82, 0.58, 0.14)
+size = Vector3(4.72, 0.58, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_apron_side"]
-size = Vector3(0.14, 0.58, 2.4)
+size = Vector3(0.14, 0.58, 2.54)
 
 [sub_resource type="StandardMaterial3D" id="Mat_board_frame"]
 albedo_color = Color(0.14902, 0.196078, 0.235294, 1)
@@ -402,7 +405,7 @@ script = ExtResource("2_visual")
 [node name="TableBody" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=1115675160]
 
 [node name="TableApron" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=297308093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9630566, 0.58, 1.39)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.39)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_apron")
 
@@ -490,12 +493,16 @@ mesh = SubResource("Mesh_leg")
 collision_mask = 0
 
 [node name="ApronCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" unique_id=835166990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9598828, 0.58, 1.39)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.39)
 shape = SubResource("Shape_table_apron")
 
 [node name="TopCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" unique_id=195433455]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0.12)
+transform = Transform3D(1, 0, 0, 0, 0.9874987, -0.15762703, 0, 0.15762703, 0.9874987, -1.2523925, 1.0660677, -0.35654765)
 shape = SubResource("Shape_table_top")
+
+[node name="TopCollision2" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" unique_id=0]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2523925, 0.8360665, 0.3665638)
+shape = SubResource("Shape_table_top_2")
 
 [node name="BackApronCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" unique_id=1905138428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -1.15)
@@ -1045,22 +1052,22 @@ material_override = SubResource("Mat_board_frame")
 mesh = SubResource("Mesh_screen_support")
 
 [node name="KeypadConsolePlinth" type="MeshInstance3D" parent="Visuals/PeryaAssembly" unique_id=1815586033]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.232723, 1.15, 1.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5838633, 1.15, 1.08)
 material_override = SubResource("Mat_walnut_dark")
 mesh = SubResource("Mesh_keypad_plinth")
 
 [node name="KeypadConsoleBrassBezel" type="MeshInstance3D" parent="Visuals/PeryaAssembly" unique_id=99370142]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.911507, 1.25, 1.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5838633, 1.25, 1.08)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_keypad_plinth_trim")
 
 [node name="RollControlPedestal" type="MeshInstance3D" parent="Visuals/PeryaAssembly" unique_id=1383082720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0805078, 1.1, 1.18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98, 1.1, 1.18)
 material_override = SubResource("Mat_walnut_dark")
 mesh = SubResource("Mesh_roll_pedestal")
 
 [node name="RollControlBrassBezel" type="MeshInstance3D" parent="Visuals/PeryaAssembly" unique_id=1722287738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0824072, 1.17, 1.18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98, 1.17, 1.18)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_roll_pedestal_trim")
 
