@@ -10,145 +10,145 @@
 [ext_resource type="Font" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="8_font"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_walnut"]
-albedo_color = Color("#241710")
+albedo_color = Color(0.141176, 0.090196, 0.062745, 1.000000)
 metallic = 0.22
 roughness = 0.42
 
 [sub_resource type="StandardMaterial3D" id="Mat_walnut_top"]
-albedo_color = Color("#3a2418")
+albedo_color = Color(0.227451, 0.141176, 0.094118, 1.000000)
 metallic = 0.28
 roughness = 0.34
 
 [sub_resource type="StandardMaterial3D" id="Mat_green_felt"]
-albedo_color = Color("#123c35")
+albedo_color = Color(0.070588, 0.235294, 0.207843, 1.000000)
 metallic = 0.02
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="Mat_brass"]
-albedo_color = Color("#b8843e")
+albedo_color = Color(0.721569, 0.517647, 0.243137, 1.000000)
 metallic = 0.84
 roughness = 0.24
 
 [sub_resource type="StandardMaterial3D" id="Mat_board_frame"]
-albedo_color = Color("#26323c")
+albedo_color = Color(0.149020, 0.196078, 0.235294, 1.000000)
 metallic = 0.82
 roughness = 0.26
 
 [sub_resource type="StandardMaterial3D" id="Mat_board_felt"]
-albedo_color = Color("#071a1b")
+albedo_color = Color(0.027451, 0.101961, 0.105882, 1.000000)
 metallic = 0.04
 roughness = 0.86
 
 [sub_resource type="StandardMaterial3D" id="Mat_text_ivory"]
-albedo_color = Color("#e9d5a1")
+albedo_color = Color(0.913725, 0.835294, 0.631373, 1.000000)
 metallic = 0.1
 roughness = 0.32
 emission_enabled = true
-emission = Color("#e9d5a1")
+emission = Color(0.913725, 0.835294, 0.631373, 1.000000)
 emission_energy_multiplier = 0.25
 
 [sub_resource type="StandardMaterial3D" id="Mat_walnut_dark"]
-albedo_color = Color("#2c1b14")
+albedo_color = Color(0.172549, 0.105882, 0.078431, 1.000000)
 metallic = 0.18
 roughness = 0.46
 
 [sub_resource type="StandardMaterial3D" id="Mat_lacquer"]
-albedo_color = Color("#d8a914")
+albedo_color = Color(0.847059, 0.662745, 0.078431, 1.000000)
 metallic = 0.22
 roughness = 0.27
 emission_enabled = true
-emission = Color("#ffc928")
+emission = Color(1.000000, 0.788235, 0.156863, 1.000000)
 emission_energy_multiplier = 0.16
 
 [sub_resource type="StandardMaterial3D" id="Mat_lacquer_light"]
-albedo_color = Color("#f5ca35")
+albedo_color = Color(0.960784, 0.792157, 0.207843, 1.000000)
 metallic = 0.18
 roughness = 0.24
 emission_enabled = true
-emission = Color("#ffd94f")
+emission = Color(1.000000, 0.850980, 0.309804, 1.000000)
 emission_energy_multiplier = 0.22
 
 [sub_resource type="StandardMaterial3D" id="Mat_dice_felt"]
-albedo_color = Color("#34251c")
+albedo_color = Color(0.203922, 0.145098, 0.109804, 1.000000)
 metallic = 0.04
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="Mat_red_base"]
-albedo_color = Color("#781d20")
+albedo_color = Color(0.470588, 0.113725, 0.125490, 1.000000)
 metallic = 0.28
 roughness = 0.38
 
 [sub_resource type="StandardMaterial3D" id="Mat_blue_base"]
-albedo_color = Color("#173d70")
+albedo_color = Color(0.090196, 0.239216, 0.439216, 1.000000)
 metallic = 0.28
 roughness = 0.38
 
 [sub_resource type="StandardMaterial3D" id="Mat_yellow_base"]
-albedo_color = Color("#78601c")
+albedo_color = Color(0.470588, 0.376471, 0.109804, 1.000000)
 metallic = 0.28
 roughness = 0.38
 
 [sub_resource type="StandardMaterial3D" id="Mat_green_base"]
-albedo_color = Color("#1a5736")
+albedo_color = Color(0.101961, 0.341176, 0.211765, 1.000000)
 metallic = 0.28
 roughness = 0.38
 
 [sub_resource type="StandardMaterial3D" id="Mat_white_base"]
-albedo_color = Color("#77746a")
+albedo_color = Color(0.466667, 0.454902, 0.415686, 1.000000)
 metallic = 0.28
 roughness = 0.38
 
 [sub_resource type="StandardMaterial3D" id="Mat_pink_base"]
-albedo_color = Color("#762d50")
+albedo_color = Color(0.462745, 0.176471, 0.313725, 1.000000)
 metallic = 0.28
 roughness = 0.38
 
 [sub_resource type="StandardMaterial3D" id="Mat_red"]
-albedo_color = Color("#e53935")
+albedo_color = Color(0.898039, 0.223529, 0.207843, 1.000000)
 metallic = 0.18
 roughness = 0.3
 emission_enabled = true
-emission = Color("#e53935")
+emission = Color(0.898039, 0.223529, 0.207843, 1.000000)
 emission_energy_multiplier = 0.45
 
 [sub_resource type="StandardMaterial3D" id="Mat_blue"]
-albedo_color = Color("#2878d0")
+albedo_color = Color(0.156863, 0.470588, 0.815686, 1.000000)
 metallic = 0.18
 roughness = 0.3
 emission_enabled = true
-emission = Color("#2878d0")
+emission = Color(0.156863, 0.470588, 0.815686, 1.000000)
 emission_energy_multiplier = 0.45
 
 [sub_resource type="StandardMaterial3D" id="Mat_yellow"]
-albedo_color = Color("#f5c842")
+albedo_color = Color(0.960784, 0.784314, 0.258824, 1.000000)
 metallic = 0.18
 roughness = 0.3
 emission_enabled = true
-emission = Color("#f5c842")
+emission = Color(0.960784, 0.784314, 0.258824, 1.000000)
 emission_energy_multiplier = 0.45
 
 [sub_resource type="StandardMaterial3D" id="Mat_green"]
-albedo_color = Color("#35a765")
+albedo_color = Color(0.207843, 0.654902, 0.396078, 1.000000)
 metallic = 0.18
 roughness = 0.3
 emission_enabled = true
-emission = Color("#35a765")
+emission = Color(0.207843, 0.654902, 0.396078, 1.000000)
 emission_energy_multiplier = 0.45
 
 [sub_resource type="StandardMaterial3D" id="Mat_white"]
-albedo_color = Color("#f2eee2")
+albedo_color = Color(0.949020, 0.933333, 0.886275, 1.000000)
 metallic = 0.18
 roughness = 0.3
 emission_enabled = true
-emission = Color("#f2eee2")
+emission = Color(0.949020, 0.933333, 0.886275, 1.000000)
 emission_energy_multiplier = 0.45
 
 [sub_resource type="StandardMaterial3D" id="Mat_pink"]
-albedo_color = Color("#ed65a5")
+albedo_color = Color(0.929412, 0.396078, 0.647059, 1.000000)
 metallic = 0.18
 roughness = 0.3
 emission_enabled = true
-emission = Color("#ed65a5")
+emission = Color(0.929412, 0.396078, 0.647059, 1.000000)
 emission_energy_multiplier = 0.45
 
 [sub_resource type="BoxMesh" id="Mesh_apron"]
@@ -943,7 +943,7 @@ material_override = SubResource("Mat_brass")
 
 [node name="RollGlow" type="OmniLight3D" parent="Visuals/PeryaAssembly/DiceCage"]
 position = Vector3(0, 0.72, 0.70)
-light_color = Color("#ffd36b")
+light_color = Color(1.000000, 0.827451, 0.419608, 1.000000)
 light_energy = 1.2
 omni_range = 2.6
 shadow_enabled = false
