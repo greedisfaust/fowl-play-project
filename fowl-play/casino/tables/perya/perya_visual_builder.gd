@@ -113,12 +113,12 @@ func _build_color_board() -> void:
 	_box(board, "BoardInset", Vector3(1.93, 0.018, 1.39), Vector3(0, 0.031, 0), felt)
 	_box(board, "BoardRearBrassTrim", Vector3(1.98, 0.025, 0.035), Vector3(0, 0.055, -0.72), _mat(Color("#bd8c42"), 0.82, 0.24))
 	_box(board, "BoardFrontBrassTrim", Vector3(1.98, 0.025, 0.035), Vector3(0, 0.055, 0.72), _mat(Color("#bd8c42"), 0.82, 0.24))
-	_text(board, "BoardInstruction", "CHOOSE A COLOR", Vector3(-0.42, 0.046, -0.59), 0.0022, Color("#e9d5a1"))
+	_text(board, "BoardInstruction", "CHOOSE A COLOR", Vector3(-0.42, 0.046, -0.66), 0.0022, Color("#e9d5a1"))
 	for index in range(Rules.COLOR_COUNT):
 		var col := index % 3
 		var row := index / 3
 		var x := -0.64 + float(col) * 0.64
-		var z := -0.34 + float(row) * 0.68
+		var z := -0.30 + float(row) * 0.62
 		var color := COLOR_VALUES[index]
 		var tile := Node3D.new()
 		tile.name = "Color_%s" % COLOR_NAMES[index]
