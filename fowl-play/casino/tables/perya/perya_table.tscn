@@ -262,16 +262,16 @@ metallic = 0.62
 roughness = 0.3
 
 [sub_resource type="BoxMesh" id="Mesh_tray_front"]
-size = Vector3(1.78, 0.12, 0.1)
+size = Vector3(1.78, 0.42, 0.1)
 
 [sub_resource type="BoxMesh" id="Mesh_tray_side"]
-size = Vector3(0.1, 0.22, 1.12)
+size = Vector3(0.1, 0.42, 1.676)
 
 [sub_resource type="BoxMesh" id="Mesh_tray_front_trim"]
 size = Vector3(1.62, 0.025, 0.025)
 
 [sub_resource type="BoxMesh" id="Mesh_tray_side_trim"]
-size = Vector3(0.025, 0.025, 0.92)
+size = Vector3(0.025, 0.025, 1.48)
 
 [sub_resource type="PhysicsMaterial" id="Physics_tray"]
 friction = 0.92
@@ -281,10 +281,10 @@ bounce = 0.035
 size = Vector3(1.78, 0.16, 1.676)
 
 [sub_resource type="BoxShape3D" id="Shape_tray_front"]
-size = Vector3(1.78, 0.12, 0.1)
+size = Vector3(1.78, 0.42, 0.1)
 
 [sub_resource type="BoxShape3D" id="Shape_tray_side"]
-size = Vector3(0.1, 0.22, 1.12)
+size = Vector3(0.1, 0.42, 1.676)
 
 [sub_resource type="BoxMesh" id="Mesh_ramp_core"]
 size = Vector3(1.62, 0.16, 2.54812)
@@ -704,7 +704,7 @@ collision_mask = 0
 shape = SubResource("Shape_pad")
 
 [node name="DiceCage" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=1456747195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.55698097, 0.02)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.77748097, 0.02)
 
 [node name="WoodenBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=392996033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.16)
@@ -767,32 +767,32 @@ material_override = SubResource("Mat_dice_felt")
 mesh = SubResource("Mesh_tray_felt")
 
 [node name="TrayFrontLip" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=1144102547]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 1.42)
 material_override = SubResource("Mat_lacquer_light")
 mesh = SubResource("Mesh_tray_front")
 
 [node name="TrayLeftWall" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=1601926895]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.32, 0.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.46, 0.632)
 material_override = SubResource("Mat_lacquer_light")
 mesh = SubResource("Mesh_tray_side")
 
 [node name="TrayRightWall" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=422466373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.32, 0.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.46, 0.632)
 material_override = SubResource("Mat_lacquer_light")
 mesh = SubResource("Mesh_tray_side")
 
 [node name="TrayFrontBrassLip" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=1391377095]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 1.405)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69, 1.405)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_tray_front_trim")
 
 [node name="TrayLeftBrassLip" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=793595330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.44, 0.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.69, 0.632)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_tray_side_trim")
 
 [node name="TrayRightBrassLip" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=466439435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.44, 0.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.69, 0.632)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_tray_side_trim")
 
@@ -801,19 +801,19 @@ collision_mask = 0
 physics_material_override = SubResource("Physics_tray")
 
 [node name="TrayFloorCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision" unique_id=161140285]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.632)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1975, 0.632)
 shape = SubResource("Shape_tray_floor")
 
 [node name="TrayFrontCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision" unique_id=1960226451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 1.42)
 shape = SubResource("Shape_tray_front")
 
 [node name="TrayLeftCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision" unique_id=924126303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.32, 0.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.46, 0.632)
 shape = SubResource("Shape_tray_side")
 
 [node name="TrayRightCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision" unique_id=1834034176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.32, 0.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.46, 0.632)
 shape = SubResource("Shape_tray_side")
 
 [node name="FixedWoodenRamp" type="Node3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=513996217]
