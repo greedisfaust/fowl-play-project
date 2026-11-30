@@ -117,19 +117,23 @@ func _build_board() -> void:
 			tile_interactables.append(interactable)
 
 func _build_controls() -> void:
-	# Wager entry and confirmation belong to the shared casino keypad.
-	# The only extra game action is cash-out, using the production keycap.
-	var button := TERMINAL_BUTTON.instantiate() as Node3D
-	button.name = "CashOutButton"
-	button.position = Vector3(1.45, 1.0, 2.08)
-	button.set("button_id", &"CASH_OUT")
-	button.set("display_text", "CASH OUT")
-	_generated.add_child(button)
-	var interactable := button.get_node("Interactable") as Interactable
-	if is_instance_valid(interactable):
-		interactable.prompt_text = "CASH OUT"
-		interactable.interacted.connect(_on_control_interacted.bind(&"CASH_OUT"))
-		control_interactables[&"CASH_OUT"] = interactable
+	# Wager entry uses the shared casino keypad. START and CASH OUT are
+	# game actions, both presented with the production TerminalButton prefab.
+	for action_data: Dictionary in [
+		{"id": &"START", "label": "START", "x": -0.52},
+		{"id": &"CASH_OUT", "label": "CASH OUT", "x": 0.52},
+	]:
+		var button := TERMINAL_BUTTON.instantiate() as Node3D
+		button.name = "%sButton" % String(action_data["id"])
+		button.position = Vector3(float(action_data["x"]), 1.0, 2.08)
+		button.set("button_id", action_data["id"])
+		button.set("display_text", str(action_data["label"]))
+		_generated.add_child(button)
+		var interactable := button.get_node("Interactable") as Interactable
+		if is_instance_valid(interactable):
+			interactable.prompt_text = str(action_data["label"])
+			interactable.interacted.connect(_on_control_interacted.bind(action_data["id"]))
+			control_interactables[action_data["id"]] = interactable
 
 func _build_readout() -> void:
 	var panel := MeshInstance3D.new()
