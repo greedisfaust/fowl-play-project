@@ -344,7 +344,7 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		glow.tween_property(_roll_light, "light_energy", 1.2, 0.9)
 	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
 		_holder_tween.kill()
-	_release_holder.rotation.x = 0.46
+	_release_holder.rotation.x = _ramp_root.rotation.x
 	_holder_collision.collision_layer = 1
 	for index in range(_dice.size()):
 		var die := _dice[index]
@@ -401,17 +401,20 @@ func play_remote_roll_preview(rng: RandomNumberGenerator) -> void:
 		return
 	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
 		_holder_tween.kill()
-	_release_holder.rotation.x = 0.46
+	_release_holder.rotation.x = _ramp_root.rotation.x
 	_holder_collision.collision_layer = 1
 	for index in range(_dice.size()):
 		var die := _dice[index]
-		var die_z := -0.82
-		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
 		die.freeze = true
 		die.sleeping = false
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		die.position = Vector3((float(index) - 1.0) * 0.36 + rng.randf_range(-0.018, 0.018), surface_y + 0.16, die_z + rng.randf_range(-0.018, 0.018))
+		die.position = _get_ramp_spawn_position(
+			_die_station(),
+			index,
+			rng.randf_range(-0.018, 0.018),
+			rng.randf_range(-0.018, 0.018)
+		)
 		die.rotation = Vector3(rng.randf_range(-0.10, 0.10), rng.randf_range(-PI, PI), rng.randf_range(-0.10, 0.10))
 	_holder_tween = create_tween()
 	_holder_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
@@ -512,19 +515,17 @@ func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
 		_holder_tween.kill()
 	if is_instance_valid(_release_holder):
-		_release_holder.rotation.x = 0.46
+		_release_holder.rotation.x = _ramp_root.rotation.x
 	if is_instance_valid(_holder_collision):
 		_holder_collision.collision_layer = 1
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		if not is_instance_valid(die):
 			continue
-		var die_z := -0.82
-		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
 		die.freeze = true
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		die.position = Vector3((float(index) - 1.0) * 0.36, surface_y + 0.16, die_z)
+		die.position = _get_ramp_spawn_position(_die_station(), index)
 		die.rotation = Vector3.ZERO
 		die.scale = Vector3.ONE
 		die.sleeping = true
