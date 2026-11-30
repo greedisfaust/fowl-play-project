@@ -32,14 +32,31 @@ func _run() -> void:
 		var tabletop_shape := tabletop_collision.shape as BoxShape3D
 		_check(tabletop.position.distance_to(tabletop_collision.position) < 0.001, "tabletop collision is aligned to the visible tabletop")
 		_check(tabletop_mesh.size.distance_to(tabletop_shape.size) < 0.001, "tabletop collision matches the visible tabletop dimensions")
-		_check(tabletop_mesh.size.x >= 4.9 and tabletop_mesh.size.z >= 2.8, "tabletop spans the full betting and dice assembly as one furniture surface")
-		_check(absf(tabletop.position.x) < 0.001, "full-width tabletop is centered on the table frame")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableApronLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableApronRight")), "table apron has matching left and right side panels")
+		_check(tabletop_mesh.size.distance_to(Vector3(2.4452147, 0.13, 2.3779664)) < 0.001, "left tabletop panel keeps the authored half-width footprint")
+		var second_top := table.get_node("Visuals/PeryaAssembly/TableBody/TableTop2") as MeshInstance3D
+		var second_top_collision := table.get_node("Visuals/PeryaAssembly/TableBody/TableCollision/TopCollision2") as CollisionShape3D
+		_check(is_instance_valid(second_top) and is_instance_valid(second_top_collision), "second tabletop panel has its own collision")
+		if is_instance_valid(second_top) and is_instance_valid(second_top_collision):
+			_check(second_top.position.distance_to(second_top_collision.position) < 0.001, "second tabletop collision follows its authored panel")
+			_check((second_top.mesh as BoxMesh).size.distance_to((second_top_collision.shape as BoxShape3D).size) < 0.001, "second tabletop collision matches its visible panel")
+		var apron_front := table.get_node("Visuals/PeryaAssembly/TableBody/TableApron") as MeshInstance3D
+		var apron_back := table.get_node("Visuals/PeryaAssembly/TableBody/TableApron2") as MeshInstance3D
+		var apron_left := table.get_node("Visuals/PeryaAssembly/TableBody/TableApronLeft") as MeshInstance3D
+		var apron_right := table.get_node("Visuals/PeryaAssembly/TableBody/TableApronRight") as MeshInstance3D
+		_check(is_equal_approx((apron_front.mesh as BoxMesh).size.x, 4.72) and is_equal_approx((apron_back.mesh as BoxMesh).size.x, 4.72), "front and rear apron panels span the full table width")
+		_check(is_equal_approx((apron_left.mesh as BoxMesh).size.z, 2.54) and is_equal_approx((apron_right.mesh as BoxMesh).size.z, 2.54), "side apron panels meet the front and rear panels without gaps")
+		_check(absf(apron_front.position.x) < 0.001 and absf(apron_back.position.x) < 0.001, "front and rear apron panels are centered on the table frame")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/BackApronCollision")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/LeftApronCollision")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/RightApronCollision")), "table collision uses an open apron perimeter rather than a solid block")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FrontBrandPlaque")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FrontBrandText")), "table front has a finished Perya identity plaque")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/ScreenSupportLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/ScreenSupportRight")), "world screen is supported by integrated table uprights")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/KeypadConsolePlinth")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/KeypadConsoleBrassBezel")), "betting keypad sits on an integrated console plinth")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/RollControlPedestal")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/RollControlBrassBezel")), "roll control has a dedicated finished pedestal")
+		var keypad_plinth := table.get_node("Visuals/PeryaAssembly/KeypadConsolePlinth") as MeshInstance3D
+		var keypad_bezel := table.get_node("Visuals/PeryaAssembly/KeypadConsoleBrassBezel") as MeshInstance3D
+		var keypad_instance := table.get_node("BettingKeypad") as Node3D
+		_check(absf(keypad_plinth.position.x - keypad_instance.position.x) < 0.001 and absf(keypad_bezel.position.x - keypad_instance.position.x) < 0.001, "keypad plinth and brass bezel are centered under the actual keypad")
+		var roll_pedestal := table.get_node("Visuals/PeryaAssembly/RollControlPedestal") as MeshInstance3D
+		var roll_bezel := table.get_node("Visuals/PeryaAssembly/RollControlBrassBezel") as MeshInstance3D
+		var roll_anchor := table.get_node("Visuals/PeryaAssembly/RollControl") as Node3D
+		_check(absf(roll_pedestal.position.x - roll_anchor.position.x) < 0.001 and absf(roll_bezel.position.x - roll_anchor.position.x) < 0.001, "ROLL pedestal and bezel are centered on the interaction anchor")
 	if is_instance_valid(visuals):
 		var assembly_instance_id := authored_assembly.get_instance_id() if is_instance_valid(authored_assembly) else 0
 		visuals.build()
@@ -113,7 +130,9 @@ func _run() -> void:
 		var dice_cage := table.get_node("Visuals/PeryaAssembly/DiceCage") as Node3D
 		var tray_felt := dice_cage.get_node("TrayFelt") as MeshInstance3D
 		var table_top := table.get_node("Visuals/PeryaAssembly/TableBody/TableTop") as MeshInstance3D
-		_check(absf((dice_cage.global_position.y + tray_felt.position.y + (tray_felt.mesh as BoxMesh).size.y * 0.5) - (table_top.global_position.y + (table_top.mesh as BoxMesh).size.y * 0.5)) < 0.002, "landing felt is flush with the main tabletop")
+		var tray_surface_y := dice_cage.global_position.y + tray_felt.position.y + (tray_felt.mesh as BoxMesh).size.y * 0.5
+		var table_surface_y := table_top.global_position.y + (table_top.mesh as BoxMesh).size.y * 0.5
+		_check(tray_surface_y < table_surface_y - 0.4, "lowered dice tray remains clearly below the player-facing tabletop sightline")
 		for side_name in ["TrayLeftWall", "TrayRightWall"]:
 			var side_wall := dice_cage.get_node(side_name) as MeshInstance3D
 			_check((side_wall.mesh as BoxMesh).size.y >= 0.4 and is_equal_approx((side_wall.mesh as BoxMesh).size.z, 1.676), "%s fully contains dice along the ramp exit and tray" % side_name)
