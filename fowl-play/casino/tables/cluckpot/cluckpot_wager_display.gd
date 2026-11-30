@@ -57,7 +57,9 @@ func _flush_display_refresh() -> void:
 	var limits: Dictionary = _get_limits()
 	var minimum: int = int(limits.get("minimum", profile.get_effective_minimum() if profile != null else 0))
 	var maximum: int = int(limits.get("maximum", profile.get_effective_maximum() if profile != null else 0))
-	var wager_valid: bool = pending_wager_amount > 0 and pending_wager_amount >= minimum and pending_wager_amount <= maximum
+	var selected_wager: int = int(table.call("get_shared_selected_wager")) if is_instance_valid(table) and table.has_method("get_shared_selected_wager") else 0
+	var displayed_wager: int = pending_wager_amount if pending_wager_amount > 0 else selected_wager
+	var wager_valid: bool = displayed_wager > 0 and displayed_wager >= minimum and displayed_wager <= maximum
 	var header: String = _status_header
 	var detail: String = _status_detail
 	var state_color: String = "#54e58b" if _status_valid else "#ff525c"
@@ -66,7 +68,7 @@ func _flush_display_refresh() -> void:
 
 	if header == "READY" or header == "WAGER CHECK" or header == "WAGER SELECTED":
 		state_color = "#54e58b" if wager_valid else "#ff525c"
-		var wager_text: String = _format_money(pending_wager_amount) if pending_wager_amount > 0 else "--"
+		var wager_text: String = _format_money(displayed_wager) if displayed_wager > 0 else "--"
 		content = (
 			"[center][color=%s][font_size=124][b]CLUCKPOT[/b][/font_size][/color][/center]\n" % title_color
 			+ "[center][color=#f4eee2][font_size=108]MIN  $%s     MAX  $%s[/font_size][/color][/center]\n" % [_format_money(minimum), _format_money(maximum)]
