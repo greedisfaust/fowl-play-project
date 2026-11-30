@@ -686,7 +686,7 @@ mesh = SubResource("ScreenSupportCapMesh")
 
 [node name="SlimWorldScreen" parent="." unique_id=1846404136 instance=ExtResource("5_screen")]
 transform = Transform3D(1, 0, 0, 0, 0.97639805, -0.21597874, 0, 0.21597874, 0.97639805, 0, 2.653550655, -0.87495793)
-display_size = Vector2(4.49, 2.595)
+display_size = Vector2(3.8165, 2.20575)
 
 [node name="BettingKeypad" parent="." unique_id=1721445130 instance=ExtResource("6_keypad")]
 transform = Transform3D(0.72997713, 0.51816094, 0.44569352, 0, 0.6521025, -0.75813085, -0.6834716, 0.55341816, 0.4760199, -1.71631745, 1.15459257, 2.06060315)
