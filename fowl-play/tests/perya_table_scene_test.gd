@@ -240,6 +240,8 @@ func _run() -> void:
 	if is_instance_valid(keypad_controller):
 		_check(bool(keypad_controller.get("selection_only")), "keypad confirmation selects a chip value without placing a bet")
 		_check(not bool(keypad_controller.get("one_wager_per_player")), "multiple independent wagers per player are enabled")
+		var connected_key_buttons: Array = keypad_controller.get("_connected_buttons")
+		_check(not connected_key_buttons.has(visuals.roll_button), "dedicated ROLL control is excluded from keypad button binding")
 		var confirmation_before_roll_control := str(keypad_controller.get("_last_confirmation_status"))
 		keypad_controller.call("_on_button_activated", &"ROLL", 1)
 		_check(str(keypad_controller.get("_last_confirmation_status")) == confirmation_before_roll_control, "ROLL is not misrouted as a keypad wager input")
