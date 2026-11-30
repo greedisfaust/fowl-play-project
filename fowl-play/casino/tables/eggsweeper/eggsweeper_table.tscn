@@ -17,55 +17,14 @@ albedo_color = Color(0.0667, 0.0863, 0.1059, 1)
 metallic = 0.72
 roughness = 0.24
 
+[sub_resource type="BoxMesh" id="PlinthMesh"]
+material = SubResource("Obsidian")
+size = Vector3(4.56, 0.42, 4.76)
+
 [sub_resource type="StandardMaterial3D" id="Walnut"]
 albedo_color = Color(0.22, 0.145, 0.12, 1)
 metallic = 0.18
 roughness = 0.38
-
-[sub_resource type="StandardMaterial3D" id="WalnutTrim"]
-albedo_color = Color(0.32, 0.21, 0.16, 1)
-metallic = 0.22
-roughness = 0.34
-
-[sub_resource type="StandardMaterial3D" id="Brass"]
-albedo_color = Color(0.74, 0.57, 0.31, 1)
-metallic = 0.86
-roughness = 0.23
-
-[sub_resource type="StandardMaterial3D" id="BrassDark"]
-albedo_color = Color(0.47, 0.34, 0.18, 1)
-metallic = 0.82
-roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="Emerald"]
-albedo_color = Color(0.055, 0.19, 0.15, 1)
-metallic = 0.12
-roughness = 0.58
-
-[sub_resource type="StandardMaterial3D" id="Felt"]
-albedo_color = Color(0.035, 0.12, 0.105, 1)
-roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="ReadoutMaterial"]
-albedo_color = Color(0.035, 0.045, 0.07, 1)
-metallic = 0.55
-roughness = 0.24
-
-[sub_resource type="StandardMaterial3D" id="TextIvory"]
-albedo_color = Color(0.97, 0.91, 0.78, 1)
-emission_enabled = true
-emission = Color(0.97, 0.84, 0.62, 1)
-emission_energy_multiplier = 0.35
-
-[sub_resource type="StandardMaterial3D" id="TextGold"]
-albedo_color = Color(1, 0.82, 0.42, 1)
-emission_enabled = true
-emission = Color(1, 0.72, 0.25, 1)
-emission_energy_multiplier = 0.65
-
-[sub_resource type="BoxMesh" id="PlinthMesh"]
-material = SubResource("Obsidian")
-size = Vector3(4.56, 0.42, 4.76)
 
 [sub_resource type="BoxMesh" id="CabinetBodyMesh"]
 material = SubResource("Walnut")
@@ -75,29 +34,10 @@ size = Vector3(4.42, 0.58, 4.62)
 material = SubResource("Obsidian")
 size = Vector3(4.52, 0.2, 4.78)
 
-[sub_resource type="BoxMesh" id="FeltMesh"]
-material = SubResource("Felt")
-size = Vector3(3.94, 0.035, 2.62)
-
-[sub_resource type="BoxMesh" id="ControlInlayMesh"]
-material = SubResource("Emerald")
-size = Vector3(3.72, 0.026, 0.78)
-
-[sub_resource type="BoxMesh" id="FasciaMesh"]
-material = SubResource("WalnutTrim")
-size = Vector3(4.36, 0.64, 0.16)
-
-[sub_resource type="BoxMesh" id="FasciaInsetMesh"]
-material = SubResource("Obsidian")
-size = Vector3(3.74, 0.36, 0.035)
-
-[sub_resource type="BoxMesh" id="SidePanelMesh"]
-material = SubResource("WalnutTrim")
-size = Vector3(0.16, 0.56, 4.42)
-
-[sub_resource type="BoxMesh" id="SideInsetMesh"]
-material = SubResource("Walnut")
-size = Vector3(0.035, 0.32, 3.62)
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.74, 0.57, 0.31, 1)
+metallic = 0.86
+roughness = 0.23
 
 [sub_resource type="BoxMesh" id="TopEdgeLongMesh"]
 material = SubResource("Brass")
@@ -107,6 +47,53 @@ size = Vector3(4.56, 0.035, 0.045)
 material = SubResource("Brass")
 size = Vector3(0.045, 0.035, 4.74)
 
+[sub_resource type="StandardMaterial3D" id="WalnutTrim"]
+albedo_color = Color(0.32, 0.21, 0.16, 1)
+metallic = 0.22
+roughness = 0.34
+
+[sub_resource type="BoxMesh" id="FasciaMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(4.36, 0.64, 0.16)
+
+[sub_resource type="BoxMesh" id="FasciaInsetMesh"]
+material = SubResource("Obsidian")
+size = Vector3(3.74, 0.36, 0.035)
+
+[sub_resource type="BoxMesh" id="FasciaTrimMesh"]
+material = SubResource("Brass")
+size = Vector3(4.42, 0.035, 0.19)
+
+[sub_resource type="StandardMaterial3D" id="BrassDark"]
+albedo_color = Color(0.47, 0.34, 0.18, 1)
+metallic = 0.82
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="SidePanelMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(0.16, 0.56, 4.42)
+
+[sub_resource type="BoxMesh" id="SideInsetMesh"]
+material = SubResource("Walnut")
+size = Vector3(0.035, 0.32, 3.62)
+
+[sub_resource type="BoxMesh" id="SideTrimMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.19, 0.035, 4.5)
+
+[sub_resource type="BoxMesh" id="FootMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.24, 0.62, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Emerald"]
+albedo_color = Color(0.055, 0.19, 0.15, 1)
+metallic = 0.12
+roughness = 0.58
+
+[sub_resource type="BoxMesh" id="ControlInlayMesh"]
+material = SubResource("Emerald")
+size = Vector3(3.72, 0.026, 0.78)
+
 [sub_resource type="BoxMesh" id="ControlBorderLongMesh"]
 material = SubResource("BrassDark")
 size = Vector3(3.82, 0.025, 0.035)
@@ -115,59 +102,66 @@ size = Vector3(3.82, 0.025, 0.035)
 material = SubResource("BrassDark")
 size = Vector3(0.035, 0.025, 0.82)
 
-[sub_resource type="BoxMesh" id="FootMesh"]
-material = SubResource("BrassDark")
-size = Vector3(0.24, 0.62, 0.24)
+[sub_resource type="StandardMaterial3D" id="Felt"]
+albedo_color = Color(0.035, 0.12, 0.105, 1)
+roughness = 0.9
 
-[sub_resource type="BoxMesh" id="FasciaTrimMesh"]
-material = SubResource("Brass")
-size = Vector3(4.42, 0.035, 0.19)
+[sub_resource type="BoxMesh" id="FeltMesh"]
+material = SubResource("Felt")
+size = Vector3(3.94, 0.035, 3.1049218)
 
-[sub_resource type="BoxMesh" id="SideTrimMesh"]
-material = SubResource("BrassDark")
-size = Vector3(0.19, 0.035, 4.5)
+[sub_resource type="StandardMaterial3D" id="ReadoutMaterial"]
+albedo_color = Color(0.035, 0.045, 0.07, 1)
+metallic = 0.55
+roughness = 0.24
 
 [sub_resource type="BoxMesh" id="ReadoutPanelMesh"]
 material = SubResource("ReadoutMaterial")
 size = Vector3(2.1, 0.025, 0.58)
 
+[sub_resource type="StandardMaterial3D" id="TextIvory"]
+albedo_color = Color(0.97, 0.91, 0.78, 1)
+emission_enabled = true
+emission = Color(0.97, 0.84, 0.62, 1)
+emission_energy_multiplier = 0.35
+
 [sub_resource type="TextMesh" id="StatusTextMesh"]
 material = SubResource("TextIvory")
+text = "INSERT WAGER  /  CONFIRM TO BEGIN"
 font = ExtResource("8_font")
 font_size = 20
 pixel_size = 0.0018
 depth = 0.001
-horizontal_alignment = 1
-vertical_alignment = 1
-text = "INSERT WAGER  /  CONFIRM TO BEGIN"
+
+[sub_resource type="StandardMaterial3D" id="TextGold"]
+albedo_color = Color(1, 0.82, 0.42, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.25, 1)
+emission_energy_multiplier = 0.65
 
 [sub_resource type="TextMesh" id="MultiplierTextMesh"]
 material = SubResource("TextGold")
+text = "0.00X"
 font = ExtResource("8_font")
 font_size = 34
 pixel_size = 0.002
 depth = 0.001
-horizontal_alignment = 1
-vertical_alignment = 1
-text = "0.00X"
 
 [sub_resource type="TextMesh" id="OwnerTextMesh"]
 material = SubResource("TextIvory")
+text = "NO ACTIVE ROUND"
 font = ExtResource("8_font")
 font_size = 17
 pixel_size = 0.0018
 depth = 0.001
-horizontal_alignment = 1
-vertical_alignment = 1
-text = "NO ACTIVE ROUND"
 
 [node name="EggsweeperTable" type="Node3D" unique_id=55084584 node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display")]
 script = ExtResource("1_table")
-table_id = "eggsweeper_main"
-game_id = "eggsweeper"
 proximity_area = NodePath("ProximityArea")
 visuals = NodePath("Visuals")
 terminal_display = NodePath("BettingTerminalDisplay")
+table_id = "eggsweeper_main"
+game_id = "eggsweeper"
 
 [node name="ProximityArea" type="Area3D" parent="." unique_id=531783428]
 collision_layer = 0
@@ -178,382 +172,289 @@ shape = SubResource("ProximityShape")
 [node name="Visuals" type="Node3D" parent="." unique_id=1193639597]
 script = ExtResource("2_visual")
 
-[node name="Cabinet" type="Node3D" parent="Visuals"]
+[node name="Cabinet" type="Node3D" parent="Visuals" unique_id=2067059407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29067314, 0)
 
-[node name="LowerPlinth" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.19, 0.3)
+[node name="LowerPlinth" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1159439810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.3)
 mesh = SubResource("PlinthMesh")
 
-[node name="WalnutBody" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.54, 0.3)
+[node name="WalnutBody" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=838427040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0.3)
 mesh = SubResource("CabinetBodyMesh")
 
-[node name="ContinuousHorizontalTabletop" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.88, 0.3)
+[node name="ContinuousHorizontalTabletop" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=685082671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.3)
 mesh = SubResource("TabletopMesh")
 
-[node name="FrontBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.985, 2.67)
+[node name="FrontBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=951039503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, 2.67)
 mesh = SubResource("TopEdgeLongMesh")
 
-[node name="RearBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.985, -2.07)
+[node name="RearBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=236152758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, -2.07)
 mesh = SubResource("TopEdgeLongMesh")
 
-[node name="LeftBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(-2.24, 0.985, 0.3)
+[node name="LeftBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=322985082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.24, 0.985, 0.3)
 mesh = SubResource("TopEdgeShortMesh")
 
-[node name="RightBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(2.24, 0.985, 0.3)
+[node name="RightBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1899936893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.24, 0.985, 0.3)
 mesh = SubResource("TopEdgeShortMesh")
 
-[node name="FrontFascia" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.53, 2.55)
+[node name="FrontFascia" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1942215007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 2.55)
 mesh = SubResource("FasciaMesh")
 
-[node name="FrontFasciaInset" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.52, 2.646)
+[node name="FrontFasciaInset" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=218373633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 2.646)
 mesh = SubResource("FasciaInsetMesh")
 
-[node name="FrontFasciaTopTrim" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.86, 2.55)
+[node name="FrontFasciaTopTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=935807897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 2.55)
 mesh = SubResource("FasciaTrimMesh")
 
-[node name="FrontFasciaBottomTrim" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(0, 0.2, 2.55)
-mesh = SubResource("FasciaTrimMesh")
+[node name="FrontFasciaBottomTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1656935699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2.55)
 material_override = SubResource("BrassDark")
+mesh = SubResource("FasciaTrimMesh")
 
-[node name="LeftSidePanel" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(-2.17, 0.53, 0.3)
+[node name="LeftSidePanel" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1095467828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.17, 0.53, 0.3)
 mesh = SubResource("SidePanelMesh")
 
-[node name="RightSidePanel" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(2.17, 0.53, 0.3)
+[node name="RightSidePanel" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=2118592954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17, 0.53, 0.3)
 mesh = SubResource("SidePanelMesh")
 
-[node name="LeftSideInset" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(-2.258, 0.52, 0.3)
+[node name="LeftSideInset" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1957257291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.258, 0.52, 0.3)
 mesh = SubResource("SideInsetMesh")
 
-[node name="RightSideInset" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(2.258, 0.52, 0.3)
+[node name="RightSideInset" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1482552385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.258, 0.52, 0.3)
 mesh = SubResource("SideInsetMesh")
 
-[node name="LeftSideUpperTrim" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(-2.17, 0.84, 0.3)
+[node name="LeftSideUpperTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1802670790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.17, 0.84, 0.3)
 mesh = SubResource("SideTrimMesh")
 
-[node name="RightSideUpperTrim" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(2.17, 0.84, 0.3)
+[node name="RightSideUpperTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1591689930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17, 0.84, 0.3)
 mesh = SubResource("SideTrimMesh")
 
-[node name="LeftSideLowerTrim" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(-2.17, 0.22, 0.3)
+[node name="LeftSideLowerTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=767809437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.17, 0.22, 0.3)
 mesh = SubResource("SideTrimMesh")
 
-[node name="RightSideLowerTrim" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(2.17, 0.22, 0.3)
+[node name="RightSideLowerTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1691518222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17, 0.22, 0.3)
 mesh = SubResource("SideTrimMesh")
 
-[node name="FootFrontLeft" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(-1.92, -0.32, 1.95)
+[node name="FootFrontLeft" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1296334728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.32, 1.95)
 mesh = SubResource("FootMesh")
 
-[node name="FootFrontRight" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(1.92, -0.32, 1.95)
+[node name="FootFrontRight" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1570255415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.32, 1.95)
 mesh = SubResource("FootMesh")
 
-[node name="FootRearLeft" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(-1.92, -0.32, -1.62)
+[node name="FootRearLeft" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=645381372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.32, -1.62)
 mesh = SubResource("FootMesh")
 
-[node name="FootRearRight" type="MeshInstance3D" parent="Visuals/Cabinet"]
-position = Vector3(1.92, -0.32, -1.62)
+[node name="FootRearRight" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1180495392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.32, -1.62)
 mesh = SubResource("FootMesh")
 
-[node name="ControlField" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(0, 0.976, 2.05)
+[node name="ControlField" type="MeshInstance3D" parent="Visuals" unique_id=1662948264]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, 0, 0.83692753, 2.274466)
 mesh = SubResource("ControlInlayMesh")
 
-[node name="ControlFieldFrontBorder" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(0, 0.986, 2.46)
+[node name="ControlFieldFrontBorder" type="MeshInstance3D" parent="Visuals" unique_id=2014004075]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, 0, 0.7101698, 2.6645079)
 mesh = SubResource("ControlBorderLongMesh")
 
-[node name="ControlFieldBackBorder" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(0, 0.986, 1.64)
+[node name="ControlFieldBackBorder" type="MeshInstance3D" parent="Visuals" unique_id=1428510447]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, 0, 0.98254955, 1.8910679)
 mesh = SubResource("ControlBorderLongMesh")
 
-[node name="ControlFieldLeftBorder" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(-1.91, 0.986, 2.05)
+[node name="ControlFieldLeftBorder" type="MeshInstance3D" parent="Visuals" unique_id=1451586421]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, -1.91, 0.8463597, 2.2777877)
 mesh = SubResource("ControlBorderShortMesh")
 
-[node name="ControlFieldRightBorder" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(1.91, 0.986, 2.05)
+[node name="ControlFieldRightBorder" type="MeshInstance3D" parent="Visuals" unique_id=1872815483]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, 1.91, 0.8463597, 2.2777877)
 mesh = SubResource("ControlBorderShortMesh")
 
-[node name="PlayfieldFelt" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(0, 1.0, -0.3)
+[node name="PlayfieldFelt" type="MeshInstance3D" parent="Visuals" unique_id=1160597683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.714499, -0.057539046)
 mesh = SubResource("FeltMesh")
 
-[node name="TileButtons" type="Node3D" parent="Visuals"]
+[node name="TileButtons" type="Node3D" parent="Visuals" unique_id=427713005]
+transform = Transform3D(1, 0, 0, 0, 0.9467874, -0.32185948, 0, 0.32185948, 0.9467874, 0, 0.26993, 0.3247211)
 
-[node name="TileButton01" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-1.600, 1.015, -1.130)
-rotation = Vector3(0, 0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton01" parent="Visuals/TileButtons" unique_id=130440191 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, 0.5016326, 0, 3, 0, -0.5016326, 0, 2.9577634, -1.6, 1.015, -1.13)
 button_id = &"TILE_01"
-display_text = ""
 
-[node name="TileButton02" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.960, 1.015, -1.226)
-rotation = Vector3(0, 0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton02" parent="Visuals/TileButtons" unique_id=731774333 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, 0.30188817, 0, 3, 0, -0.30188817, 0, 2.984772, -0.96, 1.015, -1.226)
 button_id = &"TILE_02"
-display_text = ""
 
-[node name="TileButton03" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.320, 1.015, -1.274)
-rotation = Vector3(0, 0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton03" parent="Visuals/TileButtons" unique_id=557446489 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, 0.10078103, 0, 3, 0, -0.10078103, 0, 2.9983068, -0.32, 1.015, -1.274)
 button_id = &"TILE_03"
-display_text = ""
 
-[node name="TileButton04" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.320, 1.015, -1.274)
-rotation = Vector3(0, -0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton04" parent="Visuals/TileButtons" unique_id=998948868 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, -0.10078103, 0, 3, 0, 0.10078103, 0, 2.9983068, 0.32, 1.015, -1.274)
 button_id = &"TILE_04"
-display_text = ""
 
-[node name="TileButton05" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.960, 1.015, -1.226)
-rotation = Vector3(0, -0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton05" parent="Visuals/TileButtons" unique_id=1200116809 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, -0.30188817, 0, 3, 0, 0.30188817, 0, 2.984772, 0.96, 1.015, -1.226)
 button_id = &"TILE_05"
-display_text = ""
 
-[node name="TileButton06" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(1.600, 1.015, -1.130)
-rotation = Vector3(0, -0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton06" parent="Visuals/TileButtons" unique_id=1423505804 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, -0.5016326, 0, 3, 0, 0.5016326, 0, 2.9577634, 1.6, 1.015, -1.13)
 button_id = &"TILE_06"
-display_text = ""
 
-[node name="TileButton07" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-1.600, 1.015, -0.650)
-rotation = Vector3(0, 0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton07" parent="Visuals/TileButtons" unique_id=601650757 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, 0.5016326, 0, 3, 0, -0.5016326, 0, 2.9577634, -1.6, 1.015, -0.65)
 button_id = &"TILE_07"
-display_text = ""
 
-[node name="TileButton08" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.960, 1.015, -0.746)
-rotation = Vector3(0, 0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton08" parent="Visuals/TileButtons" unique_id=2044885670 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, 0.30188817, 0, 3, 0, -0.30188817, 0, 2.984772, -0.96, 1.015, -0.746)
 button_id = &"TILE_08"
-display_text = ""
 
-[node name="TileButton09" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.320, 1.015, -0.794)
-rotation = Vector3(0, 0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton09" parent="Visuals/TileButtons" unique_id=207787106 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, 0.10078103, 0, 3, 0, -0.10078103, 0, 2.9983068, -0.32, 1.015, -0.794)
 button_id = &"TILE_09"
-display_text = ""
 
-[node name="TileButton10" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.320, 1.015, -0.794)
-rotation = Vector3(0, -0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton10" parent="Visuals/TileButtons" unique_id=613211438 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, -0.10078103, 0, 3, 0, 0.10078103, 0, 2.9983068, 0.32, 1.015, -0.794)
 button_id = &"TILE_10"
-display_text = ""
 
-[node name="TileButton11" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.960, 1.015, -0.746)
-rotation = Vector3(0, -0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton11" parent="Visuals/TileButtons" unique_id=1876759481 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, -0.30188817, 0, 3, 0, 0.30188817, 0, 2.984772, 0.96, 1.015, -0.746)
 button_id = &"TILE_11"
-display_text = ""
 
-[node name="TileButton12" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(1.600, 1.015, -0.650)
-rotation = Vector3(0, -0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton12" parent="Visuals/TileButtons" unique_id=11182673 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, -0.5016326, 0, 3, 0, 0.5016326, 0, 2.9577634, 1.6, 1.015, -0.65)
 button_id = &"TILE_12"
-display_text = ""
 
-[node name="TileButton13" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-1.600, 1.015, -0.170)
-rotation = Vector3(0, 0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton13" parent="Visuals/TileButtons" unique_id=108217368 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, 0.5016326, 0, 3, 0, -0.5016326, 0, 2.9577634, -1.6, 1.015, -0.17)
 button_id = &"TILE_13"
-display_text = ""
 
-[node name="TileButton14" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.960, 1.015, -0.266)
-rotation = Vector3(0, 0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton14" parent="Visuals/TileButtons" unique_id=1861445185 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, 0.30188817, 0, 3, 0, -0.30188817, 0, 2.984772, -0.96, 1.015, -0.266)
 button_id = &"TILE_14"
-display_text = ""
 
-[node name="TileButton15" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.320, 1.015, -0.314)
-rotation = Vector3(0, 0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton15" parent="Visuals/TileButtons" unique_id=795804100 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, 0.10078103, 0, 3, 0, -0.10078103, 0, 2.9983068, -0.32, 1.015, -0.314)
 button_id = &"TILE_15"
-display_text = ""
 
-[node name="TileButton16" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.320, 1.015, -0.314)
-rotation = Vector3(0, -0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton16" parent="Visuals/TileButtons" unique_id=1942918538 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, -0.10078103, 0, 3, 0, 0.10078103, 0, 2.9983068, 0.32, 1.015, -0.314)
 button_id = &"TILE_16"
-display_text = ""
 
-[node name="TileButton17" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.960, 1.015, -0.266)
-rotation = Vector3(0, -0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton17" parent="Visuals/TileButtons" unique_id=1557391688 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, -0.30188817, 0, 3, 0, 0.30188817, 0, 2.984772, 0.96, 1.015, -0.266)
 button_id = &"TILE_17"
-display_text = ""
 
-[node name="TileButton18" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(1.600, 1.015, -0.170)
-rotation = Vector3(0, -0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton18" parent="Visuals/TileButtons" unique_id=1446193910 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, -0.5016326, 0, 3, 0, 0.5016326, 0, 2.9577634, 1.6, 1.015, -0.17)
 button_id = &"TILE_18"
-display_text = ""
 
-[node name="TileButton19" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-1.600, 1.015, 0.310)
-rotation = Vector3(0, 0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton19" parent="Visuals/TileButtons" unique_id=1714067710 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, 0.5016326, 0, 3, 0, -0.5016326, 0, 2.9577634, -1.6, 1.015, 0.31)
 button_id = &"TILE_19"
-display_text = ""
 
-[node name="TileButton20" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.960, 1.015, 0.214)
-rotation = Vector3(0, 0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton20" parent="Visuals/TileButtons" unique_id=1464919938 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, 0.30188817, 0, 3, 0, -0.30188817, 0, 2.984772, -0.96, 1.015, 0.214)
 button_id = &"TILE_20"
-display_text = ""
 
-[node name="TileButton21" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.320, 1.015, 0.166)
-rotation = Vector3(0, 0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton21" parent="Visuals/TileButtons" unique_id=1867522146 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, 0.10078103, 0, 3, 0, -0.10078103, 0, 2.9983068, -0.32, 1.015, 0.166)
 button_id = &"TILE_21"
-display_text = ""
 
-[node name="TileButton22" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.320, 1.015, 0.166)
-rotation = Vector3(0, -0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton22" parent="Visuals/TileButtons" unique_id=1846450590 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, -0.10078103, 0, 3, 0, 0.10078103, 0, 2.9983068, 0.32, 1.015, 0.166)
 button_id = &"TILE_22"
-display_text = ""
 
-[node name="TileButton23" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.960, 1.015, 0.214)
-rotation = Vector3(0, -0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton23" parent="Visuals/TileButtons" unique_id=1707094077 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, -0.30188817, 0, 3, 0, 0.30188817, 0, 2.984772, 0.96, 1.015, 0.214)
 button_id = &"TILE_23"
-display_text = ""
 
-[node name="TileButton24" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(1.600, 1.015, 0.310)
-rotation = Vector3(0, -0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton24" parent="Visuals/TileButtons" unique_id=806392436 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, -0.5016326, 0, 3, 0, 0.5016326, 0, 2.9577634, 1.6, 1.015, 0.31)
 button_id = &"TILE_24"
-display_text = ""
 
-[node name="TileButton25" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-1.600, 1.015, 0.790)
-rotation = Vector3(0, 0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton25" parent="Visuals/TileButtons" unique_id=1451958311 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, 0.5016326, 0, 3, 0, -0.5016326, 0, 2.9577634, -1.6, 1.015, 0.79)
 button_id = &"TILE_25"
-display_text = ""
 
-[node name="TileButton26" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.960, 1.015, 0.694)
-rotation = Vector3(0, 0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton26" parent="Visuals/TileButtons" unique_id=1362062646 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, 0.30188817, 0, 3, 0, -0.30188817, 0, 2.984772, -0.96, 1.015, 0.694)
 button_id = &"TILE_26"
-display_text = ""
 
-[node name="TileButton27" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.320, 1.015, 0.646)
-rotation = Vector3(0, 0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton27" parent="Visuals/TileButtons" unique_id=1718659557 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, 0.10078103, 0, 3, 0, -0.10078103, 0, 2.9983068, -0.32, 1.015, 0.646)
 button_id = &"TILE_27"
-display_text = ""
 
-[node name="TileButton28" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.320, 1.015, 0.646)
-rotation = Vector3(0, -0.0336, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton28" parent="Visuals/TileButtons" unique_id=509168055 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9983068, 0, -0.10078103, 0, 3, 0, 0.10078103, 0, 2.9983068, 0.32, 1.015, 0.646)
 button_id = &"TILE_28"
-display_text = ""
 
-[node name="TileButton29" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.960, 1.015, 0.694)
-rotation = Vector3(0, -0.1008, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton29" parent="Visuals/TileButtons" unique_id=1146466722 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.984772, 0, -0.30188817, 0, 3, 0, 0.30188817, 0, 2.984772, 0.96, 1.015, 0.694)
 button_id = &"TILE_29"
-display_text = ""
 
-[node name="TileButton30" parent="Visuals/TileButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(1.600, 1.015, 0.790)
-rotation = Vector3(0, -0.1680, 0)
-scale = Vector3(3, 3, 3)
+[node name="TileButton30" parent="Visuals/TileButtons" unique_id=1423701006 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.9577634, 0, -0.5016326, 0, 3, 0, 0.5016326, 0, 2.9577634, 1.6, 1.015, 0.79)
 button_id = &"TILE_30"
-display_text = ""
 
-[node name="ControlButtons" type="Node3D" parent="Visuals"]
+[node name="ControlButtons" type="Node3D" parent="Visuals" unique_id=743534715]
+transform = Transform3D(1, 0, 0, 0, 0.9249906, -0.37999004, 0, 0.37999004, 0.9249906, 0, 0.74092937, 0)
 
-[node name="StartButton" parent="Visuals/ControlButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(-0.52, 1.0, 2.13)
-rotation = Vector3(0, 0.075, 0)
-scale = Vector3(2.65, 2.65, 2.65)
+[node name="StartButton" parent="Visuals/ControlButtons" unique_id=1859054375 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.6425505, 0, 0.19856372, 0, 2.65, 0, -0.19856372, 0, 2.6425505, -0.52, 1, 2.13)
 button_id = &"START"
 display_text = "START"
 
-[node name="CashOutButton" parent="Visuals/ControlButtons" instance=ExtResource("7_terminal_button")]
-position = Vector3(0.52, 1.0, 2.13)
-rotation = Vector3(0, -0.075, 0)
-scale = Vector3(2.65, 2.65, 2.65)
+[node name="CashOutButton" parent="Visuals/ControlButtons" unique_id=246842902 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.6425505, 0, -0.19856372, 0, 2.65, 0, 0.19856372, 0, 2.6425505, 0.52, 1, 2.13)
 button_id = &"CASH_OUT"
 display_text = "CASH OUT"
 
-[node name="Readout" type="Node3D" parent="Visuals"]
+[node name="Readout" type="Node3D" parent="Visuals" unique_id=2136537690]
+transform = Transform3D(1, 0, 0, 0, 0.9532388, -0.30221808, 0, 0.30221808, 0.9532388, 0, 0, 0.13655424)
 
-[node name="StatusPanel" type="Node3D" parent="Visuals/Readout"]
+[node name="StatusPanel" type="Node3D" parent="Visuals/Readout" unique_id=433995316]
 
-[node name="PanelMesh" type="MeshInstance3D" parent="Visuals/Readout/StatusPanel"]
-position = Vector3(0, 1.02, 2.62)
+[node name="PanelMesh" type="MeshInstance3D" parent="Visuals/Readout/StatusPanel" unique_id=180403534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 2.62)
 mesh = SubResource("ReadoutPanelMesh")
 
-[node name="StatusText" type="MeshInstance3D" parent="Visuals/Readout/StatusPanel"]
-position = Vector3(0, 1.045, 2.62)
-rotation = Vector3(-1.570796, 0, 0)
+[node name="StatusText" type="MeshInstance3D" parent="Visuals/Readout/StatusPanel" unique_id=1228403221]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, 1, 0, -1, 3.1391647e-07, 0, 1.045, 2.62)
 mesh = SubResource("StatusTextMesh")
 
-[node name="MultiplierText" type="MeshInstance3D" parent="Visuals/Readout"]
-position = Vector3(-1.42, 1.12, 1.56)
-rotation = Vector3(-1.570796, 0, 0)
+[node name="MultiplierText" type="MeshInstance3D" parent="Visuals/Readout" unique_id=696487194]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, 1, 0, -1, 3.1391647e-07, -1.42, 1.12, 1.56)
 mesh = SubResource("MultiplierTextMesh")
 
-[node name="OwnerText" type="MeshInstance3D" parent="Visuals/Readout"]
-position = Vector3(1.42, 1.12, 1.56)
-rotation = Vector3(-1.570796, 0, 0)
+[node name="OwnerText" type="MeshInstance3D" parent="Visuals/Readout" unique_id=1237809107]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, 1, 0, -1, 3.1391647e-07, 1.42, 1.12, 1.56)
 mesh = SubResource("OwnerTextMesh")
 
 [node name="SlimWorldScreen" parent="." unique_id=1846404136 instance=ExtResource("5_screen")]
-transform = Transform3D(1, 0, 0, 0, 0.97639805, -0.21597874, 0, 0.21597874, 0.97639805, 0, 2.746989, -1.7882633)
+transform = Transform3D(1, 0, 0, 0, 0.97639805, -0.21597874, 0, 0.21597874, 0.97639805, 0, 3.5114272, -1.2906919)
 display_size = Vector2(4.49, 2.595)
 
 [node name="BettingKeypad" parent="." unique_id=1721445130 instance=ExtResource("6_keypad")]
-transform = Transform3D(0.72997713, 0.51816094, 0.44569352, 0, 0.6521025, -0.75813085, -0.6834716, 0.55341816, 0.4760199, -2.4310012, 1.1, 1.1266146)
+transform = Transform3D(0.72997713, 0.51816094, 0.44569352, 0, 0.6521025, -0.75813085, -0.6834716, 0.55341816, 0.4760199, -2.019197, 1.3583442, 2.424239)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." unique_id=1500538394 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("3_display")
