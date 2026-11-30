@@ -17,6 +17,12 @@ func _run() -> void:
 	_check(table.get_node_or_null("BettingTerminalDisplay") != null, "Shared betting terminal display is configured")
 	_check(visuals.tile_buttons.size() == Rules.TILE_COUNT, "All thirty tiles use the shared TerminalButton scene")
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
+	var hidden_faces_blank: bool = true
+	for tile_button: Node in visuals.tile_buttons:
+		if str(tile_button.get("display_text")) != "":
+			hidden_faces_blank = false
+			break
+	_check(hidden_faces_blank, "Unrevealed tile faces start blank without visible numbers")
 	_check(visuals.control_interactables.size() == 2, "START and CASH OUT use shared TerminalButton instances")
 	_check(visuals.control_interactables.has(&"START"), "Round start control exists")
 	_check(visuals.control_interactables.has(&"CASH_OUT"), "Shared cash-out control exists")
