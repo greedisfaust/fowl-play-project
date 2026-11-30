@@ -354,7 +354,7 @@ radius = 3.4
 
 
 
-[node name="PeryaTable" type="Node3D" unique_id=832414219]
+[node name="PeryaTable" type="Node3D" unique_id=832414219 node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display")]
 script = ExtResource("1_table")
 proximity_area = NodePath("ProximityArea")
 visuals = NodePath("Visuals")
@@ -965,7 +965,7 @@ position = Vector3(0, 2.65, -1.25)
 [node name="BettingKeypad" parent="." unique_id=151602467 instance=ExtResource("6_keypad")]
 transform = Transform3D(0.8693332, 0.21279867, 0.094744064, 0, 0.36606294, -0.82219094, -0.23293713, 0.7941754, 0.35358965, -1.82, 1.16, 1.08)
 
-[node name="BettingTerminalDisplay" type="Node" parent="." unique_id=8706207]
+[node name="BettingTerminalDisplay" type="Node" parent="." unique_id=8706207 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("3_display")
 table = NodePath("..")
 screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
