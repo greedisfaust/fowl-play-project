@@ -29,11 +29,11 @@ func _run() -> void:
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision")), "the square holder has its own moving collision frame")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderReleaseBar")), "the release frame visibly retains the dice before the roll")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder")), "square dice release holder is built separately from the fixed ramp")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/TiltPlatformCollision")), "fixed diagonal ramp has physical collision")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision")), "fixed diagonal ramp has physical collision")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformDeck")), "ramp has a broad rolling surface")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformLeftRail")), "left ramp safety rail is visible")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformRightRail")), "right ramp safety rail is visible")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface")), "ramp has a broad rolling surface")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampLeftRail")), "left ramp safety rail is visible")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRightRail")), "right ramp safety rail is visible")
 		var resting_position := first_die.position
 		visuals.preserve_dice_result()
 		_check(first_die.position.distance_to(resting_position) < 0.001, "settled dice stay at their actual landing position")
@@ -49,11 +49,11 @@ func _run() -> void:
 		for zone in visuals.color_zones:
 			var tile_base := zone.get_parent().get_node("TileBase") as MeshInstance3D
 			var pad_size := (tile_base.mesh as BoxMesh).size
-			_check(is_equal_approx(pad_size.x, pad_size.z), "each color betting pad is square")
+			_check(pad_size.x > pad_size.z, "each color betting pad is a wider rectangle")
 			_check(zone.collision_layer == 2, "color pad uses the shared device collision layer")
 			_check(is_instance_valid(zone.get_parent().get_node_or_null("Interactable")), "each color pad has a focusable Interactable")
 		for die_index in range(3):
-			var die := table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/Die_%d" % (die_index + 1)) as Node3D
+			var die := table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/Die_%d" % (die_index + 1)) as Node3D
 			_check(is_instance_valid(die), "physical die %d exists" % (die_index + 1))
 			if is_instance_valid(die):
 				_check(die is RigidBody3D, "die %d uses physics simulation" % (die_index + 1))
