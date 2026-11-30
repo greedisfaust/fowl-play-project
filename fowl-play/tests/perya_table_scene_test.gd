@@ -82,7 +82,12 @@ func _run() -> void:
 			_check(is_instance_valid(die), "physical die %d exists" % (die_index + 1))
 			if is_instance_valid(die):
 				_check(die is RigidBody3D, "die %d uses physics simulation" % (die_index + 1))
-				_check(die.get_node_or_null("CollisionShape3D") is CollisionShape3D, "die %d has a physical collision shape" % (die_index + 1))
+				var has_die_collision := false
+				for die_child in die.get_children():
+					if die_child is CollisionShape3D and is_instance_valid(die_child.shape):
+						has_die_collision = true
+						break
+				_check(has_die_collision, "die %d has a physical collision shape" % (die_index + 1))
 				_check(die.contact_monitor and die.max_contacts_reported >= 1, "die %d reports tray contact for landing validation" % (die_index + 1))
 				var face_count := 0
 				for face in die.get_children():
@@ -101,6 +106,7 @@ func _run() -> void:
 		var occupied_slots: Dictionary = {}
 		for peer_id in [9, 7, 5, 1]:
 			visuals.add_or_update_chip_stack(0, peer_id, "PLAYER %d" % peer_id, Color("#42a5f5"), 1, 100)
+		for peer_id in [9, 7, 5, 1]:
 			var stack := stack_anchor.get_node("PlayerStack_%d" % peer_id) as Node3D
 			var slot_key := str(snappedf(stack.position.x, 0.001))
 			occupied_slots[slot_key] = true
@@ -154,9 +160,11 @@ func _run() -> void:
 		_check(terminal_profile.game_description.contains("1=2X") and terminal_profile.game_description.contains("3=4X"), "gross-return multipliers remain visible on the terminal")
 	table.set("_round_serial", 10)
 	table.set("_last_result_serial", -1)
-	table.call("_show_result", [0, 0, 2])
+	var first_test_result: Array[int] = [0, 0, 2]
+	var duplicate_test_result: Array[int] = [1, 1, 1]
+	table.call("_show_result", first_test_result)
 	var first_result_line: String = str(table.get("_last_result_line"))
-	table.call("_show_result", [1, 1, 1])
+	table.call("_show_result", duplicate_test_result)
 	_check(str(table.get("_last_result_line")) == first_result_line, "duplicate result callbacks cannot replace or repeat the same roll output")
 	var keypad_controller := table.get_node_or_null("BettingKeypad/BettingKeypadController")
 	_check(is_instance_valid(keypad_controller), "shared betting keypad controller is attached")
