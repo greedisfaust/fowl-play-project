@@ -312,7 +312,7 @@ func _on_button_activated(button_id: StringName, peer_id: int) -> void:
 	var action: String = _normalize_button_id(String(button_id))
 	# Cross/cash-out controls are handled by ChickenCrossTable itself, not
 	# by the wager-entry keypad.
-	if action in ["CROSS", "CASH_OUT", "CASHOUT", "ROLL", "START_ROLL"] or (selection_only and action == "PLINKO"):
+	if action in ["CROSS", "CASH_OUT", "CASHOUT", "ROLL", "START_ROLL", "START"] or action.begins_with("TILE_") or (selection_only and action == "PLINKO"):
 		return
 	var result: Dictionary = handle_button_input(button_id, peer_id)
 	if action in ["CONFIRM", "ENTER", "OK", "SUBMIT"] and is_instance_valid(table):
