@@ -40,6 +40,30 @@ echo.
 echo Running Chicken Cross table checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/chicken_cross_table_test.gd
 if errorlevel 1 goto failed
+echo Running Perya rules checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/perya_rules_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running Perya table scene checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/perya_table_scene_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running Egg Plinko rules checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/egg_plinko_rules_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running Egg Plinko table checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/egg_plinko_table_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running Cluckpot table checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/cluckpot_table_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running Perya physical dice checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/perya_physics_test.gd
+if errorlevel 1 goto failed
+echo.
 echo ALL CASINO CHECKS PASSED
 pause
 exit /b 0

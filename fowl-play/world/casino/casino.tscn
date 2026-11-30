@@ -24963,34 +24963,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_01"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01" unique_id=1666446520]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01" unique_id=2062891954]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1526317171]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1997443438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
 material_override = SubResource("StandardMaterial3D_yyfnm")
 mesh = SubResource("PlaneMesh_vu7m7")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1451348565]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1128782234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
 material_override = SubResource("StandardMaterial3D_uwn2a")
 mesh = SubResource("BoxMesh_ykpfq")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1400821889]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1493537866]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
 material_override = SubResource("StandardMaterial3D_uwn2a")
 mesh = SubResource("BoxMesh_5oagg")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=2085066046]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1493944166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_uwn2a")
 mesh = SubResource("BoxMesh_dcn78")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=825614950]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=760695111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_uwn2a")
 mesh = SubResource("BoxMesh_e0wfw")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=883569851]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1902558009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 material_override = SubResource("StandardMaterial3D_uwn2a")
 mesh = SubResource("TorusMesh_qpxrx")
@@ -25000,34 +25000,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
 script = ExtResource("9_r5tfs")
 slot_id = "table_02"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02" unique_id=680066291]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02" unique_id=1115646658]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=828991632]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1113437603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
 material_override = SubResource("StandardMaterial3D_una2j")
 mesh = SubResource("PlaneMesh_t6k6m")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=63517746]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1722326930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
 material_override = SubResource("StandardMaterial3D_2g8n0")
 mesh = SubResource("BoxMesh_k1poi")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1836948657]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1254620701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
 material_override = SubResource("StandardMaterial3D_2g8n0")
 mesh = SubResource("BoxMesh_fthr4")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=2130977536]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=535877092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_2g8n0")
 mesh = SubResource("BoxMesh_26e1p")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=920814950]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=620272533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_2g8n0")
 mesh = SubResource("BoxMesh_381rv")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=929287222]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=697985097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 material_override = SubResource("StandardMaterial3D_2g8n0")
 mesh = SubResource("TorusMesh_drj2f")
@@ -25037,34 +25037,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, 8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_03"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03" unique_id=951969040]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03" unique_id=1492030124]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1446294862]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=570255282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
 material_override = SubResource("StandardMaterial3D_s3jm1")
 mesh = SubResource("PlaneMesh_r6e37")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1956314250]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=349618674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
 material_override = SubResource("StandardMaterial3D_5s2re")
 mesh = SubResource("BoxMesh_ra3gj")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=974570402]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1439522105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
 material_override = SubResource("StandardMaterial3D_5s2re")
 mesh = SubResource("BoxMesh_rxse7")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=950383906]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=721026392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_5s2re")
 mesh = SubResource("BoxMesh_axc48")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1038866488]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1394037746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_5s2re")
 mesh = SubResource("BoxMesh_7o564")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=818376155]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1604312141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 material_override = SubResource("StandardMaterial3D_5s2re")
 mesh = SubResource("TorusMesh_lcscp")
@@ -25074,34 +25074,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, 0)
 script = ExtResource("9_r5tfs")
 slot_id = "table_04"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04" unique_id=322030305]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04" unique_id=325908476]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=614693377]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=564041973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
 material_override = SubResource("StandardMaterial3D_dshx8")
 mesh = SubResource("PlaneMesh_p2kpk")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1815298616]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1791787027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
 material_override = SubResource("StandardMaterial3D_h12u5")
 mesh = SubResource("BoxMesh_cobfw")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=33662003]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=679796926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
 material_override = SubResource("StandardMaterial3D_h12u5")
 mesh = SubResource("BoxMesh_h0srb")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=416234036]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1145706733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_h12u5")
 mesh = SubResource("BoxMesh_hqbtc")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1420830673]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1458707876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_h12u5")
 mesh = SubResource("BoxMesh_grfgj")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1451570461]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=608251392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 material_override = SubResource("StandardMaterial3D_h12u5")
 mesh = SubResource("TorusMesh_lxxeu")
@@ -25111,34 +25111,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, -8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_05"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05" unique_id=1967888342]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05" unique_id=374073313]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1455344794]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1724856913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
 material_override = SubResource("StandardMaterial3D_gkomo")
 mesh = SubResource("PlaneMesh_fytyt")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1597448515]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=699789422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
 material_override = SubResource("StandardMaterial3D_u1mw2")
 mesh = SubResource("BoxMesh_6ofct")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=2048869676]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1229292735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
 material_override = SubResource("StandardMaterial3D_u1mw2")
 mesh = SubResource("BoxMesh_3txqq")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1331169673]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1040665353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_u1mw2")
 mesh = SubResource("BoxMesh_eiw3g")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1749233950]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=586925209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_u1mw2")
 mesh = SubResource("BoxMesh_ji7dp")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=326864914]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=40493148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 material_override = SubResource("StandardMaterial3D_u1mw2")
 mesh = SubResource("TorusMesh_33m6g")
@@ -25148,34 +25148,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -9)
 script = ExtResource("9_r5tfs")
 slot_id = "table_06"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06" unique_id=1537241250]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06" unique_id=1746676200]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=674718985]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=693127326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
 material_override = SubResource("StandardMaterial3D_flrxe")
 mesh = SubResource("PlaneMesh_1v4y7")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=265283485]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1771661661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
 material_override = SubResource("StandardMaterial3D_fktug")
 mesh = SubResource("BoxMesh_3rig8")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1664785968]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1936363497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
 material_override = SubResource("StandardMaterial3D_fktug")
 mesh = SubResource("BoxMesh_ccp6x")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=2017017920]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1221479381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_fktug")
 mesh = SubResource("BoxMesh_1ogfe")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=267383625]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=510743754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
 material_override = SubResource("StandardMaterial3D_fktug")
 mesh = SubResource("BoxMesh_ctaay")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=765805141]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=229597154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
 material_override = SubResource("StandardMaterial3D_fktug")
 mesh = SubResource("TorusMesh_v4k75")

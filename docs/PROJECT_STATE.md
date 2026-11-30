@@ -1,19 +1,16 @@
 # Fowl Play — Project State
 
-**Status:** Casino Foundation & World Gameplay Loop is active on `environment/world-building-and-gameplay-loop`. The host-authoritative wallet, BaseTable lifecycle, Chicken Cross rules/round model/table adapter, and wager keypad are implemented. Run/day progression now connects the five-minute timer, quota, early departure, carried wallet, one-time House continuation, Day 10 replay, victory and game over. The casino spawner has a one-table Chicken Cross development fallback while the 12-game roster is incomplete. CasinoHUD has been refined to the user's terminal-style specification. New/expanded headless checks are authored but await user execution in Godot 4.7.2; no scene files were edited.
+**Status:** Perya visual redesign is active on `optimization/performance-audit`. The static table, color board, dice ramp/tray/release frame, materials, and collision structures are now authored in `fowl-play/casino/tables/perya/perya_table.tscn`. `perya_visual_builder.gd` binds the scene and retains only runtime dice actors, chip stacks, animations, and result effects. The Perya gameplay foundation remains intact in source: shared-wallet wagers, keypad value selection, multiple color bets, host-authoritative result/settlement, and multiplayer replication. The scene and physics remain visually/runtime unverified; Godot checks are pending.
 
-## Last updated (2026-11-22; casino inner/outer loop integration)
-
-- Current branch: `environment/world-building-and-gameplay-loop`. Latest Chicken Cross rules/model commit: `6b4ce2b7ca39c117835bc5337bdb6fc6f9e01521`. Shared wallet and BaseTable scripts/tests exist; physical casino scenes remain editor-authored and have not started.
-- Godot 4.7 project: `fowl-play/`, using Jolt Physics, Forward+, and D3D12.
-- `fowl-play/project.godot` contains the project settings, input actions, and five autoload entries, including the `CasinoWallet` service.
-- Foundation scripts exist in `fowl-play/core/`: `layers.gd`, `tuning.gd`, `network.gd`, and `debug_hub.gd`. The shared casino wallet is `fowl-play/casino/shared_wallet.gd`.
-- Debug-console work is committed as `762c00f`; M0 is committed as `017f1cb`.
-- D0, M1, M2 hand checks, and M0 network checks pass with Godot 4.7.2. Prop/profile and hand scripts import cleanly.
-- Console command arguments are implemented and user-playtested. Player watch/command cleanup is headless verified, including network disconnects; manual disconnect checks are user-verified.
-- Latest D0 rerun passes cleanly after removing an unused missing-script InputSetup autoload and fixing Windows process waiting/output capture in the test runner. Input actions remain defined in the project Input Map.
-- USER VERIFIED: console hosting/joining works, remote capsules appear, and player counts are visible. Default and explicit loopback connections plus both disconnect directions pass separate-process tests; manual disconnect cleanup is user-verified.
-- The arena, player capsule, local movement, mouse look, jump, mouse capture, and debug console have been manually playtested.
+## Last updated (2026-11-30; Perya hybrid visual redesign)
+- Current branch: `optimization/performance-audit`; branch session: [optimization-performance-audit.md](sessions/optimization-performance-audit.md).
+- `CLAUDE.md` and `SESSION_MEMORY_RULES.md` require editor-authored complex scene hierarchies, meshes, and collision structures. Do not generate them procedurally in scripts as a shortcut.
+- `fowl-play/casino/tables/perya/perya_table.tscn` attaches `perya_visual_builder.gd` to `Visuals` and now contains the static `PeryaAssembly` hierarchy. `perya_table.gd` remains the gameplay controller.
+- Stable paths `Visuals/PeryaAssembly/ColorBoard` and `Visuals/PeryaAssembly/DiceCage` are preserved. The scene test now checks authored-scene persistence, felt height, collision ownership, runtime dice and the roll-button anchor.
+- Input regression status is unknown: previous user template did not specify which input failed. Do not assume controls are broken.
+- Gameplay contracts to preserve: host-authoritative wager validation and settlement, physical dice result authority, shared wallet, FocusRay/Interactable interactions, shared keypad/TerminalButton behavior, and multiplayer replication.
+- Next exact action: user pulls the authorized branch and runs `fowl-play/tests/run_perya_checks.bat` plus `fowl-play/tests/run_casino_checks.bat`; then perform solo and host/client visual/physics playtests.
+- Verification status: UNTESTED in Godot. The assistant environment has no Godot executable; user must run Perya and casino checks and perform solo/host-client playtests.
 
 ## Milestone progress
 

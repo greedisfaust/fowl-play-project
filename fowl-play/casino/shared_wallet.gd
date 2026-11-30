@@ -20,9 +20,11 @@ var _debug_hub: Node = null
 var _run_active: bool = false
 var _initial_balance: int = 0
 var _available_balance: int = 0
+var _reserved_total: int = 0
 var _next_wager_sequence: int = 1
 var _wagers: Dictionary = {}
 var _rounds: Dictionary = {}
+var _network_state_publish_queued: bool = false
 
 func _ready() -> void:
 	_debug_hub = get_node_or_null("/root/DebugHub")
@@ -55,6 +57,7 @@ func begin_run(initial_balance: int) -> Dictionary:
 		return _failure("Cannot reset the wallet while wagers are still active.")
 	_initial_balance = initial_balance
 	_available_balance = initial_balance
+	_reserved_total = 0
 	_next_wager_sequence = 1
 	_wagers.clear()
 	_rounds.clear()
@@ -72,6 +75,7 @@ func reset_for_session_end() -> bool:
 	_run_active = false
 	_initial_balance = 0
 	_available_balance = 0
+	_reserved_total = 0
 	_next_wager_sequence = 1
 	_wagers.clear()
 	_rounds.clear()
@@ -104,7 +108,6 @@ func open_round(table_id: String, round_id: String) -> Dictionary:
 		return _failure("This table round ID has already been used.")
 	_rounds[key] = {"table_id": table_id, "round_id": round_id, "state": ROUND_OPEN, "wager_ids": []}
 	round_changed.emit(table_id, round_id, ROUND_OPEN)
-	_log_wallet("Opened round %s/%s." % [table_id, round_id])
 	_publish_network_state()
 	return _success({"table_id": table_id, "round_id": round_id, "state": ROUND_OPEN})
 
@@ -122,6 +125,7 @@ func reserve_wager(peer_id: int, table_id: String, round_id: String, amount: int
 	if amount > _available_balance:
 		return _failure("Insufficient available shared funds.")
 	_available_balance -= amount
+	_reserved_total += amount
 	var wager_id: String = "W%08d" % _next_wager_sequence
 	_next_wager_sequence += 1
 	var wager: Dictionary = {
@@ -141,7 +145,6 @@ func reserve_wager(peer_id: int, table_id: String, round_id: String, amount: int
 	round_data["wager_ids"] = wager_ids
 	_rounds[_round_key(table_id, round_id)] = round_data
 	wager_changed.emit(wager_id, STATUS_RESERVED)
-	_log_wallet("Reserved %d for %s (peer %d)." % [amount, wager_id, peer_id])
 	_emit_wallet_changed()
 	return _success({"wager_id": wager_id, "available_balance": _available_balance})
 
@@ -164,6 +167,7 @@ func update_wager(wager_id: String, amount: int, payload: Dictionary = {}) -> Di
 	if difference > _available_balance:
 		return _failure("Insufficient available shared funds for the increase.")
 	_available_balance -= difference
+	_reserved_total += difference
 	wager["stake"] = amount
 	wager["payload"] = payload.duplicate(true)
 	_wagers[wager_id] = wager
@@ -185,6 +189,7 @@ func withdraw_wager(wager_id: String) -> Dictionary:
 		return _failure("The wager's round is no longer open.")
 	var amount: int = int(wager["stake"])
 	_available_balance += amount
+	_reserved_total -= amount
 	wager["status"] = STATUS_REFUNDED
 	wager["refund_reason"] = "manual_withdrawal"
 	_wagers[wager_id] = wager
@@ -218,7 +223,6 @@ func lock_round(table_id: String, round_id: String) -> Dictionary:
 	round_data["state"] = ROUND_LOCKED
 	_rounds[key] = round_data
 	round_changed.emit(table_id, round_id, ROUND_LOCKED)
-	_log_wallet("Locked %d wagers in %s/%s." % [locked_count, table_id, round_id])
 	_publish_network_state()
 	return _success({"locked_count": locked_count})
 
@@ -241,6 +245,7 @@ func cancel_open_round(table_id: String, round_id: String) -> Dictionary:
 			continue
 		var amount: int = int(wager["stake"])
 		_available_balance += amount
+		_reserved_total -= amount
 		refunded_total += amount
 		wager["status"] = STATUS_REFUNDED
 		wager["refund_reason"] = "round_cancelled"
@@ -282,6 +287,7 @@ func settle_round(table_id: String, round_id: String, payouts: Dictionary) -> Di
 		var return_amount: int = int(payouts[wager_id])
 		var stake: int = int(wager["stake"])
 		_available_balance += return_amount
+		_reserved_total -= stake
 		wager["status"] = STATUS_SETTLED
 		wager["return_amount"] = return_amount
 		wager["net_result"] = return_amount - stake
@@ -349,6 +355,11 @@ func _has_unsettled_wagers() -> bool:
 	return false
 
 func _get_reserved_total() -> int:
+	return _reserved_total
+
+
+## Rebuilds the cached total only when replacing the complete replicated ledger.
+func _calculate_reserved_total() -> int:
 	var total: int = 0
 	for wager_value: Variant in _wagers.values():
 		var wager: Dictionary = wager_value
@@ -371,6 +382,19 @@ func _emit_wallet_changed() -> void:
 ## The host mirrors the complete wager ledger to clients so every HUD and table display
 ## reads the same shared wallet. Clients receive state only; all mutations stay host-side.
 func _publish_network_state() -> void:
+	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer or not multiplayer.is_server():
+		return
+	# Wallet mutations within one synchronous gameplay action (open, reserve,
+	# lock) should replicate only their final state. The deferred flush also
+	# prevents repeatedly deep-copying the ever-growing historical ledger.
+	if _network_state_publish_queued:
+		return
+	_network_state_publish_queued = true
+	call_deferred("_flush_network_state")
+
+
+func _flush_network_state() -> void:
+	_network_state_publish_queued = false
 	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer or not multiplayer.is_server():
 		return
 	rpc("_rpc_apply_network_state", {
@@ -399,6 +423,7 @@ func _rpc_apply_network_state(snapshot: Dictionary) -> void:
 	var incoming_rounds: Dictionary = rounds_value
 	_wagers = incoming_wagers.duplicate(true)
 	_rounds = incoming_rounds.duplicate(true)
+	_reserved_total = _calculate_reserved_total()
 	for wager_id_value: Variant in _wagers.keys():
 		var wager_id: String = str(wager_id_value)
 		var wager: Dictionary = _wagers[wager_id]

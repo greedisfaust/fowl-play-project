@@ -31,7 +31,7 @@ func _run() -> void:
 	controller.set("table", table)
 	controller.set("profile", profile)
 	controller.set("one_wager_per_player", true)
-	root.add_child(controller)
+	table.add_child(controller)
 
 	_check_result(controller.call("handle_button_input", &"MIN", 0), true, "Offline peer zero is normalized for local keypad input")
 	_check_result(controller.call("handle_button_input", &"CLEAR", 0), true, "Offline local keypad input can clear its pending amount")
@@ -85,7 +85,9 @@ func _run() -> void:
 	_check(int(controller.call("get_pending_wager_amount")) == 0, "Successful confirmation resets the pending amount")
 	_check(int(wallet.call("get_snapshot")["available_balance"]) == 900, "First confirmation reserves shared funds")
 	var first_wagers: Array[Dictionary] = table.call("get_round_wagers")
-	_check(first_wagers.size() == 1 and int(first_wagers[0].get("peer_id", 0)) == 1, "First confirmer is recorded as the bettor")
+	_check(first_wagers.size() == 1, "First confirmation records exactly one wager")
+	if first_wagers.size() == 1:
+		_check(int(first_wagers[0].get("peer_id", 0)) == 1, "First confirmer is recorded as the bettor")
 
 	for digit: String in ["5", "0"]:
 		controller.call("handle_button_input", StringName(digit), 2)
@@ -94,7 +96,8 @@ func _run() -> void:
 	_check(int(wallet.call("get_snapshot")["available_balance"]) == 850, "Second confirmation reserves from the same shared wallet")
 	var all_wagers: Array[Dictionary] = table.call("get_round_wagers")
 	_check(all_wagers.size() == 2, "Both players' confirmed wagers are recorded")
-	_check(int(all_wagers[1].get("peer_id", 0)) == 2, "Second confirmer is recorded as the second bettor")
+	if all_wagers.size() >= 2:
+		_check(int(all_wagers[1].get("peer_id", 0)) == 2, "Second confirmer is recorded as the second bettor")
 
 	for digit: String in ["7", "5"]:
 		controller.call("handle_button_input", StringName(digit), 1)

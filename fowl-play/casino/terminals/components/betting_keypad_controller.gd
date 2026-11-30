@@ -26,6 +26,8 @@ var _pending_digits: String = "0"
 var _pending_digits_by_peer: Dictionary = {}
 var _active_input_peer_id: int = 0
 var _snapshot_revision: int = 0
+var _last_published_snapshot: Dictionary = {}
+var _last_applied_pending_amount: int = -1
 var _snapshot_request_sent: bool = false
 var _connected_buttons: Array[Node] = []
 
@@ -144,8 +146,6 @@ func handle_button_input(button_id: StringName, peer_id: int) -> Dictionary:
 			var confirmation: Dictionary = _confirm_pending_wager(peer_id)
 			_last_confirmation_status = "CONFIRMED %s" % _format_money(submitted_amount) if bool(confirmation.get("ok", false)) else "REJECTED: %s" % str(confirmation.get("reason", "unknown error"))
 			_publish_snapshot()
-			if is_instance_valid(_debug_hub):
-				_debug_hub.call("log", &"wallet", "Keypad confirmation for peer %d: %s" % [peer_id, _last_confirmation_status])
 			return confirmation
 		_:
 			return _failure("Unknown keypad button ID '%s'." % action)
@@ -240,7 +240,9 @@ func _confirm_pending_wager(peer_id: int) -> Dictionary:
 			_pending_digits = "0"
 			_pending_digits_by_peer[peer_id] = "0"
 			_last_confirmation_status = "SELECTED %s" % _format_money(amount)
-			_publish_snapshot()
+			# The outer Confirm handler publishes after this synchronous signal.
+			# Cluckpot starts its spin from the signal, whose wallet mutation also
+			# publishes the changed balance; avoid an early duplicate snapshot.
 			wager_confirmation_result.emit(peer_id, selection_result.duplicate(true))
 		return selection_result
 	if not is_instance_valid(_wallet) or not _wallet.has_method("get_snapshot"):
@@ -294,22 +296,24 @@ func _connect_key_buttons() -> void:
 
 func _connect_key_buttons_recursive(parent_node: Node) -> void:
 	for child: Node in parent_node.get_children():
-		if child.has_signal("button_activated") and not child.is_connected("button_activated", _on_button_activated):
-			child.connect("button_activated", _on_button_activated)
-			_connected_buttons.append(child)
-			if is_instance_valid(_debug_hub):
-				var connected_id: String = str(child.get("button_id"))
-				_debug_hub.call("log", &"wallet", "Connected keypad input '%s' at %s." % [connected_id, str(child.get_path())])
+		if child.has_signal("button_activated"):
+			var child_action := _normalize_button_id(str(child.get("button_id")))
+			# Dedicated game controls (such as Perya's ROLL button) own their
+			# interaction in the table controller and are not keypad inputs.
+			if child_action not in ["ROLL", "START_ROLL"] and not child.is_connected("button_activated", _on_button_activated):
+				child.connect("button_activated", _on_button_activated)
+				_connected_buttons.append(child)
+				if is_instance_valid(_debug_hub):
+					var connected_id: String = str(child.get("button_id"))
+					_debug_hub.call("log", &"wallet", "Connected keypad input '%s' at %s." % [connected_id, str(child.get_path())])
 		_connect_key_buttons_recursive(child)
 
 func _on_button_activated(button_id: StringName, peer_id: int) -> void:
 	var action: String = _normalize_button_id(String(button_id))
 	# Cross/cash-out controls are handled by ChickenCrossTable itself, not
 	# by the wager-entry keypad.
-	if action in ["CROSS", "CASH_OUT", "CASHOUT"] or (selection_only and action == "PLINKO"):
+	if action in ["CROSS", "CASH_OUT", "CASHOUT", "ROLL", "START_ROLL"] or (selection_only and action == "PLINKO"):
 		return
-	if is_instance_valid(_debug_hub):
-		_debug_hub.call("log", &"wallet", "Received physical keypad input '%s' from peer %d." % [String(button_id), peer_id])
 	var result: Dictionary = handle_button_input(button_id, peer_id)
 	if action in ["CONFIRM", "ENTER", "OK", "SUBMIT"] and is_instance_valid(table):
 		var feedback_severity: StringName = &"success" if bool(result.get("ok", false)) else &"error"
@@ -368,6 +372,8 @@ func _on_wallet_changed(_available_balance: int, _reserved_total: int) -> void:
 func _on_session_ended() -> void:
 	_pending_digits = "0"
 	_snapshot_revision = 0
+	_last_published_snapshot.clear()
+	_last_applied_pending_amount = -1
 	_snapshot_request_sent = false
 	if is_instance_valid(display):
 		display.call("clear_network_snapshot")
@@ -386,9 +392,9 @@ func _try_request_snapshot() -> void:
 	_request_snapshot.rpc_id(1)
 
 func _publish_snapshot() -> void:
-	_snapshot_revision += 1
 	_apply_pending_amount()
 	if not multiplayer.is_server() or not _is_network_session_active():
+		_snapshot_revision += 1
 		return
 	var wagers: Array[Dictionary] = table.get_round_wagers() if is_instance_valid(table) else []
 	var available_balance: int = 0
@@ -396,11 +402,33 @@ func _publish_snapshot() -> void:
 		var wallet_snapshot: Dictionary = _wallet.call("get_snapshot")
 		available_balance = int(wallet_snapshot.get("available_balance", 0))
 	var nearby_peer_ids: Array[int] = table.get_nearby_peer_ids() if is_instance_valid(table) else []
-	_sync_snapshot.rpc(get_pending_wager_amount(), _snapshot_revision, wagers, available_balance, nearby_peer_ids)
+	var snapshot: Dictionary = {
+		"amount": get_pending_wager_amount(),
+		"wagers": wagers,
+		"available_balance": available_balance,
+		"nearby_peer_ids": nearby_peer_ids,
+	}
+	# Wallet and table signals can fire during one Confirm action. Only send a
+	# reliable snapshot when its actual gameplay state changed.
+	if snapshot == _last_published_snapshot:
+		return
+	_last_published_snapshot = snapshot.duplicate(true)
+	_snapshot_revision += 1
+	_sync_snapshot.rpc(
+		int(snapshot["amount"]),
+		_snapshot_revision,
+		wagers,
+		available_balance,
+		nearby_peer_ids
+	)
 
 func _apply_pending_amount() -> void:
+	var amount: int = get_pending_wager_amount()
+	if amount == _last_applied_pending_amount:
+		return
+	_last_applied_pending_amount = amount
 	if is_instance_valid(display) and display.has_method("set_pending_wager_amount"):
-		display.call("set_pending_wager_amount", get_pending_wager_amount())
+		display.call("set_pending_wager_amount", amount)
 
 func _is_network_session_active() -> bool:
 	return is_instance_valid(_network) and _network.get("peer") != null

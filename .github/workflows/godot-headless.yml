@@ -1,0 +1,63 @@
+name: Godot Headless Checks
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-headless-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  casino-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y unzip libfontconfig1
+          curl -fL --retry 3 \
+            https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip \
+            -o /tmp/godot.zip
+          mkdir -p /tmp/godot
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+          echo "GODOT_BIN=/tmp/godot/Godot_v4.7.2-stable_linux.x86_64" >> "$GITHUB_ENV"
+          /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --version
+
+      - name: Import project and validate resources
+        run: ${GODOT_BIN} --headless --editor --path fowl-play --import
+
+      - name: Run casino and Perya headless tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test_script in \
+            casino_wallet_test.gd \
+            base_table_test.gd \
+            chicken_cross_rules_test.gd \
+            betting_keypad_test.gd \
+            chicken_cross_table_test.gd \
+            egg_plinko_rules_test.gd \
+            egg_plinko_table_test.gd \
+            cluckpot_table_test.gd \
+            perya_rules_test.gd \
+            perya_table_scene_test.gd \
+            perya_physics_test.gd
+          do
+            echo "::group::${test_script}"
+            timeout --signal=TERM --kill-after=10s 120s "${GODOT_BIN}" --headless --path fowl-play --script "res://tests/${test_script}"
+            echo "::endgroup::"
+          done

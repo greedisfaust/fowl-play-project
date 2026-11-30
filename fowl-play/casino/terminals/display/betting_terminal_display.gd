@@ -35,7 +35,7 @@ func _ready() -> void:
 		if _wallet.has_signal("wager_changed"):
 			_wallet.wager_changed.connect(_on_wager_changed)
 	if is_instance_valid(_network) and _network.has_signal("identity_roster_changed"):
-		_network.identity_roster_changed.connect(refresh_display)
+		_network.identity_roster_changed.connect(_on_identity_roster_changed)
 	# This controller is an earlier sibling than the nested WorldScreen in some
 	# terminal scenes. Defer the first render until every ScreenText child has
 	# completed _ready() and its BBCode/font setup.
@@ -48,8 +48,8 @@ func _exit_tree() -> void:
 			_wallet.wallet_changed.disconnect(_on_wallet_changed)
 		if _wallet.has_signal("wager_changed") and _wallet.wager_changed.is_connected(_on_wager_changed):
 			_wallet.wager_changed.disconnect(_on_wager_changed)
-	if is_instance_valid(_network) and _network.has_signal("identity_roster_changed") and _network.identity_roster_changed.is_connected(refresh_display):
-		_network.identity_roster_changed.disconnect(refresh_display)
+	if is_instance_valid(_network) and _network.has_signal("identity_roster_changed") and _network.identity_roster_changed.is_connected(_on_identity_roster_changed):
+		_network.identity_roster_changed.disconnect(_on_identity_roster_changed)
 
 ## Called by the shared keypad controller whenever any player edits the shared amount.
 func set_pending_wager_amount(amount: int) -> void:
@@ -412,12 +412,12 @@ func _fit_text(value: String, width: int) -> String:
 
 func _connect_table_signals() -> void:
 	var callbacks: Array[Dictionary] = [
-		{"signal_name": "participants_changed", "callback": Callable(self, "refresh_display")},
-		{"signal_name": "state_changed", "callback": Callable(self, "refresh_display")},
-		{"signal_name": "round_opened", "callback": Callable(self, "refresh_display")},
-		{"signal_name": "round_started", "callback": Callable(self, "refresh_display")},
-		{"signal_name": "round_settled", "callback": Callable(self, "refresh_display")},
-		{"signal_name": "round_cancelled", "callback": Callable(self, "refresh_display")}
+		{"signal_name": "participants_changed", "callback": Callable(self, "_on_table_changed")},
+		{"signal_name": "state_changed", "callback": Callable(self, "_on_table_changed")},
+		{"signal_name": "round_opened", "callback": Callable(self, "_on_table_changed")},
+		{"signal_name": "round_started", "callback": Callable(self, "_on_table_changed")},
+		{"signal_name": "round_settled", "callback": Callable(self, "_on_table_changed")},
+		{"signal_name": "round_cancelled", "callback": Callable(self, "_on_table_changed")}
 	]
 	for item: Dictionary in callbacks:
 		var signal_name: StringName = StringName(item["signal_name"])
@@ -430,9 +430,15 @@ func _disconnect_table_signals() -> void:
 		return
 	var signal_names: Array[StringName] = [&"participants_changed", &"state_changed", &"round_opened", &"round_started", &"round_settled", &"round_cancelled"]
 	for signal_name: StringName in signal_names:
-		var callback: Callable = Callable(self, "refresh_display")
+		var callback: Callable = Callable(self, "_on_table_changed")
 		if table.has_signal(signal_name) and table.is_connected(signal_name, callback):
 			table.disconnect(signal_name, callback)
+
+func _on_table_changed(_arg1: Variant = null, _arg2: Variant = null, _arg3: Variant = null) -> void:
+	refresh_display()
+
+func _on_identity_roster_changed(_arg1: Variant = null, _arg2: Variant = null) -> void:
+	refresh_display()
 
 func _on_wallet_changed(_available_balance: int, _reserved_total: int) -> void:
 	refresh_display()

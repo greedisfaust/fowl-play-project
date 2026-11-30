@@ -64,7 +64,6 @@ func set_selected_wager(peer_id: int, amount: int) -> Dictionary:
 	if multiplayer.multiplayer_peer != null:
 		_rpc_sync_selected_wager.rpc(peer_id, amount)
 	selected_wager_changed.emit(peer_id, amount)
-	report_player_feedback(peer_id, "CLUCKPOT WAGER SET  /  %s" % _format_money(amount), &"success")
 	return _success({"peer_id": peer_id, "selected_wager": amount, "limits": limits})
 
 
@@ -118,9 +117,20 @@ func _handle_spin(peer_id: int) -> Dictionary:
 	_spin_sequence += 1
 	var round_id: String = "cluckpot_%d_%06d" % [Time.get_ticks_usec(), sequence]
 	var outcome: Dictionary = Rules.roll_outcome(_rng)
-	# Re-evaluate from the authoritative three center symbols immediately before
-	# reserving the wager. Never trust a stale or externally supplied win list.
-	var verified_wins: Array[Dictionary] = Rules.evaluate_lines(outcome.get("symbols", []))
+	var visual_seed: int = maxi(1, _rng.randi())
+	var builder: CluckpotVisualBuilder = _visuals as CluckpotVisualBuilder
+	if not is_instance_valid(builder):
+		return _reject_spin(peer_id, "The reel assembly is unavailable.")
+	# Install the roll on the physical reel cells first, then read the symbols
+	# back from the exact Sprite3D faces visible at rest. Settlement is derived
+	# from that read-back, never from a parallel/stale outcome array.
+	for reel_index: int in range(3):
+		builder.set_reel_outcome(reel_index, outcome["symbols"][reel_index], visual_seed + reel_index * 1013)
+	var installed_symbols: Array = builder.get_visible_reel_symbols()
+	if installed_symbols.size() != 3:
+		return _reject_spin(peer_id, "The reel symbols could not be verified.")
+	outcome["symbols"] = installed_symbols
+	var verified_wins: Array[Dictionary] = Rules.evaluate_lines(installed_symbols)
 	outcome["line_wins"] = verified_wins
 	var payout: int = Rules.calculate_payout(stake, outcome)
 	var opened: Dictionary = _wallet.call("open_round", table_id, round_id)
@@ -150,22 +160,29 @@ func _handle_spin(peer_id: int) -> Dictionary:
 		"line_wins": outcome["line_wins"],
 		"payout": payout,
 		"spin_duration": spin_duration,
-		"visual_seed": maxi(1, _rng.randi()),
+		"visual_seed": visual_seed,
 		"sequence": sequence,
 	}
 	_active_spin = record
 	_spin_locked = true
 	_play_spin_visual(record)
 	if multiplayer.multiplayer_peer != null:
-		_rpc_play_spin.rpc(record)
+		# Wallet replication is queued during open/reserve/lock. Queue the spin
+		# announcement after it so clients receive the final locked wager state
+		# before the reel animation starts.
+		call_deferred("_send_spin_rpc", record.duplicate(true))
 	spin_started.emit(record.duplicate(true))
-	report_player_feedback(peer_id, "CLUCKPOT SPIN  /  %s" % _format_money(stake), &"success")
 	return _success({"round_id": round_id, "wager_id": str(reserved.get("wager_id", "")), "stake": stake, "payout": payout, "line_wins": outcome["line_wins"]})
 
 
 func _reject_spin(peer_id: int, message: String) -> Dictionary:
 	report_player_feedback(peer_id, message, &"error")
 	return _failure(message)
+
+
+func _send_spin_rpc(record: Dictionary) -> void:
+	if multiplayer.multiplayer_peer != null:
+		_rpc_play_spin.rpc(record)
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -260,8 +277,14 @@ func _reel_stop_pulse(reel_index: int) -> void:
 func _finish_spin_visual(record: Dictionary) -> void:
 	if str(_active_spin.get("round_id", "")) != str(record.get("round_id", "")):
 		return
+	# Final settlement guard: rebuild the win list and payout from the exact
+	# symbol matrix carried by this spin record. Never settle a cached payout.
+	var verified_wins: Array[Dictionary] = Rules.evaluate_lines(record.get("symbols", []))
+	var verified_payout: int = Rules.calculate_payout(int(record.get("stake", 0)), {"line_wins": verified_wins})
+	record["line_wins"] = verified_wins
+	record["payout"] = verified_payout
 	last_spin_result = record.duplicate(true)
-	var payout: int = int(record.get("payout", 0))
+	var payout: int = verified_payout
 	var jackpot: bool = payout >= int(record.get("stake", 0)) * 20 and payout > 0
 	var result_text: String = "TRY AGAIN"
 	if payout > 0:
@@ -280,9 +303,12 @@ func _finish_spin_visual(record: Dictionary) -> void:
 		push_error("Cluckpot settlement failed: %s" % str(settlement.get("reason", "")))
 		return
 	if payout > 0:
-		report_global_announcement("%s HIT CLUCKPOT  /  %s" % [str(record.get("nickname", "PLAYER")).to_upper(), _format_money(payout)], "CLUCKPOT", 2 if payout >= int(record.get("stake", 1)) * 20 else 1)
+		var player_name: String = str(record.get("nickname", "Player")).strip_edges()
+		var is_jackpot: bool = payout >= int(record.get("stake", 1)) * 20
+		var announcement: String = "%s hit a jackpot on Cluckpot, winning %s!" % [player_name, _format_money(payout)] if is_jackpot else "%s won %s on Cluckpot." % [player_name, _format_money(payout)]
+		report_global_announcement(announcement, "CLUCKPOT", 2 if is_jackpot else 1)
 	else:
-		report_player_feedback(int(record.get("peer_id", 0)), "NO WIN  /  TRY AGAIN", &"info")
+		report_player_feedback(int(record.get("peer_id", 0)), "No win this time. Better luck on the next spin.", &"info")
 	var settled: Dictionary = record.duplicate(true)
 	settled["status"] = "settled"
 	spin_settled.emit(settled, settlement.duplicate(true))

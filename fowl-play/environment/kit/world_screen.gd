@@ -11,6 +11,10 @@ var _text_shader_material: ShaderMaterial
 var _overlay_material: StandardMaterial3D
 var _missing_overlay_warning_sent: bool = false
 
+## When enabled, the SubViewport renders only after request_update() is called.
+## Defaults to continuous rendering so existing WorldScreen users keep their behavior.
+@export var render_on_demand: bool = false
+
 @export_group("Display Size")
 @export var display_size: Vector2 = Vector2(2.0, 1.125):
 	set(value):
@@ -60,7 +64,7 @@ var _missing_overlay_warning_sent: bool = false
 		_apply_configuration()
 
 @export_group("Text Scaling")
-@export_range(0.0, 1.5, 0.05) var content_padding_ratio: float = 0.70:
+@export_range(0.0, 1.5, 0.05) var content_padding_ratio: float = 0.25:
 	set(value):
 		content_padding_ratio = clampf(value, 0.0, 1.5)
 		_apply_configuration()
@@ -70,8 +74,8 @@ var _missing_overlay_warning_sent: bool = false
 		auto_scale_font_size = value
 		_apply_configuration()
 
-## Font size as a proportion of viewport height. 0.0764 gives ~88 px at 1152 px tall.
-@export_range(0.01, 0.2, 0.001) var font_size_ratio: float = 0.0764:
+## Font size as a proportion of viewport height. 0.09 gives ~104 px at 1152 px tall.
+@export_range(0.01, 0.2, 0.001) var font_size_ratio: float = 0.09:
 	set(value):
 		font_size_ratio = clampf(value, 0.01, 0.2)
 		_apply_configuration()
@@ -87,6 +91,10 @@ func _ready() -> void:
 	# before the @tool controller changes mesh sizes or material parameters.
 	_make_instance_resources_local(self)
 	_apply_configuration()
+	if render_on_demand:
+		var viewport: SubViewport = get_node_or_null("SubViewport") as SubViewport
+		if is_instance_valid(viewport):
+			viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 func _make_instance_resources_local(node: Node) -> void:
 	if node is MeshInstance3D:
@@ -200,6 +208,15 @@ func _calculate_font_size(viewport_height: int) -> int:
 
 func get_screen_text() -> ScreenText:
 	return get_node_or_null("SubViewport/ScreenText") as ScreenText
+
+## Schedules one redraw for the next viewport update. Safe to call repeatedly;
+## UPDATE_ONCE naturally coalesces requests before the next rendered frame.
+func request_update() -> void:
+	if not render_on_demand:
+		return
+	var viewport: SubViewport = get_node_or_null("SubViewport") as SubViewport
+	if is_instance_valid(viewport):
+		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func set_display_size(value: Vector2) -> void:
 	display_size = value
