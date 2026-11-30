@@ -111,6 +111,9 @@ func _build_color_board() -> void:
 	_box(board, "BoardBase", Vector3(2.02, 0.045, 1.48), Vector3.ZERO, frame)
 	var felt := _mat(Color("#071a1b"), 0.08, 0.78)
 	_box(board, "BoardInset", Vector3(1.93, 0.018, 1.39), Vector3(0, 0.031, 0), felt)
+	_box(board, "BoardRearBrassTrim", Vector3(1.98, 0.025, 0.035), Vector3(0, 0.055, -0.72), _mat(Color("#bd8c42"), 0.82, 0.24))
+	_box(board, "BoardFrontBrassTrim", Vector3(1.98, 0.025, 0.035), Vector3(0, 0.055, 0.72), _mat(Color("#bd8c42"), 0.82, 0.24))
+	_text(board, "BoardInstruction", "CHOOSE A COLOR", Vector3(-0.42, 0.046, -0.59), 0.0022, Color("#e9d5a1"))
 	for index in range(Rules.COLOR_COUNT):
 		var col := index % 3
 		var row := index / 3
@@ -125,7 +128,7 @@ func _build_color_board() -> void:
 		var inset_mat := _mat(color, 0.18, 0.3, color, 0.45)
 		_box(tile, "TileBase", Vector3(0.58, 0.065, 0.52), Vector3.ZERO, tile_mat)
 		_box(tile, "ColorInlay", Vector3(0.50, 0.012, 0.44), Vector3(0, 0.04, 0), inset_mat)
-		_text(tile, "ColorLabel", COLOR_NAMES[index], Vector3(-0.25, 0.052, 0.12), 0.0023, Color("#fff8e8"))
+		_text(tile, "ColorLabel", COLOR_NAMES[index], Vector3(-0.20, 0.052, 0.12), 0.0025, Color("#fff8e8"))
 		var zone := StaticBody3D.new()
 		zone.name = "ColorZone_%s" % COLOR_NAMES[index]
 		zone.position = Vector3(0, 0.07, 0)
