@@ -19,6 +19,11 @@ func _run() -> void:
 	_check(table.get_node_or_null("BettingKeypad") != null, "Shared physical betting keypad is instanced")
 	_check(table.get_node_or_null("SlimWorldScreen") != null, "Shared world terminal is instanced")
 	_check(table.get_node_or_null("BettingTerminalDisplay") != null, "Shared betting terminal display is configured")
+	var world_screen: Node = table.get_node_or_null("SlimWorldScreen")
+	var screen_size: Vector2 = world_screen.get("display_size") if world_screen != null else Vector2.ZERO
+	_check(screen_size.is_equal_approx(Vector2(3.8165, 2.20575)), "World terminal screen is reduced by 15 percent")
+	var keypad_controller: Node = table.get_node_or_null("BettingKeypad/BettingKeypadController")
+	_check(keypad_controller != null and not bool(keypad_controller.get("reuse_selected_wager_on_confirm")), "Keypad CONFIRM cannot bypass the physical START control")
 	_check(visuals.tile_buttons.size() == Rules.TILE_COUNT, "All thirty tiles use the shared TerminalButton scene")
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
 	var hidden_faces_blank: bool = true
