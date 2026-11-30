@@ -87,7 +87,7 @@ The viewport dimensions are calculated from physical size multiplied by pixels-p
 | Export | Purpose | Current default |
 |---|---|---:|
 | `auto_scale_font_size` | Automatically size the text from viewport height | `true` |
-| `font_size_ratio` | Proportion of viewport height used for font size | `0.0764` |
+| `font_size_ratio` | Proportion of viewport height used for font size | `0.09` |
 | `text_scale` | Additional per-screen multiplier | `1.0` |
 
 The font calculation is approximately:
@@ -326,7 +326,7 @@ Assign the inherited `screen`, `screen_interactable`, and `proximity_area` refer
 
 ## Inner text safe margin
 
-The reusable WorldScreen exposes `content_padding_ratio` (default `0.70`) in its Text Scaling Inspector group. This controls the inner margin around ScreenText content and scales with the current font size. Increase it when text approaches the visible display edge; reduce it when more content area is needed. The lower-level `ScreenText.content_padding_ratio` remains available for direct ScreenText use.
+The reusable WorldScreen exposes `content_padding_ratio` (default `0.25`) in its Text Scaling Inspector group. This controls the inner margin around ScreenText content and scales with the current font size. Increase it when text approaches the visible display edge; reduce it when more content area is needed. The lower-level `ScreenText.content_padding_ratio` remains available for direct ScreenText use.
 
 ## Responsive FAT details
 
