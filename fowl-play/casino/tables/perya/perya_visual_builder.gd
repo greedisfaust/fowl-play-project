@@ -339,7 +339,7 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		die.rotation = Vector3(rng.randf_range(-0.10, 0.10), rng.randf_range(-PI, PI), rng.randf_range(-0.10, 0.10))
 	_holder_tween = create_tween()
 	_holder_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	_holder_tween.tween_property(_release_holder, "rotation:x", -0.78, 0.62)
+	_holder_tween.tween_property(_release_holder, "rotation:x", -1.18, 0.62)
 	await _holder_tween.finished
 	for die in _dice:
 		die.freeze = false
@@ -388,7 +388,7 @@ func play_remote_roll_preview(rng: RandomNumberGenerator) -> void:
 		die.rotation = Vector3(rng.randf_range(-0.10, 0.10), rng.randf_range(-PI, PI), rng.randf_range(-0.10, 0.10))
 	_holder_tween = create_tween()
 	_holder_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	_holder_tween.tween_property(_release_holder, "rotation:x", -0.78, 0.62)
+	_holder_tween.tween_property(_release_holder, "rotation:x", -1.18, 0.62)
 	_holder_tween.tween_callback(_release_preview_dice.bind(rng))
 
 func _release_preview_dice(rng: RandomNumberGenerator) -> void:
@@ -446,7 +446,7 @@ func apply_authoritative_dice_result(results: Array[int], transforms: Array[Tran
 	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
 		_holder_tween.kill()
 	if is_instance_valid(_release_holder):
-		_release_holder.rotation.x = -0.78
+		_release_holder.rotation.x = -1.18
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		die.freeze = true
@@ -461,7 +461,7 @@ func preserve_dice_result() -> void:
 	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
 		_holder_tween.kill()
 	if is_instance_valid(_release_holder):
-		_release_holder.rotation.x = -0.78
+		_release_holder.rotation.x = -1.18
 	for die in _dice:
 		if not is_instance_valid(die):
 			continue
