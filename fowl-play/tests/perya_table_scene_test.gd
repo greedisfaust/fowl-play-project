@@ -89,6 +89,12 @@ func _run() -> void:
 					if str(face.name).begins_with("Face_"):
 						face_count += 1
 				_check(face_count == 6, "die %d has all six color faces" % (die_index + 1))
+				var expected_normals: Array[Vector3] = [Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT]
+				var face_names: Array[String] = ["RED", "BLUE", "YELLOW", "GREEN", "WHITE", "PINK"]
+				for face_index in range(face_names.size()):
+					var face := die.get_node_or_null("Face_%s" % face_names[face_index]) as MeshInstance3D
+					var face_normal := face.transform.basis * Vector3.UP if is_instance_valid(face) else Vector3.ZERO
+					_check(face_normal.distance_to(expected_normals[face_index]) < 0.001, "die %d %s face is oriented outward and matches its result normal" % [die_index + 1, face_names[face_index]])
 	_check(is_instance_valid(table.get("roll_interactable")), "table controller binds the roll interaction")
 	if is_instance_valid(visuals):
 		var stack_anchor := visuals.color_zones[0].get_parent().get_node("ChipStacks") as Node3D
