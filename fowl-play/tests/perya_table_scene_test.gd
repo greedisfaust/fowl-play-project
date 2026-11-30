@@ -23,14 +23,22 @@ func _run() -> void:
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
 		_check(is_instance_valid(visuals.roll_button) and str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays ROLL")
-		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/TiltPlatform/Die_1") as RigidBody3D
+		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform")), "single hinged rectangular dice platform is built")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/TiltPlatformCollision")), "tilting platform has matching collision")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision")), "the slanted ramp is fixed and physically collidable")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision")), "the square holder has its own moving collision frame")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderReleaseBar")), "the release frame visibly retains the dice before the roll")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderDividerLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderDividerRight")), "the holder separates the three dice into individual lanes")
+		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TrayBackWall") == null, "the ramp entry into the landing tray stays open")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder")), "square dice release holder is built separately from the fixed ramp")
+		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform") == null, "the obsolete tilting deck is no longer present")
+		var ramp := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp") as Node3D
+		_check(is_equal_approx(ramp.rotation.x, 0.46), "the wooden ramp stays at a fixed diagonal angle")
+		_check(table.get_node("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision") is AnimatableBody3D, "the moving release frame uses an animatable physics body")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformDeck")), "platform uses one broad flat deck")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformLeftRail")), "left platform safety rail is visible")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformRightRail")), "right platform safety rail is visible")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface")), "ramp has a broad rolling surface")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampLeftRail")), "left ramp safety rail is visible")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRightRail")), "right ramp safety rail is visible")
 		var resting_position := first_die.position
 		visuals.preserve_dice_result()
 		_check(first_die.position.distance_to(resting_position) < 0.001, "settled dice stay at their actual landing position")
@@ -46,11 +54,11 @@ func _run() -> void:
 		for zone in visuals.color_zones:
 			var tile_base := zone.get_parent().get_node("TileBase") as MeshInstance3D
 			var pad_size := (tile_base.mesh as BoxMesh).size
-			_check(is_equal_approx(pad_size.x, pad_size.z), "each color betting pad is square")
+			_check(pad_size.x > pad_size.z, "each color betting pad is a wider rectangle")
 			_check(zone.collision_layer == 2, "color pad uses the shared device collision layer")
 			_check(is_instance_valid(zone.get_parent().get_node_or_null("Interactable")), "each color pad has a focusable Interactable")
 		for die_index in range(3):
-			var die := table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/Die_%d" % (die_index + 1)) as Node3D
+			var die := table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/Die_%d" % (die_index + 1)) as Node3D
 			_check(is_instance_valid(die), "physical die %d exists" % (die_index + 1))
 			if is_instance_valid(die):
 				_check(die is RigidBody3D, "die %d uses physics simulation" % (die_index + 1))
@@ -86,6 +94,7 @@ func _run() -> void:
 	_check(table.has_method("_rpc_request_selected_wager"), "client keypad selections are validated and routed through the host")
 	_check(table.has_method("_rpc_request_color_bet"), "client color wagers are validated and routed through the host")
 	_check(table.has_method("_rpc_request_start_roll"), "client roll requests are validated and routed through the host")
+	_check(is_instance_valid(visuals) and visuals.has_method("play_remote_roll_preview"), "remote peers play a visual-only preview and never resolve their own dice result")
 	_check(table.has_method("_refund_failed_physical_roll"), "invalid physical rolls have a bounded wager-refund path")
 	_check(table.get("_roll_recovery_attempts") == 0, "roll recovery counter starts clean for each round")
 	if is_instance_valid(visuals):
@@ -110,12 +119,18 @@ func _run() -> void:
 		var terminal_profile := display.get("profile") as BettingTerminalProfile
 		_check(is_instance_valid(terminal_profile), "Perya terminal profile is assigned")
 		table.set("_last_result_line", "")
-		var result_die := table.get_node("Visuals/PeryaAssembly/DiceCage/TiltPlatform/Die_1") as RigidBody3D
+		var result_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		var landed_position := result_die.position
 		table.call("_clear_round_visuals_local", [1, 2, 3])
 		_check(result_die.position.distance_to(landed_position) < 0.001, "round cleanup preserves the dice at their actual landing positions")
 		_check(terminal_profile.game_description.contains("LAST ROLL"), "early settlement preserves dice result feedback inside the shared betting terminal")
 		_check(terminal_profile.game_description.contains("1=2X") and terminal_profile.game_description.contains("3=4X"), "gross-return multipliers remain visible on the terminal")
+	table.set("_round_serial", 10)
+	table.set("_last_result_serial", -1)
+	table.call("_show_result", [0, 0, 2])
+	var first_result_line: String = str(table.get("_last_result_line"))
+	table.call("_show_result", [1, 1, 1])
+	_check(str(table.get("_last_result_line")) == first_result_line, "duplicate result callbacks cannot replace or repeat the same roll output")
 	var keypad_controller := table.get_node_or_null("BettingKeypad/BettingKeypadController")
 	_check(is_instance_valid(keypad_controller), "shared betting keypad controller is attached")
 	if is_instance_valid(keypad_controller):
