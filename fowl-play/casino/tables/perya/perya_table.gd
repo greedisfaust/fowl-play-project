@@ -326,7 +326,13 @@ func _play_roll_and_settle(serial: int) -> void:
 	if serial != _round_serial or not _rolling or not is_instance_valid(visuals):
 		return
 	var dice: Array[int] = await visuals.roll_dice_with_physics(_rng)
-	if serial != _round_serial or not _rolling or not Rules.is_valid_dice(dice):
+	if serial != _round_serial or not _rolling:
+		return
+	if not Rules.is_valid_dice(dice):
+		# A tilted/out-of-tray result is not a result. Re-drop the physical dice.
+		await get_tree().create_timer(0.25).timeout
+		if serial == _round_serial and _rolling:
+			call_deferred("_play_roll_and_settle", serial)
 		return
 	_round_dice = dice.duplicate()
 	var final_transforms: Array[Transform3D] = visuals.get_dice_transforms()
@@ -339,7 +345,8 @@ func _play_roll_and_settle(serial: int) -> void:
 func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 	if serial != _round_serial or not _rolling:
 		return
-	_show_result(dice)
+	if _last_result_line.is_empty():
+		_show_result(dice)
 	var round_wagers := get_round_wagers()
 	var payouts: Dictionary = Rules.calculate_round_payouts(round_wagers, dice)
 	if payouts.is_empty():
@@ -385,9 +392,15 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 			win_parts.append("%s x%d" % [Rules.COLOR_NAMES[color_index], int(winning_colors[color_value])])
 		win_parts.sort()
 		var feedback := ""
-		if returned > 0:
-			feedback = "WIN! %s  /  RETURN %s  /  NET +%s" % [
-				" + ".join(win_parts), _format_money(returned), _format_money(net)
+		if net > 0:
+			feedback = "NET WIN +%s  /  %s  /  RETURN %s" % [
+				_format_money(net), " + ".join(win_parts), _format_money(returned)
+			]
+		elif net == 0:
+			feedback = "BREAK EVEN  /  RETURN %s" % _format_money(returned)
+		elif returned > 0:
+			feedback = "NET LOSS -%s  /  %s  /  RETURN %s" % [
+				_format_money(absi(net)), " + ".join(win_parts), _format_money(returned)
 			]
 		else:
 			feedback = "NO WIN  /  LOST %s" % _format_money(staked)
