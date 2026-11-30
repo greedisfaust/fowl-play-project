@@ -254,6 +254,8 @@ func _rpc_sync_bet(record: Dictionary) -> void:
 func _apply_bet_presentation(record: Dictionary) -> void:
 	if _bet_visual_totals.is_empty():
 		_last_result_line = ""
+		if is_instance_valid(visuals):
+			visuals.clear_round_result()
 	var peer_id := int(record.get("peer_id", 0))
 	var color_index := int(record.get("color_index", -1))
 	if peer_id <= 0 or color_index < 0 or color_index >= Rules.COLOR_COUNT:
