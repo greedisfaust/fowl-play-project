@@ -224,12 +224,9 @@ depth = 0.0008
 size = Vector3(1.92, 0.18, 2.34)
 
 [sub_resource type="StandardMaterial3D" id="Mat_lacquer"]
-albedo_color = Color(0.847059, 0.662745, 0.078431, 1)
-metallic = 0.22
-roughness = 0.27
-emission_enabled = true
-emission = Color(1, 0.788235, 0.156863, 1)
-emission_energy_multiplier = 0.16
+albedo_color = Color(0.337255, 0.231373, 0.105882, 1)
+metallic = 0.38
+roughness = 0.36
 
 [sub_resource type="BoxMesh" id="Mesh_dice_top"]
 size = Vector3(1.84, 0.055, 2.25)
@@ -260,12 +257,9 @@ roughness = 0.92
 size = Vector3(1.6, 0.025, 1.9221485)
 
 [sub_resource type="StandardMaterial3D" id="Mat_lacquer_light"]
-albedo_color = Color(0.960784, 0.792157, 0.207843, 1)
-metallic = 0.18
-roughness = 0.24
-emission_enabled = true
-emission = Color(1, 0.85098, 0.309804, 1)
-emission_energy_multiplier = 0.22
+albedo_color = Color(0.721569, 0.552941, 0.305882, 1)
+metallic = 0.62
+roughness = 0.3
 
 [sub_resource type="BoxMesh" id="Mesh_tray_front"]
 size = Vector3(1.78, 0.12, 0.1)
