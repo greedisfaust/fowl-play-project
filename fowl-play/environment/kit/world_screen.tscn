@@ -37,7 +37,7 @@ shader_parameter/led_softness = 0.08
 script = ExtResource("2_world_screen")
 text_glow_boost = 3.6
 led_gap = 0.1
-content_padding_ratio = 0.8
+content_padding_ratio = 0.25
 
 [node name="Display" type="MeshInstance3D" parent="." unique_id=541727026]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
