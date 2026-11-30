@@ -105,17 +105,17 @@ func _build_color_board() -> void:
 	var root := get_node("PeryaAssembly") as Node3D
 	var board := Node3D.new()
 	board.name = "ColorBoard"
-	board.position = Vector3(-1.18, 1.11, 0.05)
+	board.position = Vector3(-1.12, 1.11, -0.12)
 	root.add_child(board)
 	var frame := _mat(Color("#26323c"), 0.82, 0.26)
-	_box(board, "BoardBase", Vector3(1.55, 0.045, 1.98), Vector3.ZERO, frame)
+	_box(board, "BoardBase", Vector3(2.02, 0.045, 1.48), Vector3.ZERO, frame)
 	var felt := _mat(Color("#071a1b"), 0.08, 0.78)
-	_box(board, "BoardInset", Vector3(1.46, 0.018, 1.89), Vector3(0, 0.031, 0), felt)
+	_box(board, "BoardInset", Vector3(1.93, 0.018, 1.39), Vector3(0, 0.031, 0), felt)
 	for index in range(Rules.COLOR_COUNT):
-		var col := index % 2
-		var row := index / 2
-		var x := -0.38 + float(col) * 0.76
-		var z := -0.64 + float(row) * 0.64
+		var col := index % 3
+		var row := index / 3
+		var x := -0.64 + float(col) * 0.64
+		var z := -0.34 + float(row) * 0.68
 		var color := COLOR_VALUES[index]
 		var tile := Node3D.new()
 		tile.name = "Color_%s" % COLOR_NAMES[index]
@@ -123,8 +123,8 @@ func _build_color_board() -> void:
 		board.add_child(tile)
 		var tile_mat := _mat(COLOR_DARK[index], 0.28, 0.38)
 		var inset_mat := _mat(color, 0.18, 0.3, color, 0.45)
-		_box(tile, "TileBase", Vector3(0.70, 0.065, 0.54), Vector3.ZERO, tile_mat)
-		_box(tile, "ColorInlay", Vector3(0.60, 0.012, 0.46), Vector3(0, 0.04, 0), inset_mat)
+		_box(tile, "TileBase", Vector3(0.58, 0.065, 0.52), Vector3.ZERO, tile_mat)
+		_box(tile, "ColorInlay", Vector3(0.50, 0.012, 0.44), Vector3(0, 0.04, 0), inset_mat)
 		_text(tile, "ColorLabel", COLOR_NAMES[index], Vector3(-0.25, 0.052, 0.12), 0.0023, Color("#fff8e8"))
 		var zone := StaticBody3D.new()
 		zone.name = "ColorZone_%s" % COLOR_NAMES[index]
@@ -133,7 +133,7 @@ func _build_color_board() -> void:
 		zone.collision_mask = 0
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()
-		box.size = Vector3(0.70, 0.16, 0.54)
+		box.size = Vector3(0.58, 0.16, 0.52)
 		shape.shape = box
 		zone.add_child(shape)
 		var interactable := Interactable.new()
@@ -176,12 +176,12 @@ func _build_dice_station() -> void:
 			_cylinder(station, "CornerRivet_%s_%s" % [str(x), str(z)], 0.025, 0.025, Vector3(x, 0.19, z), walnut_dark)
 	_box(station, "TrayOuter", Vector3(1.78, 0.16, 1.12), Vector3(0, 0.17, 0.91), lacquer)
 	_box(station, "TrayFelt", Vector3(1.60, 0.025, 0.94), Vector3(0, 0.265, 0.91), felt)
-	_box(station, "TrayFrontWall", Vector3(1.78, 0.48, 0.10), Vector3(0, 0.43, 1.42), lacquer_light)
-	_box(station, "TrayLeftWall", Vector3(0.10, 0.48, 1.12), Vector3(-0.84, 0.43, 0.91), lacquer_light)
-	_box(station, "TrayRightWall", Vector3(0.10, 0.48, 1.12), Vector3(0.84, 0.43, 0.91), lacquer_light)
-	_box(station, "TrayFrontBrassLip", Vector3(1.62, 0.025, 0.025), Vector3(0, 0.68, 1.405), brass)
-	_box(station, "TrayLeftBrassLip", Vector3(0.025, 0.025, 0.92), Vector3(-0.80, 0.68, 0.91), brass)
-	_box(station, "TrayRightBrassLip", Vector3(0.025, 0.025, 0.92), Vector3(0.80, 0.68, 0.91), brass)
+	_box(station, "TrayFrontLip", Vector3(1.78, 0.12, 0.10), Vector3(0, 0.30, 1.42), lacquer_light)
+	_box(station, "TrayLeftWall", Vector3(0.10, 0.22, 1.12), Vector3(-0.84, 0.32, 0.91), lacquer_light)
+	_box(station, "TrayRightWall", Vector3(0.10, 0.22, 1.12), Vector3(0.84, 0.32, 0.91), lacquer_light)
+	_box(station, "TrayFrontBrassLip", Vector3(1.62, 0.025, 0.025), Vector3(0, 0.37, 1.405), brass)
+	_box(station, "TrayLeftBrassLip", Vector3(0.025, 0.025, 0.92), Vector3(-0.80, 0.44, 0.91), brass)
+	_box(station, "TrayRightBrassLip", Vector3(0.025, 0.025, 0.92), Vector3(0.80, 0.44, 0.91), brass)
 
 	var tray_body := StaticBody3D.new()
 	tray_body.name = "DiceTrayCollision"
@@ -194,9 +194,9 @@ func _build_dice_station() -> void:
 	tray_body.physics_material_override = tray_physics
 	station.add_child(tray_body)
 	_collision(tray_body, Vector3(1.78, 0.16, 1.12), Vector3(0, 0.17, 0.91))
-	_collision(tray_body, Vector3(1.78, 0.48, 0.10), Vector3(0, 0.43, 1.42))
-	_collision(tray_body, Vector3(0.10, 0.48, 1.12), Vector3(-0.84, 0.43, 0.91))
-	_collision(tray_body, Vector3(0.10, 0.48, 1.12), Vector3(0.84, 0.43, 0.91))
+	_collision(tray_body, Vector3(1.78, 0.12, 0.10), Vector3(0, 0.30, 1.42))
+	_collision(tray_body, Vector3(0.10, 0.22, 1.12), Vector3(-0.84, 0.32, 0.91))
+	_collision(tray_body, Vector3(0.10, 0.22, 1.12), Vector3(0.84, 0.32, 0.91))
 
 	# Fixed diagonal wooden ramp. It never tilts or moves during the roll.
 	var ramp := Node3D.new()
@@ -307,12 +307,12 @@ func _build_roll_control() -> void:
 	var root := get_node("PeryaAssembly") as Node3D
 	var control := Node3D.new()
 	control.name = "RollControl"
-	control.position = Vector3(1.98, 1.13, 0.94)
+	control.position = Vector3(1.98, 1.13, 1.18)
 	root.add_child(control)
 	roll_button = TERMINAL_BUTTON_SCENE.instantiate() as Node3D
 	roll_button.name = "StartRollTerminalButton"
 	roll_button.position = Vector3.ZERO
-	roll_button.scale = Vector3(2.0, 2.0, 2.0)
+	roll_button.scale = Vector3(1.55, 1.55, 1.55)
 	roll_button.set("button_id", &"ROLL")
 	roll_button.set("display_text", "ROLL")
 	control.add_child(roll_button)
@@ -684,11 +684,11 @@ func show_round_result(dice: Array[int]) -> void:
 		var tile := color_zones[color_index].get_parent() as Node3D
 		var badge := Node3D.new()
 		badge.name = "ResultBadge"
-		badge.position = Vector3(0.20, 0.16, -0.20)
+		badge.position = Vector3(0.16, 0.16, -0.17)
 		tile.add_child(badge)
 		var badge_material := _mat(Color("#f8d56b"), 0.2, 0.25, Color("#ffd65a"), 1.6)
-		_box(badge, "BadgePlate", Vector3(0.22, 0.035, 0.16), Vector3.ZERO, badge_material)
-		_text(badge, "MatchCount", "x%d" % int(counts[color_index]), Vector3(-0.07, 0.025, 0.045), 0.0015, Color("#241b0a"))
+		_box(badge, "BadgePlate", Vector3(0.34, 0.045, 0.20), Vector3.ZERO, badge_material)
+		_text(badge, "MatchCount", "WIN x%d" % int(counts[color_index]), Vector3(-0.13, 0.03, 0.055), 0.0018, Color("#241b0a"))
 
 
 func highlight_winning_color(color_index: int) -> void:
