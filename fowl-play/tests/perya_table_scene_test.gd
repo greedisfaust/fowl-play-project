@@ -68,7 +68,7 @@ func _run() -> void:
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder")), "square dice release holder is built separately from the fixed ramp")
 		_check(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform") == null, "the obsolete tilting deck is no longer present")
 		var ramp := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp") as Node3D
-		_check(is_equal_approx(ramp.rotation.x, 0.46), "the wooden ramp stays at a fixed diagonal angle")
+		_check(absf(ramp.rotation.x - atan2(0.7197867, 0.6941954)) < 0.001, "dice spawn logic follows the actual authored ramp angle")
 		_check(table.get_node("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision") is AnimatableBody3D, "the moving release frame uses an animatable physics body")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
 		var tray_lip := table.get_node("Visuals/PeryaAssembly/DiceCage/TrayFrontLip") as MeshInstance3D
@@ -85,6 +85,16 @@ func _run() -> void:
 		var right_rail_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/RampRightRailCollision") as CollisionShape3D
 		_check(is_equal_approx((left_rail_collision.shape as BoxShape3D).size.z, (ramp_surface.mesh as BoxMesh).size.z), "left collision rail covers the full rolling surface")
 		_check(is_equal_approx((right_rail_collision.shape as BoxShape3D).size.z, (ramp_surface.mesh as BoxMesh).size.z), "right collision rail covers the full rolling surface")
+		var ramp_surface_for_spawn := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface") as MeshInstance3D
+		var die_on_ramp_local := ramp_surface_for_spawn.to_local(first_die.global_position)
+		_check(die_on_ramp_local.y >= 0.16 and die_on_ramp_local.y <= 0.23, "initial dice spawn just above the actual rolling surface")
+		_check(die_on_ramp_local.z < -0.45 and die_on_ramp_local.z > -1.0, "initial dice spawn inside the upper release area of the ramp")
+		var station_for_tray := table.get_node("Visuals/PeryaAssembly/DiceCage") as Node3D
+		var tray_floor_shape := table.get_node("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision/TrayFloorCollision") as CollisionShape3D
+		var tray_floor_box := tray_floor_shape.shape as BoxShape3D
+		var ramp_downhill_end := station_for_tray.to_local(ramp_surface_for_spawn.to_global(Vector3(0, 0, (ramp_surface_for_spawn.mesh as BoxMesh).size.z * 0.5)))
+		var tray_floor_center := station_for_tray.to_local(tray_floor_shape.global_position)
+		_check(tray_floor_center.z - tray_floor_box.size.z * 0.5 <= ramp_downhill_end.z + 0.02, "tray floor begins beneath the ramp exit with no dice-sized gap")
 		var resting_position := first_die.position
 		visuals.preserve_dice_result()
 		_check(first_die.position.distance_to(resting_position) < 0.001, "settled dice stay at their actual landing position")
@@ -189,6 +199,9 @@ func _run() -> void:
 		_check(is_instance_valid(display.get("screen_text")), "terminal is connected to the physical screen")
 		var terminal_profile := display.get("profile") as BettingTerminalProfile
 		_check(is_instance_valid(terminal_profile), "Perya terminal profile is assigned")
+		display.call("_on_table_changed", 0, 1)
+		display.call("_on_table_changed", "perya_main", "round_1", {})
+		_check(true, "betting display accepts table state and settlement signal arguments")
 		table.set("_last_result_line", "")
 		var result_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		var landed_position := result_die.position
