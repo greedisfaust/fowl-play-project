@@ -22,7 +22,7 @@ func _run() -> void:
 	_check(is_instance_valid(authored_assembly), "static Perya assembly is authored in the scene")
 	_check(table.get_node_or_null("Visuals/PeryaAssembly_New") == null, "obsolete placeholder assembly is retired")
 	var felt_surface := table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FeltSurface") as MeshInstance3D
-	_check(is_instance_valid(felt_surface) and is_equal_approx(felt_surface.position.y, 1.075), "felt surface is positioned above the authored tabletop")
+	_check(is_instance_valid(felt_surface) and felt_surface.position.y > 1.1, "felt surface is raised above the split tabletop panels")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision")), "table collision is part of the authored assembly")
 	var tabletop := table.get_node("Visuals/PeryaAssembly/TableBody/TableTop") as MeshInstance3D
 	var tabletop_collision := table.get_node("Visuals/PeryaAssembly/TableBody/TableCollision/TopCollision") as CollisionShape3D
