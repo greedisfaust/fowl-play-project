@@ -16,6 +16,8 @@ const TABLE_STATE_OPEN: int = 1
 @export var profile: BettingTerminalProfile
 @export var one_wager_per_player: bool = true
 @export var selection_only: bool = false
+## Opt-in used by Cluckpot: a blank Confirm repeats the saved spin wager.
+@export var reuse_selected_wager_on_confirm: bool = false
 
 var _wallet: Node = null
 var _network: Node = null
@@ -136,7 +138,7 @@ func handle_button_input(button_id: StringName, peer_id: int) -> Dictionary:
 			# Cluckpot opts into reusing its saved wager: once a player has
 			# selected an amount, a blank Confirm immediately starts another spin.
 			# Other selection-only tables keep their existing keypad behavior.
-			if selection_only and submitted_amount <= 0 and is_instance_valid(table) and table.has_method("confirm_selected_wager"):
+			if selection_only and reuse_selected_wager_on_confirm and submitted_amount <= 0 and is_instance_valid(table) and table.has_method("confirm_selected_wager"):
 				var saved_wager: int = int(table.call("get_selected_wager", peer_id)) if table.has_method("get_selected_wager") else 0
 				if saved_wager > 0:
 					var repeat_confirmation: Dictionary = table.call("confirm_selected_wager", peer_id)
