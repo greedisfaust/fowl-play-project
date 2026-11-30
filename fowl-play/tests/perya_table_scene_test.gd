@@ -79,8 +79,8 @@ func _run() -> void:
 		var ramp_right_rail := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRightRail") as MeshInstance3D
 		_check(is_equal_approx((ramp_left_rail.mesh as BoxMesh).size.z, (ramp_surface.mesh as BoxMesh).size.z), "left visible rail covers the full rolling surface")
 		_check(is_equal_approx((ramp_right_rail.mesh as BoxMesh).size.z, (ramp_surface.mesh as BoxMesh).size.z), "right visible rail covers the full rolling surface")
-		var left_rail_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/LeftRailCollision") as CollisionShape3D
-		var right_rail_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/RightRailCollision") as CollisionShape3D
+		var left_rail_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/RampLeftRailCollision") as CollisionShape3D
+		var right_rail_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/RampRightRailCollision") as CollisionShape3D
 		_check(is_equal_approx((left_rail_collision.shape as BoxShape3D).size.z, (ramp_surface.mesh as BoxMesh).size.z), "left collision rail covers the full rolling surface")
 		_check(is_equal_approx((right_rail_collision.shape as BoxShape3D).size.z, (ramp_surface.mesh as BoxMesh).size.z), "right collision rail covers the full rolling surface")
 		var resting_position := first_die.position
