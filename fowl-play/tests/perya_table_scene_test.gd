@@ -36,7 +36,11 @@ func _run() -> void:
 		_check(first_die.position.distance_to(resting_position) < 0.001, "settled dice stay at their actual landing position")
 		_check(visuals.get_dice_top_colors().size() == 3, "host reads all three upward-facing die colors")
 		visuals.show_round_result([0, 0, 2])
-		_check(is_instance_valid(visuals.color_zones[0].get_parent().get_node_or_null("ResultBadge")), "result badge shows two matching dice on the winning color")
+		var red_badge := visuals.color_zones[0].get_parent().get_node_or_null("ResultBadge")
+		_check(is_instance_valid(red_badge), "result badge shows matching dice on the winning color")
+		var red_count := red_badge.get_node_or_null("MatchCount") as MeshInstance3D
+		var red_count_mesh := red_count.mesh as TextMesh if is_instance_valid(red_count) else null
+		_check(is_instance_valid(red_count_mesh) and red_count_mesh.text == "x2", "result badge displays the exact number of matching dice")
 		_check(is_instance_valid(visuals.color_zones[2].get_parent().get_node_or_null("ResultBadge")), "each rolled color receives a result indicator")
 		_check(visuals.color_zones[1].get_parent().get_node_or_null("ResultBadge") == null, "colors absent from the dice are not marked as winners")
 		for zone in visuals.color_zones:
@@ -103,7 +107,9 @@ func _run() -> void:
 		var terminal_profile := display.get("profile") as BettingTerminalProfile
 		_check(is_instance_valid(terminal_profile), "Perya terminal profile is assigned")
 		table.set("_last_result_line", "")
+		var landed_position := first_die.position
 		table.call("_clear_round_visuals_local", [1, 2, 3])
+		_check(first_die.position.distance_to(landed_position) < 0.001, "round cleanup preserves the dice at their actual landing positions")
 		_check(terminal_profile.game_description.contains("LAST ROLL"), "early settlement preserves dice result feedback inside the shared betting terminal")
 		_check(terminal_profile.game_description.contains("1=2X") and terminal_profile.game_description.contains("3=4X"), "gross-return multipliers remain visible on the terminal")
 	var keypad_controller := table.get_node_or_null("BettingKeypad/BettingKeypadController")
