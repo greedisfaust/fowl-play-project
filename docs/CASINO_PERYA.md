@@ -4,7 +4,7 @@ Status: table scene, controller, visual builder, terminal profile, casino regist
 
 ## Physical table and interaction
 - Six wide rectangular betting pads—red, blue, yellow, green, white, and pink—are arranged in two columns and three rows on the left side of the table.
-- A fixed, diagonal lacquered wooden ramp with raised side rails feeds into a deep, enclosed landing tray. Three dice sit side by side at the top inside a square hinged retaining frame. Pressing ROLL lifts only that frame; the ramp stays fixed while gravity carries the dice down into the tray. This is a gravity-release frame, not a tilting ramp, enclosed tower, or narrow chute.
+- A fixed, diagonal lacquered wooden ramp with raised side rails feeds into a deep, enclosed landing tray. Three dice sit side by side in three shallow lanes inside a square hinged retaining frame at the top. Pressing ROLL lifts only that frame; the fixed ramp stays still while gravity carries the dice down into the open-entry landing tray. This is a gravity-release frame, not a tilting ramp, enclosed tower, or narrow chute.
 - Players enter an amount on the physical betting keypad and press CONFIRM. This only selects their chip value; it does not reserve money or place a bet.
 - After selecting an amount, players click any color space to place a separate wager of that amount on that color. Repeated clicks create additional independent wagers. Players may change the selected amount and bet on any color again.
 - A placed wager reserves its stake immediately. The only amount restriction is the player's remaining shared-wallet balance; Perya does not impose a profile maximum or extra per-color wager cap.
