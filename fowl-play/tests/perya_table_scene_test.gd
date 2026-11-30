@@ -182,7 +182,7 @@ func _run() -> void:
 			_check(stack.get_node_or_null("PlayerColorMedallions") is MultiMeshInstance3D, "player chips have individual color medallions")
 			var rim_mesh := stack.get_node("PlayerColorRims") as MultiMeshInstance3D
 			var rim_transform := rim_mesh.multimesh.get_instance_transform(0)
-			_check(absf(rim_transform.basis.z.dot(Vector3.UP)) > 0.99, "brass chip rim lies flat around the chip instead of floating above it")
+			_check(absf(rim_transform.basis.y.dot(Vector3.UP)) > 0.99, "brass chip rim lies flat around the chip instead of floating above it")
 		_check(occupied_slots.size() == 4, "non-consecutive peer IDs receive distinct chip stack positions")
 		var ordered_slots: Array[float] = []
 		for slot_value: Variant in occupied_slots.keys():
