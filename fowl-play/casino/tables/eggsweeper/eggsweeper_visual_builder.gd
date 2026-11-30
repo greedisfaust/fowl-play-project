@@ -53,9 +53,10 @@ func _bind_authored_buttons() -> void:
 		return
 	var buttons := tile_root.get_children()
 	buttons.sort_custom(func(a: Node, b: Node) -> bool: return a.name < b.name)
-	for index: int in range(buttons.size()):
-		var button := buttons[index] as Node3D
-		if not is_instance_valid(button):
+	var tile_index: int = 0
+	for button_variant: Variant in buttons:
+		var button := button_variant as Node3D
+		if not is_instance_valid(button) or not button.has_signal("button_activated"):
 			continue
 		var key := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
 		var interactable: Node = button.get("interactable")
@@ -64,10 +65,11 @@ func _bind_authored_buttons() -> void:
 			continue
 		button.set("display_text", "")
 		interactable.set("prompt_text", "REVEAL EGG")
-		button.connect("button_activated", _on_tile_button_activated.bind(index))
+		button.connect("button_activated", _on_tile_button_activated.bind(tile_index))
 		tile_buttons.append(button)
 		tile_key_meshes.append(key)
 		key.material_override = _idle_material
+		tile_index += 1
 
 	var controls_root := get_node_or_null("ControlButtons")
 	if not is_instance_valid(controls_root):
