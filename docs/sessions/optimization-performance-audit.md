@@ -2,7 +2,7 @@
 
 Branch: optimization/performance-audit
 Goal: Move Perya's static table and mechanism into the authored scene while retaining runtime dice, chip presentation, and the host-authoritative betting lifecycle.
-Status: IN PROGRESS — implementation committed; Godot validation and visual playtest pending.
+Status: AUTOMATED CHECKS PASS — 11 Godot 4.7.2 headless checks passed on commit `6b76a4e`; in-game visual and multiplayer playtest pending.
 Last updated: 2026-11-30 by GPT-6
 Base docs: PROJECT_OVERVIEW.md, PROJECT_STATE.md, CASINO_PERYA.md
 
@@ -14,24 +14,28 @@ Base docs: PROJECT_OVERVIEW.md, PROJECT_STATE.md, CASINO_PERYA.md
 - [VERIFIED IN SOURCE] Runtime-only responsibilities remain in the visual controller: three rigidbody dice and their colored faces, shared TerminalButton instance, pooled MultiMesh chip stacks, animations, and result badges.
 - [VERIFIED IN SOURCE] `perya_table.gd` betting, wallet reservation, payout, host-authoritative dice settlement, RPCs, proximity and keypad wiring were not changed.
 - [VERIFIED IN SOURCE] The felt surface is now at local Y=1.075 above the tabletop; the six rectangular pads use a three-column, two-row layout.
-- [UNTESTED] No Godot parser/import/headless test or rendered playtest has been run in this environment. Static source checks confirmed all scene resource references and node-parent paths resolve textually, but this is not a substitute for Godot validation.
+- [CI VERIFIED] Godot 4.7.2 project import and all 11 casino/Perya headless checks passed on commit `6b76a4e`; this includes a real rigidbody dice roll, tray contact validation, face-color resolution, and landed-transform preservation. Rendered in-game presentation has not been reviewed.
 
 ## Done
 - [DONE] Replaced destructive procedural assembly construction with scene binding — `fowl-play/casino/tables/perya/perya_visual_builder.gd`.
 - [DONE] Authored the static Perya assembly, material resources, collision structures, six color pads, ramp, tray and release holder in the scene — `fowl-play/casino/tables/perya/perya_table.tscn`.
 - [DONE] Added regression checks for the authored assembly, felt placement, collision ownership, stable binding, runtime dice and roll-button anchor — `fowl-play/tests/perya_table_scene_test.gd`.
+- [DONE] Fixed Perya's release-frame collision trapping the middle die by clearing the retaining-frame collision once the frame opens; deterministic physics regression now passes.
+- [DONE] Fixed Cluckpot's cabinet readout so a confirmed saved wager remains visible and valid after the keypad draft clears.
+- [DONE] Added CI coverage for Egg Plinko, Cluckpot, and Perya physical dice; all 11 checks passed on commit `6b76a4e`.
+- [DONE] Updated local Perya and casino batch runners to include the physical dice test and expanded table coverage.
 - [DONE] Updated Perya design documentation and branch session state — `docs/CASINO_PERYA.md`, `docs/PROJECT_STATE.md`, `docs/sessions/_ACTIVE.md`, this file.
 
 ## In progress
-- [PARTIAL] Godot validation — scene/resource parsing, class registration, runtime node binding, scene smoke test and casino regression suite still need to be run in Godot 4.7.2.
-- [PARTIAL] Visual/physics verification — confirm camera-facing layout, readability, dice release/landing and collision behavior in-game. Geometry is authored but not visually approved yet.
+- [DONE] Godot validation — project import and 11 targeted casino/Perya headless checks passed in GitHub Actions using Godot 4.7.2.
+- [PARTIAL] In-game presentation verification — confirm camera-facing layout, readability, the visual holder motion, and host/client presentation in the running casino. Physical dice landing is now covered by the headless Jolt physics test, but the scene still needs visual approval.
 
 ## Exact next step
-User: pull the latest `optimization/performance-audit` branch in GitHub Desktop, then run `fowl-play/tests/run_perya_checks.bat` and `fowl-play/tests/run_casino_checks.bat` from the project checkout. Share the complete output if either fails.
+User: pull the latest `optimization/performance-audit` branch in GitHub Desktop, then run `fowl-play/tests/run_perya_checks.bat` and `fowl-play/tests/run_casino_checks.bat` from the project checkout. Both local runners now include the physical dice regression; share the complete output if either fails. Then open the Perya table in the casino for the visual review.
 
 ## Waiting on the user
-- Run the two Perya/casino check scripts in Godot 4.7.2 and report results.
-- After tests pass, open the Perya table in the casino and assess the visual layout and dice mechanism.
+- Run the updated Perya/casino check scripts locally in Godot 4.7.2 and report results.
+- Open the Perya table in the casino and assess the visual layout and dice mechanism; specifically confirm the retaining frame visibly clears the dice before the roll.
 - No editor hierarchy task is outstanding; the scene is no longer waiting on manual assembly.
 
 ## Decisions made
@@ -48,7 +52,7 @@ User: pull the latest `optimization/performance-audit` branch in GitHub Desktop,
 - No concrete input failure has been identified. Do not treat input as broken unless the user reports a specific failure.
 
 ## Known bugs and gotchas
-- Godot parsing and runtime behavior remain UNTESTED. Do not mark the new scene as passing until the user runs the project checks.
+- Automated project import, casino integration, Perya scene, and physical dice checks passed in CI. Do not mistake headless success for visual or multiplayer playtest approval.
 - The dice meshes and rigidbody nodes are still created at runtime by design; the static ramp, tray, holder and all their collision shapes are scene-authored.
 - The shared `Interactable` nodes are children of each color tile; the corresponding `ColorZone_*` StaticBody3D is a sibling under the tile and uses collision layer 2.
 - The ROLL TerminalButton prefab is instanced under `Visuals/PeryaAssembly/RollControl` by the visual controller.
@@ -59,6 +63,9 @@ User: pull the latest `optimization/performance-audit` branch in GitHub Desktop,
 - `fowl-play/casino/tables/perya/perya_table.tscn` — authored static table, betting board, collision, ramp, tray, retaining frame, and roll anchor.
 - `fowl-play/casino/tables/perya/perya_visual_builder.gd` — scene binding plus runtime-only dice/chip/result presentation.
 - `fowl-play/tests/perya_table_scene_test.gd` — regression coverage for authored-scene persistence and expected node paths.
+- `fowl-play/tests/perya_physics_test.gd` — deterministic physical dice release, tray contact, face-color, and transform-preservation test.
+- `fowl-play/tests/cluckpot_table_test.gd` — cabinet readout regression coverage.
+- `fowl-play/tests/run_perya_checks.bat` and `fowl-play/tests/run_casino_checks.bat` — local runners aligned with CI coverage.
 - `docs/CASINO_PERYA.md` — current scene ownership and layout description.
 - `docs/PROJECT_STATE.md` — durable branch status.
 - `docs/sessions/_ACTIVE.md` — active session index.
