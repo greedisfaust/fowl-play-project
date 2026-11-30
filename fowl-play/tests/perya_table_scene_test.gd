@@ -46,6 +46,12 @@ func _run() -> void:
 		_check(is_equal_approx((apron_front.mesh as BoxMesh).size.x, 4.72) and is_equal_approx((apron_back.mesh as BoxMesh).size.x, 4.72), "front and rear apron panels span the full table width")
 		_check(is_equal_approx((apron_left.mesh as BoxMesh).size.z, 2.54) and is_equal_approx((apron_right.mesh as BoxMesh).size.z, 2.54), "side apron panels meet the front and rear panels without gaps")
 		_check(absf(apron_front.position.x) < 0.001 and absf(apron_back.position.x) < 0.001, "front and rear apron panels are centered on the table frame")
+		for panel_name in ["FrontApronInsetPanel", "RearApronInsetPanel", "LeftApronInsetPanel", "RightApronInsetPanel"]:
+			_check(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/" + panel_name) is MeshInstance3D, "furniture apron has a finished inset panel: %s" % panel_name)
+		for cuff_name in ["LegFootCuff_FrontLeft", "LegFootCuff_FrontRight", "LegFootCuff_BackLeft", "LegFootCuff_BackRight"]:
+			_check(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/" + cuff_name) is MeshInstance3D, "table leg has a brass foot cuff: %s" % cuff_name)
+		var leg_mesh := table.get_node("Visuals/PeryaAssembly/TableBody/Leg_-2.05_-0.78").mesh as BoxMesh
+		_check(is_equal_approx(leg_mesh.size.x, 0.22) and is_equal_approx(leg_mesh.size.z, 0.22), "table legs have enough section to support the widened furniture body")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/BackApronCollision")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/LeftApronCollision")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/RightApronCollision")), "table collision uses an open apron perimeter rather than a solid block")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FrontBrandPlaque")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FrontBrandText")), "table front has a finished Perya identity plaque")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/ScreenSupportLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/ScreenSupportRight")), "world screen is supported by integrated table uprights")
