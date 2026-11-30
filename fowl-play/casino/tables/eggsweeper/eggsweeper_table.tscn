@@ -14,7 +14,7 @@ size = Vector3(8.0, 4.0, 8.0)
 script = ExtResource("1_table")
 table_id = "eggsweeper_main"
 game_id = "eggsweeper"
-max_participants = 1
+max_participants = 4
 
 [node name="ProximityArea" type="Area3D" parent="."]
 collision_layer = 0
