@@ -11,10 +11,7 @@ const COLOR_VALUES: Array[Color] = [
 	Color("#35a765"), Color("#f2eee2"), Color("#ed65a5")
 ]
 const COLOR_NAMES: Array[String] = ["RED", "BLUE", "YELLOW", "GREEN", "WHITE", "PINK"]
-const RAMP_ANGLE: float = 0.46
-const RAMP_CENTER_Y: float = 0.78
-const RAMP_CENTER_Z: float = -0.22
-const DIE_START_Z: float = -0.82
+const DIE_START_RAMP_Z: float = -0.78
 
 var color_zones: Array[StaticBody3D] = []
 var roll_interactable: Interactable
@@ -23,6 +20,8 @@ var _roll_light: OmniLight3D
 var _release_holder: Node3D
 var _holder_tween: Tween
 var _tray_collision: StaticBody3D
+var _ramp_root: Node3D
+var _ramp_surface: MeshInstance3D
 var _holder_collision: AnimatableBody3D
 var _chip_stacks: Dictionary = {}
 var _stack_tweens: Dictionary = {}
@@ -100,9 +99,11 @@ func _bind_scene() -> void:
 		return
 	_release_holder = station.get_node_or_null("ReleaseHolder") as Node3D
 	_tray_collision = station.get_node_or_null("DiceTrayCollision") as StaticBody3D
+	_ramp_root = station.get_node_or_null("FixedWoodenRamp") as Node3D
+	_ramp_surface = station.get_node_or_null("FixedWoodenRamp/RampRollingSurface") as MeshInstance3D
 	_holder_collision = station.get_node_or_null("ReleaseHolder/HolderCollision") as AnimatableBody3D
 	_roll_light = station.get_node_or_null("RollGlow") as OmniLight3D
-	if not is_instance_valid(_release_holder) or not is_instance_valid(_tray_collision) or not is_instance_valid(_holder_collision):
+	if not is_instance_valid(_release_holder) or not is_instance_valid(_tray_collision) or not is_instance_valid(_holder_collision) or not is_instance_valid(_ramp_root) or not is_instance_valid(_ramp_surface):
 		push_error("Perya dice station is missing its release holder or landing-tray collision.")
 		return
 	_create_dice(station)
@@ -132,8 +133,7 @@ func _create_dice(station: Node3D) -> void:
 	for index in range(Rules.DICE_COUNT):
 		var die: RigidBody3D = RigidBody3D.new()
 		die.name = "Die_%d" % (index + 1)
-		var surface_y: float = RAMP_CENTER_Y - sin(RAMP_ANGLE) * (DIE_START_Z - RAMP_CENTER_Z) + 0.045
-		die.position = Vector3((float(index) - 1.0) * 0.36, surface_y + 0.16, DIE_START_Z)
+		die.position = _get_ramp_spawn_position(station, index)
 		die.mass = 0.24
 		die.gravity_scale = 1.0
 		die.linear_damp = 0.20
@@ -319,6 +319,22 @@ func _add_die_face(die: Node3D, color_index: int, position: Vector3, rotation: V
 	die.add_child(face)
 
 
+func _die_station() -> Node3D:
+	return _dice[0].get_parent() as Node3D if not _dice.is_empty() else null
+
+
+func _get_ramp_spawn_position(station: Node3D, index: int, jitter_x: float = 0.0, jitter_z: float = 0.0) -> Vector3:
+	# Derive the spawn point from the actual authored ramp transform and rolling
+	# surface. This keeps the dice on the ramp if its angle or placement changes.
+	var ramp_to_station: Transform3D = _ramp_root.transform * _ramp_surface.transform
+	var local_point := Vector3(
+		(float(index) - 1.0) * 0.36 + jitter_x,
+		0.0225 + 0.15 + 0.008,
+		DIE_START_RAMP_Z + jitter_z
+	)
+	return ramp_to_station * local_point
+
+
 func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 	if _dice.size() != Rules.DICE_COUNT or not is_instance_valid(_release_holder):
 		return []
@@ -332,13 +348,16 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 	_holder_collision.collision_layer = 1
 	for index in range(_dice.size()):
 		var die := _dice[index]
-		var die_z := -0.82
-		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
 		die.freeze = true
 		die.sleeping = false
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		die.position = Vector3((float(index) - 1.0) * 0.36 + rng.randf_range(-0.018, 0.018), surface_y + 0.16, die_z + rng.randf_range(-0.018, 0.018))
+		die.position = _get_ramp_spawn_position(
+			_die_station(),
+			index,
+			rng.randf_range(-0.018, 0.018),
+			rng.randf_range(-0.018, 0.018)
+		)
 		die.rotation = Vector3(rng.randf_range(-0.10, 0.10), rng.randf_range(-PI, PI), rng.randf_range(-0.10, 0.10))
 	_holder_tween = create_tween()
 	_holder_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
