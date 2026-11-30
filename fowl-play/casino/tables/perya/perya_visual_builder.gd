@@ -179,7 +179,7 @@ func _build_dice_station() -> void:
 	for index in range(Rules.DICE_COUNT):
 		var die := RigidBody3D.new()
 		die.name = "Die_%d" % (index + 1)
-		die.position = Vector3((float(index) - 1.0) * 0.43, 0.24, 0.0)
+		die.position = Vector3((float(index) - 1.0) * 0.43, 0.20, 0.0)
 		die.mass = 0.18
 		die.gravity_scale = 1.35
 		die.linear_damp = 0.35
@@ -474,7 +474,7 @@ func snap_dice_to_results(results: Array[int]) -> void:
 		die.freeze = true
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		die.position = Vector3((float(index) - 1.0) * 0.43, 0.22, 0.0)
+		die.position = Vector3((float(index) - 1.0) * 0.43, 0.20, 0.0)
 		die.rotation = _face_up_rotation(results[index])
 		die.sleeping = true
 	if is_instance_valid(_roll_light):
@@ -491,7 +491,7 @@ func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 		die.angular_velocity = Vector3.ZERO
 		var color_index := final_dice[index] if Rules.is_valid_dice(final_dice) else 0
 		die.rotation = _face_up_rotation(color_index)
-		die.position = Vector3((float(index) - 1.0) * 0.43, 0.22, 0.0)
+		die.position = Vector3((float(index) - 1.0) * 0.43, 0.20, 0.0)
 		die.scale = Vector3.ONE
 	if is_instance_valid(_roll_light):
 		_roll_light.light_energy = 1.1

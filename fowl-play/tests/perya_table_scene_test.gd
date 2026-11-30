@@ -22,12 +22,12 @@ func _run() -> void:
 		_check(visuals.color_zones.size() == 6, "exactly six physical color betting pads are built")
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
-		_check(str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays START / ROLL")
+		_check(is_instance_valid(visuals.roll_button) and str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays ROLL")
 		visuals.cancel_dice_animation([1, 2, 3])
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
 		_check(is_equal_approx(first_die.rotation.x, PI), "early cleanup snaps the first die to its final host result")
-		_check(is_equal_approx(first_die.position.y, 0.22), "early cleanup restores the die to its cage resting height")
+		_check(is_equal_approx(first_die.position.y, 0.20), "early cleanup restores the die to the tray floor resting height")
 		for zone in visuals.color_zones:
 			var tile_base := zone.get_parent().get_node("TileBase") as MeshInstance3D
 			var pad_size := (tile_base.mesh as BoxMesh).size
