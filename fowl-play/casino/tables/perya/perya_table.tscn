@@ -36,6 +36,24 @@ font_size = 22
 pixel_size = 0.0022
 depth = 0.0008
 
+[sub_resource type="BoxMesh" id="Mesh_screen_support"]
+size = Vector3(0.10, 0.50, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_screen_foot"]
+size = Vector3(0.34, 0.07, 0.22)
+
+[sub_resource type="BoxMesh" id="Mesh_keypad_plinth"]
+size = Vector3(1.08, 0.18, 0.84)
+
+[sub_resource type="BoxMesh" id="Mesh_keypad_plinth_trim"]
+size = Vector3(1.12, 0.025, 0.88)
+
+[sub_resource type="BoxMesh" id="Mesh_roll_pedestal"]
+size = Vector3(0.82, 0.12, 0.72)
+
+[sub_resource type="BoxMesh" id="Mesh_roll_pedestal_trim"]
+size = Vector3(0.86, 0.025, 0.76)
+
 [sub_resource type="StandardMaterial3D" id="Mat_walnut_top"]
 albedo_color = Color(0.227451, 0.141176, 0.094118, 1)
 metallic = 0.28
@@ -1006,6 +1024,46 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.7)
 light_color = Color(1, 0.827451, 0.419608, 1)
 light_energy = 1.2
 omni_range = 2.6
+
+[node name="ScreenSupportFootLeft" type="MeshInstance3D" parent="Visuals/PeryaAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.12, 1.09, -1.04)
+material_override = SubResource("Mat_board_frame")
+mesh = SubResource("Mesh_screen_foot")
+
+[node name="ScreenSupportFootRight" type="MeshInstance3D" parent="Visuals/PeryaAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.09, -1.04)
+material_override = SubResource("Mat_board_frame")
+mesh = SubResource("Mesh_screen_foot")
+
+[node name="ScreenSupportLeft" type="MeshInstance3D" parent="Visuals/PeryaAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.12, 1.34, -1.04)
+material_override = SubResource("Mat_board_frame")
+mesh = SubResource("Mesh_screen_support")
+
+[node name="ScreenSupportRight" type="MeshInstance3D" parent="Visuals/PeryaAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.34, -1.04)
+material_override = SubResource("Mat_board_frame")
+mesh = SubResource("Mesh_screen_support")
+
+[node name="KeypadConsolePlinth" type="MeshInstance3D" parent="Visuals/PeryaAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, 1.15, 1.08)
+material_override = SubResource("Mat_walnut_dark")
+mesh = SubResource("Mesh_keypad_plinth")
+
+[node name="KeypadConsoleBrassBezel" type="MeshInstance3D" parent="Visuals/PeryaAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, 1.25, 1.08)
+material_override = SubResource("Mat_brass")
+mesh = SubResource("Mesh_keypad_plinth_trim")
+
+[node name="RollControlPedestal" type="MeshInstance3D" parent="Visuals/PeryaAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98, 1.10, 1.18)
+material_override = SubResource("Mat_walnut_dark")
+mesh = SubResource("Mesh_roll_pedestal")
+
+[node name="RollControlBrassBezel" type="MeshInstance3D" parent="Visuals/PeryaAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98, 1.17, 1.18)
+material_override = SubResource("Mat_brass")
+mesh = SubResource("Mesh_roll_pedestal_trim")
 
 [node name="RollControl" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=3035457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98, 1.13, 1.18)
