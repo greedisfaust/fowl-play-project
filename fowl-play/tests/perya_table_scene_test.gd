@@ -159,13 +159,15 @@ func _run() -> void:
 		_check(first_die.position.distance_to(resting_position) < 0.001, "settled dice stay at their actual landing position")
 		_check(visuals.get_dice_top_colors().size() == 3, "host reads all three upward-facing die colors")
 		visuals.show_round_result([0, 0, 2])
-		var red_badge := visuals.color_zones[0].get_parent().get_node_or_null("ResultBadge")
-		_check(is_instance_valid(red_badge), "result badge shows matching dice on the winning color")
-		var red_count := red_badge.get_node_or_null("MatchCount") as MeshInstance3D
-		var red_count_mesh: TextMesh = red_count.mesh as TextMesh if is_instance_valid(red_count) else null
-		_check(is_instance_valid(red_count_mesh) and red_count_mesh.text == "WIN x2", "result badge displays the exact number of matching dice")
-		_check(is_instance_valid(visuals.color_zones[2].get_parent().get_node_or_null("ResultBadge")), "each rolled color receives a result indicator")
-		_check(visuals.color_zones[1].get_parent().get_node_or_null("ResultBadge") == null, "colors absent from the dice are not marked as winners")
+		var red_tile := visuals.color_zones[0].get_parent()
+		var red_frame := red_tile.get_node_or_null("WinningFrame") as Node3D
+		_check(is_instance_valid(red_frame), "matching dice color receives a persistent illuminated winning frame")
+		_check(is_instance_valid(red_frame.get_node_or_null("WinningColorGlow")), "winning color has a matching local glow")
+		_check(is_instance_valid(red_frame.get_node_or_null("WinningEdge_Front")), "winning frame visibly outlines the betting pad")
+		_check(visuals.color_zones[2].get_parent().get_node_or_null("WinningFrame") is Node3D, "every color present on the dice receives a winning indicator")
+		_check(visuals.color_zones[1].get_parent().get_node_or_null("WinningFrame") == null, "colors absent from the dice are not marked as winners")
+		_check(red_frame.get_node_or_null("MatchCount") == null, "winning pad contains no redundant text labels")
+		_check(red_tile.get_node_or_null("ResultBadge") == null, "legacy text badge is not created on the betting pad")
 		for zone in visuals.color_zones:
 			var tile_base := zone.get_parent().get_node("TileBase") as MeshInstance3D
 			var pad_size := (tile_base.mesh as BoxMesh).size
@@ -230,10 +232,13 @@ func _run() -> void:
 			var active_tween := tween_value as Tween
 			_check(is_instance_valid(active_tween), "tracked color animations retain valid tween references")
 		visuals.call("_kill_color_tween", 0)
-		visuals.add_or_update_chip_stack(0, 9, "PLAYER 9", Color("#42a5f5"), 7, 700)
+		visuals.add_or_update_chip_stack(0, 9, "PLAYER 9", Color("#42a5f5"), 17, 1700)
 		var aggregated_stack := stack_anchor.get_node("PlayerStack_9") as Node3D
 		var aggregated_chips := aggregated_stack.get_node("ChipStack") as MultiMeshInstance3D
-		_check(aggregated_chips.multimesh.instance_count == 4 and aggregated_chips.multimesh.visible_instance_count == 4, "large bet counts remain bounded to four rendered chip instances")
+		var aggregated_rims := aggregated_stack.get_node("PlayerColorRims") as MultiMeshInstance3D
+		var aggregated_medallions := aggregated_stack.get_node("PlayerColorMedallions") as MultiMeshInstance3D
+		_check(aggregated_chips.multimesh.instance_count == 17 and aggregated_chips.multimesh.visible_instance_count == 17, "all 17 placed chips render with no four-chip cap")
+		_check(aggregated_rims.multimesh.instance_count == 17 and aggregated_medallions.multimesh.instance_count == 17, "chip rims and player-color medallions grow with the full stack")
 		_check(aggregated_stack.get_node_or_null("StackLabel") == null and aggregated_stack.get_node_or_null("AmountLabel") == null, "chip stacks stay uncluttered without decorative text")
 	_check(table.has_method("_rpc_request_selected_wager"), "client keypad selections are validated and routed through the host")
 	_check(table.has_method("_rpc_request_color_bet"), "client color wagers are validated and routed through the host")
