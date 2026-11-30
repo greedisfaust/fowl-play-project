@@ -509,10 +509,12 @@ func _release_dice_into_chute(_rng: RandomNumberGenerator, _attempt: int) -> voi
 		_tilt_platform.rotation.x = 0.96
 
 func _is_valid_physical_landing() -> bool:
+	var station := _tilt_platform.get_parent() as Node3D
 	for die in _dice:
-		if absf(die.position.x) > 0.78 or die.position.z < -0.62 or die.position.z > 0.62:
+		var station_position := station.to_local(die.global_position)
+		if absf(station_position.x) > 0.78 or station_position.z < -0.62 or station_position.z > 0.62:
 			return false
-		if die.position.y < 0.12 or die.position.y > 0.72:
+		if station_position.y < 0.12 or station_position.y > 0.72:
 			return false
 		var best_dot := -INF
 		for local_normal in [Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT]:
@@ -556,9 +558,9 @@ func apply_authoritative_dice_result(results: Array[int], transforms: Array[Tran
 		die.freeze = true
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
+		# The host transform includes the tilted parent platform basis. Do not
+		# overwrite its rotation with a parent-local face-up shortcut.
 		die.transform = transforms[index]
-		# Host orientation is authoritative; position is also the host's actual landing.
-		die.rotation = _face_up_rotation(results[index])
 		die.sleeping = true
 	if is_instance_valid(_roll_light):
 		_roll_light.light_energy = 1.1
@@ -580,6 +582,8 @@ func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 	if Rules.is_valid_dice(final_dice):
 		preserve_dice_result()
 		return
+	if is_instance_valid(_tilt_platform):
+		_tilt_platform.rotation.x = 0.0
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		if not is_instance_valid(die):
@@ -587,7 +591,7 @@ func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 		die.freeze = true
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		die.position = Vector3((float(index) - 1.0) * 0.34, 0.20, 0.0)
+		die.position = Vector3((float(index) - 1.0) * 0.34, 0.20, 0.30 + float(index) * 0.22)
 		die.rotation = Vector3.ZERO
 		die.scale = Vector3.ONE
 		die.sleeping = true
