@@ -318,7 +318,7 @@ func _rpc_begin_roll(serial: int) -> void:
 	_update_terminal_status()
 	if is_instance_valid(visuals):
 		visuals.animate_roll_button()
-		await visuals.roll_dice_with_physics(_rng)
+		visuals.play_remote_roll_preview(_rng)
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_finish_roll(dice: Array[int], transforms: Array[Transform3D], serial: int) -> void:
