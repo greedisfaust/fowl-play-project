@@ -26,7 +26,7 @@ The theoretical house edge is 17/216 = 7.8704%.
 ## Presentation
 - Color pads use the shared Interactable focus outline and animate on selection.
 - Chip stacks pop into place and update in place rather than spawning an unbounded object per wager.
-- The shared terminal button uses its standard physical press animation. On roll, all three six-color rigidbody dice fall down the open inclined chute, strike its deflectors, and bounce into the tray. Dice are validated for a level, in-tray landing; an invalid landing is physically re-dropped rather than replaced with a random result.
+- The shared terminal button uses its standard physical press animation. On roll, the single hinged rectangular panel tips up from level and all three six-color rigidbody dice slide/tumble down its broad flat deck into the deep collection tray. Dice are validated in tray-local coordinates; one bounded recovery attempt is allowed, then the round is voided and all locked wagers are refunded if a valid physical landing still cannot be produced.
 - After settlement, the three dice remain frozen at their actual landing positions until the next roll. Remote clients receive the host's final die transforms and colors, rather than snapping to a staging point.
 - Every color that appears on the dice receives a bright pulse and a small count badge (for example, x2). Colors absent from the dice are not marked. The terminal retains the latest dice result, and each bettor receives a clear win/loss message with matching colors, gross return, and net gain or loss.
 
@@ -40,6 +40,6 @@ The theoretical house edge is 17/216 = 7.8704%.
 ## Performance
 - Chip cylinder/rim meshes and materials are reused; each player/color stack uses two MultiMesh instances and is aggregated rather than spawning one node per bet. Player stacks are laid out from actual peer IDs rather than assuming network IDs are consecutive.
 - Static table geometry is built once. Only three rigidbody dice, selected color surfaces, and active chip stacks animate.
-- Dice settling is checked only during a roll and stops after all three bodies remain below low linear/angular velocity thresholds for a short stable window with a bounded timeout. The hinged panel and catch-tray colliders are built once. Recovery is bounded; there is no recursive infinite roll loop.
+- Dice settling is checked only during a roll and stops after all three bodies remain below low linear/angular velocity thresholds for a short stable window with a bounded timeout. The hinged panel and catch-tray colliders are built once. Both physics settle time and recovery attempts are bounded; there is no recursive infinite roll loop.
 - Repeated color clicks coalesce to one active animation per color; completed chip-stack tweens are released.
 - No per-frame polling is used for betting, terminal, or chip state.
