@@ -58,6 +58,10 @@ func _run() -> void:
 		for color_name in ["RED", "BLUE", "YELLOW", "GREEN", "WHITE", "PINK"]:
 			var inlay := color_board.get_node("Color_%s/ColorInlay" % color_name) as MeshInstance3D
 			_check(is_instance_valid(inlay) and Vector2(inlay.position.x, inlay.position.z).length() < 0.001, "%s inlay is centered on its authored pad base" % color_name)
+			var pad_base := color_board.get_node("Color_%s/TileBase" % color_name) as MeshInstance3D
+			var inlay_size := (inlay.mesh as BoxMesh).size
+			var base_size := (pad_base.mesh as BoxMesh).size
+			_check(inlay_size.x < base_size.x and inlay_size.z < base_size.z, "%s color inlay stays within its raised pad border" % color_name)
 		var first_pad := color_board.get_node("Color_RED") as Node3D
 		var third_pad := color_board.get_node("Color_YELLOW") as Node3D
 		_check(third_pad.position.x > first_pad.position.x, "six color pads use a readable three-column layout")
