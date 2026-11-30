@@ -66,7 +66,16 @@ size = Vector3(4.95, 0.035, 0.035)
 size = Vector3(0.035, 0.035, 2.85)
 
 [sub_resource type="BoxMesh" id="Mesh_leg"]
-size = Vector3(0.16, 0.92, 0.16)
+size = Vector3(0.22, 0.92, 0.22)
+
+[sub_resource type="BoxMesh" id="Mesh_leg_foot_cuff"]
+size = Vector3(0.245, 0.10, 0.245)
+
+[sub_resource type="BoxMesh" id="Mesh_front_apron_inset"]
+size = Vector3(3.45, 0.32, 0.018)
+
+[sub_resource type="BoxMesh" id="Mesh_side_apron_inset"]
+size = Vector3(0.018, 0.32, 1.72)
 
 [sub_resource type="BoxShape3D" id="Shape_table_apron"]
 size = Vector3(4.72, 0.58, 0.14)
@@ -488,6 +497,46 @@ mesh = SubResource("Mesh_leg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.46, 1.26)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("Mesh_leg")
+
+[node name="FrontApronInsetPanel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.468)
+material_override = SubResource("Mat_walnut_top")
+mesh = SubResource("Mesh_front_apron_inset")
+
+[node name="RearApronInsetPanel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -1.228)
+material_override = SubResource("Mat_walnut_top")
+mesh = SubResource("Mesh_front_apron_inset")
+
+[node name="LeftApronInsetPanel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.442, 0.58, 0.12)
+material_override = SubResource("Mat_walnut_top")
+mesh = SubResource("Mesh_side_apron_inset")
+
+[node name="RightApronInsetPanel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.442, 0.58, 0.12)
+material_override = SubResource("Mat_walnut_top")
+mesh = SubResource("Mesh_side_apron_inset")
+
+[node name="LegFootCuff_FrontLeft" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.075, 1.26)
+material_override = SubResource("Mat_brass")
+mesh = SubResource("Mesh_leg_foot_cuff")
+
+[node name="LegFootCuff_FrontRight" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.075, 1.26)
+material_override = SubResource("Mat_brass")
+mesh = SubResource("Mesh_leg_foot_cuff")
+
+[node name="LegFootCuff_BackLeft" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.075, -1.02)
+material_override = SubResource("Mat_brass")
+mesh = SubResource("Mesh_leg_foot_cuff")
+
+[node name="LegFootCuff_BackRight" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.075, -1.02)
+material_override = SubResource("Mat_brass")
+mesh = SubResource("Mesh_leg_foot_cuff")
 
 [node name="TableCollision" type="StaticBody3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=1468579563]
 collision_mask = 0
