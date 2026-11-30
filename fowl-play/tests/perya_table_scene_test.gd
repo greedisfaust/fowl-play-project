@@ -107,7 +107,7 @@ func _run() -> void:
 		var terminal_profile := display.get("profile") as BettingTerminalProfile
 		_check(is_instance_valid(terminal_profile), "Perya terminal profile is assigned")
 		table.set("_last_result_line", "")
-		var result_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
+		var result_die := table.get_node("Visuals/PeryaAssembly/DiceCage/TiltPlatform/Die_1") as RigidBody3D
 		var landed_position := result_die.position
 		table.call("_clear_round_visuals_local", [1, 2, 3])
 		_check(result_die.position.distance_to(landed_position) < 0.001, "round cleanup preserves the dice at their actual landing positions")
