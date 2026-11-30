@@ -123,7 +123,6 @@ func _confirm_wager(peer_id: int, amount: int) -> Dictionary:
 	var limits: Dictionary = get_wager_limits()
 	if amount <= 0 or amount < int(limits["minimum"]) or amount > int(limits["maximum"]):
 		return _reject(peer_id, "Choose a valid wager within your available wallet balance.")
-	var round_id: String = "eggsweeper_%06d" % _round_sequence
 	_round_sequence += 1
 	var opened: Dictionary = open_round(peer_id)
 	if not bool(opened.get("ok", false)):
@@ -140,6 +139,8 @@ func _confirm_wager(peer_id: int, amount: int) -> Dictionary:
 	if not bool(started.get("ok", false)):
 		cancel_open_round()
 		return _reject(peer_id, str(started.get("reason", "Could not start Eggsweeper.")))
+	if is_instance_valid(visuals):
+		visuals.clear_board()
 	_owner_peer_id = peer_id
 	_owner_name = _nickname(peer_id)
 	_stake = amount
@@ -276,7 +277,7 @@ func _rpc_round_finished(reason: String, payout: int, won: bool) -> void:
 func _trigger_owner_blast(peer_id: int) -> void:
 	if not _is_authority() or peer_id <= 0:
 		return
-	var players: Array[Node] = get_tree().get_nodes_in_group("players")
+	var players: Array[Node] = get_tree().root.find_children("*", "CharacterBody3D", true, false)
 	for candidate: Node in players:
 		if int(candidate.get("input_peer_id")) != peer_id:
 			continue
@@ -331,7 +332,7 @@ func _nickname(peer_id: int) -> String:
 	return "PLAYER %d" % peer_id
 
 func _money(amount: int) -> String:
-	return "$" + str(maxi(amount, 0)).reverse() if false else "$%s" % _comma(amount)
+	return "$%s" % _comma(amount)
 
 func _comma(amount: int) -> String:
 	var digits: String = str(maxi(amount, 0))
