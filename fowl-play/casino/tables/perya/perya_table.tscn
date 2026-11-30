@@ -348,7 +348,7 @@ radius = 3.4
 
 
 
-[node name="PeryaTable" type="Node3D"]
+[node name="PeryaTable" type="Node3D" unique_id=832414219]
 script = ExtResource("1_table")
 proximity_area = NodePath("ProximityArea")
 visuals = NodePath("Visuals")
@@ -356,14 +356,14 @@ terminal_display = NodePath("BettingTerminalDisplay")
 table_id = "perya_main"
 game_id = "perya"
 
-[node name="Visuals" type="Node3D" parent="."]
+[node name="Visuals" type="Node3D" parent="." unique_id=1875330949]
 script = ExtResource("2_visual")
 
-[node name="PeryaAssembly" type="Node3D" parent="Visuals"]
+[node name="PeryaAssembly" type="Node3D" parent="Visuals" unique_id=1293049033]
 
-[node name="TableBody" type="Node3D" parent="Visuals/PeryaAssembly"]
+[node name="TableBody" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=1115675160]
 
-[node name="TableApron" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+[node name="TableApron" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=297308093]
 position = Vector3(0, 0.58, 0.12)
 mesh = SubResource("Mesh_apron")
 material_override = SubResource("Mat_walnut")
@@ -373,7 +373,7 @@ position = Vector3(0, 0.99, 0.12)
 mesh = SubResource("Mesh_tabletop")
 material_override = SubResource("Mat_walnut_top")
 
-[node name="FeltSurface" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+[node name="FeltSurface" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody" unique_id=1767868238]
 position = Vector3(0, 1.075, 0.12)
 mesh = SubResource("Mesh_felt")
 material_override = SubResource("Mat_green_felt")
@@ -430,7 +430,7 @@ shape = SubResource("Shape_table_apron")
 position = Vector3(0, 0.99, 0.12)
 shape = SubResource("Shape_table_top")
 
-[node name="ColorBoard" type="Node3D" parent="Visuals/PeryaAssembly"]
+[node name="ColorBoard" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=624070135]
 position = Vector3(-1.12, 1.11, -0.12)
 
 [node name="BoardBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard"]
@@ -682,7 +682,7 @@ collision_mask = 0
 position = Vector3(0, 0, 0)
 shape = SubResource("Shape_pad")
 
-[node name="DiceCage" type="Node3D" parent="Visuals/PeryaAssembly"]
+[node name="DiceCage" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=1456747195]
 position = Vector3(0.92, 1.14, 0.02)
 
 [node name="WoodenBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
@@ -942,24 +942,24 @@ light_energy = 1.2
 omni_range = 2.6
 shadow_enabled = false
 
-[node name="RollControl" type="Node3D" parent="Visuals/PeryaAssembly"]
+[node name="RollControl" type="Node3D" parent="Visuals/PeryaAssembly" unique_id=3035457]
 position = Vector3(1.98, 1.13, 1.18)
 
-[node name="ProximityArea" type="Area3D" parent="."]
+[node name="ProximityArea" type="Area3D" parent="." unique_id=343963014]
 position = Vector3(0, 1, 0.1)
 collision_layer = 0
 collision_mask = 16
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=148618329]
 shape = SubResource("SphereShape3D_proximity")
 
-[node name="SlimWorldScreen" parent="." instance=ExtResource("5_screen")]
+[node name="SlimWorldScreen" parent="." unique_id=1337700842 instance=ExtResource("5_screen")]
 position = Vector3(0, 2.65, -1.25)
 
-[node name="BettingKeypad" parent="." instance=ExtResource("6_keypad")]
+[node name="BettingKeypad" parent="." unique_id=151602467 instance=ExtResource("6_keypad")]
 transform = Transform3D(0.8693332, 0.21279867, 0.094744064, 0, 0.36606294, -0.82219094, -0.23293713, 0.7941754, 0.35358965, -1.82, 1.16, 1.08)
 
-[node name="BettingTerminalDisplay" type="Node" parent="."]
+[node name="BettingTerminalDisplay" type="Node" parent="." unique_id=8706207]
 script = ExtResource("3_display")
 table = NodePath("..")
 screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
