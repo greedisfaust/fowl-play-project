@@ -33,8 +33,8 @@ func _create_state_materials() -> void:
 	_idle_material = _make_material(Color("#d5a64e"), Color("#d5a64e"), 0.28)
 	_gold_material = _make_material(Color("#f4c85b"), Color("#ffc94d"), 1.7)
 	_bomb_material = _make_material(Color("#261c25"), Color("#a83245"), 0.9)
-	_start_material = _make_material(Color("#126b4a"), Color("#24d18b"), 1.25)
-	_cashout_material = _make_material(Color("#9b6421"), Color("#ffc45a"), 1.15)
+	_start_material = _make_material(Color("#0e543d"), Color("#1b8c60"), 0.24)
+	_cashout_material = _make_material(Color("#78501d"), Color("#c58a35"), 0.22)
 
 func _make_material(color: Color, emission: Color, energy: float) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
