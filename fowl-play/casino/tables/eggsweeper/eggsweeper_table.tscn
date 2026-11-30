@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://casino/tables/eggsweeper/eggsweeper_table.gd" id="1_table"]
 [ext_resource type="Script" path="res://casino/tables/eggsweeper/eggsweeper_visual_builder.gd" id="2_visual"]
+[ext_resource type="Script" path="res://casino/terminals/display/betting_terminal_display.gd" id="3_display"]
+[ext_resource type="Resource" path="res://casino/tables/eggsweeper/eggsweeper_terminal_profile.tres" id="4_profile"]
+[ext_resource type="PackedScene" path="res://environment/kit/slim_world_screen.tscn" id="5_screen"]
+[ext_resource type="PackedScene" path="res://casino/terminals/components/betting_keypad.tscn" id="6_keypad"]
 
 [sub_resource type="BoxShape3D" id="ProximityShape"]
 size = Vector3(8.0, 4.0, 8.0)
@@ -21,3 +25,15 @@ shape = SubResource("ProximityShape")
 
 [node name="Visuals" type="Node3D" parent="."]
 script = ExtResource("2_visual")
+
+[node name="SlimWorldScreen" parent="." instance=ExtResource("5_screen")]
+position = Vector3(0, 2.05, -2.1)
+
+[node name="BettingKeypad" parent="." instance=ExtResource("6_keypad")]
+position = Vector3(-2.2, 1.1, 1.9)
+
+[node name="BettingTerminalDisplay" type="Node" parent="." node_paths=PackedStringArray("table", "screen_text")]
+script = ExtResource("3_display")
+table = NodePath("..")
+screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
+profile = ExtResource("4_profile")
