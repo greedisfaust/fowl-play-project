@@ -129,6 +129,8 @@ func _run() -> void:
 	_check(is_instance_valid(table.get("roll_interactable")), "table controller binds the roll interaction")
 	if is_instance_valid(visuals):
 		var stack_anchor := visuals.color_zones[0].get_parent().get_node("ChipStacks") as Node3D
+		var first_tile_base := visuals.color_zones[0].get_parent().get_node("TileBase") as MeshInstance3D
+		_check(is_equal_approx(stack_anchor.position.y, ((first_tile_base.mesh as BoxMesh).size.y * 0.5)), "chip stacks sit directly on the betting pad surface")
 		var occupied_slots: Dictionary = {}
 		for peer_id in [9, 7, 5, 1]:
 			visuals.add_or_update_chip_stack(0, peer_id, "PLAYER %d" % peer_id, Color("#42a5f5"), 1, 100)
@@ -139,6 +141,11 @@ func _run() -> void:
 			_check(stack.get_node_or_null("ChipStack") is MultiMeshInstance3D, "chip stack uses a MultiMesh")
 			_check(stack.get_node_or_null("PlayerColorRims") is MultiMeshInstance3D, "player-color rim uses a MultiMesh")
 		_check(occupied_slots.size() == 4, "non-consecutive peer IDs receive distinct chip stack positions")
+		var ordered_slots: Array[float] = []
+		for slot_value: Variant in occupied_slots.keys():
+			ordered_slots.append(float(slot_value))
+		ordered_slots.sort()
+		_check(ordered_slots.size() == 4 and ordered_slots[1] - ordered_slots[0] >= 0.12, "four player chip stacks have non-overlapping horizontal spacing")
 		var color_tweens_before: Dictionary = visuals.get("_color_tweens")
 		var other_color_tween_count := color_tweens_before.size()
 		for _click_index in range(20):
