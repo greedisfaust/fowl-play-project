@@ -159,8 +159,7 @@ func _on_proximity_exited(body: Node3D) -> void:
 		if peer_id > 0 and _inside_proximity.has(peer_id):
 			exit_proximity(peer_id)
 
-func _on_control_interacted(action: StringName, actor: Node) -> void:
-	var peer_id: int = _peer_id_for_actor(actor)
+func _on_control_interacted(action: StringName, peer_id: int) -> void:
 	if peer_id <= 0:
 		return
 	if _is_authority():
@@ -238,8 +237,7 @@ func _rpc_round_started(owner_peer_id: int, owner_name: String, stake: int) -> v
 		visuals.clear_board()
 	_update_readout("ROUND LIVE  /  FIND GOLDEN EGGS", 0.0, "WAGER OWNER  " + _owner_name)
 
-func _on_tile_interacted(tile_index: int, actor: Node) -> void:
-	var peer_id: int = _peer_id_for_actor(actor)
+func _on_tile_interacted(tile_index: int, peer_id: int) -> void:
 	if peer_id <= 0:
 		return
 	if _is_authority():
