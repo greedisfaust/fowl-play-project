@@ -20,6 +20,12 @@ func _run() -> void:
 	_check(is_instance_valid(visuals), "visual builder is present")
 	if is_instance_valid(visuals):
 		_check(visuals.color_zones.size() == 6, "exactly six physical color betting pads are built")
+		var color_board := table.get_node("Visuals/PeryaAssembly/ColorBoard") as Node3D
+		_check(is_instance_valid(color_board.get_node_or_null("BoardInstruction")), "color board explains the betting interaction")
+		_check(is_instance_valid(color_board.get_node_or_null("BoardRearBrassTrim")) and is_instance_valid(color_board.get_node_or_null("BoardFrontBrassTrim")), "color board has a clear framed boundary")
+		var first_pad := color_board.get_node("Color_RED") as Node3D
+		var third_pad := color_board.get_node("Color_YELLOW") as Node3D
+		_check(third_pad.position.x > first_pad.position.x, "six color pads use a readable three-column layout")
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
 		_check(is_instance_valid(visuals.roll_button) and str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays ROLL")
@@ -36,6 +42,8 @@ func _run() -> void:
 		_check(is_equal_approx(ramp.rotation.x, 0.46), "the wooden ramp stays at a fixed diagonal angle")
 		_check(table.get_node("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision") is AnimatableBody3D, "the moving release frame uses an animatable physics body")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
+		var tray_lip := table.get_node("Visuals/PeryaAssembly/DiceCage/TrayFrontLip") as MeshInstance3D
+		_check(is_instance_valid(tray_lip) and (tray_lip.mesh as BoxMesh).size.y < 0.2, "low front lip keeps the landing tray and ramp visible to players")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface")), "ramp has a broad rolling surface")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampLeftRail")), "left ramp safety rail is visible")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRightRail")), "right ramp safety rail is visible")
@@ -48,7 +56,7 @@ func _run() -> void:
 		_check(is_instance_valid(red_badge), "result badge shows matching dice on the winning color")
 		var red_count := red_badge.get_node_or_null("MatchCount") as MeshInstance3D
 		var red_count_mesh: TextMesh = red_count.mesh as TextMesh if is_instance_valid(red_count) else null
-		_check(is_instance_valid(red_count_mesh) and red_count_mesh.text == "x2", "result badge displays the exact number of matching dice")
+		_check(is_instance_valid(red_count_mesh) and red_count_mesh.text == "WIN x2", "result badge displays the exact number of matching dice")
 		_check(is_instance_valid(visuals.color_zones[2].get_parent().get_node_or_null("ResultBadge")), "each rolled color receives a result indicator")
 		_check(visuals.color_zones[1].get_parent().get_node_or_null("ResultBadge") == null, "colors absent from the dice are not marked as winners")
 		for zone in visuals.color_zones:
