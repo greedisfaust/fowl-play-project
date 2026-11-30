@@ -1,5 +1,5 @@
 @tool
-## Procedural Eggsweeper cabinet: readable 6x5 board, tactile controls and clear round-state lighting.
+## Eggsweeper presentation using the shared production TerminalButton prefab for every physical game key.
 class_name EggsweeperVisualBuilder
 extends Node3D
 
@@ -16,10 +16,9 @@ const TERMINAL_BUTTON: PackedScene = preload("res://casino/terminals/components/
 signal tile_interacted(tile_index: int, actor: Node)
 signal control_interacted(action: StringName, actor: Node)
 
-var tile_bodies: Array[StaticBody3D] = []
-var tile_meshes: Array[MeshInstance3D] = []
+var tile_buttons: Array[Node3D] = []
+var tile_key_meshes: Array[MeshInstance3D] = []
 var tile_labels: Array[MeshInstance3D] = []
-var tile_interactables: Array[Interactable] = []
 var control_interactables: Dictionary = {}
 var _status_mesh: MeshInstance3D
 var _multiplier_mesh: MeshInstance3D
@@ -38,10 +37,9 @@ func _rebuild() -> void:
 	var old := get_node_or_null("_GeneratedEggsweeper")
 	if is_instance_valid(old):
 		old.free()
-	tile_bodies.clear()
-	tile_meshes.clear()
+	tile_buttons.clear()
+	tile_key_meshes.clear()
 	tile_labels.clear()
-	tile_interactables.clear()
 	control_interactables.clear()
 	_generated = Node3D.new()
 	_generated.name = "_GeneratedEggsweeper"
@@ -81,67 +79,76 @@ func _build_cabinet() -> void:
 		_add_box(_generated, "Leg_%s" % str(x), Vector3(0.18, 0.92, 0.18), Vector3(x, -0.38, 0.05), brass)
 
 func _build_board() -> void:
+	# The 6x5 playfield is made from the shared physical TerminalButton scene.
 	var spacing_x: float = 0.64
 	var spacing_z: float = 0.48
 	for row: int in range(5):
 		for column: int in range(6):
 			var index: int = row * 6 + column
-			var x: float = (float(column) - 2.5) * spacing_x
-			var z: float = -1.28 + float(row) * spacing_z
-			var body := StaticBody3D.new()
-			body.name = "Tile_%02d" % (index + 1)
-			body.position = Vector3(x, 1.13, z)
-			_generated.add_child(body)
-			var bezel := MeshInstance3D.new()
-			bezel.name = "TileBrassBezel"
-			var bezel_mesh := BoxMesh.new()
-			bezel_mesh.size = Vector3(0.615, 0.19, 0.455)
-			bezel.mesh = bezel_mesh
-			bezel.material_override = _mat(Color("#b38b4b"), 0.86, 0.23)
-			body.add_child(bezel)
-			var mesh := MeshInstance3D.new()
-			mesh.name = "TileFace"
-			var box := BoxMesh.new()
-			box.size = Vector3(0.575, 0.135, 0.415)
-			mesh.mesh = box
-			mesh.position.y = 0.025
-			mesh.material_override = _idle_material
-			body.add_child(mesh)
-			var shape := CollisionShape3D.new()
-			var box_shape := BoxShape3D.new()
-			box_shape.size = Vector3(0.59, 0.20, 0.43)
-			shape.shape = box_shape
-			body.add_child(shape)
-			var label := _text_mesh("TileNumber", "%02d" % (index + 1), 30, 0.0018, Color("#fff0f5"), Vector3(0, 0.095, 0))
-			body.add_child(label)
-			var interactable := InteractableScript.new() as Interactable
-			interactable.name = "Interactable"
+			var button := TERMINAL_BUTTON.instantiate() as Node3D
+			button.name = "TileButton_%02d" % (index + 1)
+			button.position = Vector3((float(column) - 2.5) * spacing_x, 1.015, -1.28 + float(row) * spacing_z)
+			button.scale = Vector3.ONE * 2.8
+			button.set("button_id", StringName("TILE_%02d" % (index + 1)))
+			button.set("display_text", "%02d" % (index + 1))
+			_generated.add_child(button)
+			_style_terminal_button(button, Color("#174b3d"), Color("#e2b85f"))
+			var interactable := button.get("interactable") as Interactable
+			var key_mesh := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
+			var label := button.get_node_or_null("Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
+			if not is_instance_valid(interactable) or not is_instance_valid(key_mesh) or not is_instance_valid(label):
+				push_error("Eggsweeper tile requires the complete shared TerminalButton scene.")
+				button.queue_free()
+				continue
 			interactable.prompt_text = "REVEAL TILE %02d" % (index + 1)
-			body.add_child(interactable)
-			interactable.interacted.connect(_on_tile_interacted.bind(index))
-			tile_bodies.append(body)
-			tile_meshes.append(mesh)
+			button.button_activated.connect(_on_tile_button_activated.bind(index))
+			tile_buttons.append(button)
+			tile_key_meshes.append(key_mesh)
 			tile_labels.append(label)
-			tile_interactables.append(interactable)
 
 func _build_controls() -> void:
-	# Wager entry uses the shared casino keypad. START and CASH OUT are
-	# game actions, both presented with the production TerminalButton prefab.
 	for action_data: Dictionary in [
-		{"id": &"START", "label": "START", "x": -0.52},
-		{"id": &"CASH_OUT", "label": "CASH OUT", "x": 0.52},
+		{"id": &"START", "label": "START", "x": -0.52, "key": Color("#d5a64e")},
+		{"id": &"CASH_OUT", "label": "CASH OUT", "x": 0.52, "key": Color("#247b58")},
 	]:
 		var button := TERMINAL_BUTTON.instantiate() as Node3D
 		button.name = "%sButton" % String(action_data["id"])
 		button.position = Vector3(float(action_data["x"]), 1.0, 2.08)
+		button.scale = Vector3.ONE * 2.35
 		button.set("button_id", action_data["id"])
 		button.set("display_text", str(action_data["label"]))
 		_generated.add_child(button)
-		var interactable := button.get_node("Interactable") as Interactable
+		_style_terminal_button(button, action_data["key"], Color("#e2b85f"))
+		var interactable := button.get("interactable") as Interactable
 		if is_instance_valid(interactable):
 			interactable.prompt_text = str(action_data["label"])
-			interactable.interacted.connect(_on_control_interacted.bind(action_data["id"]))
+			button.button_activated.connect(_on_control_button_activated)
 			control_interactables[action_data["id"]] = interactable
+
+func _style_terminal_button(button: Node3D, key_color: Color, glow_color: Color) -> void:
+	var housing := button.get_node_or_null("Visuals/ButtonHousing") as MeshInstance3D
+	var key := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
+	var label := button.get_node_or_null("Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
+	if is_instance_valid(housing):
+		housing.material_override = _mat(Color("#171b20"), 0.78, 0.24)
+	if is_instance_valid(key):
+		key.material_override = _mat(key_color, 0.42, 0.2, key_color, 0.28)
+	if is_instance_valid(label):
+		label.material_override = _mat(Color("#fff3d7"), 0.08, 0.22, Color("#fff0c8"), 0.45)
+	for part in ["Bezel_Front", "Bezel_Back", "Bezel_Left", "Bezel_Right"]:
+		var bezel := button.get_node_or_null("Visuals/" + part) as MeshInstance3D
+		if is_instance_valid(bezel):
+			bezel.material_override = _mat(Color("#c39a53"), 0.88, 0.2)
+	for part in ["Glow_Front", "Glow_Back", "Glow_Left", "Glow_Right"]:
+		var glow := button.get_node_or_null("Visuals/" + part) as MeshInstance3D
+		if is_instance_valid(glow):
+			glow.material_override = _mat(glow_color, 0.12, 0.2, glow_color, 1.25)
+
+func _on_tile_button_activated(_button_id: StringName, peer_id: int, tile_index: int) -> void:
+	tile_interacted.emit(tile_index, peer_id)
+
+func _on_control_button_activated(button_id: StringName, peer_id: int) -> void:
+	control_interacted.emit(button_id, peer_id)
 
 func _build_readout() -> void:
 	var panel := MeshInstance3D.new()
@@ -160,40 +167,24 @@ func _build_readout() -> void:
 	_generated.add_child(_owner_mesh)
 
 func set_tile_revealed(index: int, is_golden: bool) -> void:
-	if index < 0 or index >= tile_meshes.size():
+	if index < 0 or index >= tile_buttons.size():
 		return
-	var mesh: MeshInstance3D = tile_meshes[index]
-	mesh.material_override = _gold_material if is_golden else _bomb_material
-	var label: MeshInstance3D = tile_labels[index]
-	var text_mesh: TextMesh = label.mesh as TextMesh
-	if text_mesh != null:
-		text_mesh.text = "GOLDEN EGG" if is_golden else "BOMB!"
-		text_mesh.font_size = 20
-		label.position.y = 0.095
-	if is_golden:
-		var egg := MeshInstance3D.new()
-		egg.name = "GoldenEgg"
-		var sphere := SphereMesh.new()
-		sphere.radius = 0.115
-		sphere.height = 0.30
-		sphere.radial_segments = 20
-		sphere.rings = 12
-		egg.mesh = sphere
-		egg.position = Vector3(0, 0.20, 0)
-		egg.material_override = _gold_material
-		tile_bodies[index].add_child(egg)
-	else:
-		var burst := MeshInstance3D.new()
-		burst.name = "BombMark"
-		var bomb := SphereMesh.new()
-		bomb.radius = 0.12
-		bomb.height = 0.24
-		bomb.radial_segments = 12
-		bomb.rings = 8
-		burst.mesh = bomb
-		burst.position = Vector3(0, 0.20, 0)
-		burst.material_override = _danger_material
-		tile_bodies[index].add_child(burst)
+	var button: Node3D = tile_buttons[index]
+	button.set("display_text", "GOLD" if is_golden else "BOMB")
+	var key: MeshInstance3D = tile_key_meshes[index]
+	key.material_override = _gold_material if is_golden else _bomb_material
+	for part in ["Bezel_Front", "Bezel_Back", "Bezel_Left", "Bezel_Right"]:
+		var bezel := button.get_node_or_null("Visuals/" + part) as MeshInstance3D
+		if is_instance_valid(bezel):
+			bezel.material_override = _mat(Color("#e8bd60") if is_golden else Color("#6e3039"), 0.86, 0.2)
+	for part in ["Glow_Front", "Glow_Back", "Glow_Left", "Glow_Right"]:
+		var glow := button.get_node_or_null("Visuals/" + part) as MeshInstance3D
+		if is_instance_valid(glow):
+			var tint := Color("#ffc94d") if is_golden else Color("#d34250")
+			glow.material_override = _mat(tint, 0.12, 0.2, tint, 2.0)
+	var interactable := button.get("interactable") as Interactable
+	if is_instance_valid(interactable):
+		interactable.prompt_text = "GOLDEN EGG FOUND" if is_golden else "BOMB REVEALED"
 
 func set_round_readout(status: String, multiplier: float, owner_text: String) -> void:
 	if _status_mesh != null:
@@ -204,20 +195,14 @@ func set_round_readout(status: String, multiplier: float, owner_text: String) ->
 		(_owner_mesh.mesh as TextMesh).text = owner_text
 
 func clear_board() -> void:
-	for index: int in range(tile_meshes.size()):
-		tile_meshes[index].material_override = _idle_material
-		(tile_labels[index].mesh as TextMesh).text = "%02d" % (index + 1)
-		for child in tile_bodies[index].get_children():
-			if child.name == "GoldenEgg" or child.name == "BombMark":
-				child.queue_free()
+	for index: int in range(tile_buttons.size()):
+		var button: Node3D = tile_buttons[index]
+		button.set("display_text", "%02d" % (index + 1))
+		_style_terminal_button(button, Color("#174b3d"), Color("#e2b85f"))
+		var interactable := button.get("interactable") as Interactable
+		if is_instance_valid(interactable):
+			interactable.prompt_text = "REVEAL TILE %02d" % (index + 1)
 
-func _on_tile_interacted(actor: Node, action: StringName, index: int) -> void:
-	if action == &"use":
-		tile_interacted.emit(index, actor)
-
-func _on_control_interacted(actor: Node, action: StringName, control: StringName) -> void:
-	if action == &"use":
-		control_interacted.emit(control, actor)
 
 func _text_mesh(node_name: String, value: String, size: int, pixel: float, color: Color, position: Vector3) -> MeshInstance3D:
 	var instance := MeshInstance3D.new()
