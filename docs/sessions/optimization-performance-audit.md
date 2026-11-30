@@ -1,79 +1,86 @@
 # Session memory: optimization/performance-audit
 
 Branch: optimization/performance-audit
-Goal: Replace the Perya table's procedural static presentation with an editor-authored hybrid scene while preserving its existing gameplay, interaction, physics, and multiplayer contracts.
-Status: IN PROGRESS
+Goal: Move Perya's static table and mechanism into the authored scene while retaining runtime dice, chip presentation, and the host-authoritative betting lifecycle.
+Status: IN PROGRESS — implementation committed; Godot validation and visual playtest pending.
 Last updated: 2026-11-30 by GPT-6
-Base docs: PROJECT_OVERVIEW.md, PROJECT_STATE.md
+Base docs: PROJECT_OVERVIEW.md, PROJECT_STATE.md, CASINO_PERYA.md
 
 ## Current state
-- [VERIFIED IN SOURCE] Godot project is under `fowl-play/`; Perya scene is `fowl-play/casino/tables/perya/perya_table.tscn`.
-- [VERIFIED IN SOURCE] `PeryaTable.tscn` currently attaches `perya_visual_builder.gd` to `Visuals`; the builder procedurally constructs static table geometry, betting pads, dice station, collisions, and decorative elements.
-- [VERIFIED IN SOURCE] `perya_table.gd` owns betting, round lifecycle, dice roll orchestration, host settlement, result presentation, and multiplayer RPCs.
-- [VERIFIED IN SOURCE] Shared betting keypad is instanced from `casino/terminals/components/betting_keypad.tscn`; shared world screen and betting terminal display are also instanced.
-- [UNVERIFIED] User reports current table visual layout is cluttered, visually inconsistent, and difficult to play.
-- [UNVERIFIED] Current input failure status is unknown; previous feedback template contained placeholder wording. Do not assume input is broken.
-- [UNVERIFIED] No Godot runtime/headless checks have been executed in this environment.
-- [DECIDED] Use a hybrid architecture: editor-authored scene nodes for static geometry, materials, collision, and layout; typed GDScript for dynamic chips, dice physics, animations, betting, payout, and networking.
-- [DECIDED] Preserve existing game rules and interaction/network authority. Visual redesign must not change gameplay contracts.
+- [VERIFIED IN SOURCE] `perya_table.tscn` now owns the static tabletop, walnut/felt/brass meshes and materials, six color-pad nodes, interaction components, collision shapes, fixed ramp, landing tray, hinged retaining frame, and roll-control anchor.
+- [VERIFIED IN SOURCE] The assembly path is `Visuals/PeryaAssembly`; the former empty `PeryaAssembly_New` placeholder is retired.
+- [VERIFIED IN SOURCE] `perya_visual_builder.gd` binds named authored nodes. Its compatibility `build()` method is idempotent and no longer queues/free-deletes scene children.
+- [VERIFIED IN SOURCE] Runtime-only responsibilities remain in the visual controller: three rigidbody dice and their colored faces, shared TerminalButton instance, pooled MultiMesh chip stacks, animations, and result badges.
+- [VERIFIED IN SOURCE] `perya_table.gd` betting, wallet reservation, payout, host-authoritative dice settlement, RPCs, proximity and keypad wiring were not changed.
+- [VERIFIED IN SOURCE] The felt surface is now at local Y=1.075 above the tabletop; the six rectangular pads use a three-column, two-row layout.
+- [UNTESTED] No Godot parser/import/headless test or rendered playtest has been run in this environment. Static source checks confirmed all scene resource references and node-parent paths resolve textually, but this is not a substitute for Godot validation.
 
 ## Done
-- [DONE] Restored this branch's session memory file and active-session index after detecting they referenced a different branch.
-- [DONE] Audited `CLAUDE.md`, `SESSION_MEMORY_RULES.md`, `PROJECT_OVERVIEW.md`, Perya scene, builder, controller, and scene test source.
-- [DONE] Identified procedural static-scene construction as the migration target; controller/gameplay responsibilities remain in `perya_table.gd`.
+- [DONE] Replaced destructive procedural assembly construction with scene binding — `fowl-play/casino/tables/perya/perya_visual_builder.gd`.
+- [DONE] Authored the static Perya assembly, material resources, collision structures, six color pads, ramp, tray and release holder in the scene — `fowl-play/casino/tables/perya/perya_table.tscn`.
+- [DONE] Added regression checks for the authored assembly, felt placement, collision ownership, stable binding, runtime dice and roll-button anchor — `fowl-play/tests/perya_table_scene_test.gd`.
+- [DONE] Updated Perya design documentation and branch session state — `docs/CASINO_PERYA.md`, `docs/PROJECT_STATE.md`, `docs/sessions/_ACTIVE.md`, this file.
 
 ## In progress
-- [PARTIAL] Hybrid scene migration — exact next work is an editor-authored Perya assembly scene, with static mesh/collision nodes owned by the editor and dynamic behavior exposed through stable node paths.
-- [PARTIAL] Visual redesign — target is premium dark walnut, restrained brass, deep green felt, spacious six-color betting board, integrated keypad, compact visible dice mechanism, readable result display.
+- [PARTIAL] Godot validation — scene/resource parsing, class registration, runtime node binding, scene smoke test and casino regression suite still need to be run in Godot 4.7.2.
+- [PARTIAL] Visual/physics verification — confirm camera-facing layout, readability, dice release/landing and collision behavior in-game. Geometry is authored but not visually approved yet.
 
 ## Exact next step
-Claude: prepare and hand off EDITOR TASK 1 to author the static Perya tabletop assembly as editable scene nodes. Do not generate complex node trees or meshes through scripts. Work one editor task or a small related group at a time and wait for the user to confirm completion before proceeding.
+User: pull the latest `optimization/performance-audit` branch in GitHub Desktop, then run `fowl-play/tests/run_perya_checks.bat` and `fowl-play/tests/run_casino_checks.bat` from the project checkout. Share the complete output if either fails.
 
 ## Waiting on the user
-- EDITOR TASK 1: create the editor-authored static tabletop assembly scene and confirm when saved/closed.
-- User has not clarified whether any input is currently broken; treat interaction as presumed working unless they report otherwise.
+- Run the two Perya/casino check scripts in Godot 4.7.2 and report results.
+- After tests pass, open the Perya table in the casino and assess the visual layout and dice mechanism.
+- No editor hierarchy task is outstanding; the scene is no longer waiting on manual assembly.
 
 ## Decisions made
 | # | Decision | Why | Alternatives rejected |
 |---|---|---|---|
-| 1 | Hybrid scene: editor-authored static geometry/collisions, GDScript for dynamic systems | Makes layout inspectable and editable while retaining runtime physics and multiplayer logic | Fully procedural static model; fully code-driven table |
-| 2 | Preserve gameplay contracts and existing interaction components | User says base idea and game are complete; request is visual revision | Rewriting gameplay while redesigning appearance |
-| 3 | Use dark walnut, green felt, restrained brass, clean color board, integrated keypad | Clear casino visual hierarchy and readability | Saturated yellow industrial-looking assembly |
+| 1 | Static table meshes, materials, collision and interaction pad structure live in `perya_table.tscn` | Editable, inspectable scene ownership; prevents runtime builder from deleting editor work | Rebuilding the static assembly procedurally at runtime |
+| 2 | Runtime dice actors/faces, chips, roll button instance, tweens and result badges remain in `PeryaVisualBuilder` | These are live presentation/physics actors rather than fixed layout | Baking dynamic objects into static scene geometry |
+| 3 | Preserve the established `Visuals/PeryaAssembly/ColorBoard` and `DiceCage` paths | Keeps controller and test contracts stable | Renaming gameplay-facing node paths |
+| 4 | Keep the fixed diagonal ramp and hinged square release frame; only the frame moves | Matches the requested traditional gravity-release mechanism | Tilting the whole ramp, enclosed tower or long chute |
 
 ## Open questions
-- Is any interaction actually broken in the current build? User has not specified a concrete failure.
-- Final exact tabletop dimensions and camera-facing orientation should be confirmed during editor preview rather than guessed.
+- Does the revised authored layout read clearly from the player's actual camera position? Confirm during playtest; do not guess.
+- Does the existing physical dice tuning reliably settle all three dice in the tray under Jolt? Existing bounded retry/refund behavior remains unchanged; verify in-game.
+- No concrete input failure has been identified. Do not treat input as broken unless the user reports a specific failure.
 
 ## Known bugs and gotchas
-- `PeryaTable.tscn` currently references `PeryaVisualBuilder` on `Visuals`; replacing it without preserving expected child paths will break controller bindings and tests.
-- `perya_table_scene_test.gd` expects builder-specific paths such as `Visuals/PeryaAssembly/ColorBoard/Color_RED` and `Visuals/PeryaAssembly/DiceCage/Die_1`. Update tests only after the replacement scene's node paths are established.
-- Do not move or rename gameplay-critical nodes without updating exported NodePaths and tests.
-- The scene must not be edited while open in the user's Godot editor.
-- No Godot executable is available in this assistant environment; never claim parser, import, scene, or runtime tests passed without actual output.
+- Godot parsing and runtime behavior remain UNTESTED. Do not mark the new scene as passing until the user runs the project checks.
+- The dice meshes and rigidbody nodes are still created at runtime by design; the static ramp, tray, holder and all their collision shapes are scene-authored.
+- The shared `Interactable` nodes are children of each color tile; the corresponding `ColorZone_*` StaticBody3D is a sibling under the tile and uses collision layer 2.
+- The ROLL TerminalButton prefab is instanced under `Visuals/PeryaAssembly/RollControl` by the visual controller.
+- Do not reintroduce `queue_free()` over the Visuals root or a static assembly rebuild. Dynamic chip/result cleanup must remain scoped to its own runtime nodes.
+- The scene was confirmed closed before its text was edited. Do not overwrite later editor changes without checking scene ownership again.
 
 ## Files touched
-- `docs/sessions/optimization-performance-audit.md` — this branch's working memory.
-- `docs/sessions/_ACTIVE.md` — active branch index.
-- `docs/PROJECT_STATE.md` — durable current project status.
-- Existing Perya files audited but not modified in this documentation-restoration slice.
+- `fowl-play/casino/tables/perya/perya_table.tscn` — authored static table, betting board, collision, ramp, tray, retaining frame, and roll anchor.
+- `fowl-play/casino/tables/perya/perya_visual_builder.gd` — scene binding plus runtime-only dice/chip/result presentation.
+- `fowl-play/tests/perya_table_scene_test.gd` — regression coverage for authored-scene persistence and expected node paths.
+- `docs/CASINO_PERYA.md` — current scene ownership and layout description.
+- `docs/PROJECT_STATE.md` — durable branch status.
+- `docs/sessions/_ACTIVE.md` — active session index.
+- `docs/sessions/optimization-performance-audit.md` — this handoff.
 
 ## How to verify
-- User: open `fowl-play/casino/tables/perya/perya_table.tscn` in Godot and complete editor task 1.
-- User: run `fowl-play/tests/run_perya_checks.bat` and `fowl-play/tests/run_casino_checks.bat` after integration.
-- Playtest: solo and host/client; place multiple color bets, confirm keypad selections, roll once, verify dice remain settled, winning pads/results appear once, and payouts remain correct.
+- Run from `fowl-play/`: `.\tests/run_perya_checks.bat` — expect the Perya rules and table-scene checks to pass.
+- Run from `fowl-play/`: `.\tests/run_casino_checks.bat` — expect existing wallet/BaseTable checks to pass.
+- Playtest solo and host/client: select a wager on the shared keypad, place multiple bets on multiple colors, roll once, confirm the holder lifts while the ramp stays fixed, verify dice settle in the tray, verify winning badges/payouts appear once, and confirm the dice remain at their landed positions.
+- If the scene fails to load, capture the first parser/resource error and the full stack trace before changing anything.
 
 ## Contracts to not break
-- Host-authoritative financial wager reservation, locking, payout, and refund.
-- Host-authoritative physical dice result and settlement.
-- Client intents validated by host; clients do not authoritatively resolve dice.
-- Existing FocusRay/Interactable and shared TerminalButton/keypad interaction contracts.
-- Shared wallet and BaseTable lifecycle.
+- Host-authoritative wager validation, wallet reservation, round locking, settlement and refunds.
+- Host-authoritative physical dice result; clients only preview and apply the host's final result.
+- Shared FocusRay/Interactable and TerminalButton/keypad interaction contracts.
+- Fixed ramp and moving square retaining frame; tray remains open at the ramp entry.
+- Stable node paths used by `perya_table.gd` and the scene test.
 
 ## Resume prompt
-> Read CLAUDE.md, docs/PROJECT_OVERVIEW.md, docs/PROJECT_STATE.md and docs/sessions/optimization-performance-audit.md. Verify against the current branch and source. Continue the Perya hybrid-scene migration without generating complex scene trees or meshes through scripts. Preserve gameplay contracts, provide exact EDITOR TASK cards, and wait for user confirmation between editor tasks.
+> Read CLAUDE.md, docs/PROJECT_OVERVIEW.md, docs/PROJECT_STATE.md and docs/sessions/optimization-performance-audit.md. Verify the current branch and source. The Perya static assembly is now authored in perya_table.tscn and PeryaVisualBuilder binds it; runtime dice/chips/effects remain scripted. First inspect the user's Godot check output, fix any parser or runtime errors in small slices, and do not claim tests passed without evidence.
 
 ## Session log
-### Session 1 — 2026-11-30 — GPT-6
-- Audited project rules and Perya source after user approved the hybrid-scene direction.
-- Restored missing branch session documentation; no gameplay or scene files changed.
-- Next: hand off editor task to create the static tabletop assembly in Godot.
+### Session 2 — 2026-11-30 — GPT-6
+- Migrated Perya's static assembly from destructive runtime generation into the closed scene file; retained dynamic dice, chip stacks, animations, and result presentation.
+- Added scene regression assertions and updated Perya/project/session documentation.
+- Committed implementation directly to the authorized branch. Godot tests and rendered verification remain pending.
