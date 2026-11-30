@@ -439,7 +439,7 @@ func _is_valid_physical_landing() -> bool:
 		if not die.get_colliding_bodies().has(_tray_collision):
 			return false
 		var position := station.to_local(die.global_position)
-		if absf(position.x) > 0.68 or position.z < 0.48 or position.z > 1.34:
+		if absf(position.x) > 0.68 or position.z < -0.05 or position.z > 1.34:
 			return false
 		if position.y < 0.30 or position.y > 0.68:
 			return false
