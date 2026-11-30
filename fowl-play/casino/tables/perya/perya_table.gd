@@ -417,11 +417,10 @@ func _show_result(dice: Array[int]) -> void:
 	_update_terminal_status()
 
 func _on_auto_resolution_requested(_table_id: String, _round_id: String, _reason: String) -> void:
-	if _is_authority() and _rolling and Rules.is_valid_dice(_round_dice):
-		# If a day-end arrives after the dice have settled but before the normal coroutine
-		# finishes, settle immediately. Otherwise the physics coroutine completes the roll
-		# and performs the single authoritative settlement as soon as the bodies come to rest. 
-		_settle_round_from_dice(_round_dice.duplicate(), _round_serial)
+	if not _is_authority() or not _rolling:
+		return
+	# Never substitute a random or preselected result during day-end cleanup.
+	# The active host physics coroutine finishes the actual roll, then settles once.
 
 func _on_color_interacted(actor: Node, action: StringName, color_index: int) -> void:
 	if action != &"use" or not is_instance_valid(actor):

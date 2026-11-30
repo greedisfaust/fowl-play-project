@@ -1,5 +1,5 @@
-## Static Perya table geometry plus pooled, player-attributed chip stacks and animated dice.
-## Geometry is built once; only wager stacks and three dice change during play.
+## Static Perya table geometry, pooled player-attributed chip stacks, and physics-driven dice.
+## Geometry is built once; only wager stacks and three rigidbody dice change during play.
 extends Node3D
 class_name PeryaVisualBuilder
 
@@ -20,8 +20,6 @@ const COLOR_NAMES: Array[String] = ["RED", "BLUE", "YELLOW", "GREEN", "WHITE", "
 var color_zones: Array[StaticBody3D] = []
 var roll_interactable: Interactable
 var _dice: Array[RigidBody3D] = []
-var _dice_tweens: Array[Tween] = []
-var _dice_animation_serial: int = 0
 var _roll_light: OmniLight3D
 var _chip_stacks: Dictionary = {}
 var _stack_tweens: Dictionary = {}
@@ -111,7 +109,7 @@ func _build_color_board() -> void:
 		var col := index % 2
 		var row := index / 2
 		var x := -0.36 + float(col) * 0.72
-		var z := -0.61 + float(row) * 0.61
+		var z := -0.64 + float(row) * 0.64
 		var color := COLOR_VALUES[index]
 		var tile := Node3D.new()
 		tile.name = "Color_%s" % COLOR_NAMES[index]
@@ -324,7 +322,7 @@ func _reposition_color_stacks(color_index: int) -> void:
 		if stack_key.begins_with(color_prefix):
 			peer_ids.append(int(stack_key.get_slice(":", 1)))
 	peer_ids.sort()
-	var slot_x := [-0.14, -0.047, 0.047, 0.14]
+	var slot_x := [-0.19, -0.065, 0.065, 0.19]
 	for slot_index in range(mini(peer_ids.size(), slot_x.size())):
 		var key := "%d:%d" % [color_index, peer_ids[slot_index]]
 		var player_stack := _chip_stacks.get(key) as Node3D
@@ -482,12 +480,8 @@ func snap_dice_to_results(results: Array[int]) -> void:
 	if is_instance_valid(_roll_light):
 		_roll_light.light_energy = 1.1
 
+## Freeze and restore the physical dice, optionally showing the host's final result.
 func cancel_dice_animation(final_dice: Array[int] = []) -> void:
-	_dice_animation_serial += 1
-	for tween_value: Tween in _dice_tweens:
-		if is_instance_valid(tween_value) and tween_value.is_running():
-			tween_value.kill()
-	_dice_tweens.clear()
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		if not is_instance_valid(die):
