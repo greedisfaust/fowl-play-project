@@ -205,7 +205,7 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 		center_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 		center_multimesh.mesh = _chip_center_mesh
 		center_multimesh.instance_count = 4
-		var rim_basis := Basis.from_euler(Vector3(PI * 0.5, 0.0, 0.0))
+		var rim_basis := Basis.IDENTITY
 		for chip_index in range(4):
 			chip_multimesh.set_instance_transform(
 				chip_index,
