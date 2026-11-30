@@ -1,4 +1,4 @@
-## One shared Eggsweeper board with one attributed wager and cooperative actions.
+## Solo Eggsweeper board: one player owns the wager and all round actions.
 extends BaseTable
 class_name EggsweeperTable
 
@@ -107,9 +107,12 @@ func _rpc_request_selected_wager(amount: int) -> void:
 func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 	if not _is_near_table(peer_id) or state != TableState.IDLE:
 		return _reject(peer_id, "Move closer to an idle Eggsweeper table.")
+	if not _drafts.is_empty() and not _drafts.has(peer_id):
+		return _reject(peer_id, "Eggsweeper is a solo table. Another player already selected this wager.")
 	var limits: Dictionary = get_wager_limits()
 	if amount < int(limits.get("minimum", 0)) or amount > int(limits.get("maximum", 0)):
 		return _reject(peer_id, "Choose a wager within your available wallet balance.")
+	_drafts.clear()
 	_drafts[peer_id] = amount
 	_last_selected_peer_id = peer_id
 	_update_terminal_status()
@@ -257,6 +260,8 @@ func _rpc_request_reveal(tile_index: int) -> void:
 func _handle_reveal(peer_id: int, tile_index: int) -> Dictionary:
 	if not _is_authority() or not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to reveal a tile.")
+	if peer_id != _owner_peer_id:
+		return _reject(peer_id, "This is a solo round. Only the wager owner can reveal tiles.")
 	if state != TableState.RUNNING or _round_over:
 		return _reject(peer_id, "There is no active Eggsweeper board.")
 	if not Rules.is_valid_tile(tile_index) or _revealed.has(tile_index):
@@ -298,6 +303,8 @@ func _rpc_tile_result(tile_index: int, golden: bool, found: int, multiplier: flo
 func _cash_out(peer_id: int) -> Dictionary:
 	if not _is_authority() or not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to cash out.")
+	if peer_id != _owner_peer_id:
+		return _reject(peer_id, "This is a solo round. Only the wager owner can cash out.")
 	if state != TableState.RUNNING or _round_over or _golden_found <= 0:
 		return _reject(peer_id, "Find at least one golden egg before cashing out.")
 	_settle_success("CASHED OUT BY %s" % _nickname(peer_id).to_upper())
@@ -394,8 +401,8 @@ func _update_readout(status: String, multiplier: float, owner_text: String) -> v
 
 func _update_terminal_status() -> void:
 	var amount: int = get_shared_selected_wager()
-	var status: String = "WAGER SELECTED  /  %s" % _money(amount) if amount > 0 else "ENTER WAGER ON THE KEYPAD"
-	_update_readout(status, _multiplier, "OWNER  " + (_owner_name if not _owner_name.is_empty() else "UNASSIGNED"))
+	var status: String = "WAGER CONFIRMED  /  PRESS START" if amount > 0 else "ENTER WAGER  /  PRESS CONFIRM"
+	_update_readout(status, _multiplier, "PLAYER  " + (_nickname(_last_selected_peer_id) if _last_selected_peer_id > 0 else "UNASSIGNED"))
 
 func _peer_id_for_actor(actor: Node) -> int:
 	if not is_instance_valid(actor):
