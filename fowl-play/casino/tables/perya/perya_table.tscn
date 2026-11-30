@@ -500,7 +500,7 @@ shape = SubResource("Shape_table_apron")
 transform = Transform3D(1, 0, 0, 0, 0.9874987, -0.15762703, 0, 0.15762703, 0.9874987, -1.2523925, 1.0660677, -0.35654765)
 shape = SubResource("Shape_table_top")
 
-[node name="TopCollision2" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" unique_id=0]
+[node name="TopCollision2" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision" ]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2523925, 0.8360665, 0.3665638)
 shape = SubResource("Shape_table_top_2")
 
