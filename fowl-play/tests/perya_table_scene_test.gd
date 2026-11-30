@@ -21,17 +21,25 @@ func _run() -> void:
 	if is_instance_valid(visuals):
 		_check(visuals.color_zones.size() == 6, "exactly six physical color betting pads are built")
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
+		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
+		_check(str(visuals.roll_button.get("display_text")) == "START / ROLL", "shared terminal button displays START / ROLL")
 		visuals.cancel_dice_animation([1, 2, 3])
-		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as Node3D
+		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
+		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
 		_check(is_equal_approx(first_die.rotation.x, PI), "early cleanup snaps the first die to its final host result")
 		_check(is_equal_approx(first_die.position.y, 0.22), "early cleanup restores the die to its cage resting height")
 		for zone in visuals.color_zones:
+			var tile_base := zone.get_parent().get_node("TileBase") as MeshInstance3D
+			var pad_size := (tile_base.mesh as BoxMesh).size
+			_check(is_equal_approx(pad_size.x, pad_size.z), "each color betting pad is square")
 			_check(zone.collision_layer == 2, "color pad uses the shared device collision layer")
 			_check(is_instance_valid(zone.get_parent().get_node_or_null("Interactable")), "each color pad has a focusable Interactable")
 		for die_index in range(3):
 			var die := table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/Die_%d" % (die_index + 1)) as Node3D
 			_check(is_instance_valid(die), "physical die %d exists" % (die_index + 1))
 			if is_instance_valid(die):
+				_check(die is RigidBody3D, "die %d uses physics simulation" % (die_index + 1))
+				_check(die.get_node_or_null("CollisionShape3D") is CollisionShape3D, "die %d has a physical collision shape" % (die_index + 1))
 				var face_count := 0
 				for face in die.get_children():
 					if str(face.name).begins_with("Face_"):
