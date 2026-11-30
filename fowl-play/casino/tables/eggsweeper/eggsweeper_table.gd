@@ -281,7 +281,12 @@ func _trigger_owner_blast(peer_id: int) -> void:
 	for candidate: Node in players:
 		if int(candidate.get("input_peer_id")) != peer_id:
 			continue
-		if not candidate.has_method("begin_host_limp") or not bool(candidate.call("begin_host_limp")):
+		# Use Network's established ragdoll-start path so the limp epoch and
+		# initial pose are replicated before applying the blast impulse.
+		if not is_instance_valid(_network) or not _network.has_method("start_ragdoll_spike"):
+			push_error("Eggsweeper could not access the authoritative ragdoll start path.")
+			return
+		if not bool(_network.call("start_ragdoll_spike", peer_id)):
 			return
 		var rig: Node = candidate.get_node_or_null("Rig")
 		if is_instance_valid(rig) and rig.has_method("apply_combat_impulse"):
