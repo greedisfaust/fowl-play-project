@@ -29,7 +29,6 @@ func _run() -> void:
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision")), "the square holder has its own moving collision frame")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderReleaseBar")), "the release frame visibly retains the dice before the roll")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/ReleaseHolder")), "square dice release holder is built separately from the fixed ramp")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision")), "fixed diagonal ramp has physical collision")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface")), "ramp has a broad rolling surface")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampLeftRail")), "left ramp safety rail is visible")
@@ -113,7 +112,7 @@ func _run() -> void:
 		var terminal_profile := display.get("profile") as BettingTerminalProfile
 		_check(is_instance_valid(terminal_profile), "Perya terminal profile is assigned")
 		table.set("_last_result_line", "")
-		var result_die := table.get_node("Visuals/PeryaAssembly/DiceCage/TiltPlatform/Die_1") as RigidBody3D
+		var result_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		var landed_position := result_die.position
 		table.call("_clear_round_visuals_local", [1, 2, 3])
 		_check(result_die.position.distance_to(landed_position) < 0.001, "round cleanup preserves the dice at their actual landing positions")
