@@ -23,14 +23,14 @@ func _run() -> void:
 		_check(is_instance_valid(visuals.roll_interactable), "physical START / ROLL interaction is built")
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
 		_check(is_instance_valid(visuals.roll_button) and str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays ROLL")
-		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
+		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/TiltPlatform/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute")), "open inclined dice chute is built")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute/ChuteCollision")), "chute floor and rails have matching collision")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform")), "single hinged rectangular dice platform is built")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/TiltPlatformCollision")), "tilting platform has matching collision")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute/ChuteFloor")), "chute has a continuous sloped floor")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute/ChuteDeflector_Upper")), "upper chute deflector is visible")
-		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/InclinedDiceChute/ChuteDeflector_Lower")), "lower chute deflector is visible")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformDeck")), "platform uses one broad flat deck")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformLeftRail")), "left platform safety rail is visible")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/PlatformRightRail")), "right platform safety rail is visible")
 		var resting_position := first_die.position
 		visuals.preserve_dice_result()
 		_check(first_die.position.distance_to(resting_position) < 0.001, "settled dice stay at their actual landing position")
@@ -50,7 +50,7 @@ func _run() -> void:
 			_check(zone.collision_layer == 2, "color pad uses the shared device collision layer")
 			_check(is_instance_valid(zone.get_parent().get_node_or_null("Interactable")), "each color pad has a focusable Interactable")
 		for die_index in range(3):
-			var die := table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/Die_%d" % (die_index + 1)) as Node3D
+			var die := table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/TiltPlatform/Die_%d" % (die_index + 1)) as Node3D
 			_check(is_instance_valid(die), "physical die %d exists" % (die_index + 1))
 			if is_instance_valid(die):
 				_check(die is RigidBody3D, "die %d uses physics simulation" % (die_index + 1))
