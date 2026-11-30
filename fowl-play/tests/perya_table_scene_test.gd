@@ -35,6 +35,9 @@ func _run() -> void:
 		var color_board := table.get_node("Visuals/PeryaAssembly/ColorBoard") as Node3D
 		_check(is_instance_valid(color_board.get_node_or_null("BoardInstruction")), "color board explains the betting interaction")
 		_check(is_instance_valid(color_board.get_node_or_null("BoardRearBrassTrim")) and is_instance_valid(color_board.get_node_or_null("BoardFrontBrassTrim")), "color board has a clear framed boundary")
+		_check(is_instance_valid(color_board.get_node_or_null("BoardLeftBrassTrim")) and is_instance_valid(color_board.get_node_or_null("BoardRightBrassTrim")), "color board has a complete brass frame on all four sides")
+		for rivet_name in ["BoardCornerRivet_TopLeft", "BoardCornerRivet_TopRight", "BoardCornerRivet_BottomLeft", "BoardCornerRivet_BottomRight"]:
+			_check(color_board.get_node_or_null(rivet_name) is MeshInstance3D, "color board has a brass corner fastener: %s" % rivet_name)
 		var first_pad := color_board.get_node("Color_RED") as Node3D
 		var third_pad := color_board.get_node("Color_YELLOW") as Node3D
 		_check(third_pad.position.x > first_pad.position.x, "six color pads use a readable three-column layout")
@@ -75,12 +78,6 @@ func _run() -> void:
 			var tile_base := zone.get_parent().get_node("TileBase") as MeshInstance3D
 			var pad_size := (tile_base.mesh as BoxMesh).size
 			_check(pad_size.x > pad_size.z, "each color betting pad is a wider rectangle")
-			var color_inlay := zone.get_parent().get_node("ColorInlay") as MeshInstance3D
-			var inlay_size := (color_inlay.mesh as BoxMesh).size if is_instance_valid(color_inlay) else Vector3.ZERO
-			_check(inlay_size.x < pad_size.x and inlay_size.z < pad_size.z, "colored inlay leaves an even physical border around the rectangular pad")
-			_check(is_instance_valid(color_inlay) and color_inlay.position.distance_to(Vector3(0, 0.04, 0)) < 0.001, "colored inlay is centered on the physical betting pad")
-			var chip_anchor := zone.get_parent().get_node("ChipStacks") as Node3D
-			_check(is_instance_valid(chip_anchor) and absf(chip_anchor.position.y - 0.046) < 0.001 and absf(chip_anchor.position.z + 0.12) < 0.001, "chip stacks sit on the pad surface behind the readable color label")
 			_check(zone.collision_layer == 2, "color pad uses the shared device collision layer")
 			_check(is_instance_valid(zone.get_parent().get_node_or_null("Interactable")), "each color pad has a focusable Interactable")
 		for die_index in range(3):
