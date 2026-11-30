@@ -15,10 +15,10 @@ metallic = 0.22
 roughness = 0.42
 
 [sub_resource type="BoxMesh" id="Mesh_apron"]
-size = Vector3(4.72, 0.58, 0.14)
+size = Vector3(4.72, 0.40, 0.14)
 
 [sub_resource type="BoxMesh" id="Mesh_apron_side"]
-size = Vector3(0.14, 0.58, 2.54)
+size = Vector3(0.14, 0.40, 2.54)
 
 [sub_resource type="StandardMaterial3D" id="Mat_brass"]
 albedo_color = Color(0.721569, 0.517647, 0.243137, 1)
@@ -111,7 +111,7 @@ size = Vector3(0.014, 0.012, 1.92)
 size = Vector3(1.82, 0.16, 0.09)
 
 [sub_resource type="BoxShape3D" id="Shape_table_apron"]
-size = Vector3(4.72, 0.58, 0.14)
+size = Vector3(4.72, 0.40, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_table_top"]
 size = Vector3(2.4452147, 0.13, 2.3779664)
@@ -120,10 +120,10 @@ size = Vector3(2.4452147, 0.13, 2.3779664)
 size = Vector3(2.4452147, 0.13, 2.3779664)
 
 [sub_resource type="BoxShape3D" id="Shape_apron_back"]
-size = Vector3(4.72, 0.58, 0.14)
+size = Vector3(4.72, 0.40, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_apron_side"]
-size = Vector3(0.14, 0.58, 2.54)
+size = Vector3(0.14, 0.40, 2.54)
 
 [sub_resource type="StandardMaterial3D" id="Mat_board_frame"]
 albedo_color = Color(0.14902, 0.196078, 0.235294, 1)
