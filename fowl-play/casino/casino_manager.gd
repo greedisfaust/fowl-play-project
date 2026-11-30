@@ -9,6 +9,7 @@ const CHICKEN_CROSS_SCENE: PackedScene = preload("res://casino/tables/chicken_cr
 const EGG_PLINKO_SCENE: PackedScene = preload("res://casino/tables/egg_plinko/egg_plinko_table.tscn")
 const CLUCKPOT_SCENE: PackedScene = preload("res://casino/tables/cluckpot/cluckpot_arcade.tscn")
 const PERYA_SCENE: PackedScene = preload("res://casino/tables/perya/perya_table.tscn")
+const EGGSWEEPER_SCENE: PackedScene = preload("res://casino/tables/eggsweeper/eggsweeper_table.tscn")
 
 signal game_catalog_changed(registered_count: int, required_count: int)
 signal daily_selection_changed(day_number: int, game_ids: Array)
@@ -85,6 +86,14 @@ func _register_builtin_games() -> void:
 	var perya_result: Dictionary = register_game(perya)
 	if not bool(perya_result.get("ok", false)):
 		_log("Could not register Perya: %s" % str(perya_result.get("reason", "")))
+
+	var eggsweeper: CasinoGameDefinition = CasinoGameDefinition.new()
+	eggsweeper.game_id = &"eggsweeper"
+	eggsweeper.display_name = "Eggsweeper"
+	eggsweeper.table_scene = EGGSWEEPER_SCENE
+	var eggsweeper_result: Dictionary = register_game(eggsweeper)
+	if not bool(eggsweeper_result.get("ok", false)):
+		_log("Could not register Eggsweeper: %s" % str(eggsweeper_result.get("reason", "")))
 
 
 ## Registration is local static catalog setup, so every peer registers the same definitions.
