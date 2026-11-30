@@ -402,6 +402,7 @@ func _setup_keypad() -> void:
 	controller.set("display", _display)
 	controller.set("profile", Profile)
 	controller.set("selection_only", true)
+	controller.set("reuse_selected_wager_on_confirm", true)
 	controller.set("one_wager_per_player", false)
 	controller.connect("wager_confirmation_result", _on_keypad_confirmation_result)
 	add_child(_keypad)
