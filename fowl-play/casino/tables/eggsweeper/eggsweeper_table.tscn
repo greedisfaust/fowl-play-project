@@ -155,6 +155,35 @@ font_size = 17
 pixel_size = 0.0018
 depth = 0.001
 
+
+[sub_resource type="BoxMesh" id="TileDeckMesh"]
+material = SubResource("Walnut")
+size = Vector3(4.12, 0.16, 2.86)
+
+[sub_resource type="BoxMesh" id="TileDeckInlayMesh"]
+material = SubResource("Emerald")
+size = Vector3(3.94, 0.025, 2.66)
+
+[sub_resource type="BoxMesh" id="TileDeckSideCheekMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(0.18, 0.42, 2.94)
+
+[sub_resource type="BoxMesh" id="TileDeckApronMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(4.08, 0.36, 0.18)
+
+[sub_resource type="BoxMesh" id="TileDeckLongTrimMesh"]
+material = SubResource("BrassDark")
+size = Vector3(4.16, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="TileDeckShortTrimMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.055, 0.035, 2.9)
+
+[sub_resource type="BoxMesh" id="TileSweepSupportMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.62, 0.055, 0.10)
+
 [node name="EggsweeperTable" type="Node3D" unique_id=55084584 node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display")]
 script = ExtResource("1_table")
 proximity_area = NodePath("ProximityArea")
@@ -294,6 +323,167 @@ mesh = SubResource("FeltMesh")
 
 [node name="TileButtons" type="Node3D" parent="Visuals" unique_id=427713005]
 transform = Transform3D(1, 0, 0, 0, 0.9467874, -0.32185948, 0, 0.32185948, 0.9467874, 0, 0.26993, 0.3247211)
+
+
+[node name="AngledTileCradle" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79, -0.2)
+mesh = SubResource("TileDeckMesh")
+
+[node name="CradleFeltInlay" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.882, -0.2)
+mesh = SubResource("TileDeckInlayMesh")
+
+[node name="LeftCradleCheek" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.02, 0.63, -0.2)
+mesh = SubResource("TileDeckSideCheekMesh")
+
+[node name="RightCradleCheek" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.02, 0.63, -0.2)
+mesh = SubResource("TileDeckSideCheekMesh")
+
+[node name="FrontCradleApron" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 1.22)
+mesh = SubResource("TileDeckApronMesh")
+
+[node name="RearCradleApron" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, -1.62)
+mesh = SubResource("TileDeckApronMesh")
+
+[node name="FrontCradleBrassSweep" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, 1.22)
+mesh = SubResource("TileDeckLongTrimMesh")
+
+[node name="RearCradleBrassSweep" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, -1.62)
+mesh = SubResource("TileDeckLongTrimMesh")
+
+[node name="LeftCradleBrassSweep" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.07, 0.885, -0.2)
+mesh = SubResource("TileDeckShortTrimMesh")
+
+[node name="RightCradleBrassSweep" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.07, 0.885, -0.2)
+mesh = SubResource("TileDeckShortTrimMesh")
+
+[node name="SweepSupport_01" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, -0.885)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_02" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.9949240, -0.96, 0.91, -0.981)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_03" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, -1.029)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_04" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, -1.029)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_05" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.9949240, 0.96, 0.91, -0.981)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_06" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, -0.885)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_07" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, -0.405)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_08" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.9949240, -0.96, 0.91, -0.501)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_09" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, -0.549)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_10" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, -0.549)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_11" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.9949240, 0.96, 0.91, -0.501)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_12" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, -0.405)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_13" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, 0.075)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_14" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.9949240, -0.96, 0.91, -0.021)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_15" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, -0.069)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_16" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, -0.069)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_17" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.9949240, 0.96, 0.91, -0.021)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_18" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, 0.075)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_19" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, 0.555)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_20" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.9949240, -0.96, 0.91, 0.459)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_21" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, 0.411)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_22" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, 0.411)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_23" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.9949240, 0.96, 0.91, 0.459)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_24" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, 0.555)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_25" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, 1.035)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_26" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.9949240, -0.96, 0.91, 0.939)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_27" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, 0.891)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_28" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, 0.891)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_29" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9949240, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.9949240, 0.96, 0.91, 0.939)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_30" type="MeshInstance3D" parent="Visuals/TileButtons"]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, 1.035)
+mesh = SubResource("TileSweepSupportMesh")
 
 [node name="TileButton01" parent="Visuals/TileButtons" unique_id=130440191 instance=ExtResource("7_terminal_button")]
 transform = Transform3D(2.9577634, 0, 0.5016326, 0, 3, 0, -0.5016326, 0, 2.9577634, -1.6, 1.015, -1.13)
