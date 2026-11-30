@@ -227,7 +227,7 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(stack, "scale", Vector3.ONE, 0.22)
 	_stack_tweens[key] = tween
-	tween.finished.connect(_on_stack_tween_finished.bind(key), CONNECT_ONE_SHOT)
+	tween.finished.connect(_on_stack_tween_finished.bind(key, tween), CONNECT_ONE_SHOT)
 
 func _reposition_color_stacks(color_index: int) -> void:
 	# Reposition every stack when membership changes; network peer IDs are not
@@ -246,9 +246,9 @@ func _reposition_color_stacks(color_index: int) -> void:
 		if is_instance_valid(player_stack):
 			player_stack.position.x = slot_x[slot_index]
 
-func _on_stack_tween_finished(key: String) -> void:
-	var completed_tween := _stack_tweens.get(key) as Tween
-	if is_instance_valid(completed_tween) and not completed_tween.is_running():
+func _on_stack_tween_finished(key: String, finished_tween: Tween) -> void:
+	var current_tween := _stack_tweens.get(key) as Tween
+	if current_tween == finished_tween and is_instance_valid(finished_tween) and not finished_tween.is_running():
 		_stack_tweens.erase(key)
 
 func animate_color_selection(color_index: int) -> void:
@@ -264,7 +264,7 @@ func animate_color_selection(color_index: int) -> void:
 	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(inlay, "scale", Vector3(1.035, 1.0, 1.035), 0.10)
 	tween.tween_property(inlay, "scale", Vector3.ONE, 0.16)
-	tween.finished.connect(_on_color_tween_finished.bind(color_index), CONNECT_ONE_SHOT)
+	tween.finished.connect(_on_color_tween_finished.bind(color_index, tween), CONNECT_ONE_SHOT)
 
 func _kill_color_tween(color_index: int) -> void:
 	var previous := _color_tweens.get(color_index) as Tween
@@ -280,9 +280,9 @@ func _kill_color_tween(color_index: int) -> void:
 			if is_instance_valid(material):
 				material.emission_energy_multiplier = 0.45
 
-func _on_color_tween_finished(color_index: int) -> void:
-	var completed := _color_tweens.get(color_index) as Tween
-	if is_instance_valid(completed) and not completed.is_running():
+func _on_color_tween_finished(color_index: int, finished_tween: Tween) -> void:
+	var current_tween := _color_tweens.get(color_index) as Tween
+	if current_tween == finished_tween and is_instance_valid(finished_tween) and not finished_tween.is_running():
 		_color_tweens.erase(color_index)
 
 func set_roll_ready(ready: bool, rolling: bool = false) -> void:
