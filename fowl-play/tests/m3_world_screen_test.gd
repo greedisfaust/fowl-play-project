@@ -23,8 +23,10 @@ func _run() -> void:
 	_check(first_viewport.use_hdr_2d, "WorldScreen SubViewport should preserve HDR 2D values")
 	_check(first_viewport.transparent_bg, "Text viewport must have a transparent background")
 	_check((first_display.mesh as PlaneMesh).size == first.display_size, "Physical display mesh should match the exported size")
-	_check(first_text.terminal_font_size == 88, "Default 1152 px viewport should produce an 88 px terminal font")
+	_check(first_text.terminal_font_size == 104, "Default 1152 px viewport should produce a 104 px terminal font")
 	_check(first_text.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT, "Terminal text must stay left-aligned")
+	_check(is_equal_approx(first.content_padding_ratio, 0.25), "Shared WorldScreen should use a compact inner margin to reclaim display area")
+	_check(is_equal_approx(first_text.get_theme_stylebox("normal").content_margin_left, 26.0), "ScreenText margin should track the compact 25% font-relative inset")
 	_check(first_text.text_direction == Control.TEXT_DIRECTION_LTR, "Terminal text must read left-to-right")
 
 	var first_style: StyleBoxFlat = first_text.get_theme_stylebox("normal") as StyleBoxFlat
@@ -50,10 +52,10 @@ func _run() -> void:
 	_check((first_display.mesh as PlaneMesh).size == Vector2(3.0, 1.6875), "Physical display mesh should resize with the exported size")
 	if first_text_display != null:
 		_check((first_text_display.mesh as PlaneMesh).size == Vector2(3.0, 1.6875), "Text overlay mesh should resize with the physical display")
-	_check(first_text.terminal_font_size == 132, "Font size should scale with viewport height")
+	_check(first_text.terminal_font_size == 156, "Font size should scale with viewport height")
 
 	first.text_scale = 1.5
-	_check(first_text.terminal_font_size == 198, "Per-screen text scale should multiply the responsive font size")
+	_check(first_text.terminal_font_size == 234, "Per-screen text scale should multiply the responsive font size")
 
 	var second: WorldScreen = WorldScreenScene.instantiate() as WorldScreen
 	root.add_child(second)
