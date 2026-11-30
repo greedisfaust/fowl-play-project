@@ -24,6 +24,7 @@ func _run() -> void:
 		_check(is_instance_valid(visuals.roll_button), "roll control reuses the shared TerminalButton prefab")
 		_check(is_instance_valid(visuals.roll_button) and str(visuals.roll_button.get("display_text")) == "ROLL", "shared terminal button displays ROLL")
 		visuals.cancel_dice_animation([1, 2, 3])
+		_check(visuals.get_dice_top_colors() == [1, 2, 3], "host reads the color of each physically upward-facing die face")
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
 		_check(is_equal_approx(first_die.rotation.x, PI), "early cleanup snaps the first die to its final host result")

@@ -33,7 +33,7 @@ The theoretical house edge is 17/216 = 7.8704%.
 - The host runs the authoritative dice physics simulation and reads the three upward-facing colors only after the dice settle. It also validates every bet.
 - Every bet is a separate shared-wallet wager with bettor peer ID, color index, and selected stake.
 - The host locks the single table round before rolling and settles every locked wager exactly once from the same authoritative dice result.
-- Keypad chip-value selections, color bets, and roll requests are sent to the host for validation; accepted selections, the settled host dice result, and chip-stack presentation records are replicated to clients. Clients may simulate local cosmetic dice motion, but their local physics never determines payouts.
+- Keypad chip-value selections, color bets, and roll requests are sent to the host for validation; accepted selections, the settled host dice result, and chip-stack presentation records are replicated to clients. Clients may run their own local physics for visual motion, but their local dice results never determine payouts.
 - Pre-start departure refunds are reflected in the physical chip stacks. An in-progress physics roll is allowed to finish and then settles from the host's actual upward-facing dice colors.
 
 ## Performance
