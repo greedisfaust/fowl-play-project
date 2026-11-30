@@ -27,6 +27,16 @@ func _run() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 739184
 	var dice: Array = await visuals.call("roll_dice_with_physics", rng)
+	if dice.size() != 3:
+		var dice_nodes: Array = visuals.get("_dice")
+		if not dice_nodes.is_empty():
+			var station: Node3D = dice_nodes[0].get_parent() as Node3D
+			for die_index in range(dice_nodes.size()):
+				var die: RigidBody3D = dice_nodes[die_index] as RigidBody3D
+				var contacts: PackedStringArray = []
+				for body: Node3D in die.get_colliding_bodies():
+					contacts.append(str(body.name))
+				print("PERYA PHYSICS DIAGNOSTIC die=%d local=%s contacts=%s top=%s" % [die_index, str(station.to_local(die.global_position)), ",".join(contacts), str(visuals.call("get_dice_top_colors"))])
 	_check(dice.size() == 3, "three physical dice settle successfully inside the landing tray")
 	if dice.size() == 3:
 		var valid_colors := true
