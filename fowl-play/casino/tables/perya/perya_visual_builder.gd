@@ -80,16 +80,12 @@ func _build_table() -> void:
 	var dark := _mat(Color("#101923"), 0.72, 0.3)
 	var bronze := _mat(Color("#9a6b32"), 0.84, 0.24)
 	var felt := _mat(Color("#123c35"), 0.04, 0.88)
-	var trim := _mat(Color("#e4b85d"), 0.35, 0.28, Color("#c88d38"), 0.9)
 	_box(root, "TableApron", Vector3(4.8, 0.72, 2.35), Vector3(0, 0.58, 0.12), dark)
 	_box(root, "TableTop", Vector3(4.92, 0.13, 2.48), Vector3(0, 0.99, 0.12), bronze)
 	_box(root, "FeltSurface", Vector3(4.72, 0.035, 2.28), Vector3(0, 1.075, 0.12), felt)
 	for x in [-2.05, 2.05]:
 		for z in [-0.78, 0.96]:
 			_box(root, "Leg_%s_%s" % [str(x), str(z)], Vector3(0.16, 0.92, 0.16), Vector3(x, 0.46, z), dark)
-	_box(root, "FrontGoldRail", Vector3(4.76, 0.025, 0.025), Vector3(0, 1.1, 1.27), trim)
-	_text(root, "PERya_TITLE", "PERYA  /  COLOR GAME", Vector3(-2.16, 1.13, -0.98), 0.0032, Color("#f4d28a"))
-	_text(root, "DICE_TITLE", "THREE DICE  /  SIX COLORS", Vector3(0.52, 1.13, -0.98), 0.0027, Color("#f4d28a"))
 	var body := StaticBody3D.new()
 	body.name = "TableCollision"
 	root.add_child(body)
@@ -119,7 +115,6 @@ func _build_color_board() -> void:
 		var inset_mat := _mat(color, 0.18, 0.3, color, 0.45)
 		_box(tile, "TileBase", Vector3(0.62, 0.065, 0.62), Vector3.ZERO, tile_mat)
 		_box(tile, "ColorInlay", Vector3(0.52, 0.012, 0.52), Vector3(0, 0.04, 0), inset_mat)
-		_box(tile, "TopAccent", Vector3(0.42, 0.009, 0.018), Vector3(0, 0.049, -0.22), _mat(Color("#fff0c8"), 0.2, 0.28, Color("#fff0c8"), 0.4))
 		_text(tile, "ColorLabel", COLOR_NAMES[index], Vector3(-0.25, 0.052, 0.12), 0.0023, Color("#fff8e8"))
 		var zone := StaticBody3D.new()
 		zone.name = "ColorZone_%s" % COLOR_NAMES[index]
@@ -151,13 +146,12 @@ func _build_dice_station() -> void:
 	station.position = Vector3(0.92, 1.14, 0.02)
 	root.add_child(station)
 	var cage_dark := _mat(Color("#111923"), 0.82, 0.24)
-	var gold := _mat(Color("#b58a4a"), 0.82, 0.2, Color("#a56d27"), 0.55)
-	var glass_edge := _mat(Color("#536575"), 0.68, 0.22)
+	var frame := _mat(Color("#273441"), 0.72, 0.28)
+	var ramp_material := _mat(Color("#697b88"), 0.58, 0.34)
 	_box(station, "TrayFloor", Vector3(1.72, 0.09, 1.12), Vector3(0, 0, 0), cage_dark)
-	_box(station, "TrayBack", Vector3(1.72, 0.72, 0.055), Vector3(0, 0.38, -0.54), gold)
-	_box(station, "TrayLeft", Vector3(0.055, 0.72, 1.12), Vector3(-0.83, 0.38, 0), gold)
-	_box(station, "TrayRight", Vector3(0.055, 0.72, 1.12), Vector3(0.83, 0.38, 0), gold)
-	_box(station, "TrayFrontLip", Vector3(1.72, 0.18, 0.055), Vector3(0, 0.10, 0.54), glass_edge)
+	_box(station, "TrayLeft", Vector3(0.055, 0.72, 1.12), Vector3(-0.83, 0.38, 0), frame)
+	_box(station, "TrayRight", Vector3(0.055, 0.72, 1.12), Vector3(0.83, 0.38, 0), frame)
+	_box(station, "TrayFrontLip", Vector3(1.72, 0.18, 0.055), Vector3(0, 0.10, 0.54), frame)
 	var tray_collision := StaticBody3D.new()
 	tray_collision.name = "DiceTrayCollision"
 	tray_collision.collision_layer = 1
@@ -168,11 +162,34 @@ func _build_dice_station() -> void:
 	tray_collision.physics_material_override = tray_physics
 	station.add_child(tray_collision)
 	_collision(tray_collision, Vector3(1.72, 0.09, 1.12), Vector3(0, 0, 0))
-	_collision(tray_collision, Vector3(1.72, 0.72, 0.055), Vector3(0, 0.38, -0.54))
 	_collision(tray_collision, Vector3(0.055, 0.72, 1.12), Vector3(-0.83, 0.38, 0))
 	_collision(tray_collision, Vector3(0.055, 0.72, 1.12), Vector3(0.83, 0.38, 0))
 	_collision(tray_collision, Vector3(1.72, 0.18, 0.055), Vector3(0, 0.10, 0.54))
-	# Three actual rigid bodies tumble against the tray floor and walls.
+	# Transparent drop tower: dice enter at the top, strike alternating ramps,
+	# and leave through the open lower front into the landing tray.
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.42, 0.62, 0.72, 0.16)
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	glass.roughness = 0.18
+	var tower_visual := Node3D.new()
+	tower_visual.name = "DiceDropTower"
+	station.add_child(tower_visual)
+	_box(tower_visual, "TowerLeftGlass", Vector3(0.045, 1.85, 0.88), Vector3(-0.69, 1.42, -0.34), glass)
+	_box(tower_visual, "TowerRightGlass", Vector3(0.045, 1.85, 0.88), Vector3(0.69, 1.42, -0.34), glass)
+	_box(tower_visual, "TowerBackGlass", Vector3(1.42, 1.85, 0.045), Vector3(0, 1.42, -0.78), glass)
+	var tower_collision := StaticBody3D.new()
+	tower_collision.name = "DropTowerCollision"
+	tower_collision.collision_layer = 1
+	tower_collision.collision_mask = 0
+	station.add_child(tower_collision)
+	_collision(tower_collision, Vector3(0.045, 1.85, 0.88), Vector3(-0.69, 1.42, -0.34))
+	_collision(tower_collision, Vector3(0.045, 1.85, 0.88), Vector3(0.69, 1.42, -0.34))
+	_collision(tower_collision, Vector3(1.42, 1.85, 0.045), Vector3(0, 1.42, -0.78))
+	_add_drop_ramp(station, "DropRamp_Upper", Vector3(-0.13, 2.13, -0.31), Vector3(0.38, 0.0, -0.24), ramp_material)
+	_add_drop_ramp(station, "DropRamp_Middle", Vector3(0.13, 1.58, -0.06), Vector3(0.38, 0.0, 0.24), ramp_material)
+	_add_drop_ramp(station, "DropRamp_Lower", Vector3(-0.08, 1.02, 0.18), Vector3(0.32, 0.0, -0.18), ramp_material)
+	# Three actual rigid bodies tumble through the tower and into the tray.
 	var die_physics := PhysicsMaterial.new()
 	die_physics.friction = 0.52
 	die_physics.bounce = 0.24
@@ -216,7 +233,18 @@ func _build_dice_station() -> void:
 	_roll_light.omni_range = 2.8
 	_roll_light.shadow_enabled = false
 	station.add_child(_roll_light)
-	_text(station, "CageLabel", "SHAKE  /  ROLL", Vector3(-0.31, 0.8, -0.56), 0.0024, Color("#f4d28a"))
+
+func _add_drop_ramp(parent: Node3D, ramp_name: String, position: Vector3, rotation: Vector3, material: Material) -> void:
+	var ramp := _box(parent, ramp_name, Vector3(1.22, 0.065, 0.62), position, material)
+	ramp.rotation = rotation
+	var ramp_body := StaticBody3D.new()
+	ramp_body.name = "%s_Collision" % ramp_name
+	ramp_body.collision_layer = 1
+	ramp_body.collision_mask = 0
+	ramp_body.position = position
+	ramp_body.rotation = rotation
+	parent.add_child(ramp_body)
+	_collision(ramp_body, Vector3(1.22, 0.065, 0.62), Vector3.ZERO)
 
 func _build_roll_control() -> void:
 	var root := get_node("PeryaAssembly") as Node3D
@@ -279,28 +307,12 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, nickname: String, 
 		rims.material_override = rim_material
 		rims.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		stack.add_child(rims)
-		var label := _make_text_mesh("%s  x%d" % [nickname.substr(0, 5).to_upper(), bet_count], 0.00135, Color("#fff1d0"))
-		label.name = "StackLabel"
-		label.position = Vector3(-0.16, 0.19, -0.12)
-		stack.add_child(label)
-	else:
-		var label := stack.get_node_or_null("StackLabel") as MeshInstance3D
-		if is_instance_valid(label) and label.mesh is TextMesh:
-			(label.mesh as TextMesh).text = "%s  x%d" % [nickname.substr(0, 8).to_upper(), bet_count]
 	var chips := stack.get_node_or_null("ChipStack") as MultiMeshInstance3D
 	var rims := stack.get_node_or_null("PlayerColorRims") as MultiMeshInstance3D
 	if is_instance_valid(chips) and is_instance_valid(chips.multimesh):
 		chips.multimesh.visible_instance_count = mini(bet_count, 4)
 	if is_instance_valid(rims) and is_instance_valid(rims.multimesh):
 		rims.multimesh.visible_instance_count = mini(bet_count, 4)
-	var amount := stack.get_node_or_null("AmountLabel") as MeshInstance3D
-	if not is_instance_valid(amount):
-		amount = _make_text_mesh("$%s" % _format_money(total_stake), 0.0013, Color("#e6c77c"))
-		amount.name = "AmountLabel"
-		amount.position = Vector3(-0.16, 0.16, 0.02)
-		stack.add_child(amount)
-	else:
-		(amount.mesh as TextMesh).text = "$%s" % _format_money(total_stake)
 	_reposition_color_stacks(color_index)
 	stack.scale = Vector3.ONE * 0.72
 	var previous_tween := _stack_tweens.get(key) as Tween
@@ -422,12 +434,12 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		die.freeze = true
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		die.position = Vector3((float(index) - 1.0) * 0.43, 0.52 + rng.randf_range(0.0, 0.08), rng.randf_range(-0.13, 0.13))
+		die.position = Vector3((float(index) - 1.0) * 0.34, 2.72 + rng.randf_range(0.0, 0.08), -0.42 + rng.randf_range(-0.08, 0.08))
 		die.rotation = Vector3(rng.randf_range(-PI, PI), rng.randf_range(-PI, PI), rng.randf_range(-PI, PI))
 		die.freeze = false
 		die.sleeping = false
-		die.apply_central_impulse(Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.24, 0.34), rng.randf_range(-0.14, 0.14)))
-		die.apply_torque_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.035, 0.035), rng.randf_range(-0.035, 0.035)))
+		die.apply_central_impulse(Vector3(rng.randf_range(-0.08, 0.08), rng.randf_range(-0.025, 0.025), rng.randf_range(0.03, 0.10)))
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.045, 0.045), rng.randf_range(-0.045, 0.045), rng.randf_range(-0.045, 0.045)))
 	var still_frames := 0
 	for _physics_frame in range(600):
 		await get_tree().physics_frame
