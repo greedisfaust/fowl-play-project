@@ -278,7 +278,7 @@ friction = 0.92
 bounce = 0.035
 
 [sub_resource type="BoxShape3D" id="Shape_tray_floor"]
-size = Vector3(1.78, 0.16, 1.12)
+size = Vector3(1.78, 0.16, 1.676)
 
 [sub_resource type="BoxShape3D" id="Shape_tray_front"]
 size = Vector3(1.78, 0.12, 0.1)
@@ -801,7 +801,7 @@ collision_mask = 0
 physics_material_override = SubResource("Physics_tray")
 
 [node name="TrayFloorCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision" unique_id=161140285]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.632)
 shape = SubResource("Shape_tray_floor")
 
 [node name="TrayFrontCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision" unique_id=1960226451]
