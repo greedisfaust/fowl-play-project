@@ -105,6 +105,7 @@ func _rpc_request_selected_wager(amount: int) -> void:
 		_handle_selected_wager(multiplayer.get_remote_sender_id(), amount)
 
 func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
+	_refresh_peer_proximity(peer_id)
 	if not _is_near_table(peer_id) or state != TableState.IDLE:
 		return _reject(peer_id, "Move closer to an idle Eggsweeper table.")
 	if not _drafts.is_empty() and not _drafts.has(peer_id):
@@ -177,6 +178,7 @@ func _rpc_request_control(action: StringName) -> void:
 		_handle_control(multiplayer.get_remote_sender_id(), action)
 
 func _handle_control(peer_id: int, action: StringName) -> Dictionary:
+	_refresh_peer_proximity(peer_id)
 	if not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to Eggsweeper to use its controls.")
 	if action == &"START":
@@ -190,6 +192,7 @@ func _rpc_sync_draft_status(status: String) -> void:
 	_update_readout(status, 0.0, "READY TO PLAY")
 
 func _confirm_wager(peer_id: int, amount: int) -> Dictionary:
+	_refresh_peer_proximity(peer_id)
 	if state != TableState.IDLE or not _is_near_table(peer_id):
 		return _reject(peer_id, "The table is not ready for a new wager.")
 	var limits: Dictionary = get_wager_limits()
@@ -258,6 +261,7 @@ func _rpc_request_reveal(tile_index: int) -> void:
 		_handle_reveal(multiplayer.get_remote_sender_id(), tile_index)
 
 func _handle_reveal(peer_id: int, tile_index: int) -> Dictionary:
+	_refresh_peer_proximity(peer_id)
 	if not _is_authority() or not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to reveal a tile.")
 	if peer_id != _owner_peer_id:
@@ -301,6 +305,7 @@ func _rpc_tile_result(tile_index: int, golden: bool, found: int, multiplier: flo
 	_update_readout(status, multiplier, "%s  /  %s" % [_owner_name, _money(_stake)])
 
 func _cash_out(peer_id: int) -> Dictionary:
+	_refresh_peer_proximity(peer_id)
 	if not _is_authority() or not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to cash out.")
 	if peer_id != _owner_peer_id:
@@ -403,6 +408,17 @@ func _update_terminal_status() -> void:
 	var amount: int = get_shared_selected_wager()
 	var status: String = "WAGER CONFIRMED  /  PRESS START" if amount > 0 else "ENTER WAGER  /  PRESS CONFIRM"
 	_update_readout(status, _multiplier, "PLAYER  " + (_nickname(_last_selected_peer_id) if _last_selected_peer_id > 0 else "UNASSIGNED"))
+
+## Reconcile missed Area3D entry notifications before rejecting a table action.
+## The player must still overlap the authored ProximityArea; this does not widen range.
+func _refresh_peer_proximity(peer_id: int) -> void:
+	if not _is_authority() or peer_id <= 0 or not is_instance_valid(proximity_area):
+		return
+	for body: Node3D in proximity_area.get_overlapping_bodies():
+		if _peer_id_for_actor(body) == peer_id:
+			if not _is_near_table(peer_id):
+				enter_proximity(peer_id)
+			return
 
 func _peer_id_for_actor(actor: Node) -> int:
 	if not is_instance_valid(actor):
