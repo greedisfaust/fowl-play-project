@@ -126,6 +126,7 @@ func _run() -> void:
 			var limits: Dictionary = first_machine.call("get_wager_limits")
 			var stake: int = int(limits.get("minimum", 0))
 			_check_result(first_machine.call("set_selected_wager", 1, stake), "Select wager through shared limits")
+			await process_frame
 			var wager_screen: WorldScreen = first_machine.get_node_or_null("Visuals/Cabinet/WagerWorldScreen") as WorldScreen
 			if is_instance_valid(wager_screen):
 				var screen_text: ScreenText = wager_screen.get_screen_text()
@@ -134,6 +135,7 @@ func _run() -> void:
 				if is_instance_valid(display_adapter):
 					display_adapter.call("set_status", "REELS IN MOTION", "WAGER $100", true)
 					display_adapter.call("set_pending_wager_amount", 0)
+					await process_frame
 					_check(screen_text.text.contains("REELS IN MOTION"), "Clearing the keypad draft does not erase the active spin display")
 			var spin: Dictionary = first_machine.call("_handle_spin", 1)
 			_check(bool(spin.get("ok", false)), "Host accepts a valid slot spin")
