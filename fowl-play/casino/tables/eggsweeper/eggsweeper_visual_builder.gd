@@ -5,6 +5,7 @@ extends Node3D
 
 const InteractableScript = preload("res://interaction/interactable.gd")
 const FONT: Font = preload("res://assets/fonts/JetBrainsMonoNL-Regular.ttf")
+const TERMINAL_BUTTON: PackedScene = preload("res://casino/terminals/components/terminal_button.tscn")
 
 @export var rebuild_visuals: bool = false:
 	set(value):
@@ -116,43 +117,19 @@ func _build_board() -> void:
 			tile_interactables.append(interactable)
 
 func _build_controls() -> void:
-	var actions: Array[StringName] = [&"MIN", &"HALF", &"MAX", &"CONFIRM", &"CASH_OUT"]
-	var labels: Array[String] = ["MIN", "1/2", "MAX", "CONFIRM", "CASH OUT"]
-	var colors: Array[Color] = [Color("#e3a83f"), Color("#e3a83f"), Color("#e3a83f"), Color("#49b66f"), Color("#e0b33d")]
-	for index: int in range(actions.size()):
-		var x: float = -1.58 + float(index) * 0.79
-		var body := StaticBody3D.new()
-		body.name = "Control_%s" % String(actions[index])
-		body.position = Vector3(x, 1.0, 2.08)
-		_generated.add_child(body)
-		var housing := MeshInstance3D.new()
-		housing.name = "ButtonHousing"
-		var housing_mesh := BoxMesh.new()
-		housing_mesh.size = Vector3(0.68, 0.13, 0.43)
-		housing.mesh = housing_mesh
-		housing.material_override = _mat(Color("#090e18"), 0.78, 0.22)
-		body.add_child(housing)
-		var key := MeshInstance3D.new()
-		key.name = "ButtonKey"
-		var key_mesh := BoxMesh.new()
-		key_mesh.size = Vector3(0.57, 0.10, 0.34)
-		key.mesh = key_mesh
-		key.position.y = 0.085
-		key.material_override = _mat(colors[index], 0.28, 0.2, colors[index], 1.4)
-		body.add_child(key)
-		var label := _text_mesh("ButtonLabel", labels[index], 19, 0.0016, Color("#171321"), Vector3(0, 0.14, 0))
-		body.add_child(label)
-		var shape := CollisionShape3D.new()
-		var box_shape := BoxShape3D.new()
-		box_shape.size = Vector3(0.68, 0.24, 0.43)
-		shape.shape = box_shape
-		body.add_child(shape)
-		var interactable := InteractableScript.new() as Interactable
-		interactable.name = "Interactable"
-		interactable.prompt_text = labels[index]
-		body.add_child(interactable)
-		interactable.interacted.connect(_on_control_interacted.bind(actions[index]))
-		control_interactables[actions[index]] = interactable
+	# Wager entry and confirmation belong to the shared casino keypad.
+	# The only extra game action is cash-out, using the production keycap.
+	var button := TERMINAL_BUTTON.instantiate() as Node3D
+	button.name = "CashOutButton"
+	button.position = Vector3(1.45, 1.0, 2.08)
+	button.set("button_id", &"CASH_OUT")
+	button.set("display_text", "CASH OUT")
+	_generated.add_child(button)
+	var interactable := button.get_node("Interactable") as Interactable
+	if is_instance_valid(interactable):
+		interactable.prompt_text = "CASH OUT"
+		interactable.interacted.connect(_on_control_interacted.bind(&"CASH_OUT"))
+		control_interactables[&"CASH_OUT"] = interactable
 
 func _build_readout() -> void:
 	var panel := MeshInstance3D.new()
