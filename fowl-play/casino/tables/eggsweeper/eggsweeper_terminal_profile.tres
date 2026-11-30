@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="BettingTerminalProfile" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="BettingTerminalProfile" format=3 uid="uid://cm24y3fbs3p2l"]
 
-[ext_resource type="Script" path="res://casino/terminals/resources/betting_terminal_profile.gd" id="1"]
+[ext_resource type="Script" uid="uid://wf882bhl4vvh" path="res://casino/terminals/resources/betting_terminal_profile.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
@@ -8,13 +8,13 @@ game_title = "EGGSWEEPER / SOLO RUN"
 game_description = "SELECT A WAGER, PRESS KEYPAD CONFIRM TO SAVE IT, THEN PRESS START. ONLY THE PLAYER WHO STARTS THE ROUND CAN REVEAL OR CASH OUT."
 pending_heading = "YOUR WAGER"
 player_list_heading = "ROUND STATUS"
-minimum_wager = 1
-maximum_wager = 9223372036854775807
 valid_message = "READY TO CONFIRM"
 invalid_message = "ENTER WAGER"
 insufficient_funds_message = "WALLET BALANCE EXCEEDED"
 no_wagers_message = "NO ACTIVE ROUND"
 total_reserved_label = "OWNER'S WAGER"
+minimum_wager = 1
+maximum_wager = 9223372036854775807
 accent_color = Color(0.94, 0.76, 0.35, 1)
 body_color = Color(0.93, 0.91, 0.84, 1)
 left_column_width = 22

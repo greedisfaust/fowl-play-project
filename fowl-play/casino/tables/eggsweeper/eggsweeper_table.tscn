@@ -10,7 +10,7 @@
 [ext_resource type="FontFile" uid="uid://ws0yv8acsgcw" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="8_font"]
 
 [sub_resource type="BoxShape3D" id="ProximityShape"]
-size = Vector3(8, 4, 8)
+size = Vector3(12, 4, 11)
 
 [sub_resource type="BoxShape3D" id="CabinetCollisionShape"]
 size = Vector3(4.56, 0.78, 4.76)
@@ -211,17 +211,18 @@ max_participants = 1
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=13065307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.9916992)
 shape = SubResource("ProximityShape")
 
 [node name="Visuals" type="Node3D" parent="." unique_id=1193639597]
-scale = Vector3(0.85, 0.85, 0.85)
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
 script = ExtResource("2_visual")
 
-[node name="CabinetCollision" type="StaticBody3D" parent="Visuals"]
+[node name="CabinetCollision" type="StaticBody3D" parent="Visuals" unique_id=134496389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29067314, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/CabinetCollision"]
-position = Vector3(0, 0.64, 0.3)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/CabinetCollision" unique_id=1701690001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.3)
 shape = SubResource("CabinetCollisionShape")
 
 [node name="Cabinet" type="Node3D" parent="Visuals" unique_id=2067059407]
@@ -508,123 +509,123 @@ transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.98595
 mesh = SubResource("TileSweepSupportMesh")
 
 [node name="TileButton01" parent="Visuals/TileButtons" unique_id=130440191 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, 0.590156, 0, 3.5294117647058822, 0, -0.590156, 0, 3.479721647058824, -1.6, 1.015, -1.13)
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, -1.13)
 button_id = &"TILE_01"
 
 [node name="TileButton02" parent="Visuals/TileButtons" unique_id=731774333 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, 0.3551625529411765, 0, 3.5294117647058822, 0, -0.3551625529411765, 0, 3.511496470588235, -0.96, 1.015, -1.226)
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, -1.226)
 button_id = &"TILE_02"
 
 [node name="TileButton03" parent="Visuals/TileButtons" unique_id=557446489 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, 0.11856591764705882, 0, 3.5294117647058822, 0, -0.11856591764705882, 0, 3.5274197647058823, -0.32, 1.015, -1.274)
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, -1.274)
 button_id = &"TILE_03"
 
 [node name="TileButton04" parent="Visuals/TileButtons" unique_id=998948868 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, -0.11856591764705882, 0, 3.5294117647058822, 0, 0.11856591764705882, 0, 3.5274197647058823, 0.32, 1.015, -1.274)
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, -1.274)
 button_id = &"TILE_04"
 
 [node name="TileButton05" parent="Visuals/TileButtons" unique_id=1200116809 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, -0.3551625529411765, 0, 3.5294117647058822, 0, 0.3551625529411765, 0, 3.511496470588235, 0.96, 1.015, -1.226)
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, -1.226)
 button_id = &"TILE_05"
 
 [node name="TileButton06" parent="Visuals/TileButtons" unique_id=1423505804 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, -0.590156, 0, 3.5294117647058822, 0, 0.590156, 0, 3.479721647058824, 1.6, 1.015, -1.13)
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, -1.13)
 button_id = &"TILE_06"
 
 [node name="TileButton07" parent="Visuals/TileButtons" unique_id=601650757 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, 0.590156, 0, 3.5294117647058822, 0, -0.590156, 0, 3.479721647058824, -1.6, 1.015, -0.65)
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, -0.65)
 button_id = &"TILE_07"
 
 [node name="TileButton08" parent="Visuals/TileButtons" unique_id=2044885670 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, 0.3551625529411765, 0, 3.5294117647058822, 0, -0.3551625529411765, 0, 3.511496470588235, -0.96, 1.015, -0.746)
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, -0.746)
 button_id = &"TILE_08"
 
 [node name="TileButton09" parent="Visuals/TileButtons" unique_id=207787106 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, 0.11856591764705882, 0, 3.5294117647058822, 0, -0.11856591764705882, 0, 3.5274197647058823, -0.32, 1.015, -0.794)
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, -0.794)
 button_id = &"TILE_09"
 
 [node name="TileButton10" parent="Visuals/TileButtons" unique_id=613211438 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, -0.11856591764705882, 0, 3.5294117647058822, 0, 0.11856591764705882, 0, 3.5274197647058823, 0.32, 1.015, -0.794)
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, -0.794)
 button_id = &"TILE_10"
 
 [node name="TileButton11" parent="Visuals/TileButtons" unique_id=1876759481 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, -0.3551625529411765, 0, 3.5294117647058822, 0, 0.3551625529411765, 0, 3.511496470588235, 0.96, 1.015, -0.746)
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, -0.746)
 button_id = &"TILE_11"
 
 [node name="TileButton12" parent="Visuals/TileButtons" unique_id=11182673 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, -0.590156, 0, 3.5294117647058822, 0, 0.590156, 0, 3.479721647058824, 1.6, 1.015, -0.65)
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, -0.65)
 button_id = &"TILE_12"
 
 [node name="TileButton13" parent="Visuals/TileButtons" unique_id=108217368 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, 0.590156, 0, 3.5294117647058822, 0, -0.590156, 0, 3.479721647058824, -1.6, 1.015, -0.17)
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, -0.17)
 button_id = &"TILE_13"
 
 [node name="TileButton14" parent="Visuals/TileButtons" unique_id=1861445185 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, 0.3551625529411765, 0, 3.5294117647058822, 0, -0.3551625529411765, 0, 3.511496470588235, -0.96, 1.015, -0.266)
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, -0.266)
 button_id = &"TILE_14"
 
 [node name="TileButton15" parent="Visuals/TileButtons" unique_id=795804100 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, 0.11856591764705882, 0, 3.5294117647058822, 0, -0.11856591764705882, 0, 3.5274197647058823, -0.32, 1.015, -0.314)
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, -0.314)
 button_id = &"TILE_15"
 
 [node name="TileButton16" parent="Visuals/TileButtons" unique_id=1942918538 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, -0.11856591764705882, 0, 3.5294117647058822, 0, 0.11856591764705882, 0, 3.5274197647058823, 0.32, 1.015, -0.314)
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, -0.314)
 button_id = &"TILE_16"
 
 [node name="TileButton17" parent="Visuals/TileButtons" unique_id=1557391688 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, -0.3551625529411765, 0, 3.5294117647058822, 0, 0.3551625529411765, 0, 3.511496470588235, 0.96, 1.015, -0.266)
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, -0.266)
 button_id = &"TILE_17"
 
 [node name="TileButton18" parent="Visuals/TileButtons" unique_id=1446193910 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, -0.590156, 0, 3.5294117647058822, 0, 0.590156, 0, 3.479721647058824, 1.6, 1.015, -0.17)
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, -0.17)
 button_id = &"TILE_18"
 
 [node name="TileButton19" parent="Visuals/TileButtons" unique_id=1714067710 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, 0.590156, 0, 3.5294117647058822, 0, -0.590156, 0, 3.479721647058824, -1.6, 1.015, 0.31)
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, 0.31)
 button_id = &"TILE_19"
 
 [node name="TileButton20" parent="Visuals/TileButtons" unique_id=1464919938 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, 0.3551625529411765, 0, 3.5294117647058822, 0, -0.3551625529411765, 0, 3.511496470588235, -0.96, 1.015, 0.214)
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, 0.214)
 button_id = &"TILE_20"
 
 [node name="TileButton21" parent="Visuals/TileButtons" unique_id=1867522146 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, 0.11856591764705882, 0, 3.5294117647058822, 0, -0.11856591764705882, 0, 3.5274197647058823, -0.32, 1.015, 0.166)
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, 0.166)
 button_id = &"TILE_21"
 
 [node name="TileButton22" parent="Visuals/TileButtons" unique_id=1846450590 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, -0.11856591764705882, 0, 3.5294117647058822, 0, 0.11856591764705882, 0, 3.5274197647058823, 0.32, 1.015, 0.166)
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, 0.166)
 button_id = &"TILE_22"
 
 [node name="TileButton23" parent="Visuals/TileButtons" unique_id=1707094077 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, -0.3551625529411765, 0, 3.5294117647058822, 0, 0.3551625529411765, 0, 3.511496470588235, 0.96, 1.015, 0.214)
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, 0.214)
 button_id = &"TILE_23"
 
 [node name="TileButton24" parent="Visuals/TileButtons" unique_id=806392436 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, -0.590156, 0, 3.5294117647058822, 0, 0.590156, 0, 3.479721647058824, 1.6, 1.015, 0.31)
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, 0.31)
 button_id = &"TILE_24"
 
 [node name="TileButton25" parent="Visuals/TileButtons" unique_id=1451958311 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, 0.590156, 0, 3.5294117647058822, 0, -0.590156, 0, 3.479721647058824, -1.6, 1.015, 0.79)
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, 0.79)
 button_id = &"TILE_25"
 
 [node name="TileButton26" parent="Visuals/TileButtons" unique_id=1362062646 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, 0.3551625529411765, 0, 3.5294117647058822, 0, -0.3551625529411765, 0, 3.511496470588235, -0.96, 1.015, 0.694)
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, 0.694)
 button_id = &"TILE_26"
 
 [node name="TileButton27" parent="Visuals/TileButtons" unique_id=1718659557 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, 0.11856591764705882, 0, 3.5294117647058822, 0, -0.11856591764705882, 0, 3.5274197647058823, -0.32, 1.015, 0.646)
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, 0.646)
 button_id = &"TILE_27"
 
 [node name="TileButton28" parent="Visuals/TileButtons" unique_id=509168055 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.5274197647058823, 0, -0.11856591764705882, 0, 3.5294117647058822, 0, 0.11856591764705882, 0, 3.5274197647058823, 0.32, 1.015, 0.646)
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, 0.646)
 button_id = &"TILE_28"
 
 [node name="TileButton29" parent="Visuals/TileButtons" unique_id=1146466722 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.511496470588235, 0, -0.3551625529411765, 0, 3.5294117647058822, 0, 0.3551625529411765, 0, 3.511496470588235, 0.96, 1.015, 0.694)
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, 0.694)
 button_id = &"TILE_29"
 
 [node name="TileButton30" parent="Visuals/TileButtons" unique_id=1423701006 instance=ExtResource("7_terminal_button")]
-transform = Transform3D(3.479721647058824, 0, -0.590156, 0, 3.5294117647058822, 0, 0.590156, 0, 3.479721647058824, 1.6, 1.015, 0.79)
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, 0.79)
 button_id = &"TILE_30"
 
 [node name="ControlButtons" type="Node3D" parent="Visuals" unique_id=743534715]
@@ -686,11 +687,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.93, -1.29)
 mesh = SubResource("ScreenSupportCapMesh")
 
 [node name="SlimWorldScreen" parent="." unique_id=1846404136 instance=ExtResource("5_screen")]
-transform = Transform3D(1, 0, 0, 0, 0.97639805, -0.21597874, 0, 0.21597874, 0.97639805, 0, 2.653550655, -0.87495793)
+transform = Transform3D(1, 0, 0, 0, 0.97639805, -0.21597874, 0, 0.21597874, 0.97639805, 0, 2.6535506, -0.8749579)
 display_size = Vector2(3.8165, 2.20575)
 
 [node name="BettingKeypad" parent="." unique_id=1721445130 instance=ExtResource("6_keypad")]
-transform = Transform3D(0.72997713, 0.51816094, 0.44569352, 0, 0.6521025, -0.75813085, -0.6834716, 0.55341816, 0.4760199, -1.71631745, 1.15459257, 2.06060315)
+transform = Transform3D(0.72997713, 0.51816094, 0.44569352, 0, 0.6521025, -0.75813085, -0.6834716, 0.55341816, 0.4760199, -1.7163174, 1.1545925, 2.0606031)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." unique_id=1500538394 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("3_display")
