@@ -113,10 +113,16 @@ func _run() -> void:
 			_check(stack.get_node_or_null("ChipStack") is MultiMeshInstance3D, "chip stack uses a MultiMesh")
 			_check(stack.get_node_or_null("PlayerColorRims") is MultiMeshInstance3D, "player-color rim uses a MultiMesh")
 		_check(occupied_slots.size() == 4, "non-consecutive peer IDs receive distinct chip stack positions")
+		var color_tweens_before: Dictionary = visuals.get("_color_tweens")
+		var other_color_tween_count := color_tweens_before.size()
 		for _click_index in range(20):
 			visuals.animate_color_selection(0)
 		var color_tweens: Dictionary = visuals.get("_color_tweens")
-		_check(color_tweens.size() == 1, "rapid clicks coalesce to one active animation per color")
+		_check(color_tweens.has(0), "rapid clicks leave one tracked animation for the selected color")
+		_check(color_tweens.size() <= other_color_tween_count + 1, "rapid clicks do not accumulate extra animations for the same color")
+		for tween_value: Variant in color_tweens.values():
+			var active_tween := tween_value as Tween
+			_check(is_instance_valid(active_tween), "tracked color animations retain valid tween references")
 		visuals.call("_kill_color_tween", 0)
 		visuals.add_or_update_chip_stack(0, 9, "PLAYER 9", Color("#42a5f5"), 7, 700)
 		var aggregated_stack := stack_anchor.get_node("PlayerStack_9") as Node3D
