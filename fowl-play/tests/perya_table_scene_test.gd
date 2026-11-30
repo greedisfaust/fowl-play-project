@@ -39,7 +39,7 @@ func _run() -> void:
 		var red_badge := visuals.color_zones[0].get_parent().get_node_or_null("ResultBadge")
 		_check(is_instance_valid(red_badge), "result badge shows matching dice on the winning color")
 		var red_count := red_badge.get_node_or_null("MatchCount") as MeshInstance3D
-		var red_count_mesh := red_count.mesh as TextMesh if is_instance_valid(red_count) else null
+		var red_count_mesh: TextMesh = red_count.mesh as TextMesh if is_instance_valid(red_count) else null
 		_check(is_instance_valid(red_count_mesh) and red_count_mesh.text == "x2", "result badge displays the exact number of matching dice")
 		_check(is_instance_valid(visuals.color_zones[2].get_parent().get_node_or_null("ResultBadge")), "each rolled color receives a result indicator")
 		_check(visuals.color_zones[1].get_parent().get_node_or_null("ResultBadge") == null, "colors absent from the dice are not marked as winners")
