@@ -53,9 +53,9 @@ func _exit_tree() -> void:
 	super._exit_tree()
 
 func get_wager_limits() -> Dictionary:
-	var snapshot: Dictionary = _wallet.call("get_snapshot") if is_instance_valid(_wallet) else {}
-	var available: int = maxi(int(snapshot.get("available_balance", 0)), 0)
-	return {"minimum": 1 if available > 0 else 0, "maximum": available, "available_balance": available}
+	# Keep Eggsweeper on the shared day-snapshot and terminal-profile limits.
+	# The selected wager is only a draft until START reserves it.
+	return super.get_wager_limits()
 
 func get_round_snapshot() -> Dictionary:
 	return {
