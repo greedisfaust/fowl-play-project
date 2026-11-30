@@ -313,15 +313,6 @@ func _add_die_face(die: Node3D, color_index: int, position: Vector3, rotation: V
 	face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	die.add_child(face)
 
-func _face_up_rotation(color_index: int) -> Vector3:
-	match color_index:
-		0: return Vector3.ZERO
-		1: return Vector3(PI, 0, 0)
-		2: return Vector3(-PI * 0.5, 0, 0)
-		3: return Vector3(PI * 0.5, 0, 0)
-		4: return Vector3(0, 0, PI * 0.5)
-		5: return Vector3(0, 0, -PI * 0.5)
-	return Vector3.ZERO
 
 func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 	if _dice.size() != Rules.DICE_COUNT or not is_instance_valid(_release_holder):
