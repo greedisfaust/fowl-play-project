@@ -22,6 +22,7 @@ var roll_interactable: Interactable
 var _dice: Array[RigidBody3D] = []
 var _roll_light: OmniLight3D
 var _tilt_platform: Node3D
+var _tilt_tween: Tween
 var _chip_stacks: Dictionary = {}
 var _stack_tweens: Dictionary = {}
 var _color_tweens: Dictionary = {}
@@ -54,6 +55,7 @@ func build() -> void:
 	_dice.clear()
 	_roll_light = null
 	_tilt_platform = null
+	_tilt_tween = null
 	_chip_stacks.clear()
 	_materials.clear()
 	_chip_mesh = CylinderMesh.new()
@@ -459,10 +461,12 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		)
 	# Lift/tip the entire square panel. The dice remain physical bodies and begin
 	# sliding only after the deck reaches its release angle.
-	var tilt := create_tween()
-	tilt.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	tilt.tween_property(_tilt_platform, "rotation:x", 0.96, 0.72)
-	await tilt.finished
+	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
+		_tilt_tween.kill()
+	_tilt_tween = create_tween()
+	_tilt_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_tilt_tween.tween_property(_tilt_platform, "rotation:x", 0.96, 0.72)
+	await _tilt_tween.finished
 	for die in _dice:
 		die.freeze = false
 		die.apply_central_impulse(Vector3(
@@ -567,6 +571,10 @@ func apply_authoritative_dice_result(results: Array[int], transforms: Array[Tran
 
 ## Keep the landed dice in place. Only the next roll releases them back into the chute.
 func preserve_dice_result() -> void:
+	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
+		_tilt_tween.kill()
+	if is_instance_valid(_tilt_platform):
+		_tilt_platform.rotation.x = 0.96
 	for die in _dice:
 		if not is_instance_valid(die):
 			continue
@@ -582,6 +590,8 @@ func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 	if Rules.is_valid_dice(final_dice):
 		preserve_dice_result()
 		return
+	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
+		_tilt_tween.kill()
 	if is_instance_valid(_tilt_platform):
 		_tilt_platform.rotation.x = 0.0
 	for index in range(_dice.size()):
