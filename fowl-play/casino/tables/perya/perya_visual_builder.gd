@@ -369,8 +369,11 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 	await get_tree().physics_frame
 	for die in _dice:
 		die.freeze = false
-		die.apply_central_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.01, 0.025), rng.randf_range(0.12, 0.20)))
-		die.apply_torque_impulse(Vector3(rng.randf_range(-0.28, 0.28), rng.randf_range(-0.24, 0.24), rng.randf_range(-0.28, 0.28)))
+		die.apply_central_impulse(Vector3(rng.randf_range(-0.012, 0.012), rng.randf_range(-0.005, 0.015), rng.randf_range(0.10, 0.16)))
+		# The previous 0.28 torque impulse produced extreme angular speeds for a
+		# 0.24 kg die, launching dice out of the tray. Keep a lively tumble without
+		# turning the dice into projectiles.
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.025, 0.025), rng.randf_range(-0.035, 0.035)))
 	var still_frames := 0
 	var elapsed_frames := 0
 	for _physics_frame in range(480):
@@ -428,8 +431,11 @@ func _release_preview_dice(rng: RandomNumberGenerator) -> void:
 		if not is_instance_valid(die):
 			continue
 		die.freeze = false
-		die.apply_central_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.01, 0.025), rng.randf_range(0.12, 0.20)))
-		die.apply_torque_impulse(Vector3(rng.randf_range(-0.28, 0.28), rng.randf_range(-0.24, 0.24), rng.randf_range(-0.28, 0.28)))
+		die.apply_central_impulse(Vector3(rng.randf_range(-0.012, 0.012), rng.randf_range(-0.005, 0.015), rng.randf_range(0.10, 0.16)))
+		# The previous 0.28 torque impulse produced extreme angular speeds for a
+		# 0.24 kg die, launching dice out of the tray. Keep a lively tumble without
+		# turning the dice into projectiles.
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.025, 0.025), rng.randf_range(-0.035, 0.035)))
 
 func _is_valid_physical_landing() -> bool:
 	if not is_instance_valid(_tray_collision) or _dice.size() != Rules.DICE_COUNT:
