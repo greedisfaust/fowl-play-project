@@ -591,6 +591,7 @@ func clear_round_result() -> void:
 				material.emission_energy_multiplier = 0.45
 		var old_badge := tile.get_node_or_null("ResultBadge")
 		if is_instance_valid(old_badge):
+			tile.remove_child(old_badge)
 			old_badge.queue_free()
 
 func show_round_result(dice: Array[int]) -> void:
