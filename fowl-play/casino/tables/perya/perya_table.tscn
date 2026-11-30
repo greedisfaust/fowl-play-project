@@ -296,7 +296,7 @@ size = Vector3(1.5, 0.045, 2.483667)
 size = Vector3(0.045, 0.012, 1.78)
 
 [sub_resource type="BoxMesh" id="Mesh_ramp_rail"]
-size = Vector3(0.1, 0.22, 2.483667)
+size = Vector3(0.1, 0.42, 2.483667)
 
 [sub_resource type="BoxMesh" id="Mesh_ramp_trim"]
 size = Vector3(0.025, 0.018, 1.88)
@@ -309,7 +309,7 @@ bounce = 0.07
 size = Vector3(1.5, 0.12, 2.483667)
 
 [sub_resource type="BoxShape3D" id="Shape_ramp_rail"]
-size = Vector3(0.1, 0.22, 2.483667)
+size = Vector3(0.1, 0.42, 2.483667)
 
 [sub_resource type="BoxMesh" id="Mesh_holder_hinge"]
 size = Vector3(1.48, 0.13, 0.14)
@@ -835,22 +835,22 @@ material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_ramp_inlay")
 
 [node name="RampLeftRail" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp" unique_id=227694517]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.21, 0)
 material_override = SubResource("Mat_lacquer_light")
 mesh = SubResource("Mesh_ramp_rail")
 
 [node name="RampRightRail" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp" unique_id=451622452]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.21, 0)
 material_override = SubResource("Mat_lacquer_light")
 mesh = SubResource("Mesh_ramp_rail")
 
 [node name="RampLeftBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp" unique_id=1320001059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.22, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.43, 0)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_ramp_trim")
 
 [node name="RampRightBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp" unique_id=1754966475]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.22, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.43, 0)
 material_override = SubResource("Mat_brass")
 mesh = SubResource("Mesh_ramp_trim")
 
@@ -863,11 +863,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0125, 0)
 shape = SubResource("Shape_ramp_floor")
 
 [node name="RampLeftRailCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision" unique_id=1148270155]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.21, 0)
 shape = SubResource("Shape_ramp_rail")
 
 [node name="RampRightRailCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision" unique_id=405551667]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.21, 0)
 shape = SubResource("Shape_ramp_rail")
 
 [node name="ReleaseHolder" type="Node3D" parent="Visuals/PeryaAssembly/DiceCage" unique_id=239990163]
