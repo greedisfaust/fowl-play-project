@@ -7,6 +7,7 @@ const Identity = preload("res://core/player_identity.gd")
 
 @export var proximity_area: Area3D
 @export var visuals: EggsweeperVisualBuilder
+@export var terminal_display: Node
 
 var _rng := RandomNumberGenerator.new()
 var _board: Array[bool] = []
@@ -17,9 +18,7 @@ var _owner_name: String = ""
 var _stake: int = 0
 var _wager_id: String = ""
 var _golden_found: int = 0
-var _multiplier: float = 0.0
-var _round_sequence: int = 1
-var _round_over: bool = false
+var _multiplier: float = 0.0var _round_over: bool = false
 var _network: Node
 
 func _ready() -> void:
@@ -33,6 +32,7 @@ func _ready() -> void:
 		visuals.tile_interacted.connect(_on_tile_interacted)
 		visuals.control_interacted.connect(_on_control_interacted)
 	round_auto_resolution_requested.connect(_on_auto_resolution_requested)
+	_setup_betting_keypad()
 	_update_readout("READY  /  SELECT A WAGER", 0.0, "NO ROUND OWNER")
 
 func _exit_tree() -> void:
@@ -68,6 +68,40 @@ func get_round_snapshot() -> Dictionary:
 		"round_over": _round_over,
 	}
 
+func _setup_betting_keypad() -> void:
+	var keypad: Node = get_node_or_null("BettingKeypad")
+	if not is_instance_valid(keypad) or not is_instance_valid(terminal_display):
+		push_warning("Eggsweeper requires the shared BettingKeypad and BettingTerminalDisplay.")
+		return
+	if keypad.get_node_or_null("BettingKeypadController") != null:
+		return
+	var controller: Node = preload("res://casino/terminals/components/betting_keypad_controller.gd").new()
+	controller.name = "BettingKeypadController"
+	controller.set("table", self)
+	controller.set("display", terminal_display)
+	controller.set("profile", terminal_display.get("profile"))
+	controller.set("one_wager_per_player", true)
+	controller.set("selection_only", true)
+	keypad.add_child(controller)
+	controller.call_deferred("_connect_key_buttons")
+	controller.call_deferred("_apply_pending_amount")
+	terminal_display.call_deferred("refresh_display")
+
+## The shared keypad confirms a draft only; the actual stake is reserved when
+## the player confirms the round using the table's dedicated action.
+func set_selected_wager(peer_id: int, amount: int) -> Dictionary:
+	if not _is_authority() or not _is_near_table(peer_id):
+		return _reject(peer_id, "Move closer to Eggsweeper before selecting a wager.")
+	var limits: Dictionary = get_wager_limits()
+	if amount < int(limits.get("minimum", 0)) or amount > int(limits.get("maximum", 0)):
+		return _reject(peer_id, "Choose a wager within your available wallet balance.")
+	_drafts[peer_id] = amount
+	_update_terminal_status()
+	return _success({"selected_wager": amount})
+
+func confirm_selected_wager(peer_id: int) -> Dictionary:
+	return _confirm_wager(peer_id, int(_drafts.get(peer_id, 0)))
+
 func _on_proximity_entered(body: Node3D) -> void:
 	if _is_authority():
 		var peer_id: int = _peer_id_for_actor(body)
@@ -99,26 +133,7 @@ func _handle_control(peer_id: int, action: StringName) -> Dictionary:
 		return _reject(peer_id, "Move closer to Eggsweeper to use its controls.")
 	if action == &"CASH_OUT":
 		return _cash_out(peer_id)
-	if state != TableState.IDLE:
-		return _reject(peer_id, "A round is already active. Anyone can reveal or cash out.")
-	var limits: Dictionary = get_wager_limits()
-	var minimum: int = int(limits.get("minimum", 0))
-	var maximum: int = int(limits.get("maximum", 0))
-	var current: int = int(_drafts.get(peer_id, minimum))
-	match action:
-		&"MIN": current = minimum
-		&"HALF": current = maxi(minimum, int(floor(float(maximum) * 0.5)))
-		&"MAX": current = maximum
-		&"CONFIRM": return _confirm_wager(peer_id, current)
-		_: return _failure("Unknown Eggsweeper control.")
-	if maximum <= 0:
-		return _reject(peer_id, "There are no available funds to wager.")
-	_drafts[peer_id] = clampi(current, minimum, maximum)
-	var draft_status: String = "DRAFT  %s  /  PRESS CONFIRM" % _money(int(_drafts[peer_id]))
-	_update_readout(draft_status, 0.0, "READY TO PLAY")
-	if multiplayer.multiplayer_peer != null:
-		_rpc_sync_draft_status.rpc(draft_status)
-	return _success({"draft": int(_drafts[peer_id])})
+	return _reject(peer_id, "Use the shared betting keypad to select your wager.")
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_sync_draft_status(status: String) -> void:
