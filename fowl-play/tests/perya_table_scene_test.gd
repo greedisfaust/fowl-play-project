@@ -32,6 +32,14 @@ func _run() -> void:
 		var tabletop_shape := tabletop_collision.shape as BoxShape3D
 		_check(tabletop.position.distance_to(tabletop_collision.position) < 0.001, "tabletop collision is aligned to the visible tabletop")
 		_check(tabletop_mesh.size.distance_to(tabletop_shape.size) < 0.001, "tabletop collision matches the visible tabletop dimensions")
+		_check(tabletop_mesh.size.x >= 4.9 and tabletop_mesh.size.z >= 2.8, "tabletop spans the full betting and dice assembly as one furniture surface")
+		_check(absf(tabletop.position.x) < 0.001, "full-width tabletop is centered on the table frame")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableApronLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableApronRight")), "table apron has matching left and right side panels")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/BackApronCollision")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/LeftApronCollision")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/RightApronCollision")), "table collision uses an open apron perimeter rather than a solid block")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FrontBrandPlaque")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FrontBrandText")), "table front has a finished Perya identity plaque")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/ScreenSupportLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/ScreenSupportRight")), "world screen is supported by integrated table uprights")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/KeypadConsolePlinth")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/KeypadConsoleBrassBezel")), "betting keypad sits on an integrated console plinth")
+		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/RollControlPedestal")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/RollControlBrassBezel")), "roll control has a dedicated finished pedestal")
 	if is_instance_valid(visuals):
 		var assembly_instance_id := authored_assembly.get_instance_id() if is_instance_valid(authored_assembly) else 0
 		visuals.build()
@@ -167,6 +175,10 @@ func _run() -> void:
 			occupied_slots[slot_key] = true
 			_check(stack.get_node_or_null("ChipStack") is MultiMeshInstance3D, "chip stack uses a MultiMesh")
 			_check(stack.get_node_or_null("PlayerColorRims") is MultiMeshInstance3D, "player-color rim uses a MultiMesh")
+			_check(stack.get_node_or_null("PlayerColorMedallions") is MultiMeshInstance3D, "player chips have individual color medallions")
+			var rim_mesh := stack.get_node("PlayerColorRims") as MultiMeshInstance3D
+			var rim_transform := rim_mesh.multimesh.get_instance_transform(0)
+			_check(absf(rim_transform.basis.z.dot(Vector3.UP)) > 0.99, "brass chip rim lies flat around the chip instead of floating above it")
 		_check(occupied_slots.size() == 4, "non-consecutive peer IDs receive distinct chip stack positions")
 		var ordered_slots: Array[float] = []
 		for slot_value: Variant in occupied_slots.keys():
