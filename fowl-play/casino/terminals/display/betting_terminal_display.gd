@@ -177,9 +177,9 @@ func _build_pending_rows() -> Array[String]:
 	var valid: bool = _is_pending_wager_valid(minimum_value, maximum_value, available_balance, displayed_amount)
 	var status_text: String = profile.valid_message if valid else profile.invalid_message
 	if _pending_wager_amount > 0 and shared_wager > 0:
-		status_text = "EDITING TEAM WAGER"
+		status_text = "EDITING WAGER"
 	elif shared_wager > 0 and valid:
-		status_text = "TEAM WAGER ACTIVE"
+		status_text = "WAGER SAVED"
 	if displayed_amount > available_balance and displayed_amount > 0:
 		status_text = profile.insufficient_funds_message
 	rows.append(_format_compact_money(displayed_amount))
