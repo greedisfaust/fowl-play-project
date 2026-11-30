@@ -176,6 +176,8 @@ func _rpc_request_control(action: StringName) -> void:
 func _handle_control(peer_id: int, action: StringName) -> Dictionary:
 	if not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to Eggsweeper to use its controls.")
+	if action == &"START":
+		return confirm_selected_wager(peer_id)
 	if action == &"CASH_OUT":
 		return _cash_out(peer_id)
 	return _reject(peer_id, "Use the shared betting keypad to select your wager.")
