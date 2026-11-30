@@ -77,7 +77,7 @@ func _run() -> void:
 		_check(table.get_node("Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision") is AnimatableBody3D, "the moving release frame uses an animatable physics body")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision")), "landing tray has physical collision")
 		var tray_lip := table.get_node("Visuals/PeryaAssembly/DiceCage/TrayFrontLip") as MeshInstance3D
-		_check(is_instance_valid(tray_lip) and (tray_lip.mesh as BoxMesh).size.y < 0.2, "low front lip keeps the landing tray and ramp visible to players")
+		_check(is_instance_valid(tray_lip) and (tray_lip.mesh as BoxMesh).size.y >= 0.4, "raised front stop prevents settled dice from escaping the landing tray")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface")), "ramp has a broad rolling surface")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampLeftRail")), "left ramp safety rail is visible")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRightRail")), "right ramp safety rail is visible")
@@ -95,6 +95,16 @@ func _run() -> void:
 		_check(die_on_ramp_local.y >= 0.16 and die_on_ramp_local.y <= 0.23, "initial dice spawn just above the actual rolling surface")
 		_check(die_on_ramp_local.z < -0.45 and die_on_ramp_local.z > -1.0, "initial dice spawn inside the upper release area of the ramp")
 		var station_for_tray := table.get_node("Visuals/PeryaAssembly/DiceCage") as Node3D
+
+		var dice_cage := table.get_node("Visuals/PeryaAssembly/DiceCage") as Node3D
+		var tray_felt := dice_cage.get_node("TrayFelt") as MeshInstance3D
+		var table_top := table.get_node("Visuals/PeryaAssembly/TableBody/TableTop") as MeshInstance3D
+		_check(absf((dice_cage.global_position.y + tray_felt.position.y + (tray_felt.mesh as BoxMesh).size.y * 0.5) - (table_top.global_position.y + (table_top.mesh as BoxMesh).size.y * 0.5)) < 0.002, "landing felt is flush with the main tabletop")
+		for side_name in ["TrayLeftWall", "TrayRightWall"]:
+			var side_wall := dice_cage.get_node(side_name) as MeshInstance3D
+			_check((side_wall.mesh as BoxMesh).size.y >= 0.4 and is_equal_approx((side_wall.mesh as BoxMesh).size.z, 1.676), "%s fully contains dice along the ramp exit and tray" % side_name)
+		var front_stop := dice_cage.get_node("TrayFrontLip") as MeshInstance3D
+		_check((front_stop.mesh as BoxMesh).size.y >= 0.4, "front stop wall is tall enough to retain a full die")
 		var tray_floor_shape := table.get_node("Visuals/PeryaAssembly/DiceCage/DiceTrayCollision/TrayFloorCollision") as CollisionShape3D
 		var tray_floor_box := tray_floor_shape.shape as BoxShape3D
 		var ramp_downhill_end := station_for_tray.to_local(ramp_surface_for_spawn.to_global(Vector3(0, 0, (ramp_surface_for_spawn.mesh as BoxMesh).size.z * 0.5)))
