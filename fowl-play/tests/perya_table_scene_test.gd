@@ -100,6 +100,8 @@ func _run() -> void:
 		var button_anchor := table.get_node("Visuals/PeryaAssembly/RollControl") as Node3D
 		var pedestal_for_button := table.get_node("Visuals/PeryaAssembly/RollControlPedestal") as MeshInstance3D
 		_check(button_anchor.transform.basis.is_equal_approx(pedestal_for_button.transform.basis), "ROLL button plane follows the authored slant of its pedestal")
+		var expected_button_anchor := pedestal_for_button.position + pedestal_for_button.transform.basis * Vector3(0.0, 0.085, 0.0)
+		_check(button_anchor.position.is_equal_approx(expected_button_anchor), "ROLL button housing is lifted clear of the pedestal top face")
 		_check(is_instance_valid(visuals.roll_interactable) and visuals.roll_interactable.enabled, "ROLL control has a live enabled interaction target")
 		var first_die := table.get_node("Visuals/PeryaAssembly/DiceCage/Die_1") as RigidBody3D
 		_check(is_instance_valid(first_die), "dice are real RigidBody3D physics bodies")
