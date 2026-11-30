@@ -128,16 +128,16 @@ func _bind_scene() -> void:
 ## Dice are runtime physics actors; their ramp, retaining frame and tray are authored in the scene.
 func _create_dice(station: Node3D) -> void:
 	var die_physics: PhysicsMaterial = PhysicsMaterial.new()
-	die_physics.friction = 0.62
-	die_physics.bounce = 0.12
+	die_physics.friction = 0.82
+	die_physics.bounce = 0.04
 	for index in range(Rules.DICE_COUNT):
 		var die: RigidBody3D = RigidBody3D.new()
 		die.name = "Die_%d" % (index + 1)
 		die.position = _get_ramp_spawn_position(station, index)
 		die.mass = 0.24
 		die.gravity_scale = 1.0
-		die.linear_damp = 0.20
-		die.angular_damp = 0.32
+		die.linear_damp = 0.45
+		die.angular_damp = 1.0
 		die.physics_material_override = die_physics
 		die.collision_layer = 1
 		die.collision_mask = 1
@@ -373,7 +373,7 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		# The previous 0.28 torque impulse produced extreme angular speeds for a
 		# 0.24 kg die, launching dice out of the tray. Keep a lively tumble without
 		# turning the dice into projectiles.
-		die.apply_torque_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.025, 0.025), rng.randf_range(-0.035, 0.035)))
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.025, 0.025), rng.randf_range(-0.02, 0.02), rng.randf_range(-0.025, 0.025)))
 	var still_frames := 0
 	var elapsed_frames := 0
 	for _physics_frame in range(480):
@@ -391,7 +391,18 @@ func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
 		if still_frames >= 30:
 			break
 	var result := get_dice_top_colors()
-	var valid_landing := still_frames >= 30 and _is_valid_physical_landing()
+	var landing_geometry_valid := _is_valid_physical_landing()
+	var valid_landing := still_frames >= 30 and landing_geometry_valid
+	if not valid_landing:
+		var diagnostics := PackedStringArray()
+		var station := _die_station()
+		for die_index in range(_dice.size()):
+			var die := _dice[die_index]
+			var local_position := station.to_local(die.global_position)
+			diagnostics.append("die%d pos=%s upright=%.3f" % [die_index, str(local_position), _get_die_upright_dot(die)])
+		push_warning("Perya roll did not settle: still_frames=%d elapsed_frames=%d geometry_valid=%s %s" % [
+			still_frames, elapsed_frames, str(landing_geometry_valid), " | ".join(diagnostics)
+		])
 	for die in _dice:
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
@@ -435,7 +446,7 @@ func _release_preview_dice(rng: RandomNumberGenerator) -> void:
 		# The previous 0.28 torque impulse produced extreme angular speeds for a
 		# 0.24 kg die, launching dice out of the tray. Keep a lively tumble without
 		# turning the dice into projectiles.
-		die.apply_torque_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.025, 0.025), rng.randf_range(-0.035, 0.035)))
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.025, 0.025), rng.randf_range(-0.02, 0.02), rng.randf_range(-0.025, 0.025)))
 
 func _is_valid_physical_landing() -> bool:
 	if not is_instance_valid(_tray_collision) or _dice.size() != Rules.DICE_COUNT:
@@ -449,13 +460,17 @@ func _is_valid_physical_landing() -> bool:
 			return false
 		if position.y < 0.30 or position.y > 0.68:
 			return false
-		var best_dot := -INF
-		for local_normal in [Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT]:
-			var world_normal: Vector3 = die.global_basis * local_normal
-			best_dot = maxf(best_dot, world_normal.normalized().dot(Vector3.UP))
-		if best_dot < 0.90:
+		if _get_die_upright_dot(die) < 0.90:
 			return false
 	return true
+
+
+func _get_die_upright_dot(die: RigidBody3D) -> float:
+	var best_dot := -INF
+	for local_normal in [Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT]:
+		var world_normal: Vector3 = die.global_basis * local_normal
+		best_dot = maxf(best_dot, world_normal.normalized().dot(Vector3.UP))
+	return best_dot
 
 func get_dice_top_colors() -> Array[int]:
 	var results: Array[int] = []
