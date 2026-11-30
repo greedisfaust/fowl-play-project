@@ -110,7 +110,7 @@ func _build_color_board() -> void:
 	for index in range(Rules.COLOR_COUNT):
 		var col := index % 2
 		var row := index / 2
-		var x := -0.36 + float(col) * 0.72
+		var x := -0.38 + float(col) * 0.76
 		var z := -0.64 + float(row) * 0.64
 		var color := COLOR_VALUES[index]
 		var tile := Node3D.new()
@@ -119,8 +119,8 @@ func _build_color_board() -> void:
 		board.add_child(tile)
 		var tile_mat := _mat(COLOR_DARK[index], 0.28, 0.38)
 		var inset_mat := _mat(color, 0.18, 0.3, color, 0.45)
-		_box(tile, "TileBase", Vector3(0.62, 0.065, 0.62), Vector3.ZERO, tile_mat)
-		_box(tile, "ColorInlay", Vector3(0.52, 0.012, 0.52), Vector3(0, 0.04, 0), inset_mat)
+		_box(tile, "TileBase", Vector3(0.70, 0.065, 0.54), Vector3.ZERO, tile_mat)
+		_box(tile, "ColorInlay", Vector3(0.60, 0.012, 0.46), Vector3(0, 0.04, 0), inset_mat)
 		_text(tile, "ColorLabel", COLOR_NAMES[index], Vector3(-0.25, 0.052, 0.12), 0.0023, Color("#fff8e8"))
 		var zone := StaticBody3D.new()
 		zone.name = "ColorZone_%s" % COLOR_NAMES[index]
@@ -129,7 +129,7 @@ func _build_color_board() -> void:
 		zone.collision_mask = 0
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()
-		box.size = Vector3(0.62, 0.16, 0.62)
+		box.size = Vector3(0.70, 0.16, 0.54)
 		shape.shape = box
 		zone.add_child(shape)
 		var interactable := Interactable.new()
