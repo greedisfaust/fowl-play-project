@@ -152,6 +152,7 @@ func _create_dice(station: Node3D) -> void:
 		body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		die.add_child(body)
 		var collision: CollisionShape3D = CollisionShape3D.new()
+		collision.name = "CollisionShape3D"
 		var die_shape: BoxShape3D = BoxShape3D.new()
 		die_shape.size = Vector3(0.30, 0.30, 0.30)
 		collision.shape = die_shape
