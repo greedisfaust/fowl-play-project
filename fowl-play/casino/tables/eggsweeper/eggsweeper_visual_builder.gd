@@ -60,23 +60,62 @@ func _create_materials() -> void:
 	_bomb_material = _mat(Color("#261c25"), 0.58, 0.24, Color("#a83245"), 0.9)
 
 func _build_cabinet() -> void:
-	var black := _mat(Color("#101522"), 0.72, 0.25)
-	var plum := _mat(Color("#2b2424"), 0.48, 0.3)
-	var brass := _mat(Color("#c39a53"), 0.88, 0.22)
-	var gold_glow := _mat(Color("#d4aa5b"), 0.62, 0.24, Color("#d9a84d"), 0.85)
-	_add_box(_generated, "Cabinet_Base", Vector3(4.5, 0.38, 3.8), Vector3(0, 0.2, 0), black)
-	_add_box(_generated, "Cabinet_Apron", Vector3(4.38, 0.52, 0.14), Vector3(0, 0.55, 1.82), plum)
-	_add_box(_generated, "Apron_Brass_Trim", Vector3(4.4, 0.035, 0.17), Vector3(0, 0.82, 1.82), brass)
-	_add_box(_generated, "Board_Deck", Vector3(4.22, 0.2, 2.9), Vector3(0, 0.88, -0.28), black)
+	# One continuous casino cabinet supports both the playfield and the
+	# operator controls. Button transforms are deliberately owned by their
+	# existing layout functions below; this function only builds the furniture.
+	var obsidian := _mat(Color("#111820"), 0.72, 0.24)
+	var walnut := _mat(Color("#38251f"), 0.34, 0.34)
+	var walnut_light := _mat(Color("#51352a"), 0.28, 0.38)
+	var brass := _mat(Color("#bd9250"), 0.86, 0.23)
+	var brass_dark := _mat(Color("#79572f"), 0.82, 0.3)
+	var emerald := _mat(Color("#12372f"), 0.12, 0.58)
+	var gold_glow := _mat(Color("#d4aa5b"), 0.62, 0.24, Color("#d9a84d"), 0.7)
+
+	# Heavy, continuous top and lower plinth: the front controls now sit on
+	# the same substantial tabletop as the 6x5 playfield.
+	_add_box(_generated, "Cabinet_Lower_Plinth", Vector3(4.56, 0.42, 4.76), Vector3(0, 0.19, 0.30), obsidian)
+	_add_box(_generated, "Cabinet_Walnut_Body", Vector3(4.42, 0.58, 4.62), Vector3(0, 0.54, 0.30), walnut)
+	_add_box(_generated, "Continuous_Tabletop", Vector3(4.52, 0.20, 4.78), Vector3(0, 0.88, 0.30), obsidian)
+	_add_box(_generated, "Tabletop_Brass_Edge", Vector3(4.56, 0.035, 4.82), Vector3(0, 0.985, 0.30), brass)
+
+	# Recessed control-field inlay, aligned beneath the existing START and
+	# CASH OUT keys without moving or rotating either button.
+	_add_box(_generated, "Control_Field_Inlay", Vector3(3.72, 0.026, 0.78), Vector3(0, 1.002, 2.05), emerald)
+	_add_box(_generated, "Control_Field_Border_Front", Vector3(3.82, 0.025, 0.035), Vector3(0, 1.012, 2.46), brass_dark)
+	_add_box(_generated, "Control_Field_Border_Back", Vector3(3.82, 0.025, 0.035), Vector3(0, 1.012, 1.64), brass_dark)
+	_add_box(_generated, "Control_Field_Border_Left", Vector3(0.035, 0.025, 0.82), Vector3(-1.91, 1.012, 2.05), brass_dark)
+	_add_box(_generated, "Control_Field_Border_Right", Vector3(0.035, 0.025, 0.82), Vector3(1.91, 1.012, 2.05), brass_dark)
+
+	# Playfield felt and its slim illuminated perimeter remain in their
+	# original positions, preserving the board/button layout.
 	_add_box(_generated, "Board_Inner_Felt", Vector3(3.94, 0.035, 2.62), Vector3(0, 1.0, -0.30), _mat(Color("#102d29"), 0.04, 0.9))
 	_add_box(_generated, "Front_Rail_Glow", Vector3(4.2, 0.045, 0.045), Vector3(0, 1.02, 1.18), gold_glow)
 	_add_box(_generated, "Left_Rail_Glow", Vector3(0.045, 0.045, 2.85), Vector3(-2.08, 1.02, -0.28), gold_glow)
 	_add_box(_generated, "Right_Rail_Glow", Vector3(0.045, 0.045, 2.85), Vector3(2.08, 1.02, -0.28), gold_glow)
 	_add_box(_generated, "Rear_Rail_Glow", Vector3(4.2, 0.045, 0.045), Vector3(0, 1.02, -1.72), gold_glow)
-	_add_box(_generated, "Control_Pedestal", Vector3(4.22, 0.78, 0.62), Vector3(0, 0.48, 2.05), plum)
-	_add_box(_generated, "Control_Panel", Vector3(4.0, 0.035, 0.54), Vector3(0, 0.89, 2.05), black)
+
+	# Deep front fascia with inset walnut panels and restrained brass reveals.
+	_add_box(_generated, "Front_Fascia", Vector3(4.36, 0.64, 0.16), Vector3(0, 0.53, 2.55), walnut)
+	_add_box(_generated, "Front_Fascia_Inset", Vector3(3.74, 0.36, 0.035), Vector3(0, 0.52, 2.646), obsidian)
+	_add_box(_generated, "Front_Fascia_Wood_Inlay", Vector3(3.62, 0.27, 0.018), Vector3(0, 0.52, 2.67), walnut_light)
+	_add_box(_generated, "Front_Fascia_Top_Trim", Vector3(4.42, 0.035, 0.19), Vector3(0, 0.86, 2.55), brass)
+	_add_box(_generated, "Front_Fascia_Bottom_Trim", Vector3(4.42, 0.035, 0.19), Vector3(0, 0.20, 2.55), brass_dark)
+
+	# Framed side panels make the large cabinet read as finished furniture,
+	# rather than a stack of floating boxes.
+	for side in [-1.0, 1.0]:
+		var x: float = side * 2.17
+		_add_box(_generated, "Side_Walnut_Panel_%s" % str(side), Vector3(0.16, 0.56, 4.42), Vector3(x, 0.53, 0.30), walnut_light)
+		_add_box(_generated, "Side_Inset_%s" % str(side), Vector3(0.035, 0.32, 3.62), Vector3(side * 2.258, 0.52, 0.30), walnut)
+		_add_box(_generated, "Side_Upper_Trim_%s" % str(side), Vector3(0.19, 0.035, 4.50), Vector3(x, 0.84, 0.30), brass_dark)
+		_add_box(_generated, "Side_Lower_Trim_%s" % str(side), Vector3(0.19, 0.035, 4.50), Vector3(x, 0.22, 0.30), brass_dark)
+
+	# Four substantial feet tie the cabinet to the floor and visually carry
+	# its weight. Their positions do not affect any button placement.
 	for x in [-1.92, 1.92]:
-		_add_box(_generated, "Leg_%s" % str(x), Vector3(0.18, 0.92, 0.18), Vector3(x, -0.38, 0.05), brass)
+		for z in [-1.62, 1.95]:
+			_add_box(_generated, "Foot_%s_%s" % [str(x), str(z)], Vector3(0.24, 0.62, 0.24), Vector3(x, -0.32, z), brass_dark)
+	_add_box(_generated, "Lower_Front_Accent", Vector3(4.32, 0.045, 0.045), Vector3(0, 0.03, 2.40), brass)
 
 func _build_board() -> void:
 	# The 6x5 playfield is made from the shared physical TerminalButton scene.
@@ -88,9 +127,9 @@ func _build_board() -> void:
 			var button := TERMINAL_BUTTON.instantiate() as Node3D
 			button.name = "TileButton_%02d" % (index + 1)
 			button.position = Vector3((float(column) - 2.5) * spacing_x, 1.015, -1.28 + float(row) * spacing_z)
-			button.scale = Vector3.ONE * 2.8
+			button.scale = Vector3.ONE * 3.0
 			button.set("button_id", StringName("TILE_%02d" % (index + 1)))
-			button.set("display_text", "%02d" % (index + 1))
+			button.set("display_text", "")
 			_generated.add_child(button)
 			_style_terminal_button(button, Color("#174b3d"), Color("#e2b85f"))
 			var interactable := button.get("interactable") as Interactable
@@ -100,7 +139,7 @@ func _build_board() -> void:
 				push_error("Eggsweeper tile requires the complete shared TerminalButton scene.")
 				button.queue_free()
 				continue
-			interactable.prompt_text = "REVEAL TILE %02d" % (index + 1)
+			interactable.prompt_text = "REVEAL EGG"
 			button.connect("button_activated", _on_tile_button_activated.bind(index))
 			tile_buttons.append(button)
 			tile_key_meshes.append(key_mesh)
@@ -114,7 +153,7 @@ func _build_controls() -> void:
 		var button := TERMINAL_BUTTON.instantiate() as Node3D
 		button.name = "%sButton" % String(action_data["id"])
 		button.position = Vector3(float(action_data["x"]), 1.0, 2.08)
-		button.scale = Vector3.ONE * 2.35
+		button.scale = Vector3.ONE * 2.65
 		button.set("button_id", action_data["id"])
 		button.set("display_text", str(action_data["label"]))
 		_generated.add_child(button)
@@ -197,11 +236,11 @@ func set_round_readout(status: String, multiplier: float, owner_text: String) ->
 func clear_board() -> void:
 	for index: int in range(tile_buttons.size()):
 		var button: Node3D = tile_buttons[index]
-		button.set("display_text", "%02d" % (index + 1))
+		button.set("display_text", "")
 		_style_terminal_button(button, Color("#174b3d"), Color("#e2b85f"))
 		var interactable := button.get("interactable") as Interactable
 		if is_instance_valid(interactable):
-			interactable.prompt_text = "REVEAL TILE %02d" % (index + 1)
+			interactable.prompt_text = "REVEAL EGG"
 
 
 func _text_mesh(node_name: String, value: String, size: int, pixel: float, color: Color, position: Vector3) -> MeshInstance3D:
