@@ -18,7 +18,8 @@ var _owner_name: String = ""
 var _stake: int = 0
 var _wager_id: String = ""
 var _golden_found: int = 0
-var _multiplier: float = 0.0var _round_over: bool = false
+var _multiplier: float = 0.0
+var _round_over: bool = false
 var _network: Node
 
 func _ready() -> void:
@@ -90,17 +91,47 @@ func _setup_betting_keypad() -> void:
 ## The shared keypad confirms a draft only; the actual stake is reserved when
 ## the player confirms the round using the table's dedicated action.
 func set_selected_wager(peer_id: int, amount: int) -> Dictionary:
-	if not _is_authority() or not _is_near_table(peer_id):
-		return _reject(peer_id, "Move closer to Eggsweeper before selecting a wager.")
+	if not _is_authority():
+		if multiplayer.multiplayer_peer == null:
+			return _failure("Only the host can select an Eggsweeper wager.")
+		_rpc_request_selected_wager.rpc_id(1, amount)
+		return _success({"pending": true})
+	return _handle_selected_wager(peer_id, amount)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_request_selected_wager(amount: int) -> void:
+	if _is_authority() and _validate_remote_action_sender():
+		_handle_selected_wager(multiplayer.get_remote_sender_id(), amount)
+
+func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
+	if not _is_near_table(peer_id) or state != TableState.IDLE:
+		return _reject(peer_id, "Move closer to an idle Eggsweeper table.")
 	var limits: Dictionary = get_wager_limits()
 	if amount < int(limits.get("minimum", 0)) or amount > int(limits.get("maximum", 0)):
 		return _reject(peer_id, "Choose a wager within your available wallet balance.")
 	_drafts[peer_id] = amount
 	_update_terminal_status()
+	if multiplayer.multiplayer_peer != null:
+		_rpc_sync_selected_wager.rpc(peer_id, amount)
 	return _success({"selected_wager": amount})
 
+@rpc("authority", "call_remote", "reliable")
+func _rpc_sync_selected_wager(peer_id: int, amount: int) -> void:
+	_drafts[peer_id] = amount
+	_update_terminal_status()
+
 func confirm_selected_wager(peer_id: int) -> Dictionary:
+	if not _is_authority():
+		if multiplayer.multiplayer_peer == null:
+			return _failure("Only the host can start Eggsweeper.")
+		_rpc_request_start_round.rpc_id(1)
+		return _success({"pending": true})
 	return _confirm_wager(peer_id, int(_drafts.get(peer_id, 0)))
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_request_start_round() -> void:
+	if _is_authority() and _validate_remote_action_sender():
+		_confirm_wager(multiplayer.get_remote_sender_id(), int(_drafts.get(multiplayer.get_remote_sender_id(), 0)))
 
 func _on_proximity_entered(body: Node3D) -> void:
 	if _is_authority():
@@ -145,7 +176,6 @@ func _confirm_wager(peer_id: int, amount: int) -> Dictionary:
 	var limits: Dictionary = get_wager_limits()
 	if amount <= 0 or amount < int(limits["minimum"]) or amount > int(limits["maximum"]):
 		return _reject(peer_id, "Choose a valid wager within your available wallet balance.")
-	_round_sequence += 1
 	var opened: Dictionary = open_round(peer_id)
 	if not bool(opened.get("ok", false)):
 		return _reject(peer_id, str(opened.get("reason", "Could not open Eggsweeper round.")))
@@ -338,6 +368,16 @@ func _reject(peer_id: int, message: String) -> Dictionary:
 func _update_readout(status: String, multiplier: float, owner_text: String) -> void:
 	if is_instance_valid(visuals):
 		visuals.set_round_readout(status, multiplier, owner_text)
+	if is_instance_valid(terminal_display):
+		var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
+		if profile != null:
+			profile.game_description = "%s  /  %s  /  %s" % [status, owner_text, "%.2fX" % multiplier]
+		terminal_display.call("refresh_display")
+
+func _update_terminal_status() -> void:
+	var amount: int = int(_drafts.get(multiplayer.get_unique_id(), 0))
+	var status: String = "WAGER SELECTED  /  %s" % _money(amount) if amount > 0 else "ENTER WAGER ON THE KEYPAD"
+	_update_readout(status, _multiplier, "OWNER  " + (_owner_name if not _owner_name.is_empty() else "UNASSIGNED"))
 
 func _peer_id_for_actor(actor: Node) -> int:
 	if not is_instance_valid(actor):
