@@ -24,6 +24,14 @@ func _run() -> void:
 	var felt_surface := table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FeltSurface") as MeshInstance3D
 	_check(is_instance_valid(felt_surface) and is_equal_approx(felt_surface.position.y, 1.075), "felt surface is positioned above the authored tabletop")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision")), "table collision is part of the authored assembly")
+	var tabletop := table.get_node("Visuals/PeryaAssembly/TableBody/TableTop") as MeshInstance3D
+	var tabletop_collision := table.get_node("Visuals/PeryaAssembly/TableBody/TableCollision/TopCollision") as CollisionShape3D
+	_check(is_instance_valid(tabletop) and is_instance_valid(tabletop_collision), "visible tabletop and collision both exist")
+	if is_instance_valid(tabletop) and is_instance_valid(tabletop_collision):
+		var tabletop_mesh := tabletop.mesh as BoxMesh
+		var tabletop_shape := tabletop_collision.shape as BoxShape3D
+		_check(tabletop.position.distance_to(tabletop_collision.position) < 0.001, "tabletop collision is aligned to the visible tabletop")
+		_check(tabletop_mesh.size.distance_to(tabletop_shape.size) < 0.001, "tabletop collision matches the visible tabletop dimensions")
 	if is_instance_valid(visuals):
 		var assembly_instance_id := authored_assembly.get_instance_id() if is_instance_valid(authored_assembly) else 0
 		visuals.build()
@@ -38,6 +46,10 @@ func _run() -> void:
 		_check(is_instance_valid(color_board.get_node_or_null("BoardLeftBrassTrim")) and is_instance_valid(color_board.get_node_or_null("BoardRightBrassTrim")), "color board has a complete brass frame on all four sides")
 		for rivet_name in ["BoardCornerRivet_TopLeft", "BoardCornerRivet_TopRight", "BoardCornerRivet_BottomLeft", "BoardCornerRivet_BottomRight"]:
 			_check(color_board.get_node_or_null(rivet_name) is MeshInstance3D, "color board has a brass corner fastener: %s" % rivet_name)
+
+		for color_name in ["RED", "BLUE", "YELLOW", "GREEN", "WHITE", "PINK"]:
+			var inlay := color_board.get_node("Color_%s/ColorInlay" % color_name) as MeshInstance3D
+			_check(is_instance_valid(inlay) and Vector2(inlay.position.x, inlay.position.z).length() < 0.001, "%s inlay is centered on its authored pad base" % color_name)
 		var first_pad := color_board.get_node("Color_RED") as Node3D
 		var third_pad := color_board.get_node("Color_YELLOW") as Node3D
 		_check(third_pad.position.x > first_pad.position.x, "six color pads use a readable three-column layout")
@@ -62,6 +74,15 @@ func _run() -> void:
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface")), "ramp has a broad rolling surface")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampLeftRail")), "left ramp safety rail is visible")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRightRail")), "right ramp safety rail is visible")
+		var ramp_surface := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRollingSurface") as MeshInstance3D
+		var ramp_left_rail := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampLeftRail") as MeshInstance3D
+		var ramp_right_rail := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampRightRail") as MeshInstance3D
+		_check(is_equal_approx((ramp_left_rail.mesh as BoxMesh).size.z, (ramp_surface.mesh as BoxMesh).size.z), "left visible rail covers the full rolling surface")
+		_check(is_equal_approx((ramp_right_rail.mesh as BoxMesh).size.z, (ramp_surface.mesh as BoxMesh).size.z), "right visible rail covers the full rolling surface")
+		var left_rail_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/LeftRailCollision") as CollisionShape3D
+		var right_rail_collision := table.get_node("Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision/RightRailCollision") as CollisionShape3D
+		_check(is_equal_approx((left_rail_collision.shape as BoxShape3D).size.z, (ramp_surface.mesh as BoxMesh).size.z), "left collision rail covers the full rolling surface")
+		_check(is_equal_approx((right_rail_collision.shape as BoxShape3D).size.z, (ramp_surface.mesh as BoxMesh).size.z), "right collision rail covers the full rolling surface")
 		var resting_position := first_die.position
 		visuals.preserve_dice_result()
 		_check(first_die.position.distance_to(resting_position) < 0.001, "settled dice stay at their actual landing position")
