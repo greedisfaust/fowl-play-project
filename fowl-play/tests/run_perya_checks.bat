@@ -7,7 +7,7 @@ echo   FOWL PLAY - PERYA CHECKS
 echo ==========================================
 echo.
 
-set "PROJECT=%~dp0..\fowl-play"
+set "PROJECT=%~dp0.."
 set "GODOT=%FOWL_PLAY_GODOT%"
 if defined GODOT goto check_godot
 
