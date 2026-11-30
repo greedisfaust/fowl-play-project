@@ -1,15 +1,15 @@
 # Fowl Play — Project State
 
-**Status:** Perya visual redesign is active on `optimization/performance-audit`. The Perya gameplay foundation exists: shared-wallet wagers, keypad value selection, multiple color bets, physical dice, host-authoritative result/settlement, chip visuals, and result feedback are implemented in source. Current Perya presentation is built by `fowl-play/casino/tables/perya/perya_visual_builder.gd`, attached to `Visuals` in `perya_table.tscn`. The user has approved migrating static geometry and collision structures to editor-authored scene nodes, retaining GDScript for dynamic chips, dice physics/animation, interaction logic, betting, payout, and networking. Visual target: premium dark walnut, restrained brass, deep green felt, spacious six-color rectangular betting board, integrated keypad, compact visible dice mechanism, and clear result display. The current scene is visually unverified; no Godot runtime or headless checks have been executed by the assistant.
+**Status:** Perya visual redesign is active on `optimization/performance-audit`. The static table, color board, dice ramp/tray/release frame, materials, and collision structures are now authored in `fowl-play/casino/tables/perya/perya_table.tscn`. `perya_visual_builder.gd` binds the scene and retains only runtime dice actors, chip stacks, animations, and result effects. The Perya gameplay foundation remains intact in source: shared-wallet wagers, keypad value selection, multiple color bets, host-authoritative result/settlement, and multiplayer replication. The scene and physics remain visually/runtime unverified; Godot checks are pending.
 
 ## Last updated (2026-11-30; Perya hybrid visual redesign)
 - Current branch: `optimization/performance-audit`; branch session: [optimization-performance-audit.md](sessions/optimization-performance-audit.md).
 - `CLAUDE.md` and `SESSION_MEMORY_RULES.md` require editor-authored complex scene hierarchies, meshes, and collision structures. Do not generate them procedurally in scripts as a shortcut.
-- `fowl-play/casino/tables/perya/perya_table.tscn` currently attaches `perya_visual_builder.gd` to its `Visuals` node. Controller logic is in `perya_table.gd`.
-- The scene test references builder-specific paths under `Visuals/PeryaAssembly/ColorBoard` and `Visuals/PeryaAssembly/DiceCage`; preserve or deliberately migrate those paths and update tests alongside scene work.
+- `fowl-play/casino/tables/perya/perya_table.tscn` attaches `perya_visual_builder.gd` to `Visuals` and now contains the static `PeryaAssembly` hierarchy. `perya_table.gd` remains the gameplay controller.
+- Stable paths `Visuals/PeryaAssembly/ColorBoard` and `Visuals/PeryaAssembly/DiceCage` are preserved. The scene test now checks authored-scene persistence, felt height, collision ownership, runtime dice and the roll-button anchor.
 - Input regression status is unknown: previous user template did not specify which input failed. Do not assume controls are broken.
 - Gameplay contracts to preserve: host-authoritative wager validation and settlement, physical dice result authority, shared wallet, FocusRay/Interactable interactions, shared keypad/TerminalButton behavior, and multiplayer replication.
-- Next exact action: provide EDITOR TASK 1 for an editor-authored static tabletop assembly; wait for the user to complete and save it before wiring scripts or removing the old builder.
+- Next exact action: user pulls the authorized branch and runs `fowl-play/tests/run_perya_checks.bat` plus `fowl-play/tests/run_casino_checks.bat`; then perform solo and host/client visual/physics playtests.
 - Verification status: UNTESTED in Godot. The assistant environment has no Godot executable; user must run Perya and casino checks and perform solo/host-client playtests.
 
 ## Milestone progress
