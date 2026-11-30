@@ -1,3 +1,340 @@
+[sub_resource type="StandardMaterial3D" id="Mat_walnut"]
+albedo_color = Color("#241710")
+metallic = 0.22
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Mat_walnut_top"]
+albedo_color = Color("#3a2418")
+metallic = 0.28
+roughness = 0.34
+
+[sub_resource type="StandardMaterial3D" id="Mat_green_felt"]
+albedo_color = Color("#123c35")
+metallic = 0.02
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+albedo_color = Color("#b8843e")
+metallic = 0.84
+roughness = 0.24
+
+[sub_resource type="StandardMaterial3D" id="Mat_board_frame"]
+albedo_color = Color("#26323c")
+metallic = 0.82
+roughness = 0.26
+
+[sub_resource type="StandardMaterial3D" id="Mat_board_felt"]
+albedo_color = Color("#071a1b")
+metallic = 0.04
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_text_ivory"]
+albedo_color = Color("#e9d5a1")
+metallic = 0.1
+roughness = 0.32
+emission_enabled = true
+emission = Color("#e9d5a1")
+emission_energy_multiplier = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_walnut_dark"]
+albedo_color = Color("#2c1b14")
+metallic = 0.18
+roughness = 0.46
+
+[sub_resource type="StandardMaterial3D" id="Mat_lacquer"]
+albedo_color = Color("#d8a914")
+metallic = 0.22
+roughness = 0.27
+emission_enabled = true
+emission = Color("#ffc928")
+emission_energy_multiplier = 0.16
+
+[sub_resource type="StandardMaterial3D" id="Mat_lacquer_light"]
+albedo_color = Color("#f5ca35")
+metallic = 0.18
+roughness = 0.24
+emission_enabled = true
+emission = Color("#ffd94f")
+emission_energy_multiplier = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Mat_dice_felt"]
+albedo_color = Color("#34251c")
+metallic = 0.04
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_red_base"]
+albedo_color = Color("#781d20")
+metallic = 0.28
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_blue_base"]
+albedo_color = Color("#173d70")
+metallic = 0.28
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_yellow_base"]
+albedo_color = Color("#78601c")
+metallic = 0.28
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_green_base"]
+albedo_color = Color("#1a5736")
+metallic = 0.28
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_white_base"]
+albedo_color = Color("#77746a")
+metallic = 0.28
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_pink_base"]
+albedo_color = Color("#762d50")
+metallic = 0.28
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color("#e53935")
+metallic = 0.18
+roughness = 0.3
+emission_enabled = true
+emission = Color("#e53935")
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_blue"]
+albedo_color = Color("#2878d0")
+metallic = 0.18
+roughness = 0.3
+emission_enabled = true
+emission = Color("#2878d0")
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_yellow"]
+albedo_color = Color("#f5c842")
+metallic = 0.18
+roughness = 0.3
+emission_enabled = true
+emission = Color("#f5c842")
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_green"]
+albedo_color = Color("#35a765")
+metallic = 0.18
+roughness = 0.3
+emission_enabled = true
+emission = Color("#35a765")
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_white"]
+albedo_color = Color("#f2eee2")
+metallic = 0.18
+roughness = 0.3
+emission_enabled = true
+emission = Color("#f2eee2")
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_pink"]
+albedo_color = Color("#ed65a5")
+metallic = 0.18
+roughness = 0.3
+emission_enabled = true
+emission = Color("#ed65a5")
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_apron"]
+size = Vector3(4.8, 0.72, 2.35)
+
+[sub_resource type="BoxMesh" id="Mesh_tabletop"]
+size = Vector3(4.92, 0.13, 2.48)
+
+[sub_resource type="BoxMesh" id="Mesh_felt"]
+size = Vector3(4.72, 0.035, 2.28)
+
+[sub_resource type="BoxMesh" id="Mesh_trim_long"]
+size = Vector3(4.92, 0.035, 0.035)
+
+[sub_resource type="BoxMesh" id="Mesh_trim_side"]
+size = Vector3(0.035, 0.035, 2.48)
+
+[sub_resource type="BoxMesh" id="Mesh_leg"]
+size = Vector3(0.16, 0.92, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_board_base"]
+size = Vector3(2.02, 0.045, 1.48)
+
+[sub_resource type="BoxMesh" id="Mesh_board_inset"]
+size = Vector3(1.93, 0.018, 1.39)
+
+[sub_resource type="BoxMesh" id="Mesh_board_trim"]
+size = Vector3(1.98, 0.025, 0.035)
+
+[sub_resource type="BoxMesh" id="Mesh_pad_base"]
+size = Vector3(0.58, 0.065, 0.52)
+
+[sub_resource type="BoxMesh" id="Mesh_pad_inlay"]
+size = Vector3(0.5, 0.012, 0.44)
+
+[sub_resource type="BoxMesh" id="Mesh_dice_base"]
+size = Vector3(1.92, 0.18, 2.34)
+
+[sub_resource type="BoxMesh" id="Mesh_dice_top"]
+size = Vector3(1.84, 0.055, 2.25)
+
+[sub_resource type="BoxMesh" id="Mesh_corner_cap"]
+size = Vector3(0.22, 0.035, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_tray_outer"]
+size = Vector3(1.78, 0.16, 1.12)
+
+[sub_resource type="BoxMesh" id="Mesh_tray_felt"]
+size = Vector3(1.6, 0.025, 0.94)
+
+[sub_resource type="BoxMesh" id="Mesh_tray_front"]
+size = Vector3(1.78, 0.12, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_tray_side"]
+size = Vector3(0.1, 0.22, 1.12)
+
+[sub_resource type="BoxMesh" id="Mesh_tray_front_trim"]
+size = Vector3(1.62, 0.025, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_tray_side_trim"]
+size = Vector3(0.025, 0.025, 0.92)
+
+[sub_resource type="BoxMesh" id="Mesh_ramp_core"]
+size = Vector3(1.62, 0.16, 1.95)
+
+[sub_resource type="BoxMesh" id="Mesh_ramp_surface"]
+size = Vector3(1.5, 0.045, 1.95)
+
+[sub_resource type="BoxMesh" id="Mesh_ramp_inlay"]
+size = Vector3(0.045, 0.012, 1.78)
+
+[sub_resource type="BoxMesh" id="Mesh_ramp_rail"]
+size = Vector3(0.1, 0.22, 1.95)
+
+[sub_resource type="BoxMesh" id="Mesh_ramp_trim"]
+size = Vector3(0.025, 0.018, 1.88)
+
+[sub_resource type="BoxMesh" id="Mesh_holder_hinge"]
+size = Vector3(1.48, 0.13, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_holder_side"]
+size = Vector3(0.1, 0.13, 0.92)
+
+[sub_resource type="BoxMesh" id="Mesh_holder_divider"]
+size = Vector3(0.04, 0.17, 0.84)
+
+[sub_resource type="BoxMesh" id="Mesh_holder_release"]
+size = Vector3(1.42, 0.16, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_holder_cross"]
+size = Vector3(1.3, 0.025, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_hinge_bracket"]
+size = Vector3(0.15, 0.28, 0.2)
+
+[sub_resource type="CylinderMesh" id="Mesh_rivet"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.025
+radial_segments = 32
+
+[sub_resource type="BoxShape3D" id="Shape_table_apron"]
+size = Vector3(4.8, 0.72, 2.35)
+
+[sub_resource type="BoxShape3D" id="Shape_table_top"]
+size = Vector3(4.92, 0.13, 2.48)
+
+[sub_resource type="BoxShape3D" id="Shape_pad"]
+size = Vector3(0.58, 0.16, 0.52)
+
+[sub_resource type="BoxShape3D" id="Shape_tray_floor"]
+size = Vector3(1.78, 0.16, 1.12)
+
+[sub_resource type="BoxShape3D" id="Shape_tray_front"]
+size = Vector3(1.78, 0.12, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape_tray_side"]
+size = Vector3(0.1, 0.22, 1.12)
+
+[sub_resource type="BoxShape3D" id="Shape_ramp_floor"]
+size = Vector3(1.5, 0.12, 1.95)
+
+[sub_resource type="BoxShape3D" id="Shape_ramp_rail"]
+size = Vector3(0.1, 0.22, 1.95)
+
+[sub_resource type="BoxShape3D" id="Shape_holder_hinge"]
+size = Vector3(1.48, 0.13, 0.14)
+
+[sub_resource type="BoxShape3D" id="Shape_holder_side"]
+size = Vector3(0.1, 0.13, 0.92)
+
+[sub_resource type="BoxShape3D" id="Shape_holder_divider"]
+size = Vector3(0.04, 0.17, 0.84)
+
+[sub_resource type="BoxShape3D" id="Shape_holder_release"]
+size = Vector3(1.42, 0.16, 0.12)
+
+[sub_resource type="PhysicsMaterial" id="Physics_tray"]
+friction = 0.92
+bounce = 0.035
+
+[sub_resource type="PhysicsMaterial" id="Physics_ramp"]
+friction = 0.34
+bounce = 0.07
+
+[sub_resource type="TextMesh" id="Text_board_instruction"]
+text = "CHOOSE A COLOR"
+font = ExtResource("8_font")
+font_size = 28
+pixel_size = 0.0022
+depth = 0.0008
+
+[sub_resource type="TextMesh" id="Text_red_label"]
+text = "RED"
+font = ExtResource("8_font")
+font_size = 28
+pixel_size = 0.0025
+depth = 0.0008
+
+[sub_resource type="TextMesh" id="Text_blue_label"]
+text = "BLUE"
+font = ExtResource("8_font")
+font_size = 28
+pixel_size = 0.0025
+depth = 0.0008
+
+[sub_resource type="TextMesh" id="Text_yellow_label"]
+text = "YELLOW"
+font = ExtResource("8_font")
+font_size = 28
+pixel_size = 0.0025
+depth = 0.0008
+
+[sub_resource type="TextMesh" id="Text_green_label"]
+text = "GREEN"
+font = ExtResource("8_font")
+font_size = 28
+pixel_size = 0.0025
+depth = 0.0008
+
+[sub_resource type="TextMesh" id="Text_white_label"]
+text = "WHITE"
+font = ExtResource("8_font")
+font_size = 28
+pixel_size = 0.0025
+depth = 0.0008
+
+[sub_resource type="TextMesh" id="Text_pink_label"]
+text = "PINK"
+font = ExtResource("8_font")
+font_size = 28
+pixel_size = 0.0025
+depth = 0.0008
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_proximity"]
+radius = 3.4
+
 [gd_scene format=3 uid="uid://bugm4028httkr"]
 
 [ext_resource type="Script" uid="uid://bfy2oloybhftk" path="res://casino/tables/perya/perya_table.gd" id="1_table"]
@@ -6,17 +343,10 @@
 [ext_resource type="Resource" path="res://casino/tables/perya/perya_terminal_profile.tres" id="4_profile"]
 [ext_resource type="PackedScene" uid="uid://bohm84tw787n0" path="res://environment/kit/slim_world_screen.tscn" id="5_screen"]
 [ext_resource type="PackedScene" uid="uid://mwappxxqs7en" path="res://casino/terminals/components/betting_keypad.tscn" id="6_keypad"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="7_interactable"]
+[ext_resource type="Font" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="8_font"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
-size = Vector3(4.8, 0.72, 2.35)
-
-[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
-size = Vector3(4.72, 0.035, 2.28)
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_proximity"]
-radius = 3.4
-
-[node name="PeryaTable" type="Node3D" unique_id=832414219 node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display")]
+[node name="PeryaTable" type="Node3D" parent="."]
 script = ExtResource("1_table")
 proximity_area = NodePath("ProximityArea")
 visuals = NodePath("Visuals")
@@ -24,43 +354,614 @@ terminal_display = NodePath("BettingTerminalDisplay")
 table_id = "perya_main"
 game_id = "perya"
 
-[node name="Visuals" type="Node3D" parent="." unique_id=1875330949]
+[node name="Visuals" type="Node3D" parent="."]
 script = ExtResource("2_visual")
 
-[node name="PeryaAssembly_New" type="Node3D" parent="Visuals" unique_id=1293049033]
+[node name="PeryaAssembly" type="Node3D" parent="Visuals"]
 
-[node name="TableBody" type="Node3D" parent="Visuals/PeryaAssembly_New" unique_id=1115675160]
+[node name="TableBody" type="Node3D" parent="Visuals/PeryaAssembly"]
 
-[node name="TableApron" type="MeshInstance3D" parent="Visuals/PeryaAssembly_New/TableBody" unique_id=297308093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.12)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="TableApron" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(0, 0.58, 0.12)
+mesh = SubResource("Mesh_apron")
+material_override = SubResource("Mat_walnut")
 
-[node name="FeltSurface" type="MeshInstance3D" parent="Visuals/PeryaAssembly_New/TableBody" unique_id=1767868238]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.12)
-mesh = SubResource("BoxMesh_yf5fn")
+[node name="TableTop" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(0, 0.99, 0.12)
+mesh = SubResource("Mesh_tabletop")
+material_override = SubResource("Mat_walnut_top")
 
-[node name="BettingBoard" type="Node3D" parent="Visuals/PeryaAssembly_New" unique_id=624070135]
+[node name="FeltSurface" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(0, 1.075, 0.12)
+mesh = SubResource("Mesh_felt")
+material_override = SubResource("Mat_green_felt")
 
-[node name="DiceStation" type="Node3D" parent="Visuals/PeryaAssembly_New" unique_id=1456747195]
+[node name="TableFrontBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(0, 1.065, 1.36)
+mesh = SubResource("Mesh_trim_long")
+material_override = SubResource("Mat_brass")
 
-[node name="RollControlAnchor" type="Node3D" parent="Visuals/PeryaAssembly_New" unique_id=3035457]
+[node name="TableBackBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(0, 1.065, -1.12)
+mesh = SubResource("Mesh_trim_long")
+material_override = SubResource("Mat_brass")
 
-[node name="ProximityArea" type="Area3D" parent="." unique_id=343963014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.1)
+[node name="TableLeftBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(-2.46, 1.065, 0.12)
+mesh = SubResource("Mesh_trim_side")
+material_override = SubResource("Mat_brass")
+
+[node name="TableRightBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(2.46, 1.065, 0.12)
+mesh = SubResource("Mesh_trim_side")
+material_override = SubResource("Mat_brass")
+
+[node name="Leg_-2.05_-0.78" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(-2.05, 0.46, -0.78)
+mesh = SubResource("Mesh_leg")
+material_override = SubResource("Mat_walnut")
+
+[node name="Leg_-2.05_0.96" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(-2.05, 0.46, 0.96)
+mesh = SubResource("Mesh_leg")
+material_override = SubResource("Mat_walnut")
+
+[node name="Leg_2.05_-0.78" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(2.05, 0.46, -0.78)
+mesh = SubResource("Mesh_leg")
+material_override = SubResource("Mat_walnut")
+
+[node name="Leg_2.05_0.96" type="MeshInstance3D" parent="Visuals/PeryaAssembly/TableBody"]
+position = Vector3(2.05, 0.46, 0.96)
+mesh = SubResource("Mesh_leg")
+material_override = SubResource("Mat_walnut")
+
+[node name="TableCollision" type="StaticBody3D" parent="Visuals/PeryaAssembly/TableBody"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="ApronCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision"]
+position = Vector3(0, 0.58, 0.12)
+shape = SubResource("Shape_table_apron")
+
+[node name="TopCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/TableBody/TableCollision"]
+position = Vector3(0, 0.99, 0.12)
+shape = SubResource("Shape_table_top")
+
+[node name="ColorBoard" type="Node3D" parent="Visuals/PeryaAssembly"]
+position = Vector3(-1.12, 1.11, -0.12)
+
+[node name="BoardBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_board_base")
+material_override = SubResource("Mat_board_frame")
+
+[node name="BoardInset" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(0, 0.031, 0)
+mesh = SubResource("Mesh_board_inset")
+material_override = SubResource("Mat_board_felt")
+
+[node name="BoardRearBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(0, 0.055, -0.72)
+mesh = SubResource("Mesh_board_trim")
+material_override = SubResource("Mat_brass")
+
+[node name="BoardFrontBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(0, 0.055, 0.72)
+mesh = SubResource("Mesh_board_trim")
+material_override = SubResource("Mat_brass")
+
+[node name="BoardInstruction" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(-0.42, 0.046, -0.66)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("Text_board_instruction")
+material_override = SubResource("Mat_text_ivory")
+cast_shadow = 0
+
+[node name="Color_RED" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(-0.64, 0.055, -0.3)
+
+[node name="TileBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_pad_base")
+material_override = SubResource("Mat_red_base")
+
+[node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("Mesh_pad_inlay")
+material_override = SubResource("Mat_red")
+
+[node name="ColorLabel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED"]
+position = Vector3(-0.2, 0.052, 0.12)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("Text_red_label")
+material_override = SubResource("Mat_text_ivory")
+cast_shadow = 0
+
+[node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED"]
+position = Vector3(0, 0.065, 0.10)
+
+[node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED"]
+script = ExtResource("7_interactable")
+metadata/perya_color_index = 0
+prompt_text = "BET ON RED"
+
+[node name="ColorZone_RED" type="StaticBody3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED"]
+position = Vector3(0, 0.07, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_RED/ColorZone_RED"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Shape_pad")
+
+[node name="Color_BLUE" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(0, 0.055, -0.3)
+
+[node name="TileBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_pad_base")
+material_override = SubResource("Mat_blue_base")
+
+[node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("Mesh_pad_inlay")
+material_override = SubResource("Mat_blue")
+
+[node name="ColorLabel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE"]
+position = Vector3(-0.2, 0.052, 0.12)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("Text_blue_label")
+material_override = SubResource("Mat_text_ivory")
+cast_shadow = 0
+
+[node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE"]
+position = Vector3(0, 0.065, 0.10)
+
+[node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE"]
+script = ExtResource("7_interactable")
+metadata/perya_color_index = 1
+prompt_text = "BET ON BLUE"
+
+[node name="ColorZone_BLUE" type="StaticBody3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE"]
+position = Vector3(0, 0.07, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_BLUE/ColorZone_BLUE"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Shape_pad")
+
+[node name="Color_YELLOW" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(0.64, 0.055, -0.3)
+
+[node name="TileBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_pad_base")
+material_override = SubResource("Mat_yellow_base")
+
+[node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("Mesh_pad_inlay")
+material_override = SubResource("Mat_yellow")
+
+[node name="ColorLabel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW"]
+position = Vector3(-0.2, 0.052, 0.12)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("Text_yellow_label")
+material_override = SubResource("Mat_text_ivory")
+cast_shadow = 0
+
+[node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW"]
+position = Vector3(0, 0.065, 0.10)
+
+[node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW"]
+script = ExtResource("7_interactable")
+metadata/perya_color_index = 2
+prompt_text = "BET ON YELLOW"
+
+[node name="ColorZone_YELLOW" type="StaticBody3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW"]
+position = Vector3(0, 0.07, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_YELLOW/ColorZone_YELLOW"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Shape_pad")
+
+[node name="Color_GREEN" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(-0.64, 0.055, 0.32)
+
+[node name="TileBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_pad_base")
+material_override = SubResource("Mat_green_base")
+
+[node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("Mesh_pad_inlay")
+material_override = SubResource("Mat_green")
+
+[node name="ColorLabel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN"]
+position = Vector3(-0.2, 0.052, 0.12)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("Text_green_label")
+material_override = SubResource("Mat_text_ivory")
+cast_shadow = 0
+
+[node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN"]
+position = Vector3(0, 0.065, 0.10)
+
+[node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN"]
+script = ExtResource("7_interactable")
+metadata/perya_color_index = 3
+prompt_text = "BET ON GREEN"
+
+[node name="ColorZone_GREEN" type="StaticBody3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN"]
+position = Vector3(0, 0.07, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_GREEN/ColorZone_GREEN"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Shape_pad")
+
+[node name="Color_WHITE" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(0, 0.055, 0.32)
+
+[node name="TileBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_pad_base")
+material_override = SubResource("Mat_white_base")
+
+[node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("Mesh_pad_inlay")
+material_override = SubResource("Mat_white")
+
+[node name="ColorLabel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE"]
+position = Vector3(-0.2, 0.052, 0.12)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("Text_white_label")
+material_override = SubResource("Mat_text_ivory")
+cast_shadow = 0
+
+[node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE"]
+position = Vector3(0, 0.065, 0.10)
+
+[node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE"]
+script = ExtResource("7_interactable")
+metadata/perya_color_index = 4
+prompt_text = "BET ON WHITE"
+
+[node name="ColorZone_WHITE" type="StaticBody3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE"]
+position = Vector3(0, 0.07, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_WHITE/ColorZone_WHITE"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Shape_pad")
+
+[node name="Color_PINK" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard"]
+position = Vector3(0.64, 0.055, 0.32)
+
+[node name="TileBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_pad_base")
+material_override = SubResource("Mat_pink_base")
+
+[node name="ColorInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("Mesh_pad_inlay")
+material_override = SubResource("Mat_pink")
+
+[node name="ColorLabel" type="MeshInstance3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK"]
+position = Vector3(-0.2, 0.052, 0.12)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("Text_pink_label")
+material_override = SubResource("Mat_text_ivory")
+cast_shadow = 0
+
+[node name="ChipStacks" type="Node3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK"]
+position = Vector3(0, 0.065, 0.10)
+
+[node name="Interactable" type="Node" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK"]
+script = ExtResource("7_interactable")
+metadata/perya_color_index = 5
+prompt_text = "BET ON PINK"
+
+[node name="ColorZone_PINK" type="StaticBody3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK"]
+position = Vector3(0, 0.07, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/PeryaAssembly/ColorBoard/Color_PINK/ColorZone_PINK"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Shape_pad")
+
+[node name="DiceCage" type="Node3D" parent="Visuals/PeryaAssembly"]
+position = Vector3(0.92, 1.14, 0.02)
+
+[node name="WoodenBase" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 0.02, 0.16)
+mesh = SubResource("Mesh_dice_base")
+material_override = SubResource("Mat_walnut")
+
+[node name="BaseTopLacquer" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 0.12, 0.16)
+mesh = SubResource("Mesh_dice_top")
+material_override = SubResource("Mat_lacquer")
+
+[node name="BrassCornerCap_-0.78_-0.88" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(-0.78, 0.16, -0.88)
+mesh = SubResource("Mesh_corner_cap")
+material_override = SubResource("Mat_brass")
+
+[node name="CornerRivet_-0.78_-0.88" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(-0.78, 0.19, -0.88)
+mesh = SubResource("Mesh_rivet")
+material_override = SubResource("Mat_walnut_dark")
+
+[node name="BrassCornerCap_-0.78_1.2" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(-0.78, 0.16, 1.2)
+mesh = SubResource("Mesh_corner_cap")
+material_override = SubResource("Mat_brass")
+
+[node name="CornerRivet_-0.78_1.2" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(-0.78, 0.19, 1.2)
+mesh = SubResource("Mesh_rivet")
+material_override = SubResource("Mat_walnut_dark")
+
+[node name="BrassCornerCap_0.78_-0.88" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0.78, 0.16, -0.88)
+mesh = SubResource("Mesh_corner_cap")
+material_override = SubResource("Mat_brass")
+
+[node name="CornerRivet_0.78_-0.88" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0.78, 0.19, -0.88)
+mesh = SubResource("Mesh_rivet")
+material_override = SubResource("Mat_walnut_dark")
+
+[node name="BrassCornerCap_0.78_1.2" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0.78, 0.16, 1.2)
+mesh = SubResource("Mesh_corner_cap")
+material_override = SubResource("Mat_brass")
+
+[node name="CornerRivet_0.78_1.2" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0.78, 0.19, 1.2)
+mesh = SubResource("Mesh_rivet")
+material_override = SubResource("Mat_walnut_dark")
+
+[node name="TrayOuter" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 0.17, 0.91)
+mesh = SubResource("Mesh_tray_outer")
+material_override = SubResource("Mat_lacquer")
+
+[node name="TrayFelt" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 0.265, 0.91)
+mesh = SubResource("Mesh_tray_felt")
+material_override = SubResource("Mat_dice_felt")
+
+[node name="TrayFrontLip" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 0.3, 1.42)
+mesh = SubResource("Mesh_tray_front")
+material_override = SubResource("Mat_lacquer_light")
+
+[node name="TrayLeftWall" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(-0.84, 0.32, 0.91)
+mesh = SubResource("Mesh_tray_side")
+material_override = SubResource("Mat_lacquer_light")
+
+[node name="TrayRightWall" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0.84, 0.32, 0.91)
+mesh = SubResource("Mesh_tray_side")
+material_override = SubResource("Mat_lacquer_light")
+
+[node name="TrayFrontBrassLip" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 0.37, 1.405)
+mesh = SubResource("Mesh_tray_front_trim")
+material_override = SubResource("Mat_brass")
+
+[node name="TrayLeftBrassLip" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(-0.8, 0.44, 0.91)
+mesh = SubResource("Mesh_tray_side_trim")
+material_override = SubResource("Mat_brass")
+
+[node name="TrayRightBrassLip" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0.8, 0.44, 0.91)
+mesh = SubResource("Mesh_tray_side_trim")
+material_override = SubResource("Mat_brass")
+
+[node name="DiceTrayCollision" type="StaticBody3D" parent="Visuals/PeryaAssembly/DiceCage"]
+collision_layer = 1
+collision_mask = 0
+physics_material_override = SubResource("Physics_tray")
+
+[node name="TrayFloorCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision"]
+position = Vector3(0, 0.17, 0.91)
+shape = SubResource("Shape_tray_floor")
+
+[node name="TrayFrontCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision"]
+position = Vector3(0, 0.3, 1.42)
+shape = SubResource("Shape_tray_front")
+
+[node name="TrayLeftCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision"]
+position = Vector3(-0.84, 0.32, 0.91)
+shape = SubResource("Shape_tray_side")
+
+[node name="TrayRightCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/DiceTrayCollision"]
+position = Vector3(0.84, 0.32, 0.91)
+shape = SubResource("Shape_tray_side")
+
+[node name="FixedWoodenRamp" type="Node3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 0.78, -0.22)
+rotation = Vector3(0.46, 0, 0)
+
+[node name="RampWoodCore" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp"]
+position = Vector3(0, -0.075, 0)
+mesh = SubResource("Mesh_ramp_core")
+material_override = SubResource("Mat_walnut")
+
+[node name="RampRollingSurface" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp"]
+position = Vector3(0, 0.025, 0)
+mesh = SubResource("Mesh_ramp_surface")
+material_override = SubResource("Mat_lacquer")
+
+[node name="RampCenterInlay" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp"]
+position = Vector3(0, 0.052, 0)
+mesh = SubResource("Mesh_ramp_inlay")
+material_override = SubResource("Mat_brass")
+
+[node name="RampLeftRail" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp"]
+position = Vector3(-0.77, 0.1, 0)
+mesh = SubResource("Mesh_ramp_rail")
+material_override = SubResource("Mat_lacquer_light")
+
+[node name="RampRightRail" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp"]
+position = Vector3(0.77, 0.1, 0)
+mesh = SubResource("Mesh_ramp_rail")
+material_override = SubResource("Mat_lacquer_light")
+
+[node name="RampLeftBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp"]
+position = Vector3(-0.77, 0.22, 0)
+mesh = SubResource("Mesh_ramp_trim")
+material_override = SubResource("Mat_brass")
+
+[node name="RampRightBrassTrim" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp"]
+position = Vector3(0.77, 0.22, 0)
+mesh = SubResource("Mesh_ramp_trim")
+material_override = SubResource("Mat_brass")
+
+[node name="RampCollision" type="StaticBody3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp"]
+collision_layer = 1
+collision_mask = 0
+physics_material_override = SubResource("Physics_ramp")
+
+[node name="RampSurfaceCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision"]
+position = Vector3(0, -0.035, 0)
+shape = SubResource("Shape_ramp_floor")
+
+[node name="RampLeftRailCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision"]
+position = Vector3(-0.77, 0.1, 0)
+shape = SubResource("Shape_ramp_rail")
+
+[node name="RampRightRailCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/FixedWoodenRamp/RampCollision"]
+position = Vector3(0.77, 0.1, 0)
+shape = SubResource("Shape_ramp_rail")
+
+[node name="ReleaseHolder" type="Node3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 1.12, -1.15)
+rotation = Vector3(0.46, 0, 0)
+
+[node name="HolderHingeBar" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("Mesh_holder_hinge")
+material_override = SubResource("Mat_walnut_dark")
+
+[node name="HolderLeftSide" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+position = Vector3(-0.66, 0.07, 0.43)
+mesh = SubResource("Mesh_holder_side")
+material_override = SubResource("Mat_lacquer_light")
+
+[node name="HolderRightSide" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+position = Vector3(0.66, 0.07, 0.43)
+mesh = SubResource("Mesh_holder_side")
+material_override = SubResource("Mat_lacquer_light")
+
+[node name="HolderDividerLeft" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+position = Vector3(-0.24, 0.1, 0.45)
+mesh = SubResource("Mesh_holder_divider")
+material_override = SubResource("Mat_walnut_dark")
+
+[node name="HolderDividerRight" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+position = Vector3(0.24, 0.1, 0.45)
+mesh = SubResource("Mesh_holder_divider")
+material_override = SubResource("Mat_walnut_dark")
+
+[node name="HolderReleaseBar" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+position = Vector3(0, 0.08, 0.88)
+mesh = SubResource("Mesh_holder_release")
+material_override = SubResource("Mat_lacquer_light")
+
+[node name="HolderBrassCrossbar" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+position = Vector3(0, 0.17, 0.88)
+mesh = SubResource("Mesh_holder_cross")
+material_override = SubResource("Mat_brass")
+
+[node name="ReleasePullKnob" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+position = Vector3(0, 0.22, 0.90)
+mesh = SubResource("Mesh_rivet")
+material_override = SubResource("Mat_brass")
+
+[node name="HolderCollision" type="AnimatableBody3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
+sync_to_physics = true
+collision_layer = 1
+collision_mask = 0
+
+[node name="HingeCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision"]
+position = Vector3(0, 0.02, 0)
+shape = SubResource("Shape_holder_hinge")
+
+[node name="LeftSideCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision"]
+position = Vector3(-0.66, 0.07, 0.43)
+shape = SubResource("Shape_holder_side")
+
+[node name="RightSideCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision"]
+position = Vector3(0.66, 0.07, 0.43)
+shape = SubResource("Shape_holder_side")
+
+[node name="LeftDividerCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision"]
+position = Vector3(-0.24, 0.1, 0.45)
+shape = SubResource("Shape_holder_divider")
+
+[node name="RightDividerCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision"]
+position = Vector3(0.24, 0.1, 0.45)
+shape = SubResource("Shape_holder_divider")
+
+[node name="ReleaseBarCollision" type="CollisionShape3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder/HolderCollision"]
+position = Vector3(0, 0.08, 0.88)
+shape = SubResource("Shape_holder_release")
+
+[node name="HingeBracketLeft" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(-0.7, 1.03, -1.16)
+mesh = SubResource("Mesh_hinge_bracket")
+material_override = SubResource("Mat_brass")
+
+[node name="HingeBracketRight" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0.7, 1.03, -1.16)
+mesh = SubResource("Mesh_hinge_bracket")
+material_override = SubResource("Mat_brass")
+
+[node name="RollGlow" type="OmniLight3D" parent="Visuals/PeryaAssembly/DiceCage"]
+position = Vector3(0, 0.72, 0.70)
+light_color = Color("#ffd36b")
+light_energy = 1.2
+omni_range = 2.6
+shadow_enabled = false
+
+[node name="RollControl" type="Node3D" parent="Visuals/PeryaAssembly"]
+position = Vector3(1.98, 1.13, 1.18)
+
+[node name="ProximityArea" type="Area3D" parent="."]
+position = Vector3(0, 1, 0.1)
 collision_layer = 0
 collision_mask = 16
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=148618329]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea"]
 shape = SubResource("SphereShape3D_proximity")
 
-[node name="SlimWorldScreen" parent="." unique_id=1337700842 instance=ExtResource("5_screen")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, -1.25)
+[node name="SlimWorldScreen" type="Node3D" parent="."]
+instance = ExtResource("5_screen")
+position = Vector3(0, 2.65, -1.25)
 
-[node name="BettingKeypad" parent="." unique_id=151602467 instance=ExtResource("6_keypad")]
+[node name="BettingKeypad" type="Node3D" parent="."]
+instance = ExtResource("6_keypad")
 transform = Transform3D(0.8693332, 0.21279867, 0.094744064, 0, 0.36606294, -0.82219094, -0.23293713, 0.7941754, 0.35358965, -1.82, 1.16, 1.08)
 
-[node name="BettingTerminalDisplay" type="Node" parent="." unique_id=8706207 node_paths=PackedStringArray("table", "screen_text")]
+[node name="BettingTerminalDisplay" type="Node" parent="."]
 script = ExtResource("3_display")
 table = NodePath("..")
 screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
 profile = ExtResource("4_profile")
+
