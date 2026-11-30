@@ -53,8 +53,6 @@ func _initialize_runtime_meshes() -> void:
 	_chip_mesh.height = 0.026
 	_chip_mesh.radial_segments = 32
 	_chip_rim_mesh = TorusMesh.new()
-	_chip_rim_mesh.inner_radius = 0.048
-	_chip_rim_mesh.outer_radius = 0.062
 	_chip_rim_mesh.inner_radius = 0.052
 	_chip_rim_mesh.outer_radius = 0.064
 	_chip_rim_mesh.rings = 8
@@ -369,6 +367,11 @@ func clear_chip_stacks() -> void:
 	for value: Variant in _chip_stacks.values():
 		var stack := value as Node
 		if is_instance_valid(stack):
+			# Detach immediately so a same-frame snapshot rebuild can safely
+			# recreate a stack with the same player-specific node name.
+			var parent := stack.get_parent()
+			if is_instance_valid(parent):
+				parent.remove_child(stack)
 			stack.queue_free()
 	_chip_stacks.clear()
 
