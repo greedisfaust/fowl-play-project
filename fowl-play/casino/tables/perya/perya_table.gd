@@ -18,6 +18,7 @@ var _last_selected_peer_id: int = 0
 var _bet_visual_totals: Dictionary = {}
 var _round_dice: Array[int] = []
 var _rolling: bool = false
+var _roll_recovery_attempts: int = 0
 var _round_serial: int = 0
 var _last_result_line: String = ""
 
@@ -291,6 +292,7 @@ func _handle_start_roll(peer_id: int) -> Dictionary:
 	if not bool(start_result.get("ok", false)):
 		return _reject(peer_id, str(start_result.get("reason", "The round could not start.")))
 	_round_dice.clear()
+	_roll_recovery_attempts = 0
 	_round_serial += 1
 	_rolling = true
 	_update_terminal_status()
@@ -329,10 +331,15 @@ func _play_roll_and_settle(serial: int) -> void:
 	if serial != _round_serial or not _rolling:
 		return
 	if not Rules.is_valid_dice(dice):
-		# A tilted/out-of-tray result is not a result. Re-drop the physical dice.
-		await get_tree().create_timer(0.25).timeout
-		if serial == _round_serial and _rolling:
-			call_deferred("_play_roll_and_settle", serial)
+		# One controlled recovery attempt is allowed. Never recurse forever if
+		# the physical apparatus cannot produce a valid landing.
+		_roll_recovery_attempts += 1
+		if _roll_recovery_attempts <= 1:
+			await get_tree().create_timer(0.25).timeout
+			if serial == _round_serial and _rolling:
+				call_deferred("_play_roll_and_settle", serial)
+		else:
+			_refund_failed_physical_roll(serial)
 		return
 	_round_dice = dice.duplicate()
 	var final_transforms: Array[Transform3D] = visuals.get_dice_transforms()
@@ -341,6 +348,40 @@ func _play_roll_and_settle(serial: int) -> void:
 	else:
 		_rpc_finish_roll(_round_dice, final_transforms, serial)
 	_settle_round_from_dice(_round_dice, serial)
+
+func _refund_failed_physical_roll(serial: int) -> void:
+	if serial != _round_serial or not _rolling:
+		return
+	var refunds: Dictionary = {}
+	var refund_peers: Dictionary = {}
+	for wager in get_round_wagers():
+		if str(wager.get("status", "")) != "locked":
+			continue
+		var wager_id := str(wager.get("wager_id", ""))
+		if wager_id.is_empty():
+			continue
+		refunds[wager_id] = int(wager.get("stake", 0))
+		refund_peers[int(wager.get("peer_id", 0))] = true
+	if refunds.is_empty():
+		push_error("Perya physical roll failed and there were no locked wagers to refund.")
+		return
+	var settlement := settle_round(refunds)
+	if not bool(settlement.get("ok", false)):
+		push_error("Perya failed-roll refund could not settle: %s" % str(settlement.get("reason", "")))
+		return
+	for peer_value: Variant in refund_peers.keys():
+		report_player_feedback(int(peer_value), "ROLL VOID  /  PHYSICAL DICE DID NOT SETTLE  /  BET REFUNDED", &"warning")
+	report_global_announcement("ROLL VOID  /  ALL BETS REFUNDED", "PERYA COLOR GAME", 2)
+	_rolling = false
+	_selected_wagers.clear()
+	_round_dice.clear()
+	_bet_visual_totals.clear()
+	_last_result_line = "LAST ROLL VOID / BETS REFUNDED"
+	if multiplayer.multiplayer_peer != null:
+		_rpc_clear_round_visuals.rpc([])
+	_clear_round_visuals_local([])
+	_publish_keypad_snapshot()
+	_update_terminal_status()
 
 func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 	if serial != _round_serial or not _rolling:
