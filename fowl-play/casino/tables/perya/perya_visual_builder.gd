@@ -21,8 +21,8 @@ var color_zones: Array[StaticBody3D] = []
 var roll_interactable: Interactable
 var _dice: Array[RigidBody3D] = []
 var _roll_light: OmniLight3D
-var _tilt_platform: Node3D
-var _tilt_tween: Tween
+var _release_holder: Node3D
+var _holder_tween: Tween
 var _tray_collision: StaticBody3D
 var _chip_stacks: Dictionary = {}
 var _stack_tweens: Dictionary = {}
@@ -55,8 +55,8 @@ func build() -> void:
 	color_zones.clear()
 	_dice.clear()
 	_roll_light = null
-	_tilt_platform = null
-	_tilt_tween = null
+	_release_holder = null
+	_holder_tween = null
 	_tray_collision = null
 	_chip_stacks.clear()
 	_materials.clear()
@@ -89,6 +89,10 @@ func _build_table() -> void:
 	_box(root, "TableApron", Vector3(4.8, 0.72, 2.35), Vector3(0, 0.58, 0.12), dark)
 	_box(root, "TableTop", Vector3(4.92, 0.13, 2.48), Vector3(0, 0.99, 0.12), bronze)
 	_box(root, "FeltSurface", Vector3(4.72, 0.035, 2.28), Vector3(0, 1.075, 0.12), felt)
+	_box(root, "TableFrontBrassTrim", Vector3(4.92, 0.035, 0.035), Vector3(0, 1.065, 1.36), bronze)
+	_box(root, "TableBackBrassTrim", Vector3(4.92, 0.035, 0.035), Vector3(0, 1.065, -1.12), bronze)
+	_box(root, "TableLeftBrassTrim", Vector3(0.035, 0.035, 2.48), Vector3(-2.46, 1.065, 0.12), bronze)
+	_box(root, "TableRightBrassTrim", Vector3(0.035, 0.035, 2.48), Vector3(2.46, 1.065, 0.12), bronze)
 	for x in [-2.05, 2.05]:
 		for z in [-0.78, 0.96]:
 			_box(root, "Leg_%s_%s" % [str(x), str(z)], Vector3(0.16, 0.92, 0.16), Vector3(x, 0.46, z), dark)
@@ -110,7 +114,7 @@ func _build_color_board() -> void:
 	for index in range(Rules.COLOR_COUNT):
 		var col := index % 2
 		var row := index / 2
-		var x := -0.36 + float(col) * 0.72
+		var x := -0.38 + float(col) * 0.76
 		var z := -0.64 + float(row) * 0.64
 		var color := COLOR_VALUES[index]
 		var tile := Node3D.new()
@@ -119,8 +123,8 @@ func _build_color_board() -> void:
 		board.add_child(tile)
 		var tile_mat := _mat(COLOR_DARK[index], 0.28, 0.38)
 		var inset_mat := _mat(color, 0.18, 0.3, color, 0.45)
-		_box(tile, "TileBase", Vector3(0.62, 0.065, 0.62), Vector3.ZERO, tile_mat)
-		_box(tile, "ColorInlay", Vector3(0.52, 0.012, 0.52), Vector3(0, 0.04, 0), inset_mat)
+		_box(tile, "TileBase", Vector3(0.70, 0.065, 0.54), Vector3.ZERO, tile_mat)
+		_box(tile, "ColorInlay", Vector3(0.60, 0.012, 0.46), Vector3(0, 0.04, 0), inset_mat)
 		_text(tile, "ColorLabel", COLOR_NAMES[index], Vector3(-0.25, 0.052, 0.12), 0.0023, Color("#fff8e8"))
 		var zone := StaticBody3D.new()
 		zone.name = "ColorZone_%s" % COLOR_NAMES[index]
@@ -129,7 +133,7 @@ func _build_color_board() -> void:
 		zone.collision_mask = 0
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()
-		box.size = Vector3(0.62, 0.16, 0.62)
+		box.size = Vector3(0.70, 0.16, 0.54)
 		shape.shape = box
 		zone.add_child(shape)
 		var interactable := Interactable.new()
@@ -139,7 +143,7 @@ func _build_color_board() -> void:
 		tile.add_child(interactable)
 		tile.add_child(zone)
 		color_zones.append(zone)
-		# Chip stacks sit inside the square pad, leaving the color name visible.
+		# Chip stacks sit inside each wide rectangular pad, leaving the color name visible.
 		var stack_anchor := Node3D.new()
 		stack_anchor.name = "ChipStacks"
 		stack_anchor.position = Vector3(0, 0.065, 0.10)
@@ -152,18 +156,32 @@ func _build_dice_station() -> void:
 	station.position = Vector3(0.92, 1.14, 0.02)
 	root.add_child(station)
 
-	var yellow := _mat(Color("#e9b91d"), 0.16, 0.3, Color("#ffcf32"), 0.12)
-	var yellow_edge := _mat(Color("#ffd84a"), 0.12, 0.27, Color("#ffd84a"), 0.18)
-	var dark_trim := _mat(Color("#292b2d"), 0.72, 0.26)
-	var tray_inner := _mat(Color("#29251a"), 0.08, 0.72)
+	const RAMP_ANGLE := 0.46
+	const RAMP_CENTER_Y := 0.78
+	const RAMP_CENTER_Z := -0.22
+	const RAMP_LENGTH := 1.95
+	var lacquer := _mat(Color("#d8a914"), 0.22, 0.27, Color("#ffc928"), 0.16)
+	var lacquer_light := _mat(Color("#f5ca35"), 0.18, 0.24, Color("#ffd94f"), 0.22)
+	var walnut := _mat(Color("#59331c"), 0.28, 0.34)
+	var walnut_dark := _mat(Color("#2c1b14"), 0.18, 0.46)
+	var brass := _mat(Color("#c28b32"), 0.82, 0.22, Color("#ffbd45"), 0.12)
+	var felt := _mat(Color("#34251c"), 0.04, 0.92)
 
-	# Deep catch tray: a continuous floor and four tall walls contain every die.
-	_box(station, "TrayOuter", Vector3(1.98, 0.13, 1.58), Vector3(0, 0, 0), yellow)
-	_box(station, "TrayLandingSurface", Vector3(1.78, 0.025, 1.38), Vector3(0, 0.078, 0), tray_inner)
-	_box(station, "TrayLeft", Vector3(0.10, 0.66, 1.58), Vector3(-0.94, 0.36, 0), yellow_edge)
-	_box(station, "TrayRight", Vector3(0.10, 0.66, 1.58), Vector3(0.94, 0.36, 0), yellow_edge)
-	_box(station, "TrayFront", Vector3(1.98, 0.66, 0.10), Vector3(0, 0.36, 0.74), yellow_edge)
-	_box(station, "TrayBack", Vector3(1.98, 0.66, 0.10), Vector3(0, 0.36, -0.74), yellow_edge)
+	# Suitcase-like wooden body with a deep, fully enclosed landing tray.
+	_box(station, "WoodenBase", Vector3(1.92, 0.18, 2.34), Vector3(0, 0.02, 0.16), walnut)
+	_box(station, "BaseTopLacquer", Vector3(1.84, 0.055, 2.25), Vector3(0, 0.12, 0.16), lacquer)
+	for x in [-0.78, 0.78]:
+		for z in [-0.88, 1.20]:
+			_box(station, "BrassCornerCap_%s_%s" % [str(x), str(z)], Vector3(0.22, 0.035, 0.18), Vector3(x, 0.16, z), brass)
+			_cylinder(station, "CornerRivet_%s_%s" % [str(x), str(z)], 0.025, 0.025, Vector3(x, 0.19, z), walnut_dark)
+	_box(station, "TrayOuter", Vector3(1.78, 0.16, 1.12), Vector3(0, 0.17, 0.91), lacquer)
+	_box(station, "TrayFelt", Vector3(1.60, 0.025, 0.94), Vector3(0, 0.265, 0.91), felt)
+	_box(station, "TrayFrontWall", Vector3(1.78, 0.48, 0.10), Vector3(0, 0.43, 1.42), lacquer_light)
+	_box(station, "TrayLeftWall", Vector3(0.10, 0.48, 1.12), Vector3(-0.84, 0.43, 0.91), lacquer_light)
+	_box(station, "TrayRightWall", Vector3(0.10, 0.48, 1.12), Vector3(0.84, 0.43, 0.91), lacquer_light)
+	_box(station, "TrayFrontBrassLip", Vector3(1.62, 0.025, 0.025), Vector3(0, 0.68, 1.405), brass)
+	_box(station, "TrayLeftBrassLip", Vector3(0.025, 0.025, 0.92), Vector3(-0.80, 0.68, 0.91), brass)
+	_box(station, "TrayRightBrassLip", Vector3(0.025, 0.025, 0.92), Vector3(0.80, 0.68, 0.91), brass)
 
 	var tray_body := StaticBody3D.new()
 	tray_body.name = "DiceTrayCollision"
@@ -171,62 +189,84 @@ func _build_dice_station() -> void:
 	tray_body.collision_layer = 1
 	tray_body.collision_mask = 0
 	var tray_physics := PhysicsMaterial.new()
-	tray_physics.friction = 0.82
-	tray_physics.bounce = 0.08
+	tray_physics.friction = 0.92
+	tray_physics.bounce = 0.035
 	tray_body.physics_material_override = tray_physics
 	station.add_child(tray_body)
-	_collision(tray_body, Vector3(1.98, 0.13, 1.58), Vector3(0, 0, 0))
-	_collision(tray_body, Vector3(0.10, 0.66, 1.58), Vector3(-0.94, 0.36, 0))
-	_collision(tray_body, Vector3(0.10, 0.66, 1.58), Vector3(0.94, 0.36, 0))
-	_collision(tray_body, Vector3(1.98, 0.66, 0.10), Vector3(0, 0.36, 0.74))
-	_collision(tray_body, Vector3(1.98, 0.66, 0.10), Vector3(0, 0.36, -0.74))
+	_collision(tray_body, Vector3(1.78, 0.16, 1.12), Vector3(0, 0.17, 0.91))
+	_collision(tray_body, Vector3(1.78, 0.48, 0.10), Vector3(0, 0.43, 1.42))
+	_collision(tray_body, Vector3(0.10, 0.48, 1.12), Vector3(-0.84, 0.43, 0.91))
+	_collision(tray_body, Vector3(0.10, 0.48, 1.12), Vector3(0.84, 0.43, 0.91))
 
-	# The authentic-looking mechanism is one broad hinged panel, not a narrow chute.
-	# Dice are loaded while it is level; the panel tips up and gravity sends them
-	# down its smooth face into the enclosed collection tray.
-	var hinge := Node3D.new()
-	hinge.name = "TiltPlatform"
-	_tilt_platform = hinge
-	hinge.position = Vector3(0, 2.35, -1.28)
-	station.add_child(hinge)
-	_box(hinge, "PlatformDeck", Vector3(1.22, 0.085, 2.56), Vector3(0, 0, 1.28), yellow)
-	_box(hinge, "PlatformLeftRail", Vector3(0.09, 0.30, 2.56), Vector3(-0.565, 0.18, 1.28), yellow_edge)
-	_box(hinge, "PlatformRightRail", Vector3(0.09, 0.30, 2.56), Vector3(0.565, 0.18, 1.28), yellow_edge)
-	_box(hinge, "PlatformEndStop", Vector3(1.22, 0.22, 0.09), Vector3(0, 0.11, 0.045), yellow_edge)
-	_box(hinge, "HingeBarrel", Vector3(1.42, 0.16, 0.16), Vector3(0, 0.04, 0), dark_trim)
-	_box(hinge, "HingeCapLeft", Vector3(0.13, 0.22, 0.22), Vector3(-0.68, 0.04, 0), yellow_edge)
-	_box(hinge, "HingeCapRight", Vector3(0.13, 0.22, 0.22), Vector3(0.68, 0.04, 0), yellow_edge)
+	# Fixed diagonal wooden ramp. It never tilts or moves during the roll.
+	var ramp := Node3D.new()
+	ramp.name = "FixedWoodenRamp"
+	ramp.position = Vector3(0, RAMP_CENTER_Y, RAMP_CENTER_Z)
+	ramp.rotation.x = RAMP_ANGLE
+	station.add_child(ramp)
+	_box(ramp, "RampWoodCore", Vector3(1.62, 0.16, RAMP_LENGTH), Vector3(0, -0.075, 0), walnut)
+	_box(ramp, "RampRollingSurface", Vector3(1.50, 0.045, RAMP_LENGTH), Vector3(0, 0.025, 0), lacquer)
+	_box(ramp, "RampCenterInlay", Vector3(0.045, 0.012, 1.78), Vector3(0, 0.052, 0), brass)
+	_box(ramp, "RampLeftRail", Vector3(0.10, 0.22, RAMP_LENGTH), Vector3(-0.77, 0.10, 0), lacquer_light)
+	_box(ramp, "RampRightRail", Vector3(0.10, 0.22, RAMP_LENGTH), Vector3(0.77, 0.10, 0), lacquer_light)
+	_box(ramp, "RampLeftBrassTrim", Vector3(0.025, 0.018, 1.88), Vector3(-0.77, 0.22, 0), brass)
+	_box(ramp, "RampRightBrassTrim", Vector3(0.025, 0.018, 1.88), Vector3(0.77, 0.22, 0), brass)
+	var ramp_body := StaticBody3D.new()
+	ramp_body.name = "RampCollision"
+	ramp_body.collision_layer = 1
+	ramp_body.collision_mask = 0
+	var ramp_physics := PhysicsMaterial.new()
+	ramp_physics.friction = 0.34
+	ramp_physics.bounce = 0.07
+	ramp_body.physics_material_override = ramp_physics
+	ramp.add_child(ramp_body)
+	_collision(ramp_body, Vector3(1.50, 0.12, RAMP_LENGTH), Vector3(0, -0.035, 0))
+	_collision(ramp_body, Vector3(0.10, 0.22, RAMP_LENGTH), Vector3(-0.77, 0.10, 0))
+	_collision(ramp_body, Vector3(0.10, 0.22, RAMP_LENGTH), Vector3(0.77, 0.10, 0))
 
-	var platform_body := StaticBody3D.new()
-	platform_body.name = "TiltPlatformCollision"
-	platform_body.collision_layer = 1
-	platform_body.collision_mask = 0
-	var platform_physics := PhysicsMaterial.new()
-	platform_physics.friction = 0.38
-	platform_physics.bounce = 0.10
-	platform_body.physics_material_override = platform_physics
-	hinge.add_child(platform_body)
-	_collision(platform_body, Vector3(1.22, 0.085, 2.56), Vector3(0, 0, 1.28))
-	_collision(platform_body, Vector3(0.09, 0.30, 2.56), Vector3(-0.565, 0.18, 1.28))
-	_collision(platform_body, Vector3(0.09, 0.30, 2.56), Vector3(0.565, 0.18, 1.28))
-	_collision(platform_body, Vector3(1.22, 0.22, 0.09), Vector3(0, 0.11, 0.045))
-
-	# Visible hinge supports and a restrained gold status lamp make the mechanism
-	# read clearly without decorative labels or a maze of internal ramps.
-	_box(station, "HingeSupportLeft", Vector3(0.16, 0.52, 0.20), Vector3(-0.72, 1.98, -1.28), dark_trim)
-	_box(station, "HingeSupportRight", Vector3(0.16, 0.52, 0.20), Vector3(0.72, 1.98, -1.28), dark_trim)
+	# Hinged square retaining frame: lifting this frame releases the dice.
+	var holder := Node3D.new()
+	holder.name = "ReleaseHolder"
+	holder.position = Vector3(0, 1.12, -1.15)
+	holder.rotation.x = RAMP_ANGLE
+	_release_holder = holder
+	station.add_child(holder)
+	_box(holder, "HolderHingeBar", Vector3(1.48, 0.13, 0.14), Vector3(0, 0.02, 0), walnut_dark)
+	_box(holder, "HolderLeftSide", Vector3(0.10, 0.13, 0.92), Vector3(-0.66, 0.07, 0.43), lacquer_light)
+	_box(holder, "HolderRightSide", Vector3(0.10, 0.13, 0.92), Vector3(0.66, 0.07, 0.43), lacquer_light)
+	_box(holder, "HolderDividerLeft", Vector3(0.04, 0.17, 0.84), Vector3(-0.24, 0.10, 0.45), walnut_dark)
+	_box(holder, "HolderDividerRight", Vector3(0.04, 0.17, 0.84), Vector3(0.24, 0.10, 0.45), walnut_dark)
+	_box(holder, "HolderReleaseBar", Vector3(1.42, 0.16, 0.12), Vector3(0, 0.08, 0.88), lacquer_light)
+	_box(holder, "HolderBrassCrossbar", Vector3(1.30, 0.025, 0.025), Vector3(0, 0.17, 0.88), brass)
+	_cylinder(holder, "ReleasePullKnob", 0.055, 0.14, Vector3(0, 0.22, 0.90), brass)
+	var holder_body := AnimatableBody3D.new()
+	holder_body.name = "HolderCollision"
+	holder_body.sync_to_physics = true
+	holder_body.collision_layer = 1
+	holder_body.collision_mask = 0
+	holder.add_child(holder_body)
+	_collision(holder_body, Vector3(1.48, 0.13, 0.14), Vector3(0, 0.02, 0))
+	_collision(holder_body, Vector3(0.10, 0.13, 0.92), Vector3(-0.66, 0.07, 0.43))
+	_collision(holder_body, Vector3(0.10, 0.13, 0.92), Vector3(0.66, 0.07, 0.43))
+	_collision(holder_body, Vector3(0.04, 0.17, 0.84), Vector3(-0.24, 0.10, 0.45))
+	_collision(holder_body, Vector3(0.04, 0.17, 0.84), Vector3(0.24, 0.10, 0.45))
+	_collision(holder_body, Vector3(1.42, 0.16, 0.12), Vector3(0, 0.08, 0.88))
+	_box(station, "HingeBracketLeft", Vector3(0.15, 0.28, 0.20), Vector3(-0.70, 1.03, -1.16), brass)
+	_box(station, "HingeBracketRight", Vector3(0.15, 0.28, 0.20), Vector3(0.70, 1.03, -1.16), brass)
 
 	var die_physics := PhysicsMaterial.new()
-	die_physics.friction = 0.52
-	die_physics.bounce = 0.16
+	die_physics.friction = 0.62
+	die_physics.bounce = 0.12
 	for index in range(Rules.DICE_COUNT):
 		var die := RigidBody3D.new()
 		die.name = "Die_%d" % (index + 1)
-		die.position = Vector3((float(index) - 1.0) * 0.34, 0.20, 0.62 + float(index % 2) * 0.30)
-		die.mass = 0.22
+		var die_z := -0.82
+		var surface_y := RAMP_CENTER_Y - sin(RAMP_ANGLE) * (die_z - RAMP_CENTER_Z) + 0.045
+		die.position = Vector3((float(index) - 1.0) * 0.36, surface_y + 0.16, die_z)
+		die.mass = 0.24
 		die.gravity_scale = 1.0
-		die.linear_damp = 0.28
-		die.angular_damp = 0.48
+		die.linear_damp = 0.20
+		die.angular_damp = 0.32
 		die.physics_material_override = die_physics
 		die.collision_layer = 1
 		die.collision_mask = 1
@@ -234,7 +274,7 @@ func _build_dice_station() -> void:
 		die.contact_monitor = true
 		die.max_contacts_reported = 8
 		die.freeze = true
-		hinge.add_child(die)
+		station.add_child(die)
 		var body := MeshInstance3D.new()
 		body.name = "DieBody"
 		body.mesh = _die_body_mesh
@@ -256,10 +296,10 @@ func _build_dice_station() -> void:
 
 	_roll_light = OmniLight3D.new()
 	_roll_light.name = "RollGlow"
-	_roll_light.position = Vector3(0, 0.50, 0.25)
+	_roll_light.position = Vector3(0, 0.72, 0.70)
 	_roll_light.light_color = Color("#ffd36b")
-	_roll_light.light_energy = 1.0
-	_roll_light.omni_range = 3.2
+	_roll_light.light_energy = 1.2
+	_roll_light.omni_range = 2.6
 	_roll_light.shadow_enabled = false
 	station.add_child(_roll_light)
 
@@ -267,7 +307,7 @@ func _build_roll_control() -> void:
 	var root := get_node("PeryaAssembly") as Node3D
 	var control := Node3D.new()
 	control.name = "RollControl"
-	control.position = Vector3(1.0, 1.13, 1.02)
+	control.position = Vector3(1.98, 1.13, 0.94)
 	root.add_child(control)
 	roll_button = TERMINAL_BUTTON_SCENE.instantiate() as Node3D
 	roll_button.name = "StartRollTerminalButton"
@@ -439,111 +479,110 @@ func _face_up_rotation(color_index: int) -> Vector3:
 	return Vector3.ZERO
 
 func roll_dice_with_physics(rng: RandomNumberGenerator) -> Array[int]:
-	if _dice.size() != Rules.DICE_COUNT or not is_instance_valid(_tilt_platform):
+	if _dice.size() != Rules.DICE_COUNT or not is_instance_valid(_release_holder):
 		return []
 	if is_instance_valid(_roll_light):
 		var glow := create_tween()
-		glow.tween_property(_roll_light, "light_energy", 3.2, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		glow.tween_property(_roll_light, "light_energy", 1.0, 0.8)
-
-	# Reset the hinged deck to level and load all three dice onto its surface.
-	_tilt_platform.rotation.x = 0.0
+		glow.tween_property(_roll_light, "light_energy", 3.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		glow.tween_property(_roll_light, "light_energy", 1.2, 0.9)
+	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
+		_holder_tween.kill()
+	_release_holder.rotation.x = 0.46
 	for index in range(_dice.size()):
 		var die := _dice[index]
+		var die_z := -0.82
+		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
 		die.freeze = true
 		die.sleeping = false
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		die.position = Vector3(
-			(float(index) - 1.0) * 0.31 + rng.randf_range(-0.025, 0.025),
-			0.205,
-			0.56 + float(index % 2) * 0.28 + rng.randf_range(-0.025, 0.025)
-		)
-		die.rotation = Vector3(
-			rng.randf_range(-0.16, 0.16),
-			rng.randf_range(-PI, PI),
-			rng.randf_range(-0.16, 0.16)
-		)
-	# Lift/tip the entire square panel. The dice remain physical bodies and begin
-	# sliding only after the deck reaches its release angle.
-	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
-		_tilt_tween.kill()
-	_tilt_tween = create_tween()
-	_tilt_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	_tilt_tween.tween_property(_tilt_platform, "rotation:x", 0.96, 0.72)
-	await _tilt_tween.finished
+		die.position = Vector3((float(index) - 1.0) * 0.36 + rng.randf_range(-0.018, 0.018), surface_y + 0.16, die_z + rng.randf_range(-0.018, 0.018))
+		die.rotation = Vector3(rng.randf_range(-0.10, 0.10), rng.randf_range(-PI, PI), rng.randf_range(-0.10, 0.10))
+	_holder_tween = create_tween()
+	_holder_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_holder_tween.tween_property(_release_holder, "rotation:x", -0.78, 0.62)
+	await _holder_tween.finished
 	for die in _dice:
 		die.freeze = false
-		die.apply_central_impulse(Vector3(
-			rng.randf_range(-0.025, 0.025),
-			rng.randf_range(-0.015, 0.015),
-			rng.randf_range(0.025, 0.085)
-		))
-		die.apply_torque_impulse(Vector3(
-			rng.randf_range(-0.16, 0.16),
-			rng.randf_range(-0.16, 0.16),
-			rng.randf_range(-0.16, 0.16)
-		))
-
-	# Wait for a bounded settle window. The deep tray keeps dice inside the
-	# physical play area, so no recursive or unbounded roll loop is necessary.
+		die.apply_central_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.01, 0.025), rng.randf_range(0.12, 0.20)))
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.28, 0.28), rng.randf_range(-0.24, 0.24), rng.randf_range(-0.28, 0.28)))
 	var still_frames := 0
 	var elapsed_frames := 0
-	for _physics_frame in range(600):
+	for _physics_frame in range(480):
 		await get_tree().physics_frame
 		elapsed_frames += 1
 		var all_still := true
 		for die in _dice:
-			if die.linear_velocity.length() > 0.055 or die.angular_velocity.length() > 0.10:
+			if die.linear_velocity.length() > 0.045 or die.angular_velocity.length() > 0.085:
 				all_still = false
 				break
-		if elapsed_frames >= 48 and all_still:
+		if elapsed_frames >= 36 and all_still:
 			still_frames += 1
 		else:
 			still_frames = 0
-		if still_frames >= 24:
+		if still_frames >= 30:
 			break
 	var result := get_dice_top_colors()
-	var valid_landing := still_frames >= 24 and _is_valid_physical_landing()
+	var valid_landing := still_frames >= 30 and _is_valid_physical_landing()
 	for die in _dice:
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
 		die.freeze = true
-	if valid_landing:
-		return result
-	return []
+		die.sleeping = true
+	return result if valid_landing else []
 
-func _release_dice_into_chute(_rng: RandomNumberGenerator, _attempt: int) -> void:
-	# Kept as a compatibility shim for older scene/debug callers.
-	if is_instance_valid(_tilt_platform):
-		_tilt_platform.rotation.x = 0.96
+func play_remote_roll_preview(rng: RandomNumberGenerator) -> void:
+	if _dice.size() != Rules.DICE_COUNT or not is_instance_valid(_release_holder):
+		return
+	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
+		_holder_tween.kill()
+	_release_holder.rotation.x = 0.46
+	for index in range(_dice.size()):
+		var die := _dice[index]
+		var die_z := -0.82
+		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
+		die.freeze = true
+		die.sleeping = false
+		die.linear_velocity = Vector3.ZERO
+		die.angular_velocity = Vector3.ZERO
+		die.position = Vector3((float(index) - 1.0) * 0.36 + rng.randf_range(-0.018, 0.018), surface_y + 0.16, die_z + rng.randf_range(-0.018, 0.018))
+		die.rotation = Vector3(rng.randf_range(-0.10, 0.10), rng.randf_range(-PI, PI), rng.randf_range(-0.10, 0.10))
+	_holder_tween = create_tween()
+	_holder_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_holder_tween.tween_property(_release_holder, "rotation:x", -0.78, 0.62)
+	_holder_tween.tween_callback(_release_preview_dice.bind(rng))
+
+func _release_preview_dice(rng: RandomNumberGenerator) -> void:
+	for die in _dice:
+		if not is_instance_valid(die):
+			continue
+		die.freeze = false
+		die.apply_central_impulse(Vector3(rng.randf_range(-0.035, 0.035), rng.randf_range(-0.01, 0.025), rng.randf_range(0.12, 0.20)))
+		die.apply_torque_impulse(Vector3(rng.randf_range(-0.28, 0.28), rng.randf_range(-0.24, 0.24), rng.randf_range(-0.28, 0.28)))
 
 func _is_valid_physical_landing() -> bool:
-	if not is_instance_valid(_tray_collision):
+	if not is_instance_valid(_tray_collision) or _dice.size() != Rules.DICE_COUNT:
 		return false
-	var station := _tilt_platform.get_parent() as Node3D
+	var station := _dice[0].get_parent() as Node3D
 	for die in _dice:
 		if not die.get_colliding_bodies().has(_tray_collision):
 			return false
-		var station_position := station.to_local(die.global_position)
-		if absf(station_position.x) > 0.78 or station_position.z < -0.62 or station_position.z > 0.62:
+		var position := station.to_local(die.global_position)
+		if absf(position.x) > 0.68 or position.z < 0.48 or position.z > 1.34:
 			return false
-		if station_position.y < 0.12 or station_position.y > 0.72:
+		if position.y < 0.30 or position.y > 0.68:
 			return false
 		var best_dot := -INF
 		for local_normal in [Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT]:
 			var world_normal: Vector3 = die.global_basis * local_normal
 			best_dot = maxf(best_dot, world_normal.normalized().dot(Vector3.UP))
-		if best_dot < 0.92:
+		if best_dot < 0.90:
 			return false
 	return true
 
 func get_dice_top_colors() -> Array[int]:
 	var results: Array[int] = []
-	const LOCAL_NORMALS: Array[Vector3] = [
-		Vector3.UP, Vector3.DOWN, Vector3.BACK,
-		Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT
-	]
+	const LOCAL_NORMALS: Array[Vector3] = [Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT]
 	for die in _dice:
 		var best_color := 0
 		var best_dot := -INF
@@ -562,35 +601,28 @@ func get_dice_transforms() -> Array[Transform3D]:
 		transforms.append(die.transform)
 	return transforms
 
-## Apply the host's final physical positions and color orientations without returning
-## dice to a staging point. This is used only to synchronize remote visual copies.
 func apply_authoritative_dice_result(results: Array[int], transforms: Array[Transform3D]) -> void:
 	if not Rules.is_valid_dice(results) or transforms.size() != _dice.size():
 		return
-	# The host's transforms are relative to this tilted platform. Finish the
-	# local hinge animation before applying them so the parent cannot move later.
-	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
-		_tilt_tween.kill()
-	if is_instance_valid(_tilt_platform):
-		_tilt_platform.rotation.x = 0.96
+	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
+		_holder_tween.kill()
+	if is_instance_valid(_release_holder):
+		_release_holder.rotation.x = -0.78
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		die.freeze = true
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		# The host transform includes the tilted parent platform basis. Do not
-		# overwrite its rotation with a parent-local face-up shortcut.
 		die.transform = transforms[index]
 		die.sleeping = true
 	if is_instance_valid(_roll_light):
-		_roll_light.light_energy = 1.1
+		_roll_light.light_energy = 1.2
 
-## Keep the landed dice in place. Only the next roll reloads the hinged panel.
 func preserve_dice_result() -> void:
-	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
-		_tilt_tween.kill()
-	if is_instance_valid(_tilt_platform):
-		_tilt_platform.rotation.x = 0.96
+	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
+		_holder_tween.kill()
+	if is_instance_valid(_release_holder):
+		_release_holder.rotation.x = -0.78
 	for die in _dice:
 		if not is_instance_valid(die):
 			continue
@@ -599,30 +631,31 @@ func preserve_dice_result() -> void:
 		die.freeze = true
 		die.sleeping = true
 	if is_instance_valid(_roll_light):
-		_roll_light.light_energy = 1.1
+		_roll_light.light_energy = 1.2
 
-## Reset only when a round is cancelled before a physical result exists.
 func cancel_dice_animation(final_dice: Array[int] = []) -> void:
 	if Rules.is_valid_dice(final_dice):
 		preserve_dice_result()
 		return
-	if is_instance_valid(_tilt_tween) and _tilt_tween.is_running():
-		_tilt_tween.kill()
-	if is_instance_valid(_tilt_platform):
-		_tilt_platform.rotation.x = 0.0
+	if is_instance_valid(_holder_tween) and _holder_tween.is_running():
+		_holder_tween.kill()
+	if is_instance_valid(_release_holder):
+		_release_holder.rotation.x = 0.46
 	for index in range(_dice.size()):
 		var die := _dice[index]
 		if not is_instance_valid(die):
 			continue
+		var die_z := -0.82
+		var surface_y := 0.78 - sin(0.46) * (die_z + 0.22) + 0.045
 		die.freeze = true
 		die.linear_velocity = Vector3.ZERO
 		die.angular_velocity = Vector3.ZERO
-		die.position = Vector3((float(index) - 1.0) * 0.34, 0.20, 0.30 + float(index) * 0.22)
+		die.position = Vector3((float(index) - 1.0) * 0.36, surface_y + 0.16, die_z)
 		die.rotation = Vector3.ZERO
 		die.scale = Vector3.ONE
 		die.sleeping = true
 	if is_instance_valid(_roll_light):
-		_roll_light.light_energy = 1.1
+		_roll_light.light_energy = 1.2
 
 func clear_round_result() -> void:
 	for color_index in range(color_zones.size()):
@@ -720,7 +753,7 @@ func _cylinder(parent: Node3D, node_name: String, radius: float, height: float, 
 	parent.add_child(instance)
 	return instance
 
-func _collision(parent: StaticBody3D, size: Vector3, position: Vector3) -> void:
+func _collision(parent: PhysicsBody3D, size: Vector3, position: Vector3) -> void:
 	var shape := BoxShape3D.new()
 	shape.size = size
 	var collision := CollisionShape3D.new()
