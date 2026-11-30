@@ -50,8 +50,12 @@ func _run() -> void:
 			_check(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/" + panel_name) is MeshInstance3D, "furniture apron has a finished inset panel: %s" % panel_name)
 		for cuff_name in ["LegFootCuff_FrontLeft", "LegFootCuff_FrontRight", "LegFootCuff_BackLeft", "LegFootCuff_BackRight"]:
 			_check(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/" + cuff_name) is MeshInstance3D, "table leg has a brass foot cuff: %s" % cuff_name)
-		var leg_mesh := table.get_node("Visuals/PeryaAssembly/TableBody/Leg_-2.05_-0.78").mesh as BoxMesh
-		_check(is_equal_approx(leg_mesh.size.x, 0.22) and is_equal_approx(leg_mesh.size.z, 0.22), "table legs have enough section to support the widened furniture body")
+		var leg_mesh := table.get_node("Visuals/PeryaAssembly/TableBody/Leg_-2.05_-0.78").mesh as CylinderMesh
+		_check(is_equal_approx(leg_mesh.top_radius, 0.11) and is_equal_approx(leg_mesh.bottom_radius, 0.17) and leg_mesh.radial_segments == 4, "table legs use a tapered square furniture profile")
+		for fascia_name in ["FrontApronFrameTop", "FrontApronFrameBottom", "FrontApronFrameLeft", "FrontApronFrameRight", "FrontApronFlute_L1", "FrontApronFlute_L2", "FrontApronFlute_L3", "FrontApronFlute_R1", "FrontApronFlute_R2", "FrontApronFlute_R3"]:
+			_check(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/" + fascia_name) is MeshInstance3D, "front apron has intentional framed and fluted cabinetry detail: %s" % fascia_name)
+		for dice_well_name in ["DiceWellLeftCheek", "DiceWellRightCheek", "DiceWellLeftCheekInlay", "DiceWellRightCheekInlay", "DiceWellRearBridge"]:
+			_check(table.get_node_or_null("Visuals/PeryaAssembly/" + dice_well_name) is MeshInstance3D, "lowered dice station is framed into the table furniture: %s" % dice_well_name)
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/BackApronCollision")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/LeftApronCollision")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/TableCollision/RightApronCollision")), "table collision uses an open apron perimeter rather than a solid block")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FrontBrandPlaque")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/TableBody/FrontBrandText")), "table front has a finished Perya identity plaque")
 		_check(is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/ScreenSupportLeft")) and is_instance_valid(table.get_node_or_null("Visuals/PeryaAssembly/ScreenSupportRight")), "world screen is supported by integrated table uprights")
