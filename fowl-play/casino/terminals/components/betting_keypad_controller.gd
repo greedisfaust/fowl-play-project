@@ -296,12 +296,16 @@ func _connect_key_buttons() -> void:
 
 func _connect_key_buttons_recursive(parent_node: Node) -> void:
 	for child: Node in parent_node.get_children():
-		if child.has_signal("button_activated") and not child.is_connected("button_activated", _on_button_activated):
-			child.connect("button_activated", _on_button_activated)
-			_connected_buttons.append(child)
-			if is_instance_valid(_debug_hub):
-				var connected_id: String = str(child.get("button_id"))
-				_debug_hub.call("log", &"wallet", "Connected keypad input '%s' at %s." % [connected_id, str(child.get_path())])
+		if child.has_signal("button_activated"):
+			var child_action := _normalize_button_id(str(child.get("button_id")))
+			# Dedicated game controls (such as Perya's ROLL button) own their
+			# interaction in the table controller and are not keypad inputs.
+			if child_action not in ["ROLL", "START_ROLL"] and not child.is_connected("button_activated", _on_button_activated):
+				child.connect("button_activated", _on_button_activated)
+				_connected_buttons.append(child)
+				if is_instance_valid(_debug_hub):
+					var connected_id: String = str(child.get("button_id"))
+					_debug_hub.call("log", &"wallet", "Connected keypad input '%s' at %s." % [connected_id, str(child.get_path())])
 		_connect_key_buttons_recursive(child)
 
 func _on_button_activated(button_id: StringName, peer_id: int) -> void:
