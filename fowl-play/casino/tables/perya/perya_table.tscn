@@ -250,6 +250,12 @@ bottom_radius = 0.025
 height = 0.025
 radial_segments = 32
 
+[sub_resource type="CylinderMesh" id="Mesh_release_knob"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.14
+radial_segments = 32
+
 [sub_resource type="BoxShape3D" id="Shape_table_apron"]
 size = Vector3(4.8, 0.72, 2.35)
 
@@ -893,7 +899,7 @@ material_override = SubResource("Mat_brass")
 
 [node name="ReleasePullKnob" type="MeshInstance3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
 position = Vector3(0, 0.22, 0.90)
-mesh = SubResource("Mesh_rivet")
+mesh = SubResource("Mesh_release_knob")
 material_override = SubResource("Mat_brass")
 
 [node name="HolderCollision" type="AnimatableBody3D" parent="Visuals/PeryaAssembly/DiceCage/ReleaseHolder"]
