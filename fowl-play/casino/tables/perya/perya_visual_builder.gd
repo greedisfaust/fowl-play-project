@@ -233,8 +233,8 @@ func add_or_update_chip_stack(color_index: int, peer_id: int, _nickname: String,
 		chip_multimesh.instance_count = 0
 		var rim_multimesh := MultiMesh.new()
 		rim_multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	rim_multimesh.mesh = _chip_rim_mesh
-	rim_multimesh.instance_count = 0
+		rim_multimesh.mesh = _chip_rim_mesh
+		rim_multimesh.instance_count = 0
 		var center_multimesh := MultiMesh.new()
 		center_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 		center_multimesh.mesh = _chip_center_mesh
