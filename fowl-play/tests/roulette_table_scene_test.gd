@@ -200,6 +200,12 @@ func _run() -> void:
 
 	if is_instance_valid(visuals):
 		_check(bool(instance.get("_visuals_ready")), "Visual builder binds the complete authored wheel and betting layout")
+		var live_wheel: Node = visuals.get_node_or_null("WheelAssembly/WheelRotor/RouletteWheelLiveVisuals")
+		_check(is_instance_valid(live_wheel), "Runtime fallback builds a visible roulette wheel assembly")
+		_check(is_instance_valid(live_wheel) and live_wheel.find_children("LivePocketSurface_*", "MeshInstance3D", true, false).size() == 37, "Runtime wheel renders all 37 colored European pockets")
+		_check(is_instance_valid(live_wheel) and live_wheel.find_children("LivePocketLabel_*", "Label3D", true, false).size() == 37, "Runtime wheel renders all 37 pocket numbers")
+		_check(visuals.get_node_or_null("BettingLayout/RoulettePayoutLegend") is MeshInstance3D, "Roulette felt displays the payout multiplier plaque")
+		_check(visuals.get_node_or_null("BettingLayout/RoulettePayoutMultipliers") is Label3D, "Roulette felt prints straight, dozen, and even-money payout multipliers")
 		_check(visuals.get("bet_spots").size() == 46, "Visual builder binds all 46 betting positions")
 		var chip_mesh: CylinderMesh = visuals.get("_chip_base_mesh") as CylinderMesh
 		_check(is_instance_valid(chip_mesh) and chip_mesh.top_radius >= 0.026, "Player chips are large enough to read clearly on the betting buttons")
