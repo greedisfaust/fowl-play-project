@@ -38,7 +38,11 @@ func _run() -> void:
 	_check(is_instance_valid(table_top_shape) and table_top_shape.shape is BoxShape3D and is_equal_approx((table_top_shape.shape as BoxShape3D).size.z, 3.5), "Tabletop collision matches the extended furniture surface")
 	_check(is_instance_valid(table_body_shape) and table_body_shape.shape is BoxShape3D and is_equal_approx((table_body_shape.shape as BoxShape3D).size.z, 3.5), "Table body collision supports the full extended top")
 	var board_felt: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/BoardFelt") as MeshInstance3D
-	_check(is_instance_valid(board_felt) and is_equal_approx(board_felt.scale.x, 11.0) and is_equal_approx(board_felt.scale.z, 37.3), "Betting felt is reshaped around the actual betting grid")
+	_check(is_instance_valid(board_felt) and board_felt.mesh is BoxMesh and (board_felt.mesh as BoxMesh).size.is_equal_approx(Vector3(2.96, 0.04, 1.62)), "Emerald betting felt is fitted to the complete button layout")
+	_check(is_instance_valid(board_felt) and board_felt.position.is_equal_approx(Vector3(-0.05, -0.065, -0.07)), "Betting felt sits directly beneath the terminal buttons")
+	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_0") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_1") is MeshInstance3D, "Number grid has subtle row separators")
+	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberColumnGuide_00") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/NumberColumnGuide_10") is MeshInstance3D, "Number grid has subtle column separators")
+	_check(instance.get_node_or_null("Visuals/BettingLayout/BettingBandDivider_0") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/BettingBandDivider_1") is MeshInstance3D, "Dozens, number grid, and outside bets are visually separated")
 	var premium_trim: Node3D = instance.get_node_or_null("Visuals/RoulettePremiumTableTrim") as Node3D
 	var board_trim: Node3D = instance.get_node_or_null("Visuals/BettingLayout/RouletteInsetBoardTrim") as Node3D
 	_check(is_instance_valid(premium_trim) and premium_trim.get_child_count() == 4, "Continuous brass perimeter trim finishes the full tabletop")
