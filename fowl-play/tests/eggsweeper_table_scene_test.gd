@@ -43,6 +43,7 @@ func _run() -> void:
 		_check(tile_collision != null and tile_button.has_method("get_interaction_world_position") and Vector3(tile_button.call("get_interaction_world_position")).is_equal_approx(tile_collision.global_position), "%s raycasts to the actual interaction volume" % expected_name)
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
 	_check(table.has_method("_trigger_bomb_reaction"), "Bomb failure has a host-authoritative player ragdoll reaction")
+	_check(table.is_connected("participant_left_after_start", Callable(table, "_on_participant_left_after_start")), "Leaving after start auto-resolves the solo wager")
 	var hidden_faces_blank: bool = true
 	for tile_button: Node in visuals.tile_buttons:
 		if str(tile_button.get("display_text")) != "":
@@ -71,13 +72,14 @@ func _run() -> void:
 	table.call("_show_payout_terminal", 2.5, 2500)
 	_check(bool(terminal_display.get("_presentation_override_active")), "Golden egg result activates persistent terminal presentation")
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("2.50X"), "Golden egg terminal shows the multiplier")
-	_check(str(terminal_display.get("_presentation_override_markup")).contains("[font_size=204]"), "Golden egg multiplier uses 108px result typography")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("[font_size=500]"), "Golden egg multiplier uses the enlarged 500px result typography")
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("$2,500"), "Golden egg terminal shows the cash-out amount")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("[font_size=300]"), "Golden egg cash-out amount uses 300px typography")
 	terminal_display.call("refresh_display")
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("2.50X"), "Normal terminal refresh preserves the golden payout")
 	table.call("_show_failure_terminal", "TEST", 1000)
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("GREED WILL CONSUME YOU"), "Failure terminal uses the single-line failure indication")
-	_check(str(terminal_display.get("_presentation_override_markup")).contains("[font_size=148]"), "Failure terminal uses large result typography")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("[font_size=500]"), "Failure terminal uses the enlarged 500px result typography")
 	table.call("_restore_terminal_identity")
 	_check(not bool(terminal_display.get("_presentation_override_active")), "Restoring the betting terminal clears the result presentation")
 
@@ -86,7 +88,7 @@ func _run() -> void:
 	_check(visuals.control_interactables.has(&"CASH_OUT"), "Shared cash-out control exists")
 	_check(table.get("table_id") == "eggsweeper_main", "Scene has a stable casino table ID")
 	_check(table.get("game_id") == "eggsweeper", "Scene registers the Eggsweeper game ID")
-	_check(table.get("max_participants") == 4, "Eggsweeper supports a four-player shared table")
+	_check(table.get("max_participants") == 1, "Eggsweeper permits one wager owner")
 	_check(not table.get_script().source_code.contains("Only the wager owner can reveal tiles"), "Nearby players are not blocked from revealing the shared board")
 	_check(not table.get_script().source_code.contains("Only the wager owner can cash out"), "Nearby players can trigger cash-out for the wager owner")
 	table.queue_free()
