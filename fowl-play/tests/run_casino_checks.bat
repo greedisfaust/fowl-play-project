@@ -100,6 +100,14 @@ echo Running Wheel of Fortune table scene checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/wheel_of_fortune_table_test.gd
 if errorlevel 1 goto failed
 echo.
+echo Running European Roulette rules checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/roulette_rules_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running European Roulette table checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/roulette_table_test.gd
+if errorlevel 1 goto failed
+echo.
 echo ALL CASINO CHECKS PASSED
 pause
 exit /b 0

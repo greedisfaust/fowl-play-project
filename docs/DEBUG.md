@@ -721,3 +721,27 @@ Lifecycle decisions are logged through the existing `wallet` category and includ
 ## Temporary local multiplayer hotkeys
 
 For the current elevator/world-building playtests, the Network autoload also accepts **H** to host and **J** to join `127.0.0.1` from a second local game instance. These are temporary development-only shortcuts; see `fowl-play/docs/TEMPORARY_DEV_SHORTCUTS.md` for setup and the mandatory pre-release removal checklist. The existing `net_host`, `net_join`, and `net_disconnect` console commands remain available.
+
+
+## European Roulette
+
+Category: casino_roulette
+
+Per-table watches registered by RouletteTable:
+
+- casino_roulette/<table_id>/spinning — whether the host is currently simulating a spin.
+- casino_roulette/<table_id>/spin_elapsed_s — elapsed physical spin time.
+- casino_roulette/<table_id>/stable_s — time the ball and rotor have remained below their settle thresholds.
+- casino_roulette/<table_id>/last_number — most recently settled physical pocket, or -1 before a result.
+- casino_roulette/<table_id>/result_histogram — 37 counters showing the number of times each pocket has physically won during this table instance.
+
+Meaningful log events include accepted bet placements, rejected bet/spin requests, spin start and locked wager count, the physical winning pocket, and a voided spin with full refunds. No debug command bypasses the normal betting or physics authority path.
+
+Commands:
+
+| Command | Arguments | Host only | Purpose |
+|---|---|---|---|
+| roulette_spin | none | yes | Starts the currently open round through the normal proximity, wallet-lock, and physics path. It does not bypass validation. |
+| roulette_status | none | yes | Reports round state, locked wager count, spin time, last number, and the local result histogram. |
+
+The wheel distribution must be inspected during physical playtests. A successful settlement only proves that the ball reached a pocket anchor; it does not prove that the physical wheel is statistically unbiased.
