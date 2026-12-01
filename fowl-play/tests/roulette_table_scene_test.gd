@@ -27,12 +27,20 @@ func _run() -> void:
 	_check(instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack") is StaticBody3D, "Outer ball track remains stationary")
 	var outer_track: Node = instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack")
 	_check(is_instance_valid(outer_track) and outer_track.get_child_count() == 37, "Outer track has a continuous 37-segment rail")
+	if is_instance_valid(wheel_rotor):
+		_check(bool(wheel_rotor.get("sync_to_physics")), "Rotor collision moves on physics ticks")
+		_check(wheel_rotor.get_node_count() >= 37, "Wheel rotor contains its rotating pocket assembly")
+		_check(wheel_rotor.find_children("InnerGuard_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket inner guards exist")
+		_check(wheel_rotor.find_children("PocketDivider_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket separators exist")
+		_check(wheel_rotor.find_children("PocketSurface_*", "MeshInstance3D", false, false).size() == 37, "All 37 colored pocket surfaces exist")
+		_check(wheel_rotor.find_children("PocketLabel_*", "Label3D", false, false).size() == 37, "All 37 pocket numbers are visible")
 	_check(instance.get_node_or_null("SlimWorldScreen") != null, "Shared SlimWorldScreen is connected")
 	_check(instance.get_node_or_null("BettingKeypad") != null, "Shared BettingKeypad is connected")
 	_check(instance.get_node_or_null("BettingTerminalDisplay") != null, "Betting terminal display exists")
 
 	var pocket_root: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/PocketAnchors")
 	var pocket_numbers: Dictionary = {}
+	var pocket_nodes: Dictionary = {}
 	if is_instance_valid(pocket_root):
 		for pocket: Node in pocket_root.get_children():
 			if not pocket.has_meta("roulette_number"):
@@ -41,7 +49,15 @@ func _run() -> void:
 			_check(RULES.is_valid_number(number), "Pocket metadata uses a valid European number")
 			_check(not pocket_numbers.has(number), "Pocket numbers are unique")
 			pocket_numbers[number] = true
+			pocket_nodes[number] = pocket
 	_check(pocket_numbers.size() == RULES.POCKET_COUNT, "All 37 European pocket anchors exist")
+	var european_order: Array[int] = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26]
+	for pocket_index: int in range(european_order.size()):
+		var number: int = european_order[pocket_index]
+		var pocket: Node3D = pocket_nodes.get(number) as Node3D
+		var angle: float = float(pocket_index) / float(european_order.size()) * TAU
+		var expected_position: Vector3 = Vector3(sin(angle) * 0.66, 0.149, cos(angle) * 0.66)
+		_check(is_instance_valid(pocket) and pocket.position.distance_to(expected_position) < 0.002, "European wheel order places pocket %d correctly" % number)
 
 	var interactables: Array[Node] = []
 	_collect_interactables(instance, interactables)
