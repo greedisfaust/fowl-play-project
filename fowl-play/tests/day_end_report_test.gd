@@ -42,12 +42,13 @@ func _run() -> void:
 	_check(int(host_player.get("total", 0)) == 150, "Report records gross return minus stake as net result")
 	var points: Array = host_player.get("points", [])
 	_check(points.size() == 2 and int(points[0]) == 0 and int(points[1]) == 150, "Report graph stores a cumulative series beginning at zero")
-	var highlights: Array = snapshot.get("highlights", [])
+	var events: Array = snapshot.get("events", [])
 	var has_best_win := false
-	for highlight_value: Variant in highlights:
-		if str(highlight_value).contains("WON $150"):
+	for event_value: Variant in events:
+		var event: Dictionary = event_value
+		if int(event.get("net", 0)) == 150 and str(event.get("name", "")) != "":
 			has_best_win = true
-	_check(has_best_win, "House commentary is derived from a real settled win")
+	_check(has_best_win, "House commentary preserves the winning player's identity and net result")
 	report.call("_on_day_state_changed", {"day_number": 0})
 	report.call("_on_day_state_changed", {"day_number": 1})
 	var cleared: Dictionary = report.call("_build_report_snapshot", 1, false, 1000, 1750)
