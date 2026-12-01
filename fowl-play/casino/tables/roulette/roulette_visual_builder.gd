@@ -492,7 +492,7 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 		var pocket_floor_shape := BoxShape3D.new()
 		pocket_floor_shape.size = Vector3(0.094, 0.014, 0.15)
 		pocket_floor.shape = pocket_floor_shape
-		pocket_floor.position = Vector3(sin(angle) * 0.66, 0.005, cos(angle) * 0.66)
+		pocket_floor.position = Vector3(sin(angle) * 0.66, 0.011, cos(angle) * 0.66)
 		pocket_floor.rotation.y = angle
 		rotor.add_child(pocket_floor)
 		# Brass fret: a narrow raised radial separator at every pocket boundary.
