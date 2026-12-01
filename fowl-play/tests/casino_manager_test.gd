@@ -44,7 +44,7 @@ func _run() -> void:
 		_check(pack_result == OK, "Future game test scene packs")
 		definition.set("table_scene", test_scene)
 		_check(bool(manager.call("register_game", definition).get("ok", false)), "Future game definitions can be registered")
-	_check(manager.call("get_registered_game_ids").size() == 12, "Catalog can expand to nine game types")
+	_check(manager.call("get_registered_game_ids").size() == 9, "Catalog can expand to nine game types")
 	_check(bool(manager.call("is_catalog_complete")), "Expanded catalog remains eligible for daily selection")
 
 	var overflow: Resource = CasinoGameDefinitionScript.new()
