@@ -71,13 +71,16 @@ func _ready() -> void:
 func _on_day_state_changed(snapshot: Dictionary) -> void:
 	var incoming_day := int(snapshot.get("day_number", 0))
 	if incoming_day == 0:
+		# RUN_FAILED and CONTRACT_FULFILLED also reset CasinoDayManager to day 0.
+		# Preserve the just-finished report until MainController presents it.
+		if _report_pending:
+			return
 		_day_number = 0
 		_player_totals.clear()
 		_player_series.clear()
 		_events.clear()
 		_table_announcements.clear()
 		_skip_votes.clear()
-		_report_pending = false
 		_report_data_is_ready = false
 		_pending_day_result.clear()
 	elif incoming_day != _day_number:
@@ -114,7 +117,9 @@ func _try_connect_table_source(node: Node) -> void:
 
 
 func _on_table_global_announcement(message: String, category: String, priority: int, source: Node) -> void:
-	if not multiplayer.is_server() or not is_instance_valid(_day_manager) or not bool(_day_manager.get("day_active")):
+	if not multiplayer.is_server() or not is_instance_valid(_day_manager):
+		return
+	if not bool(_day_manager.get("day_active")) and not _report_pending:
 		return
 	if message.strip_edges().is_empty():
 		return
@@ -287,18 +292,19 @@ func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dic
 	var result: Array[Dictionary] = []
 	var seen: Dictionary = {}
 	for event_value: Variant in _table_announcements:
-		var event: Dictionary = event_value
-		var message := str(event.get("message", ""))
+		var table_event: Dictionary = event_value
+		var message := str(table_event.get("message", ""))
 		var key := message.to_lower()
 		if message.is_empty() or seen.has(key):
 			continue
 		seen[key] = true
 		result.append({
-			"tag": str(event.get("category", "THE HOUSE NOTICED")),
+			"tag": str(table_event.get("category", "THE HOUSE NOTICED")),
 			"text": message,
-			"color": "D6B36A" if int(event.get("priority", 0)) < 2 else "F0C878",
-			"priority": int(event.get("priority", 0)),
+			"color": "D6B36A" if int(table_event.get("priority", 0)) < 2 else "F0C878",
+			"priority": int(table_event.get("priority", 0)),
 		})
+
 	var best_win: Dictionary = {}
 	var worst_loss: Dictionary = {}
 	var net_total := 0
@@ -308,32 +314,28 @@ func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dic
 	for event: Dictionary in featured_events:
 		var net := int(event.get("net", 0))
 		net_total += net
+		var peer_id := int(event.get("peer_id", 0))
+		var table_name := str(event.get("table", "TABLE"))
+		var streak_key := "%d::%s" % [peer_id, table_name]
 		if net > 0:
 			win_count += 1
 			if net > int(best_win.get("net", 0)):
 				best_win = event
+			var win_streak: Dictionary = streaks.get(streak_key, {"peer_id": peer_id, "table": table_name, "count": 0, "direction": 0})
+			win_streak["count"] = int(win_streak.get("count", 0)) + 1 if int(win_streak.get("direction", 0)) == 1 else 1
+			win_streak["direction"] = 1
+			streaks[streak_key] = win_streak
 		elif net < 0:
 			loss_count += 1
 			if net < int(worst_loss.get("net", 0)):
 				worst_loss = event
-			var peer_id := int(event.get("peer_id", 0))
-			var streak_key := "%d::%s" % [peer_id, str(event.get("table", "TABLE"))]
-			var streak: Dictionary = streaks.get(streak_key, {"peer_id": peer_id, "table": str(event.get("table", "TABLE")), "count": 0, "direction": 0})
-			streak["count"] = int(streak.get("count", 0)) + 1 if int(streak.get("direction", 0)) == -1 else 1
-			streak["direction"] = -1
-			streaks[streak_key] = streak
-		if net > 0:
-			var peer_id := int(event.get("peer_id", 0))
-			var streak_key := "%d::%s" % [peer_id, str(event.get("table", "TABLE"))]
-			var streak: Dictionary = streaks.get(streak_key, {"peer_id": peer_id, "table": str(event.get("table", "TABLE")), "count": 0, "direction": 0})
-			streak["count"] = int(streak.get("count", 0)) + 1 if int(streak.get("direction", 0)) == 1 else 1
-			streak["direction"] = 1
-			streaks[streak_key] = streak
-		elif net == 0:
-			var peer_id := int(event.get("peer_id", 0))
-			var streak_key := "%d::%s" % [peer_id, str(event.get("table", "TABLE"))]
-			if streaks.has(streak_key):
-				streaks.erase(streak_key)
+			var loss_streak: Dictionary = streaks.get(streak_key, {"peer_id": peer_id, "table": table_name, "count": 0, "direction": 0})
+			loss_streak["count"] = int(loss_streak.get("count", 0)) + 1 if int(loss_streak.get("direction", 0)) == -1 else 1
+			loss_streak["direction"] = -1
+			streaks[streak_key] = loss_streak
+		else:
+			streaks.erase(streak_key)
+
 	if not featured_events.is_empty():
 		result.append({
 			"tag": "THE HOUSE'S LEDGER",
@@ -372,9 +374,13 @@ func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dic
 	if result.size() > 4:
 		result.resize(4)
 	if result.is_empty():
-		result.append({"tag": "THE HOUSE HAS BEEN WATCHING", "text": "A quiet ledger today. The House expects more interesting decisions tomorrow.", "color": "AAB3BF", "priority": 0})
+		result.append({
+			"tag": "THE HOUSE HAS BEEN WATCHING",
+			"text": "No settled table moments made today's ledger. The House expects more interesting decisions tomorrow.",
+			"color": "AAB3BF",
+			"priority": 0,
+		})
 	return result
-
 
 func _extract_event_amount(event_text: String) -> int:
 	var tokens := event_text.split(" ")
