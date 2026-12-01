@@ -1,0 +1,95 @@
+## Headless scene contract checks for the authored European Roulette table.
+extends SceneTree
+
+const TABLE_SCENE: PackedScene = preload("res://casino/tables/roulette/roulette_table.tscn")
+const RULES = preload("res://casino/tables/roulette/roulette_rules.gd")
+const BUILDER = preload("res://casino/tables/roulette/roulette_visual_builder.gd")
+const TABLE = preload("res://casino/tables/roulette/roulette_table.gd")
+var _failed: bool = false
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var instance: Node = TABLE_SCENE.instantiate()
+	_check(is_instance_valid(instance), "Roulette table scene instantiates")
+	if not is_instance_valid(instance):
+		quit(1)
+		return
+	_check(instance is TABLE, "Roulette scene root uses RouletteTable")
+	var visuals: Node = instance.get_node_or_null("Visuals")
+	_check(is_instance_valid(visuals) and visuals is BUILDER, "Visuals uses RouletteVisualBuilder")
+	_check(instance.get_node_or_null("ProximityArea") is Area3D, "Table proximity Area3D exists")
+	_check(instance.get_node_or_null("SlimWorldScreen") != null, "Shared SlimWorldScreen is connected")
+	_check(instance.get_node_or_null("BettingKeypad") != null, "Shared BettingKeypad is connected")
+	_check(instance.get_node_or_null("BettingTerminalDisplay") != null, "Betting terminal display exists")
+
+	var pocket_root: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/PocketAnchors")
+	var pocket_numbers: Dictionary = {}
+	if is_instance_valid(pocket_root):
+		for pocket: Node in pocket_root.get_children():
+			if not pocket.has_meta("roulette_number"):
+				continue
+			var number: int = int(pocket.get_meta("roulette_number"))
+			_check(RULES.is_valid_number(number), "Pocket metadata uses a valid European number")
+			_check(not pocket_numbers.has(number), "Pocket numbers are unique")
+			pocket_numbers[number] = true
+	_check(pocket_numbers.size() == RULES.POCKET_COUNT, "All 37 European pocket anchors exist")
+
+	var interactables: Array[Node] = []
+	_collect_interactables(instance, interactables)
+	var actual_keys: Dictionary = {}
+	var type_counts: Dictionary = {}
+	for interactable: Node in interactables:
+		if not interactable.has_meta("roulette_bet_type"):
+			continue
+		var bet_type: StringName = StringName(str(interactable.get_meta("roulette_bet_type")))
+		var selection: Variant = interactable.get_meta("roulette_selection", null)
+		var key: String = RULES.bet_placement_key(bet_type, selection)
+		_check(RULES.is_valid_bet(bet_type, selection), "Every authored betting position is a valid roulette bet")
+		_check(not actual_keys.has(key), "Betting positions do not duplicate a standard coverage")
+		actual_keys[key] = true
+		type_counts[bet_type] = int(type_counts.get(bet_type, 0)) + 1
+	var expected: Array[String] = RULES.expected_bet_placement_keys()
+	_check(actual_keys.size() == expected.size(), "All 157 betting positions are present")
+	for expected_key: String in expected:
+		_check(actual_keys.has(expected_key), "Authored betting layout includes " + expected_key)
+	_check(int(type_counts.get(&"straight", 0)) == 37, "37 straight-up positions exist")
+	_check(int(type_counts.get(&"split", 0)) == 60, "60 split positions exist")
+	_check(int(type_counts.get(&"street", 0)) == 12, "12 street positions exist")
+	_check(int(type_counts.get(&"trio", 0)) == 2, "2 zero-trio positions exist")
+	_check(int(type_counts.get(&"corner", 0)) == 22, "22 corner positions exist")
+	_check(int(type_counts.get(&"six_line", 0)) == 11, "11 six-line positions exist")
+	_check(int(type_counts.get(&"dozen", 0)) == 3 and int(type_counts.get(&"column", 0)) == 3, "Dozen and column positions exist")
+	_check(int(type_counts.get(&"red", 0)) == 1 and int(type_counts.get(&"black", 0)) == 1 and int(type_counts.get(&"odd", 0)) == 1 and int(type_counts.get(&"even", 0)) == 1 and int(type_counts.get(&"low", 0)) == 1 and int(type_counts.get(&"high", 0)) == 1, "All six outside bets exist")
+
+	var spin_button: Node = instance.get_node_or_null("Visuals/WheelAssembly/SpinControl/TerminalButton")
+	_check(is_instance_valid(spin_button), "Physical spin terminal button exists")
+	if is_instance_valid(spin_button):
+		_check(spin_button.get("interactable") == spin_button.get_node_or_null("Interactable"), "Spin button is connected to its Interactable")
+	var display: Node = instance.get_node_or_null("BettingTerminalDisplay")
+	if is_instance_valid(display):
+		_check(display.get("table") == NodePath(".."), "Terminal display references the table root")
+		_check(display.get("screen_text") == NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText"), "Terminal display references the screen text")
+
+	instance.free()
+	if _failed:
+		quit(1)
+		return
+	print("ROULETTE SCENE PASS: physical scene contract, 37 pockets, 157 unique betting positions, terminal, keypad, and spin control")
+	quit(0)
+
+
+func _collect_interactables(parent: Node, output: Array[Node]) -> void:
+	for child: Node in parent.get_children():
+		if child is Interactable:
+			output.append(child)
+		_collect_interactables(child, output)
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failed = true
+		push_error("ROULETTE SCENE FAIL: " + label)
