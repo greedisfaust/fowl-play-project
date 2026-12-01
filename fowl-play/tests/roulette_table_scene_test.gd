@@ -34,7 +34,8 @@ func _run() -> void:
 	if is_instance_valid(wheel_rotor):
 		_check(bool(wheel_rotor.get("sync_to_physics")), "Rotor collision moves on physics ticks")
 		_check(wheel_rotor.get_child_count() >= 37, "Wheel rotor contains its rotating pocket assembly")
-		_check(wheel_rotor.find_children("InnerGuard_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket inner guards exist")
+		var inner_core: CollisionShape3D = wheel_rotor.get_node_or_null("InnerCore") as CollisionShape3D
+		_check(is_instance_valid(inner_core) and inner_core.shape is CylinderShape3D, "Single rotating inner core confines the ball to the pocket ring")
 		_check(wheel_rotor.find_children("PocketFloor_*", "CollisionShape3D", false, false).size() == 37, "All 37 recessed pocket floors exist")
 		_check(wheel_rotor.find_children("PocketLip_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket entry lips exist")
 		_check(wheel_rotor.find_children("PocketDivider_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket separators exist")
