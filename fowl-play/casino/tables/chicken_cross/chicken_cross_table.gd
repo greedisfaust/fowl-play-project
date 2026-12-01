@@ -422,7 +422,10 @@ func _publish_player_presentation(peer_id: int, source_state: Dictionary) -> voi
 	player_state["peer_id"] = peer_id
 	player_state["nickname"] = _get_player_nickname(peer_id)
 	player_state["color_index"] = _get_player_color_index(peer_id)
+	var previous_state: Dictionary = _round_player_states.get(peer_id, {})
+	var previous_status: String = str(previous_state.get("status", ""))
 	_round_player_states[peer_id] = player_state.duplicate(true)
+	_show_player_terminal_result(peer_id, player_state, previous_status)
 	player_state_changed.emit(peer_id, player_state.duplicate(true))
 	_sync_chicken_visual(peer_id, player_state)
 	_reposition_chicken_visuals()
@@ -441,6 +444,23 @@ func _apply_local_player_presentation(peer_id: int, player_state: Dictionary) ->
 	if visuals != null and visuals.has_method("apply_player_state"):
 		visuals.call("apply_player_state", player_state)
 
+
+func _show_player_terminal_result(peer_id: int, player_state: Dictionary, previous_status: String) -> void:
+	var status: String = str(player_state.get("status", ""))
+	if status == previous_status or status not in ["cashed_out", "failed"]:
+		return
+	var display: Node = get_node_or_null("BettingTerminalDisplay")
+	if not is_instance_valid(display) or not display.has_method("show_game_result"):
+		return
+	var nickname: String = str(player_state.get("nickname", _get_player_nickname(peer_id))).to_upper()
+	var stake: int = int(player_state.get("stake", 0))
+	if status == "cashed_out":
+		var multiplier: float = float(player_state.get("multiplier", 0.0))
+		var gross_return: int = int(player_state.get("gross_return", 0))
+		display.call("show_game_result", "CASHED OUT", nickname, multiplier, "RETURN  $" + _format_currency(gross_return), &"success")
+	else:
+		var tile_number: int = int(player_state.get("tile", 0))
+		display.call("show_game_result", "CHICKEN LOST", "%s  /  FAILED AT TILE %02d" % [nickname, tile_number], -1.0, "LOST  $" + _format_currency(stake), &"failure")
 
 func get_round_player_display_lines() -> Array[String]:
 	var lines: Array[String] = []
@@ -643,7 +663,10 @@ func _format_currency(amount: int) -> String:
 func _receive_player_state(peer_id: int, player_state: Dictionary) -> void:
 	var received_state: Dictionary = player_state.duplicate(true)
 	received_state["peer_id"] = peer_id
+	var previous_state: Dictionary = _round_player_states.get(peer_id, {})
+	var previous_status: String = str(previous_state.get("status", ""))
 	_round_player_states[peer_id] = received_state
+	_show_player_terminal_result(peer_id, received_state, previous_status)
 	player_state_changed.emit(peer_id, received_state.duplicate(true))
 	_sync_chicken_visual(peer_id, received_state)
 	_reposition_chicken_visuals()
