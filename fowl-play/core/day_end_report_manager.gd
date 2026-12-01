@@ -772,14 +772,14 @@ func _build_game_over_ui() -> void:
 	var title := _make_label("GAME OVER", 38, Color("#FF6268"), true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(title)
-	var contract := _make_label("CONTRACT TERMINATED", 15, COLOR_GOLD, true)
+	var contract := _make_label("DEBT STILL OWED", 15, COLOR_GOLD, true)
 	contract.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(contract)
-	var message := _make_label("THE HOUSE GAVE YOU ONE EXTRA LIFE. YOU SPENT IT.\nYOUR DEBT REMAINS UNPAID.", 13, COLOR_TEXT, true)
+	var message := _make_label("YOU'VE EXHAUSTED THE HOUSE'S ONE-TIME EXTENSION.\nYOUR DEBT REMAINS. YOUR CONTRACT IS STILL IN FORCE.", 13, COLOR_TEXT, true)
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(message)
-	var prompt := _make_label("WOULD YOU LIKE TO SIGN A NEW CONTRACT?", 13, COLOR_MUTED, true)
+	var prompt := _make_label("WILL YOU TAKE ANOTHER RUN AT CLEARING YOUR CONTRACT?", 13, COLOR_MUTED, true)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(prompt)
 	_game_over_status = _make_label("EVERY PLAYER MUST VOTE.", 11, COLOR_MUTED, false)
@@ -790,7 +790,7 @@ func _build_game_over_ui() -> void:
 	buttons.add_theme_constant_override("separation", 20)
 	content.add_child(buttons)
 	var play_button := Button.new()
-	play_button.text = "PLAY AGAIN  /  DAY 01  /  $1,000"
+	play_button.text = "TRY AGAIN  /  DAY 01  /  $1,000"
 	play_button.custom_minimum_size = Vector2(300, 58)
 	play_button.add_theme_font_size_override("font_size", 13)
 	play_button.pressed.connect(_submit_game_over_vote.bind(GAME_OVER_PLAY_AGAIN))
@@ -1136,12 +1136,14 @@ class _ReportGraph extends Control:
 				for point_index: int in range(mini(visible_segments + 1, path.size())):
 					visible_path.append(path[point_index])
 				if visible_path.size() >= 2:
-					var fill := PackedVector2Array()
-					fill.append(Vector2(visible_path[0].x, zero_y))
+					# Draw the translucent area as thin vertical strokes instead of
+					# a single polygon. The graph can contain flat/zero-valued runs;
+					# those can produce duplicate or degenerate polygon vertices and
+					# make Godot's canvas triangulator reject the entire fill.
+					var fill_color := Color(color.r, color.g, color.b, 0.10)
 					for point: Vector2 in visible_path:
-						fill.append(point)
-					fill.append(Vector2(visible_path[visible_path.size() - 1].x, zero_y))
-					draw_colored_polygon(fill, Color(color.r, color.g, color.b, 0.10))
+						if is_finite(point.x) and is_finite(point.y) and absf(point.y - zero_y) > 0.01:
+							draw_line(Vector2(point.x, zero_y), point, fill_color, 1.5, true)
 					draw_polyline(visible_path, Color(color.r, color.g, color.b, 0.22), 7.0, true)
 					draw_polyline(visible_path, color, 2.8, true)
 					var endpoint: Vector2 = visible_path[visible_path.size() - 1]
