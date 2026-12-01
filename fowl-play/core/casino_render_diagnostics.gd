@@ -1,5 +1,5 @@
 ## Debug-only rendering counters for comparing the casino view against a low-cost view.
-## Press F8 to show/hide. This does not change rendering settings or gameplay.
+## Press Ctrl+Shift+F8 to show/hide. This does not change rendering settings or gameplay.
 extends CanvasLayer
 
 const PANEL_BG := Color(0.012, 0.018, 0.026, 0.90)
@@ -23,7 +23,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8 and event.ctrl_pressed and event.shift_pressed:
 		visible = not visible
 		get_viewport().set_input_as_handled()
 
@@ -69,7 +69,7 @@ func _update_readout() -> void:
 	var video_bytes := int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))
 	var texture_bytes := int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED))
 	var buffer_bytes := int(Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED))
-	_readout.text = "RENDER DIAGNOSTICS  [F8]\nFPS                 %d\nVISIBLE OBJECTS     %d\nPRIMITIVES          %s\nDRAW CALLS          %d\nVIDEO MEMORY        %.0f MiB\nTEXTURES / BUFFERS  %.0f / %.0f MiB" % [
+	_readout.text = "RENDER DIAGNOSTICS  [CTRL+SHIFT+F8]\nFPS                 %d\nVISIBLE OBJECTS     %d\nPRIMITIVES          %s\nDRAW CALLS          %d\nVIDEO MEMORY        %.0f MiB\nTEXTURES / BUFFERS  %.0f / %.0f MiB" % [
 		fps,
 		objects,
 		_abbreviate(primitives),
