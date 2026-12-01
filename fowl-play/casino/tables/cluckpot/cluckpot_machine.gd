@@ -294,10 +294,7 @@ func _finish_spin_visual(record: Dictionary) -> void:
 	var result_multiplier: float = float(payout) / float(stake) if payout > 0 and stake > 0 else -1.0
 	var amount_text: String = "RETURN  " + _format_money(payout) if payout > 0 else "LOST  " + _format_money(stake)
 	var result_detail: String = "%s  /  STAKE %s" % [str(record.get("nickname", "PLAYER")).to_upper(), _format_money(stake)]
-	if is_instance_valid(_display) and _display.has_method("show_game_result"):
-		_display.call("show_game_result", result_text, result_detail, result_multiplier, amount_text, outcome)
-	else:
-		_set_status(result_text, result_detail + "  /  " + amount_text)
+	_set_status("REELS STOPPED", result_detail)
 	_flash_win(payout > 0, jackpot)
 	if payout > 0:
 		_play_win_confetti(jackpot)
@@ -310,6 +307,9 @@ func _finish_spin_visual(record: Dictionary) -> void:
 	if not bool(settlement.get("ok", false)):
 		push_error("Cluckpot settlement failed: %s" % str(settlement.get("reason", "")))
 		return
+	_show_spin_terminal_result(result_text, result_detail, result_multiplier, amount_text, outcome)
+	if multiplayer.multiplayer_peer != null:
+		_rpc_show_spin_terminal_result.rpc(result_text, result_detail, result_multiplier, amount_text, outcome)
 	if payout > 0:
 		var player_name: String = str(record.get("nickname", "Player")).strip_edges()
 		var is_jackpot: bool = payout >= int(record.get("stake", 1)) * 20
@@ -322,6 +322,21 @@ func _finish_spin_visual(record: Dictionary) -> void:
 	spin_settled.emit(settled, settlement.duplicate(true))
 	_active_spin.clear()
 	_spin_locked = false
+
+
+func _show_spin_terminal_result(title: String, detail: String, multiplier: float, amount_text: String, outcome: StringName) -> void:
+	if is_instance_valid(_display) and _display.has_method("show_game_result"):
+		_display.call("show_game_result", title, detail, multiplier, amount_text, outcome)
+	elif is_instance_valid(_wager_screen):
+		var screen_text: ScreenText = _wager_screen.get_screen_text()
+		if is_instance_valid(screen_text):
+			screen_text.clear_screen()
+			screen_text.append_text(ScreenText.build_game_result_markup(title, detail, multiplier, amount_text, outcome))
+			_wager_screen.request_update()
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_show_spin_terminal_result(title: String, detail: String, multiplier: float, amount_text: String, outcome: StringName) -> void:
+	_show_spin_terminal_result(title, detail, multiplier, amount_text, outcome)
 
 
 func request_day_end_cleanup(reason: String) -> Dictionary:
