@@ -718,13 +718,8 @@ func _update_live_spin_tracker() -> void:
 		String(Rules.pocket_color(tracking_number)).to_upper(),
 	]
 	var elapsed_text: String = "%.1f S" % _elapsed_spin_seconds
-	var motion_text: String = "LIVE PHYSICS" if _is_authority() else "HOST SYNC"
-	var speed_text: String = ""
-	if _is_authority() and is_instance_valid(visuals.ball):
-		speed_text = "BALL  %.1f M/S    WHEEL  %.1f RAD/S" % [
-			visuals.ball.linear_velocity.length(),
-			absf(visuals.rotor_angular_speed),
-		]
+	var motion_text: String = "HOST CONTROLLED ORBIT" if _is_authority() else "HOST SYNC"
+	var speed_text: String = "WHEEL  %.1f RAD/S" % absf(visuals.rotor_angular_speed) if _is_authority() else ""
 	var markup: String = "[center][color=#c89a53][font_size=38][b]EUROPEAN ROULETTE[/b][/font_size][/color]\n"
 	markup += "[color=#f5e9d2][font_size=112][b]BALL IN MOTION[/b][/font_size][/color]\n"
 	markup += "[color=#e7c77e][font_size=86][b]%s[/b][/font_size][/color]\n" % tracking_text
