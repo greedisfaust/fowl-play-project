@@ -38,7 +38,7 @@ Required children:
     │   │   ├── OuterTrack              [StaticBody3D, segmented stationary track, rails, deflectors]
     │   │   ├── WheelRotor              [AnimatableBody3D]
     │   │   │   ├── rotating pocket disc and hub
-    │   │   │   ├── 37 recessed pocket floors and colored surfaces
+    │   │   │   ├── 37 recessed pocket floors and colored surfaces\n│   │   │   ├── visible European pocket numbers in standard wheel order
     │   │   │   ├── pocket entry lips, separators, and one inner core
     │   │   │   └── PocketAnchors
     │   │   │       ├── Pocket_00        [Marker3D, metadata roulette_number=0]
@@ -50,7 +50,7 @@ Required children:
     │   │   │   └── ResultText          [MeshInstance3D with TextMesh]
     │   │   └── SpinControl
     │   │       └── TerminalButton      [shared terminal_button.tscn, button_id=SPIN]
-    │   └── BettingLayout               [157 authored bet positions]
+    │   └── BettingLayout               [157 authored bet positions, 75 readable labels]
     ├── ProximityArea                   [Area3D, collision_mask=16]
     │   └── CollisionShape3D
     ├── SlimWorldScreen                 [slim_world_screen.tscn]
