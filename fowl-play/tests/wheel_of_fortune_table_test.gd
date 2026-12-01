@@ -2,6 +2,7 @@
 extends SceneTree
 
 const WheelScene = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_table.tscn")
+const Rules = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_rules.gd")
 var _failed: bool = false
 
 func _initialize() -> void:
@@ -35,6 +36,14 @@ func _run() -> void:
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/ResultPlaque/PlaqueBacking")), "result plaque is integrated into the lower wheel frame")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/SpinControl/TerminalButton")), "SPIN reuses the shared TerminalButton scene")
 	_check(is_instance_valid(labels) and labels.get_child_count() == 32, "all thirty-two multiplier labels are authored in the wheel scene")
+	if is_instance_valid(labels):
+		for index: int in range(Rules.SEGMENT_COUNT):
+			var label: MeshInstance3D = labels.get_node_or_null("Label_%02d" % index) as MeshInstance3D
+			var label_mesh: TextMesh = null
+			if is_instance_valid(label):
+				label_mesh = label.mesh as TextMesh
+			_check(is_instance_valid(label_mesh) and label_mesh.text == Rules.format_multiplier(Rules.get_multiplier(index)), "visible label %d matches its authoritative payout" % index)
+
 	var segment_count := 0
 	for child: Node in rotor.get_children():
 		if str(child.name).begins_with("Segment_") and child is CSGPolygon3D:
