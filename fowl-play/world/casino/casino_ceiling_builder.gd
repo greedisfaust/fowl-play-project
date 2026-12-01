@@ -248,6 +248,11 @@ func _build_perimeter_cove(
 			edge_y - 0.055, light_material, scene_root
 		)
 
+func _vault_height_at_x(world_x: float) -> float:
+	var normalized_x: float = (world_x - vault_center_x) / vault_half_width
+	var remaining_radius: float = maxf(0.0, 1.0 - normalized_x * normalized_x)
+	return vault_spring_height + vault_rise * sqrt(remaining_radius)
+
 func _build_gaming_rails(
 	parent: Node3D,
 	bronze_material: Material,
@@ -268,15 +273,16 @@ func _build_gaming_rails(
 			var bronze_end: Vector2 = Vector2(rail_x, segment.y)
 			var light_start: Vector2 = Vector2(rail_x + 0.075, segment.x + 0.12)
 			var light_end: Vector2 = Vector2(rail_x + 0.075, segment.y - 0.12)
+			var rail_y: float = _vault_height_at_x(rail_x) - ceiling_thickness - 0.035
 			_add_line(
 				parent, "Gaming_Rail_%d_%d" % [rail_index, segment_index],
 				bronze_start, bronze_end, 0.045, gaming_rail_width,
-				ceiling_height - ceiling_thickness - 0.035, bronze_material, scene_root
+				rail_y, bronze_material, scene_root
 			)
 			_add_line(
 				parent, "Gaming_Rail_Light_%d_%d" % [rail_index, segment_index],
 				light_start, light_end, 0.018, 0.022,
-				ceiling_height - ceiling_thickness - 0.05, light_material, scene_root
+				rail_y - 0.015, light_material, scene_root
 			)
 
 func _build_bar_feature(
@@ -289,6 +295,7 @@ func _build_bar_feature(
 	var max_x: float = maxf(bar_frame_min.x, bar_frame_max.x)
 	var min_z: float = minf(bar_frame_min.y, bar_frame_max.y)
 	var max_z: float = maxf(bar_frame_min.y, bar_frame_max.y)
+	var bar_feature_y: float = minf(_vault_height_at_x(min_x), _vault_height_at_x(max_x)) - 0.24
 	var outer_points: Array[Vector2] = [
 		Vector2(min_x, min_z), Vector2(max_x, min_z),
 		Vector2(max_x, max_z), Vector2(min_x, max_z)
@@ -299,14 +306,14 @@ func _build_bar_feature(
 		_add_line(
 			parent, "Bar_Sculpted_Frame_%d" % index,
 			start_2d, end_2d, 0.065, 0.075,
-			ceiling_height - ceiling_thickness - 0.04, bronze_material, scene_root
+			bar_feature_y, bronze_material, scene_root
 		)
 		var inset_start: Vector2 = start_2d.lerp((start_2d + end_2d) * 0.5, 0.025)
 		var inset_end: Vector2 = end_2d.lerp((start_2d + end_2d) * 0.5, 0.025)
 		_add_line(
 			parent, "Bar_Warm_Frame_Light_%d" % index,
 			inset_start, inset_end, 0.018, 0.028,
-			ceiling_height - ceiling_thickness - 0.085, light_material, scene_root
+			bar_feature_y - 0.045, light_material, scene_root
 		)
 
 	# Two crosspieces give the bar canopy a deliberate, designed rhythm.
@@ -315,7 +322,7 @@ func _build_bar_feature(
 		_add_line(
 			parent, "Bar_Crossbeam_%d" % cross_index,
 			Vector2(min_x + 0.25, cross_z), Vector2(max_x - 0.25, cross_z),
-			0.045, 0.055, ceiling_height - ceiling_thickness - 0.04, bronze_material, scene_root
+			0.045, 0.055, bar_feature_y, bronze_material, scene_root
 		)
 
 func _build_downlights(
@@ -331,7 +338,7 @@ func _build_downlights(
 		for column_index: int in range(x_positions.size()):
 			var position: Vector3 = Vector3(
 				x_positions[column_index],
-				ceiling_height - 0.19,
+				_vault_height_at_x(x_positions[column_index]) - 0.19,
 				z_positions[row_index]
 			)
 			var fixture_name: String = "Downlight_%d_%d" % [row_index, column_index]
