@@ -55,7 +55,13 @@ func _run() -> void:
 	var bomb_interactable: Node = revealed_bomb.get("interactable")
 	_check(str(revealed_bomb.get("display_text")) == "", "Bomb tile remains text-free")
 	_check(bomb_interactable != null and str(bomb_interactable.get("prompt_text")) == "", "Bomb tile has no redundant interaction prompt")
-	_check(visuals.get_children().any(func(child: Node) -> bool: return child is CPUParticles3D and child.name == "EggsweeperBombBurst"), "Bomb reveal creates the local burst effect")
+	var bomb_burst: CPUParticles3D
+	for child: Node in visuals.get_children():
+		if child is CPUParticles3D and child.name == "EggsweeperBombBurst":
+			bomb_burst = child as CPUParticles3D
+	_check(is_instance_valid(bomb_burst), "Bomb reveal creates the local burst effect")
+	_check(bomb_burst != null and bomb_burst.amount == 38, "Bomb burst uses a visible particle count")
+	_check(bomb_burst != null and bomb_burst.scale_amount_min >= 0.8, "Bomb particles are not scaled down to near-invisible specks")
 
 	var terminal_display: Node = table.get_node("BettingTerminalDisplay")
 	table.call("_show_payout_terminal", 2.5, 2500)
