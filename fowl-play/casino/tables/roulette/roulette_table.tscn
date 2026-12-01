@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_table.gd" id="1_table"]
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_visual_builder.gd" id="2_visual"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="3_interactable"]
-[ext_resource type="Script" path="res://casino/terminals/components/terminal_button.gd" id="4_terminal_button"]
+[ext_resource type="PackedScene" path="res://casino/terminals/components/terminal_button.tscn" id="4_terminal_button"]
 [ext_resource type="Script" path="res://casino/terminals/display/betting_terminal_display.gd" id="5_display"]
 [ext_resource type="Resource" path="res://casino/tables/roulette/roulette_terminal_profile.tres" id="6_profile"]
 [ext_resource type="PackedScene" path="res://environment/kit/slim_world_screen.tscn" id="7_screen"]
@@ -1141,34 +1141,10 @@ position = Vector3(0.78, 0.30, 0)
 [node name="SpinControl" type="Node3D" parent="Visuals/WheelAssembly"]
 position = Vector3(1.25, 0.12, 0.55)
 
-[node name="TerminalButton" type="Node3D" parent="Visuals/WheelAssembly/SpinControl" node_paths=PackedStringArray("button_key", "interactable")]
-script = ExtResource("4_terminal_button")
-display_text = "SPIN"
+[node name="TerminalButton" parent="Visuals/WheelAssembly/SpinControl" instance=ExtResource("4_terminal_button")]
+scale = Vector3(1.15, 1.15, 1.15)
 button_id = &"SPIN"
-button_key = NodePath("ButtonKey")
-interactable = NodePath("Interactable")
-
-[node name="ButtonKey" type="Node3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton"]
-
-[node name="ButtonBody" type="MeshInstance3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton/ButtonKey"]
-mesh = SubResource("SpotMesh")
-material_override = SubResource("Mat_gold")
-
-[node name="ButtonLabel" type="MeshInstance3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton/ButtonKey"]
-position = Vector3(0, 0.02, 0)
-rotation = Vector3(-1.570796, 0, 0)
-mesh = SubResource("Text_SpinButton")
-
-[node name="InteractionBody" type="StaticBody3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton"]
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton/InteractionBody"]
-shape = SubResource("SpotShape")
-
-[node name="Interactable" type="Node" parent="Visuals/WheelAssembly/SpinControl/TerminalButton"]
-script = ExtResource("3_interactable")
-prompt_text = "START ROULETTE"
+display_text = "SPIN"
 
 [node name="ResultPlaque" type="Node3D" parent="Visuals/WheelAssembly"]
 position = Vector3(0, 0.34, -1.06)
