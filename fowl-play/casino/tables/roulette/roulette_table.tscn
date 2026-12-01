@@ -668,7 +668,7 @@ material_override = SubResource("Mat_gold")
 mesh = SubResource("TableFootMesh")
 
 [node name="TableLeg_LB" type="MeshInstance3D" parent="Visuals" unique_id=838827934]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, 1.84)
 material_override = SubResource("Mat_dark")
 mesh = SubResource("TableLegMesh")
 
@@ -688,7 +688,7 @@ material_override = SubResource("Mat_gold")
 mesh = SubResource("TableFootMesh")
 
 [node name="TableLeg_RB" type="MeshInstance3D" parent="Visuals" unique_id=1433489974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, 1.84)
 material_override = SubResource("Mat_dark")
 mesh = SubResource("TableLegMesh")
 
