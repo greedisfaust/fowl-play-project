@@ -335,7 +335,11 @@ func _refine_wheel_track_visuals() -> void:
 			elif str(visual.name).begins_with("TrackFloorVisual_"):
 				visual.material_override = _roulette_material(Color("#24282a"), 0.58, 0.3)
 			elif str(visual.name).begins_with("TrackDeflectorVisual_"):
-				visual.material_override = _roulette_material(Color("#e0bd78"), 0.86, 0.19)
+				# Replace the old six oversized track blocks with eight classic
+				# diamonds on the sloped apron below the ball race.
+				visual.visible = false
+		elif child is CollisionShape3D and str(child.name).begins_with("TrackDeflector_"):
+			(child as CollisionShape3D).disabled = true
 	_build_classic_bowl(assembly, outer_track)
 	_build_classic_rotor(rotor)
 
@@ -446,7 +450,7 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 		if is_instance_valid(label):
 			var label_angle: float = angle
 			label.position = Vector3(sin(label_angle) * 0.775, 0.105, cos(label_angle) * 0.775)
-			label.rotation = Vector3(-PI * 0.5, 0.0, -label_angle)
+			label.rotation = Vector3(PI * 0.5, label_angle, 0.0)
 			label.font_size = 72
 			label.pixel_size = 0.00115
 			label.modulate = Color("#fff3d8")
