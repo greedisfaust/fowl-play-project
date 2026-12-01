@@ -382,19 +382,14 @@ func _add_inner_track_curb(outer_track: StaticBody3D) -> void:
 
 
 func _refine_wheel_track_visuals() -> void:
-	# Keep the collision track lean, but give the player a clearly readable
-	# physical roulette wheel: timber housing, recessed ball race, brass rails,
-	# rotating pocket bed, and a central spindle. These are visual-only meshes;
-	# the authored collision and host-authoritative ball simulation stay intact.
-	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
-	if is_instance_valid(outer_track):
-		for child: Node in outer_track.get_children():
-			if child is MeshInstance3D and str(child.name).begins_with("TrackRailVisual_"):
-				(child as MeshInstance3D).visible = false
+	# Complete the visible bowl, pocket compartments, and central rotor.
+	# Keep authored track rail meshes visible: hiding them was what left the
+	# ball path looking unfinished even though their colliders still existed.
 	var generated_rim: Node = get_node_or_null("WheelAssembly/RouletteTrackRim")
 	if is_instance_valid(generated_rim):
 		generated_rim.queue_free()
 	_build_wheel_presentation()
+	_build_numbered_pocket_cups()
 
 
 func _build_wheel_presentation() -> void:
@@ -433,6 +428,10 @@ func _build_wheel_presentation() -> void:
 
 	var lower_trim := _make_wheel_torus(track_radius + 0.105, 0.018, 64)
 	_add_wheel_mesh(housing, "WheelLowerBrassTrim", lower_trim, brass, center + Vector3(0.0, track_y - 0.035, 0.0))
+	var bowl_wall := _make_cylindrical_wall_mesh(track_radius + 0.12, 0.34, 128)
+	_add_wheel_mesh(housing, "RouletteOuterBowlWall", bowl_wall, wood, center + Vector3(0.0, track_y + 0.14, 0.0))
+	var bowl_cap := _make_wheel_torus(track_radius + 0.12, 0.026, 128)
+	_add_wheel_mesh(housing, "RouletteOuterBowlBrassCap", bowl_cap, brass, center + Vector3(0.0, track_y + 0.31, 0.0))
 
 	# The broad dark race is the visible stage for the ball. The two narrow
 	# brass rails frame it without the tall upright ring that previously blocked
@@ -472,6 +471,104 @@ func _build_wheel_presentation() -> void:
 	spindle_cap.radial_segments = 32
 	spindle_cap.rings = 16
 	_add_wheel_mesh(wheel_rotor, "RouletteSpindleCap", spindle_cap, pale_brass, Vector3(0.0, 0.155, 0.0))
+
+
+func _build_numbered_pocket_cups() -> void:
+	if not is_instance_valid(wheel_rotor) or wheel_rotor.get_node_or_null("NumberedPocketCups") != null:
+		return
+	var cups := Node3D.new()
+	cups.name = "NumberedPocketCups"
+	wheel_rotor.add_child(cups)
+	var red_material := _wheel_material(Color("#8d2028"), 0.22, 0.34)
+	var black_material := _wheel_material(Color("#171a20"), 0.32, 0.3)
+	var green_material := _wheel_material(Color("#087448"), 0.2, 0.34)
+	var brass_material := _wheel_material(Color("#d0a65d"), 0.82, 0.22)
+	var half_angle: float = PI / float(Rules.POCKET_COUNT) * 0.88
+	var cup_mesh := _make_pocket_wedge_mesh(0.545, 0.735, half_angle, 5)
+	for number: int in range(Rules.POCKET_COUNT):
+		var pocket: Node3D = wheel_rotor.get_node_or_null("PocketSurface_%02d" % number) as Node3D
+		if not is_instance_valid(pocket):
+			continue
+		var angle: float = atan2(pocket.position.x, pocket.position.z)
+		var material: Material = green_material
+		match Rules.pocket_color(number):
+			&"red": material = red_material
+			&"black": material = black_material
+		var cup := MeshInstance3D.new()
+		cup.name = "PocketCup_%02d" % number
+		cup.mesh = cup_mesh
+		cup.material_override = material
+		cup.position = Vector3(0.0, 0.012, 0.0)
+		cup.rotation.y = angle
+		cups.add_child(cup)
+		var divider_visual := wheel_rotor.get_node_or_null("PocketDividerVisual_%02d" % number) as MeshInstance3D
+		if is_instance_valid(divider_visual):
+			divider_visual.visible = true
+			divider_visual.scale.y = 1.85
+			divider_visual.scale.z = 1.18
+			divider_visual.material_override = brass_material
+	var inner_lip := _make_wheel_torus(0.535, 0.018, 96)
+	_add_wheel_mesh(cups, "PocketInnerBrassLip", inner_lip, brass_material, Vector3(0.0, 0.035, 0.0))
+	var outer_lip := _make_wheel_torus(0.745, 0.022, 96)
+	_add_wheel_mesh(cups, "PocketOuterBrassLip", outer_lip, brass_material, Vector3(0.0, 0.035, 0.0))
+
+
+func _make_pocket_wedge_mesh(inner_radius: float, outer_radius: float, half_angle: float, arc_steps: int) -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for index: int in range(arc_steps + 1):
+		var angle: float = lerpf(-half_angle, half_angle, float(index) / float(arc_steps))
+		for radius: float in [inner_radius, outer_radius]:
+			vertices.append(Vector3(sin(angle) * radius, 0.0, cos(angle) * radius))
+			normals.append(Vector3.UP)
+			uvs.append(Vector2(sin(angle), cos(angle)))
+	for index: int in range(arc_steps):
+		var inner_a: int = index * 2
+		var outer_a: int = inner_a + 1
+		var inner_b: int = (index + 1) * 2
+		var outer_b: int = inner_b + 1
+		indices.append_array(PackedInt32Array([inner_a, outer_a, inner_b, outer_a, outer_b, inner_b]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+func _make_cylindrical_wall_mesh(radius: float, height: float, segments: int) -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for index: int in range(segments):
+		var angle_a: float = float(index) / float(segments) * TAU
+		var angle_b: float = float(index + 1) / float(segments) * TAU
+		var a_bottom := Vector3(sin(angle_a) * radius, -height * 0.5, cos(angle_a) * radius)
+		var a_top := Vector3(sin(angle_a) * radius, height * 0.5, cos(angle_a) * radius)
+		var b_bottom := Vector3(sin(angle_b) * radius, -height * 0.5, cos(angle_b) * radius)
+		var b_top := Vector3(sin(angle_b) * radius, height * 0.5, cos(angle_b) * radius)
+		var base: int = vertices.size()
+		vertices.append_array(PackedVector3Array([a_bottom, b_bottom, a_top, b_top]))
+		var normal_a := Vector3(sin(angle_a), 0.0, cos(angle_a))
+		var normal_b := Vector3(sin(angle_b), 0.0, cos(angle_b))
+		normals.append_array(PackedVector3Array([normal_a, normal_b, normal_a, normal_b]))
+		uvs.append_array(PackedVector2Array([Vector2(float(index) / segments, 1.0), Vector2(float(index + 1) / segments, 1.0), Vector2(float(index) / segments, 0.0), Vector2(float(index + 1) / segments, 0.0)]))
+		indices.append_array(PackedInt32Array([base, base + 1, base + 2, base + 1, base + 3, base + 2]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 func _make_wheel_annulus(inner_radius: float, outer_radius: float, segments: int) -> ArrayMesh:
