@@ -1,4 +1,4 @@
-[gd_scene load_steps=199 format=3]
+[gd_scene load_steps=198 format=3]
 
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_table.gd" id="1_table"]
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_visual_builder.gd" id="2_visual"]
@@ -123,10 +123,6 @@ size = Vector3(0.012, 0.04, 0.13)
 
 [sub_resource type="BoxShape3D" id="RotorDividerShape"]
 size = Vector3(0.018, 0.075, 0.13)
-
-[sub_resource type="CylinderShape3D" id="RotorFloorShape"]
-radius = 0.45
-height = 0.06
 
 [sub_resource type="BoxShape3D" id="RotorOuterRailShape"]
 size = Vector3(0.12, 0.15, 0.035)
@@ -1574,10 +1570,6 @@ shape = SubResource("RotorOuterRailShape")
 position = Vector3(-0.15548, 0.12, 0.90677)
 rotation = Vector3(0, 6.113369, 0)
 shape = SubResource("RotorOuterRailShape")
-
-[node name="RotorFloor" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0, -0.01, 0)
-shape = SubResource("RotorFloorShape")
 
 [node name="InnerCore" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
 position = Vector3(0, 0.075, 0)
