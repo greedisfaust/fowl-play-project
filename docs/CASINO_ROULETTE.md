@@ -35,7 +35,7 @@ Required children:
     RouletteTable
     ├── Visuals                         [roulette_visual_builder.gd]
     │   ├── WheelAssembly
-    │   │   ├── WheelRotor              [AnimatableBody3D]
+    │   │   ├── OuterTrack              [StaticBody3D, stationary collision rail]\n│   │   ├── WheelRotor              [AnimatableBody3D]
     │   │   │   ├── authored wheel meshes
     │   │   │   ├── pocket walls / separators / inner bowl collision
     │   │   │   └── PocketAnchors
@@ -140,7 +140,7 @@ These are gross returns, including the original stake, not net-profit multiplier
 
 The following checks are included in fowl-play/tests/run_casino_checks.bat:
 
-- roulette_rules_test.gd — pocket colors, full bet coverage, validation, payouts, and malformed-settlement rejection.
+- roulette_table_scene_test.gd: scene instantiation, all 37 pocket anchors, all 157 unique betting positions, and terminal/keypad/spin references.\n- roulette_rules_test.gd — pocket colors, full bet coverage, validation, payouts, and malformed-settlement rejection.
 - roulette_table_test.gd — multiple wagers from one player, multiple bettors in one round, a non-bettor starting the round, independent settlement, pre-start departure refunds, and synchronous day-end void refunds.
 
 These checks are authored but have not been run in Godot. Physical ball behavior, collision bias, and multiplayer interpolation still require an in-game host/client playtest.
