@@ -101,6 +101,7 @@ func bind_scene() -> bool:
 	_create_chip_batch()
 	_create_betting_panel_frames()
 	_create_betting_intersection_markers()
+	_create_premium_table_trim()
 	_create_ball()
 	spin_interactable.prompt_text = "START ROULETTE"
 	set_spin_ready(false, false)
@@ -386,6 +387,45 @@ func _create_betting_intersection_markers() -> void:
 		marker_index += 1
 
 	multimesh.instance_count = marker_index
+
+
+func _create_premium_table_trim() -> void:
+	# A continuous walnut-and-brass furniture silhouette ties the wheel and
+	# betting layout into one purpose-built roulette table.
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color("#a77b3f")
+	brass.metallic = 0.78
+	brass.roughness = 0.26
+
+	var table_trim_root := Node3D.new()
+	table_trim_root.name = "RoulettePremiumTableTrim"
+	add_child(table_trim_root)
+	_add_trim_box(table_trim_root, "OuterRail_Left", Vector3(0.028, 0.018, 3.46), Vector3(-1.005, 1.061, 0.42), brass)
+	_add_trim_box(table_trim_root, "OuterRail_Right", Vector3(0.028, 0.018, 3.46), Vector3(1.005, 1.061, 0.42), brass)
+	_add_trim_box(table_trim_root, "OuterRail_Front", Vector3(2.02, 0.018, 0.028), Vector3(0.0, 1.061, -1.31), brass)
+	_add_trim_box(table_trim_root, "OuterRail_Back", Vector3(2.02, 0.018, 0.028), Vector3(0.0, 1.061, 2.15), brass)
+
+	var board_root := Node3D.new()
+	board_root.name = "RouletteInsetBoardTrim"
+	var board_layout: Node3D = get_node_or_null(betting_spots_root_path) as Node3D
+	if not is_instance_valid(board_layout):
+		return
+	board_layout.add_child(board_root)
+	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.022, 3.36), Vector3(-0.92, -0.043, -0.095), brass)
+	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.022, 3.36), Vector3(1.16, -0.043, -0.095), brass)
+	_add_trim_box(board_root, "BoardRail_Front", Vector3(2.10, 0.022, 0.026), Vector3(0.12, -0.043, -1.775), brass)
+	_add_trim_box(board_root, "BoardRail_Back", Vector3(2.10, 0.022, 0.026), Vector3(0.12, -0.043, 1.585), brass)
+
+
+func _add_trim_box(parent_node: Node3D, node_name: String, dimensions: Vector3, position: Vector3, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	var box := BoxMesh.new()
+	box.size = dimensions
+	mesh_instance.mesh = box
+	mesh_instance.material_override = material
+	mesh_instance.position = position
+	parent_node.add_child(mesh_instance)
 
 
 func _make_chip_instance(instance_name: String, mesh: Mesh) -> MultiMeshInstance3D:
