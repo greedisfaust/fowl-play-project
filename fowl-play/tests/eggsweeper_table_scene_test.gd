@@ -36,7 +36,7 @@ func _run() -> void:
 		_check(visuals.tile_buttons[tile_index] != null and visuals.tile_buttons[tile_index].name == expected_name, "Tile index %d maps to %s" % [tile_index, expected_name])
 		var tile_collision: CollisionShape3D = visuals.tile_buttons[tile_index].get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
 		var tile_shape: BoxShape3D = tile_collision.shape as BoxShape3D if tile_collision != null else null
-		_check(tile_shape != null and tile_shape.size.is_equal_approx(Vector3(0.16, 0.06, 0.115)), "%s has a non-overlapping interaction hitbox" % expected_name)
+		_check(tile_shape != null and tile_shape.size.is_equal_approx(Vector3(0.16, 0.06, 0.10)), "%s has a non-overlapping interaction hitbox" % expected_name)
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
 	_check(table.has_method("_trigger_bomb_reaction"), "Bomb failure has a host-authoritative player ragdoll reaction")
 	var hidden_faces_blank: bool = true
