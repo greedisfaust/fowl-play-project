@@ -150,7 +150,9 @@ func _on_table_global_announcement(message: String, category: String, priority: 
 func _on_wager_changed(wager_id: String, status: String) -> void:
 	if not multiplayer.is_server() or status != "settled" or not is_instance_valid(_wallet):
 		return
-	if not is_instance_valid(_day_manager) or not bool(_day_manager.get("day_active")):
+	if not is_instance_valid(_day_manager):
+		return
+	if not bool(_day_manager.get("day_active")) and not _report_pending:
 		return
 	var wager: Dictionary = _wallet.call("get_wager", wager_id)
 	if wager.is_empty():
