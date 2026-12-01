@@ -45,6 +45,7 @@ func _ready() -> void:
 	if is_instance_valid(visuals):
 		visuals.tile_interacted.connect(_on_tile_interacted)
 		visuals.control_interacted.connect(_on_control_interacted)
+		_bind_tile_interaction_guards()
 	round_auto_resolution_requested.connect(_on_auto_resolution_requested)
 	_setup_betting_keypad()
 	_update_readout("READY  /  SELECT A WAGER", 0.0, "NO ROUND OWNER")
@@ -273,6 +274,30 @@ func _on_tile_interacted(tile_index: int, peer_id: int) -> void:
 func _rpc_request_reveal(tile_index: int) -> void:
 	if _is_authority() and _validate_remote_action_sender():
 		_handle_reveal(multiplayer.get_remote_sender_id(), tile_index)
+
+## Reject invalid tile presses before the shared button plays its click animation.
+## This keeps the physical feedback in lockstep with the host's round state.
+func _bind_tile_interaction_guards() -> void:
+	for tile_index: int in range(visuals.tile_buttons.size()):
+		var tile_button: Node = visuals.tile_buttons[tile_index]
+		if not is_instance_valid(tile_button):
+			continue
+		var interactable: Interactable = tile_button.get("interactable") as Interactable
+		if is_instance_valid(interactable):
+			interactable.availability_check = Callable(self, "_can_reveal_tile").bind(tile_index)
+
+func _can_reveal_tile(actor: Node, action: StringName, tile_index: int) -> bool:
+	if action != &"use" or not _is_authority():
+		return false
+	if state != TableState.RUNNING or _round_over:
+		return false
+	if not Rules.is_valid_tile(tile_index) or _revealed.has(tile_index):
+		return false
+	var peer_id: int = _peer_id_for_actor(actor)
+	if peer_id <= 0:
+		return false
+	_refresh_peer_proximity(peer_id)
+	return _is_near_table(peer_id)
 
 func _handle_reveal(peer_id: int, tile_index: int) -> Dictionary:
 	_refresh_peer_proximity(peer_id)
