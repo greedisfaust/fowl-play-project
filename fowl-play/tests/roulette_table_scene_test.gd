@@ -227,6 +227,19 @@ func _run() -> void:
 		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedFret_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 visible metal pocket separators")
 		var zero_plaque: Label3D = wheel_rotor.get_node_or_null("PocketLabel_00") as Label3D
 		_check(is_instance_valid(zero_plaque) and zero_plaque.visible and zero_plaque.font_size >= 72, "Wheelhead has clearly readable number plaques")
+		var live_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
+		_check(is_instance_valid(live_ball), "Roulette has a physical ball body")
+		if is_instance_valid(live_ball):
+			var initial_ball_position: Vector3 = live_ball.global_position
+			visuals.call("begin_authoritative_spin", -1.0)
+			for frame: int in range(36):
+				visuals.call("advance_rotor", 1.0 / 60.0)
+				await create_timer(1.0 / 60.0).timeout
+			var ball_local_after_spin: Vector3 = wheel_rotor.to_local(live_ball.global_position)
+			var ball_track_radius: float = Vector2(ball_local_after_spin.x, ball_local_after_spin.z).length()
+			_check(live_ball.global_position.distance_to(initial_ball_position) > 0.08, "Physical roulette ball travels after spin launch")
+			_check(ball_track_radius > 0.68 and ball_track_radius < 1.02, "Ball remains contained within the wheel track and apron")
+			_check(ball_local_after_spin.y > -0.08 and ball_local_after_spin.y < 0.48, "Ball remains above the wheel assembly instead of falling through")
 		_check(float(visuals.get("ball_radius")) >= 0.026, "Roulette ball is visibly enlarged")
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
 		var divider_shape: BoxShape3D = divider.shape as BoxShape3D
