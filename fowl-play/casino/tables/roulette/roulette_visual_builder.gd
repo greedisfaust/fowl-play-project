@@ -141,7 +141,7 @@ func _configure_terminal_bet_buttons(root: Node3D) -> void:
 			chip_anchor = Node3D.new()
 			chip_anchor.name = "ChipAnchor"
 			button.add_child(chip_anchor)
-		chip_anchor.position = Vector3(0.0, 0.075, 0.0)
+		chip_anchor.position = Vector3(0.0, 0.057, 0.0)
 
 
 func _collect_terminal_buttons(parent_node: Node, output: Array[Node]) -> void:
