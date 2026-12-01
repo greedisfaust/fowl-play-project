@@ -44,6 +44,8 @@ func _run() -> void:
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
 	_check(table.has_method("_trigger_bomb_reaction"), "Bomb failure has a host-authoritative player ragdoll reaction")
 	_check(table.is_connected("participant_left_after_start", Callable(table, "_on_participant_left_after_start")), "Leaving after start auto-resolves the solo wager")
+	var network: Node = root.get_node_or_null("Network")
+	_check(is_instance_valid(network) and network.has_signal("roster_changed") and network.is_connected("roster_changed", Callable(table, "_on_network_roster_changed")), "Disconnecting the wager owner auto-resolves the solo wager")
 	var hidden_faces_blank: bool = true
 	for tile_button: Node in visuals.tile_buttons:
 		if str(tile_button.get("display_text")) != "":
