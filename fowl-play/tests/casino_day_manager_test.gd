@@ -78,12 +78,25 @@ func _run() -> void:
 	_check(int(snapshot.get("final_wallet_snapshot", 0)) == 3559, "Deadline snapshots wallet before table cleanup")
 	_check(int(snapshot.get("seconds_remaining", -1)) == 0, "Deadline stops the timer")
 	_check(_day_finished_count == 2, "Five-minute deadline emits day-finished for the forced elevator return")
+	var day_three: Dictionary = manager.call("begin_casino_day", 3, 1000)
+	if not bool(day_three.get("ok", false)):
+		_finish(false, "Day 3 should initialize for the bankruptcy-return test.")
+		return
+	var bankruptcy_result: Dictionary = manager.call("finish_early_departure", 0)
+	_check(bool(bankruptcy_result.get("ok", false)), "An empty wallet can end the day before the five-minute deadline")
+	snapshot = manager.call("get_snapshot")
+	_check(bool(snapshot.get("day_result_recorded", false)), "Bankruptcy departure records a day result")
+	_check(not bool(snapshot.get("day_success", true)), "Bankruptcy departure is recorded as a quota failure")
+	_check(int(snapshot.get("final_wallet_snapshot", -1)) == 0, "Bankruptcy departure snapshots a zero wallet")
+	_check(not bool(snapshot.get("day_active", true)), "Bankruptcy departure stops the five-minute timer")
+	_check(_day_finished_count == 3, "Bankruptcy departure emits day-finished immediately")
+
 	manager.disconnect("day_finished", day_finished_callback)
 
 	if _failed:
 		quit(1)
 		return
-	print("CASINO DAY PASS: dynamic quota, live quota revocation, re-unlock, carried wallet, five-minute timer, early departure, and deadline snapshot")
+	print("CASINO DAY PASS: dynamic quota, live quota revocation, re-unlock, carried wallet, five-minute timer, early departure, deadline snapshot, and zero-wallet bankruptcy departure")
 	quit(0)
 
 

@@ -143,6 +143,33 @@ func _run() -> void:
 		_finish(false, "Session reset should clear the local casino-day state.")
 		return
 
+	# A zero shared wallet unlocks early return; the failed day uses the one-time House continuation.
+	fresh_run = manager.call("begin_new_run")
+	if not bool(fresh_run.get("ok", false)):
+		_finish(false, "A fresh run should be available for the bankruptcy departure test.")
+		return
+	manager.call("_publish_state", true, 1, 2, false)
+	day_start_result = day_manager.call("start_casino_day_after_disembark")
+	if not bool(day_start_result.get("ok", false)):
+		_finish(false, "The bankruptcy test day should start.")
+		return
+	day_manager.call("advance_day_timer", 1.0, 0)
+	if int(manager.call("get_departure_destination", 1)) != 0:
+		_finish(false, "An empty shared wallet should unlock the Casino elevator before the five-minute deadline.")
+		return
+	var bankruptcy_departure: Dictionary = day_manager.call("finish_early_departure", 0)
+	if not bool(bankruptcy_departure.get("ok", false)):
+		_finish(false, "An empty wallet should record an early failed day.")
+		return
+	if not bool(manager.call("complete_world_transition", 1, 0)):
+		_finish(false, "The bankruptcy return should resolve through normal Apartment progression.")
+		return
+	snapshot = manager.call("get_snapshot")
+	if not bool(snapshot.get("continuation_used", false)) or int(snapshot.get("continuation_loan_amount", 0)) != 500:
+		_finish(false, "The House should still grant its one-time 50% opening-wallet advance after bankruptcy.")
+		return
+	manager.call("reset_for_session_end")
+
 	# Day 10 failure uses the continuation to replay Day 10 once, then a second
 	# failed attempt ends the run instead of creating a Day 11.
 	var fresh_run: Dictionary = manager.call("begin_new_run")

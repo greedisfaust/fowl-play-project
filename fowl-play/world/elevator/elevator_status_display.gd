@@ -21,6 +21,9 @@ var _world_screen: Node
 var _screen_text: ScreenText
 var _occupancy: ElevatorOccupancy
 var _network: Node
+var _day_manager: Node
+var _wallet: Node
+var _early_departure_reason: String = ""
 
 ## Quota/run-state code will call set_early_departure_status once that system exists.
 var _early_departure_status_known: bool = false
@@ -31,6 +34,8 @@ func _ready() -> void:
 	_world_screen = get_node_or_null(world_screen_path)
 	_occupancy = get_node_or_null(occupancy_path) as ElevatorOccupancy
 	_network = get_node_or_null("/root/Network")
+	_day_manager = get_node_or_null("/root/CasinoDayManager")
+	_wallet = get_node_or_null("/root/CasinoWallet")
 
 	if _world_screen == null:
 		push_error("ElevatorStatusDisplay could not find its WorldScreen.")
@@ -63,6 +68,11 @@ func _ready() -> void:
 		if not _network.is_connected("roster_changed", _on_roster_changed):
 			_network.connect("roster_changed", _on_roster_changed)
 
+	if is_instance_valid(_day_manager) and _day_manager.has_signal("day_state_changed"):
+		_day_manager.day_state_changed.connect(_on_day_state_changed)
+	if is_instance_valid(_wallet) and _wallet.has_signal("wallet_changed"):
+		_wallet.wallet_changed.connect(_on_wallet_changed)
+	_refresh_early_departure_from_services()
 	_refresh_display()
 
 
@@ -72,13 +82,18 @@ func _exit_tree() -> void:
 	if is_instance_valid(_network) and _network.has_signal("roster_changed"):
 		if _network.is_connected("roster_changed", _on_roster_changed):
 			_network.disconnect("roster_changed", _on_roster_changed)
+	if is_instance_valid(_day_manager) and _day_manager.has_signal("day_state_changed") and _day_manager.day_state_changed.is_connected(_on_day_state_changed):
+		_day_manager.day_state_changed.disconnect(_on_day_state_changed)
+	if is_instance_valid(_wallet) and _wallet.has_signal("wallet_changed") and _wallet.wallet_changed.is_connected(_on_wallet_changed):
+		_wallet.wallet_changed.disconnect(_on_wallet_changed)
 
 
 ## Called by the future run/quota coordinator. The departure interaction must
 ## independently validate eligibility on the host.
-func set_early_departure_status(eligible: bool, _reason: String = "") -> void:
+func set_early_departure_status(eligible: bool, reason: String = "") -> void:
 	_early_departure_status_known = true
 	_early_departure_eligible = eligible
+	_early_departure_reason = reason
 	_refresh_display()
 
 
@@ -86,7 +101,34 @@ func set_early_departure_status(eligible: bool, _reason: String = "") -> void:
 func clear_early_departure_status() -> void:
 	_early_departure_status_known = false
 	_early_departure_eligible = false
+	_early_departure_reason = ""
 	_refresh_display()
+
+
+func _on_day_state_changed(_snapshot: Dictionary) -> void:
+	_refresh_early_departure_from_services()
+	_refresh_display()
+
+
+func _on_wallet_changed(_available_balance: int, _reserved_total: int) -> void:
+	_refresh_early_departure_from_services()
+	_refresh_display()
+
+
+func _refresh_early_departure_from_services() -> void:
+	if not is_instance_valid(_day_manager) or not is_instance_valid(_wallet):
+		return
+	var day_snapshot: Dictionary = _day_manager.call("get_snapshot")
+	if not bool(day_snapshot.get("day_active", false)):
+		_early_departure_status_known = false
+		_early_departure_eligible = false
+		_early_departure_reason = ""
+		return
+	var wallet_snapshot: Dictionary = _wallet.call("get_snapshot")
+	var available_balance: int = int(wallet_snapshot.get("available_balance", 0))
+	_early_departure_status_known = true
+	_early_departure_eligible = bool(day_snapshot.get("quota_reached", false)) or available_balance <= 0
+	_early_departure_reason = "BANKRUPT" if available_balance <= 0 else "QUOTA"
 
 
 func _on_occupants_changed(_peer_ids: Array[int]) -> void:
@@ -142,8 +184,8 @@ func _refresh_display() -> void:
 		if not _early_departure_status_known:
 			departure_status = "WAITING FOR QUOTA"
 		elif _early_departure_eligible:
-			departure_status = "READY TO DEPART"
-			status_color = COLOR_GREEN
+			departure_status = "BANKRUPT — RETURN NOW" if _early_departure_reason == "BANKRUPT" else "READY TO DEPART"
+			status_color = COLOR_RED if _early_departure_reason == "BANKRUPT" else COLOR_GREEN
 		else:
 			departure_status = "QUOTA NOT MET"
 			status_color = COLOR_RED

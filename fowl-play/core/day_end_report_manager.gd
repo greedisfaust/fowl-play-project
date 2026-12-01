@@ -191,19 +191,18 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 	var quota_delta := final_wallet - quota
 	var margin_text := "AHEAD BY %s" % _money(quota_delta) if quota_delta >= 0 else "SHORT BY %s" % _money(absi(quota_delta))
 	highlights.append("QUOTA %s — FINAL WALLET %s / TARGET %s (%s)" % ["REACHED" if success else "MISSED", _money(final_wallet), _money(quota), margin_text])
-	if day_number == 10:
-		if success:
-			highlights.append("DEBT SETTLED. CONTRACT FULFILLED. THE HOUSE HAS NOTHING LEFT TO SAY.")
-		else:
-			var run_manager: Node = get_node_or_null("/root/RunManager")
-			var continuation_used := is_instance_valid(run_manager) and bool(run_manager.get("continuation_used"))
-			if not continuation_used:
-				var starting_wallet := int(_day_manager.get("starting_wallet")) if is_instance_valid(_day_manager) else 0
-				var house_advance := ceili(float(starting_wallet) * 0.5)
-				highlights.append("DEBT REMAINS. EXTRA LIFE: RETRY GRANTED. HOUSE ADVANCE +%s." % _money(house_advance))
-			else:
-				highlights.append("DEBT REMAINS. CONTRACT FAILED. THE HOUSE HAS CLOSED THE BOOKS.")
-	return {"day": day_number, "success": success, "wallet": final_wallet, "quota": quota, "players": players, "events": featured_events, "highlights": highlights}
+	var run_manager: Node = get_node_or_null("/root/RunManager")
+	var continuation_used := is_instance_valid(run_manager) and bool(run_manager.get("continuation_used"))
+	var game_over := not success and continuation_used
+	if day_number == 10 and success:
+		highlights.append("DEBT SETTLED. CONTRACT FULFILLED. THE HOUSE HAS NOTHING LEFT TO SAY.")
+	elif not success and not continuation_used:
+		var starting_wallet := int(_day_manager.get("starting_wallet")) if is_instance_valid(_day_manager) else 0
+		var house_advance := ceili(float(starting_wallet) * 0.5)
+		highlights.append("THE HOUSE IS EXTENDING YOUR CREDIT. +%s TOMORROW — 50%% OF TODAY'S OPENING WALLET. DON'T FAIL THEM AGAIN." % _money(house_advance))
+	elif game_over:
+		highlights.append("THE HOUSE ALREADY GAVE YOU A CHANCE. NO FURTHER CREDIT. CONTRACT TERMINATED.")
+	return {"day": day_number, "success": success, "game_over": game_over, "wallet": final_wallet, "quota": quota, "players": players, "events": featured_events, "highlights": highlights}
 
 
 func _extract_event_amount(event_text: String) -> int:
@@ -458,11 +457,14 @@ func _build_report_ui() -> void:
 		card.add_child(card_text)
 		_left_column.add_child(card)
 	for item: String in _report_snapshot.get("highlights", []):
-		var notice := _make_label(item, 12, COLOR_TEXT, true)
+		var notice_color := COLOR_GOLD if item.contains("THE HOUSE IS EXTENDING") else Color("#FF6268") if item.contains("CONTRACT TERMINATED") else COLOR_TEXT
+		var notice := _make_label(item, 12, notice_color, true)
 		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		notice.custom_minimum_size.y = 48
+		notice.custom_minimum_size.y = 58 if item.contains("THE HOUSE") else 48
 		_left_column.add_child(notice)
-	var verdict := _make_label("RESULT: %s" % ("QUOTA CLEARED" if bool(_report_snapshot.get("success", false)) else "QUOTA MISSED"), 16, COLOR_GOLD, true)
+	var verdict_text := "CONTRACT FULFILLED" if bool(_report_snapshot.get("success", false)) and int(_report_snapshot.get("day", 0)) == 10 else "QUOTA CLEARED" if bool(_report_snapshot.get("success", false)) else "GAME OVER" if bool(_report_snapshot.get("game_over", false)) else "QUOTA MISSED"
+	var verdict_color := COLOR_GOLD if bool(_report_snapshot.get("success", false)) else Color("#FF6268")
+	var verdict := _make_label("RESULT: %s" % verdict_text, 16, verdict_color, true)
 	verdict.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_left_column.add_child(verdict)
 	var wallet_line := _make_label("WALLET  %s     QUOTA  %s" % [_money(int(_report_snapshot.get("wallet", 0))), _money(int(_report_snapshot.get("quota", 0)))], 13, COLOR_TEXT, false)
