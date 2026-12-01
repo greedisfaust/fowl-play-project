@@ -228,13 +228,15 @@ func _create_ball() -> void:
 	sphere_shape.radius = ball_radius
 	collision.shape = sphere_shape
 	ball.add_child(collision)
-	var actor_parent: Node = wheel_rotor.get_parent()
-	if not is_instance_valid(actor_parent):
-		actor_parent = get_parent()
+	# Keep the RigidBody3D outside the uniformly scaled wheel assembly.
+	# Godot physics bodies should not inherit the wheel's 0.64 transform scale.
+	var actor_parent: Node = get_parent()
 	if not is_instance_valid(actor_parent):
 		actor_parent = get_tree().current_scene
 	actor_parent.add_child(ball)
-	ball.global_transform = ball_spawn.global_transform
+	var spawn_transform: Transform3D = ball_spawn.global_transform
+	spawn_transform.basis = spawn_transform.basis.orthonormalized()
+	ball.global_transform = spawn_transform
 	ball.freeze = true
 	ball.visible = false
 
@@ -358,7 +360,9 @@ func begin_authoritative_spin(direction: float = -1.0) -> void:
 		return
 	ball.freeze = true
 	ball.sleeping = false
-	ball.global_transform = ball_spawn.global_transform
+	var spawn_transform: Transform3D = ball_spawn.global_transform
+	spawn_transform.basis = spawn_transform.basis.orthonormalized()
+	ball.global_transform = spawn_transform
 	var spawn_local: Vector3 = wheel_rotor.to_local(ball_spawn.global_position)
 	var spawn_offset: float = _rng.randf_range(-spawn_angle_variation, spawn_angle_variation)
 	ball.global_position = wheel_rotor.to_global(Basis(Vector3.UP, spawn_offset) * spawn_local)
