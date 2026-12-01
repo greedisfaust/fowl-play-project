@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 game_title = "WHEEL OF FORTUNE"
-game_description = "SET YOUR WAGER, CONFIRM, THEN PRESS SPIN. EVERY PLAYER WITH A CONFIRMED WAGER SHARES THE SAME RESULT."
+game_description = "SET WAGER, CONFIRM, THEN SPIN. ALL PLAYERS SHARE ONE RESULT. MULTIPLIERS 0X TO 5X."
 pending_heading = "YOUR WAGER"
 player_list_heading = "CONFIRMED PLAYERS"
 valid_message = "READY TO SPIN"
