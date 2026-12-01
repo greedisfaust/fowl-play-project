@@ -68,7 +68,7 @@ func _bind_authored_buttons() -> void:
 		button.connect("button_activated", _on_tile_button_activated.bind(tile_index))
 		tile_buttons.append(button)
 		tile_key_meshes.append(key)
-		key.material_override = _idle_material
+		_apply_key_material(key, _idle_material)
 		tile_index += 1
 
 	var controls_root := get_node_or_null("ControlButtons")
@@ -105,23 +105,38 @@ func set_tile_revealed(index: int, is_golden: bool) -> void:
 		return
 	var button := tile_buttons[index]
 	button.set("display_text", "GOLD" if is_golden else "BOMB")
-	tile_key_meshes[index].material_override = _gold_material if is_golden else _bomb_material
+	_apply_key_material(tile_key_meshes[index], _gold_material if is_golden else _bomb_material)
 	var interactable: Node = button.get("interactable")
 	if is_instance_valid(interactable):
 		interactable.set("prompt_text", "GOLDEN EGG FOUND" if is_golden else "BOMB REVEALED")
 	if not is_golden:
 		_spawn_bomb_burst(button)
 
+func _apply_key_material(key: MeshInstance3D, material: Material) -> void:
+	if not is_instance_valid(key) or material == null:
+		return
+	key.visible = true
+	key.material_override = material
+	# Keep a per-instance surface override as a fallback for the authored
+	# rounded keycap mesh if its tool script rebuilds the mesh resource.
+	if key.mesh != null:
+		for surface_index: int in range(key.mesh.get_surface_count()):
+			key.set_surface_override_material(surface_index, material)
+
 func _spawn_bomb_burst(button: Node3D) -> void:
 	if not is_instance_valid(button):
 		return
-	var particles := GPUParticles3D.new()
+	# A small CPU particle burst is more predictable across the project's
+	# supported render paths than relying on a GPU particle emitter for this
+	# short, local feedback effect.
+	var particles := CPUParticles3D.new()
 	particles.name = "EggsweeperBombBurst"
 	particles.amount = 26
 	particles.lifetime = 0.58
 	particles.one_shot = true
 	particles.explosiveness = 1.0
 	particles.local_coords = false
+	particles.visibility_aabb = AABB(Vector3(-2.0, -2.0, -2.0), Vector3(4.0, 4.0, 4.0))
 
 	var process_material := ParticleProcessMaterial.new()
 	process_material.direction = Vector3.UP
@@ -149,7 +164,7 @@ func _spawn_bomb_burst(button: Node3D) -> void:
 	add_child(particles)
 	particles.global_position = button.global_position + Vector3.UP * 0.12
 	particles.finished.connect(particles.queue_free)
-	particles.emitting = true
+	particles.restart()
 
 func set_round_readout(status: String, multiplier: float, owner_text: String) -> void:
 	_set_text(_status_text, status)
@@ -167,7 +182,7 @@ func clear_board() -> void:
 	for index: int in range(tile_buttons.size()):
 		var button := tile_buttons[index]
 		button.set("display_text", "")
-		tile_key_meshes[index].material_override = _idle_material
+		_apply_key_material(tile_key_meshes[index], _idle_material)
 		var interactable: Node = button.get("interactable")
 		if is_instance_valid(interactable):
 			interactable.set("prompt_text", "REVEAL EGG")
