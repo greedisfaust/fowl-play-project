@@ -22,11 +22,20 @@ var _golden_found: int = 0
 var _multiplier: float = 0.0
 var _round_over: bool = false
 var _network: Node
+var _terminal_original_title: String = ""
+var _terminal_original_accent_color: Color = Color.WHITE
 
 func _ready() -> void:
 	super._ready()
 	_rng.randomize()
 	_network = get_node_or_null("/root/Network")
+	if is_instance_valid(terminal_display):
+		var terminal_profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
+		if terminal_profile != null:
+			terminal_profile = terminal_profile.duplicate(true) as BettingTerminalProfile
+			terminal_display.call("set_profile", terminal_profile)
+			_terminal_original_title = terminal_profile.game_title
+			_terminal_original_accent_color = terminal_profile.accent_color
 	if is_instance_valid(proximity_area):
 		proximity_area.body_entered.connect(_on_proximity_entered)
 		proximity_area.body_exited.connect(_on_proximity_exited)
@@ -226,6 +235,7 @@ func _confirm_wager(peer_id: int, amount: int) -> Dictionary:
 	_round_over = false
 	_drafts.clear()
 	_last_selected_peer_id = 0
+	_restore_terminal_identity()
 	_update_readout("ROUND LIVE  /  FIND GOLDEN EGGS", 0.0, "WAGER OWNER  " + _owner_name)
 	if multiplayer.multiplayer_peer != null:
 		_rpc_round_started.rpc(_owner_peer_id, _owner_name, _stake)
@@ -245,6 +255,7 @@ func _rpc_round_started(owner_peer_id: int, owner_name: String, stake: int) -> v
 	_round_over = false
 	if is_instance_valid(visuals):
 		visuals.clear_board()
+	_restore_terminal_identity()
 	_update_readout("ROUND LIVE  /  FIND GOLDEN EGGS", 0.0, "WAGER OWNER  " + _owner_name)
 
 func _on_tile_interacted(tile_index: int, peer_id: int) -> void:
@@ -341,23 +352,25 @@ func _settle_loss(bomb_actor_peer_id: int = 0) -> void:
 	if not bool(result.get("ok", false)):
 		push_error("Eggsweeper loss settlement failed: " + str(result.get("reason", "")))
 		return
-	_update_readout("BOOM!  /  WAGER LOST", 0.0, "BLASTED  " + owner_label)
+	_show_failure_terminal(owner_label, _stake)
 	if bomb_actor_peer_id > 0:
 		_trigger_owner_blast(bomb_actor_peer_id)
 	if multiplayer.multiplayer_peer != null:
 		_rpc_round_finished.rpc("BOMB HIT", 0, false)
-	report_player_feedback(owner, "EGGSWEEPER  /  WAGER LOST", &"error")
+	report_player_feedback(owner, "GREED CONSUMES YOU  /  RUN FAILED  /  %s LOST" % _money(_stake), &"error")
 	if bomb_actor_peer_id > 0 and bomb_actor_peer_id != owner:
 		report_player_feedback(bomb_actor_peer_id, "YOU HIT THE BOMB  /  BOOM!", &"error")
-	report_global_announcement("%s HIT A BOMB!" % owner_label.to_upper(), "EGGSWEEPER", 2)
+	report_global_announcement("%s FAILED EGGSWEEPER — HIT A BOMB — %s LOST" % [owner_label.to_upper(), _money(_stake)], "EGGSWEEPER", 2)
 	_clear_round_data_deferred()
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_round_finished(reason: String, payout: int, won: bool) -> void:
 	_round_over = true
-	_update_readout("%s  /  %s" % [reason, _money(payout)], _multiplier, "ROUND COMPLETE")
 	if not won:
+		_show_failure_terminal(_owner_name, _stake)
 		_trigger_owner_blast(_owner_peer_id)
+	else:
+		_update_readout("%s  /  %s" % [reason, _money(payout)], _multiplier, "ROUND COMPLETE")
 
 func _trigger_owner_blast(peer_id: int) -> void:
 	if not _is_authority() or peer_id <= 0:
@@ -394,6 +407,28 @@ func _clear_round_data_deferred() -> void:
 func _reject(peer_id: int, message: String) -> Dictionary:
 	report_player_feedback(peer_id, message, &"error")
 	return _failure(message)
+
+func _restore_terminal_identity() -> void:
+	if not is_instance_valid(terminal_display):
+		return
+	var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
+	if profile == null:
+		return
+	profile.game_title = _terminal_original_title
+	profile.accent_color = _terminal_original_accent_color
+	terminal_display.call("refresh_display")
+
+func _show_failure_terminal(owner_label: String, lost_amount: int) -> void:
+	if not is_instance_valid(terminal_display):
+		return
+	var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
+	if profile == null:
+		return
+	profile.game_title = "GREED CONSUMES YOU"
+	profile.game_description = "RUN FAILED. %s LOST %s. THE BOMB ENDED YOUR RUN." % [owner_label.to_upper(), _money(lost_amount)]
+	profile.accent_color = Color("#e34b55")
+	profile.invalid_color = Color("#ff4d5a")
+	terminal_display.call("refresh_display")
 
 func _update_readout(status: String, multiplier: float, owner_text: String) -> void:
 	if is_instance_valid(visuals):
