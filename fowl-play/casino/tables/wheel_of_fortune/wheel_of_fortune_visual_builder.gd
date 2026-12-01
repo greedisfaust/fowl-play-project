@@ -6,7 +6,6 @@ class_name WheelOfFortuneVisualBuilder
 const Rules = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_rules.gd")
 
 signal spin_finished
-signal live_multiplier_changed(multiplier: float)
 
 @export var wheel_rotor_path: NodePath = ^"WheelAssembly/WheelRotor"
 @export var spin_button_path: NodePath = ^"WheelAssembly/SpinControl/TerminalButton"
@@ -115,17 +114,7 @@ func play_spin(final_angle: float, duration: float = 7.2) -> void:
 func _on_spin_tween_finished(completed_tween: Tween) -> void:
 	if _spin_tween == completed_tween:
 		_spin_tween = null
-	var segment_index: int = get_current_pointer_segment_index()
-	if Rules.is_valid_segment(segment_index):
-		live_multiplier_changed.emit(Rules.get_multiplier(segment_index))
 	spin_finished.emit()
-
-func get_current_pointer_segment_index() -> int:
-	if not is_instance_valid(wheel_rotor):
-		return -1
-	var local_angle: float = fposmod(PI * 0.5 - wheel_rotor.rotation.z, TAU)
-	var segment_offset: float = fposmod(local_angle - PI * 0.5, TAU)
-	return posmod(roundi(segment_offset / Rules.SEGMENT_ANGLE), Rules.SEGMENT_COUNT)
 
 func is_spin_running() -> bool:
 	return _spin_tween != null and _spin_tween.is_running()
@@ -138,9 +127,6 @@ func finish_spin_immediately(final_angle: float) -> void:
 	_spin_was_cancelled = false
 	if is_instance_valid(wheel_rotor):
 		wheel_rotor.rotation.z = final_angle
-	var segment_index: int = get_current_pointer_segment_index()
-	if Rules.is_valid_segment(segment_index):
-		live_multiplier_changed.emit(Rules.get_multiplier(segment_index))
 	spin_finished.emit()
 	if not had_running_tween:
 		_play_pointer_settle()
