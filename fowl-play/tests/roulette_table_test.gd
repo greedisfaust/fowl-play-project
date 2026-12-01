@@ -17,6 +17,7 @@ func _run() -> void:
 	_check_result(wallet.call("begin_run", 1000), true, "Initialize wallet for Roulette settlement test")
 	_test_multiple_independent_bets(wallet)
 	_test_spin_start_clears_selected_chip_values(wallet)
+	_test_round_cancellation_clears_selected_chip_values(wallet)
 	_test_departure_refunds(wallet)
 	_test_day_end_void_refund(wallet)
 	if _failed:
@@ -81,6 +82,25 @@ func _test_spin_start_clears_selected_chip_values(wallet: Node) -> void:
 	table.call("_rpc_begin_spin", 1)
 	_check(bool(table.get("_spinning")), "Replicated spin-start marks the client table as spinning")
 	_check(int(table.call("get_selected_wager", 1)) == 0, "Replicated spin-start clears stale selected chip values")
+	var visuals: Node = table.get("visuals") as Node
+	table.free()
+	if is_instance_valid(visuals):
+		visuals.free()
+
+
+func _test_round_cancellation_clears_selected_chip_values(wallet: Node) -> void:
+	_check_result(wallet.call("begin_run", 1000), true, "Reset wallet for round-cancellation selection test")
+	var table: Node3D = _create_table("roulette_cancel_sync_test")
+	_check_result(table.call("enter_proximity", 1), true, "Player enters round-cancellation test table")
+	_check_result(table.call("set_selected_wager", 1, 100), true, "Player selects a chip value before the round")
+	table.set("_replicated_bet_count", 1)
+	# A new round's visual reset must not erase the player's keypad selection.
+	table.call("_rpc_clear_round_visuals", false)
+	_check(int(table.call("get_selected_wager", 1)) == 100, "Starting a fresh open round preserves selected chip value")
+	# A true cancellation must clear that stale selection on clients.
+	table.call("_rpc_clear_round_visuals", true)
+	_check(int(table.call("get_selected_wager", 1)) == 0, "Cancelled round clears selected chip value")
+	_check(int(table.get("_replicated_bet_count")) == 0, "Cancelled round resets replicated wager count")
 	var visuals: Node = table.get("visuals") as Node
 	table.free()
 	if is_instance_valid(visuals):
