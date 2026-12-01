@@ -457,11 +457,11 @@ func _update_terminal_status() -> void:
 	var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
 	if is_instance_valid(profile):
 		if _spinning:
-			profile.game_description = "WHEEL SPINNING / ALL CONFIRMED WAGERS ARE LOCKED. WAIT FOR THE POINTER TO SETTLE."
+			profile.game_description = "WHEEL SPINNING / WAGERS LOCKED. WAIT FOR THE POINTER."
 		elif has_wagers:
-			profile.game_description = "%d PLAYER(S) READY / PRESS SPIN TO LOCK ALL CONFIRMED WAGERS. 0X LOSES, 0.5X RETURNS HALF, 1X BREAKS EVEN, UP TO 5X." % _selected_wagers.size()
+			profile.game_description = "%d READY / SPIN TO LOCK WAGERS. 0X LOSES, 0.5X HALF, 1X EVEN, UP TO 5X." % _selected_wagers.size()
 		else:
-			profile.game_description = "SET YOUR WAGER, CONFIRM, THEN PRESS SPIN. ALL CONFIRMED PLAYERS SHARE ONE RESULT. MULTIPLIERS RANGE FROM 0X TO 5X."
+			profile.game_description = "SET WAGER, CONFIRM, THEN SPIN. ALL PLAYERS SHARE ONE RESULT. MULTIPLIERS 0X TO 5X."
 	if terminal_display.has_method("refresh_display"):
 		terminal_display.call("refresh_display")
 
