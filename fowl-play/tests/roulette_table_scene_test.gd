@@ -213,7 +213,20 @@ func _run() -> void:
 			for track_child: Node in live_outer_track.get_children():
 				if track_child is MeshInstance3D and str(track_child.name).begins_with("TrackRailVisual_") and (track_child as MeshInstance3D).visible:
 					visible_rail_count += 1
-		_check(visible_rail_count == 0, "The old upright wire-like rail meshes are hidden without removing collision containment")
+		_check(visible_rail_count == 37, "All 37 authored ball-track rail segments are visible")
+		var classic_bowl: Node3D = wheel_assembly.get_node_or_null("ClassicRouletteBowl") as Node3D
+		_check(is_instance_valid(classic_bowl), "Wheel has a dedicated fixed wooden bowl assembly")
+		for bowl_part: String in ["BowlTimberBase", "BowlOuterTimberLip", "BowlOuterBrassInlay", "ContinuousBallTrackVisual", "BallTrackInnerBrassGuide", "BallTrackOuterBrassRim", "SlopedRouletteApron"]:
+			var bowl_mesh: MeshInstance3D = classic_bowl.get_node_or_null(bowl_part) as MeshInstance3D if is_instance_valid(classic_bowl) else null
+			_check(is_instance_valid(bowl_mesh) and bowl_mesh.visible and is_instance_valid(bowl_mesh.mesh), "Classic roulette bowl includes %s" % bowl_part)
+		_check(is_instance_valid(classic_bowl) and classic_bowl.find_children("ApronDeflector_*", "MeshInstance3D", false, false).size() == 8, "Eight visible diamond deflectors surround the apron")
+		_check(is_instance_valid(classic_bowl) and classic_bowl.find_children("ApronSupport_*", "CollisionShape3D", false, false).size() == 72, "Apron has continuous physical support beneath the ball")
+		_check(is_instance_valid(live_outer_track) and live_outer_track.find_children("ApronDeflectorCollision_*", "CollisionShape3D", false, false).size() == 8, "Eight deflectors have matching physical collision")
+		var classic_rotor: Node3D = wheel_rotor.get_node_or_null("ClassicNumberedWheelhead") as Node3D
+		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedCup_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 individual colored pocket compartments")
+		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedFret_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 visible metal pocket separators")
+		var zero_plaque: Label3D = wheel_rotor.get_node_or_null("PocketLabel_00") as Label3D
+		_check(is_instance_valid(zero_plaque) and zero_plaque.visible and zero_plaque.font_size >= 72, "Wheelhead has clearly readable number plaques")
 		_check(float(visuals.get("ball_radius")) >= 0.026, "Roulette ball is visibly enlarged")
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
 		var divider_shape: BoxShape3D = divider.shape as BoxShape3D
