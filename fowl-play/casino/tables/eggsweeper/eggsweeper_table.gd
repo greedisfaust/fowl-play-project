@@ -427,7 +427,7 @@ func _apply_bomb_impulse_after_physics(actor_peer_id: int, tile_index: int) -> v
 		push_direction = -global_basis.z
 	push_direction = (push_direction.normalized() + Vector3.UP * 0.55).normalized()
 	var hit_position: Vector3 = player.global_position + Vector3.UP * 1.0
-	var applied: bool = bool(rig.call("apply_combat_impulse", push_direction, hit_position, 7.0, 0.24))
+	var applied: bool = bool(rig.call("apply_combat_impulse", push_direction, hit_position, 32.0, 0.38))
 	if not applied:
 		push_warning("Eggsweeper bomb reaction: ragdoll started but impulse was not applied to peer %d." % actor_peer_id)
 
@@ -478,7 +478,7 @@ func _show_failure_terminal(_owner_label: String, _lost_amount: int) -> void:
 	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
 	if not is_instance_valid(screen_text):
 		return
-	var font_size: int = 84
+	var font_size: int = 148
 	var markup: String = "[center][color=#ff6570][font_size=%d][b]GREED WILL CONSUME YOU[/b][/font_size][/color][/center]" % font_size
 	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
 	_flash_terminal(Color("#e34b55"))
@@ -491,8 +491,8 @@ func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
 		return
 
 	# Result typography is independent of the terminal's dense wager layout.
-	var multiplier_size: int = 108
-	var cashout_size: int = 76
+	var multiplier_size: int = 204
+	var cashout_size: int = 132
 	var gold_hex: String = Color("#ffd36a").to_html(false)
 	var markup: String = "[center][color=#%s][font_size=%d][b]%.2fX[/b][/font_size][/color][/center]\n" % [gold_hex, multiplier_size, multiplier]
 	markup += "\n[center][color=#fff1cf][font_size=%d][b]%s[/b][/font_size][/color][/center]" % [cashout_size, _money(cashout_value)]
@@ -509,16 +509,16 @@ func _flash_terminal(flash_color: Color) -> void:
 	var background: ColorRect = screen_text.get_parent().get_node_or_null("Background") as ColorRect
 	if is_instance_valid(background):
 		var base_color: Color = screen_text.background_color
-		var peak_color: Color = base_color.lerp(flash_color, 0.82)
+		var peak_color: Color = base_color.lerp(flash_color, 0.96)
 		background.color = base_color
 		_terminal_flash_tween = background.create_tween()
-		_terminal_flash_tween.tween_property(background, "color", peak_color, 0.12)
-		_terminal_flash_tween.tween_property(background, "color", base_color, 0.55)
+		_terminal_flash_tween.tween_property(background, "color", peak_color, 0.18)
+		_terminal_flash_tween.tween_property(background, "color", base_color, 0.85)
 	else:
 		screen_text.modulate = Color.WHITE
 		_terminal_flash_tween = screen_text.create_tween()
-		_terminal_flash_tween.tween_property(screen_text, "modulate", Color(1.6, 1.3, 0.65, 1.0), 0.12)
-		_terminal_flash_tween.tween_property(screen_text, "modulate", Color.WHITE, 0.55)
+		_terminal_flash_tween.tween_property(screen_text, "modulate", Color(2.0, 1.65, 0.8, 1.0), 0.18)
+		_terminal_flash_tween.tween_property(screen_text, "modulate", Color.WHITE, 0.85)
 
 func _update_readout(status: String, multiplier: float, owner_text: String) -> void:
 	if is_instance_valid(visuals):
