@@ -225,6 +225,10 @@ func _run() -> void:
 		var classic_rotor: Node3D = wheel_rotor.get_node_or_null("ClassicNumberedWheelhead") as Node3D
 		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedCup_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 individual colored pocket compartments")
 		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedFret_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 visible metal pocket separators")
+		_check(is_instance_valid(classic_rotor) and classic_rotor.get_node_or_null("NumberedWheelheadBacking") is MeshInstance3D, "New wheelhead has its own solid timber backing plate")
+		_check(wheel_rotor.get_node_or_null("RotorVisualDisc") == null and wheel_rotor.get_node_or_null("WheelHub") == null, "Legacy flat rotor disc and block hub are removed, not layered underneath")
+		var legacy_surface: MeshInstance3D = wheel_rotor.get_node_or_null("PocketSurface_00") as MeshInstance3D
+		_check(is_instance_valid(legacy_surface) and legacy_surface.mesh == null and not legacy_surface.visible, "Legacy square pocket tile mesh is removed while its physics anchor remains")
 		var zero_plaque: Label3D = wheel_rotor.get_node_or_null("PocketLabel_00") as Label3D
 		_check(is_instance_valid(zero_plaque) and zero_plaque.visible and zero_plaque.font_size >= 72, "Wheelhead has clearly readable number plaques")
 		var live_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
