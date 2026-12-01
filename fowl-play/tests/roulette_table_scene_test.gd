@@ -238,13 +238,21 @@ func _run() -> void:
 		_check(is_instance_valid(live_ball), "Roulette has a physical ball body")
 		if is_instance_valid(live_ball):
 			var initial_ball_position: Vector3 = live_ball.global_position
+			var initial_rotor_angle: float = wheel_rotor.rotation.y
+			var initial_assembly_ball: Vector3 = wheel_assembly.to_local(initial_ball_position)
 			visuals.call("begin_authoritative_spin", -1.0)
 			for frame: int in range(36):
 				visuals.call("advance_rotor", 1.0 / 60.0)
 				visuals.call("advance_ball", 1.0 / 60.0)
 				await create_timer(1.0 / 60.0).timeout
 			var ball_local_after_spin: Vector3 = wheel_rotor.to_local(live_ball.global_position)
+			var ball_assembly_after: Vector3 = wheel_assembly.to_local(live_ball.global_position)
 			var ball_track_radius: float = Vector2(ball_local_after_spin.x, ball_local_after_spin.z).length()
+			var ball_orbit_angle_before: float = atan2(initial_assembly_ball.x, initial_assembly_ball.z)
+			var ball_orbit_angle_after: float = atan2(ball_assembly_after.x, ball_assembly_after.z)
+			var ball_orbit_delta: float = absf(wrapf(ball_orbit_angle_after - ball_orbit_angle_before, -PI, PI))
+			_check(ball_orbit_delta > 0.25, "Ball visibly orbits independently in stationary WheelAssembly space")
+			_check(absf(wrapf(wheel_rotor.rotation.y - initial_rotor_angle, -PI, PI)) > 0.25, "Numbered rotor spins independently beneath the ball")
 			_check(live_ball.global_position.distance_to(initial_ball_position) > 0.08, "Physical roulette ball travels after spin launch")
 			_check(ball_track_radius > 0.54 and ball_track_radius < 1.02, "Ball remains inside the track-to-pocket physical path")
 			_check(ball_local_after_spin.y > -0.08 and ball_local_after_spin.y < 0.48, "Ball remains above the wheel assembly instead of falling through")
