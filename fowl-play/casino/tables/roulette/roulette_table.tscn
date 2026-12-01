@@ -1370,67 +1370,67 @@ mesh = SubResource("TrackRailMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TrackDeflector_1" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(0.00000, 0.09, 0.84000)
+position = Vector3(0.00000, 0.09, 0.88500)
 rotation = Vector3(0, 0.420000, 0)
 shape = SubResource("TrackDeflectorShape")
 
 [node name="TrackDeflectorVisual_1" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(0.00000, 0.09, 0.84000)
+position = Vector3(0.00000, 0.09, 0.88500)
 rotation = Vector3(0, 0.420000, 0)
 mesh = SubResource("TrackDeflectorMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TrackDeflector_2" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(0.72746, 0.09, 0.42000)
+position = Vector3(0.76643, 0.09, 0.44250)
 rotation = Vector3(0, 1.467198, 0)
 shape = SubResource("TrackDeflectorShape")
 
 [node name="TrackDeflectorVisual_2" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(0.72746, 0.09, 0.42000)
+position = Vector3(0.76643, 0.09, 0.44250)
 rotation = Vector3(0, 1.467198, 0)
 mesh = SubResource("TrackDeflectorMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TrackDeflector_3" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(0.72746, 0.09, -0.42000)
+position = Vector3(0.76643, 0.09, -0.44250)
 rotation = Vector3(0, 2.514395, 0)
 shape = SubResource("TrackDeflectorShape")
 
 [node name="TrackDeflectorVisual_3" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(0.72746, 0.09, -0.42000)
+position = Vector3(0.76643, 0.09, -0.44250)
 rotation = Vector3(0, 2.514395, 0)
 mesh = SubResource("TrackDeflectorMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TrackDeflector_4" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(0.00000, 0.09, -0.84000)
+position = Vector3(0.00000, 0.09, -0.88500)
 rotation = Vector3(0, 3.561593, 0)
 shape = SubResource("TrackDeflectorShape")
 
 [node name="TrackDeflectorVisual_4" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(0.00000, 0.09, -0.84000)
+position = Vector3(0.00000, 0.09, -0.88500)
 rotation = Vector3(0, 3.561593, 0)
 mesh = SubResource("TrackDeflectorMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TrackDeflector_5" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(-0.72746, 0.09, -0.42000)
+position = Vector3(-0.76643, 0.09, -0.44250)
 rotation = Vector3(0, 4.608790, 0)
 shape = SubResource("TrackDeflectorShape")
 
 [node name="TrackDeflectorVisual_5" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(-0.72746, 0.09, -0.42000)
+position = Vector3(-0.76643, 0.09, -0.44250)
 rotation = Vector3(0, 4.608790, 0)
 mesh = SubResource("TrackDeflectorMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TrackDeflector_6" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(-0.72746, 0.09, 0.42000)
+position = Vector3(-0.76643, 0.09, 0.44250)
 rotation = Vector3(0, 5.655988, 0)
 shape = SubResource("TrackDeflectorShape")
 
 [node name="TrackDeflectorVisual_6" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
-position = Vector3(-0.72746, 0.09, 0.42000)
+position = Vector3(-0.76643, 0.09, 0.44250)
 rotation = Vector3(0, 5.655988, 0)
 mesh = SubResource("TrackDeflectorMesh")
 material_override = SubResource("Mat_gold")
