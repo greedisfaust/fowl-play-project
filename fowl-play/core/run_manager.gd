@@ -59,6 +59,14 @@ func _ready() -> void:
 		false,
 		false
 	)
+	_debug_hub.call(
+		"command",
+		&"run_set_day",
+		Callable(self, "_debug_set_day"),
+		"Start a fresh $1,000 development run at the requested day in the Apartment. Host only.",
+		true,
+		true
+	)
 
 
 func _exit_tree() -> void:
@@ -68,6 +76,7 @@ func _exit_tree() -> void:
 	_debug_hub.call("unwatch", &"run/day")
 	_debug_hub.call("unwatch", &"run/phase")
 	_debug_hub.call("unwatch", &"run/casino_departure_allowed")
+	_debug_hub.call("unregister_command", &"run_set_day")
 
 
 ## MainController is persistent; bind its world signal once so progression commits survive elevator scene swaps.
@@ -150,6 +159,40 @@ func _debug_run_status(_args: Array[Variant]) -> Dictionary:
 	if is_instance_valid(_casino_wallet):
 		snapshot["wallet"] = _casino_wallet.call("get_snapshot")
 	return snapshot
+
+
+## Development-only jump to a selected day. Always resets the shared wallet and
+## progression ledger so the selected day begins cleanly from the Apartment.
+func _debug_set_day(args: Array[Variant]) -> Dictionary:
+	if not _is_authority():
+		return _failure("Only the host can set the development day.")
+	if args.size() != 1 or not str(args[0]).is_valid_int():
+		return _failure("Usage: run_set_day <1-10>")
+	var requested_day := int(args[0])
+	if requested_day < 1 or requested_day > MAX_DAYS:
+		return _failure("Day must be between 1 and %d." % MAX_DAYS)
+	var day_manager: Node = get_node_or_null("/root/CasinoDayManager")
+	if is_instance_valid(day_manager) and bool(day_manager.get("day_active")):
+		return _failure("Cannot jump days while a casino day is active. Return to the Apartment first.")
+	if run_active and phase == Phase.CASINO:
+		return _failure("Cannot jump days while the Casino world is active. Return to the Apartment first.")
+	if not is_instance_valid(_casino_wallet):
+		return _failure("CasinoWallet is unavailable.")
+	var wallet_result: Dictionary = _casino_wallet.call("begin_run", INITIAL_RUN_WALLET)
+	if not bool(wallet_result.get("ok", false)):
+		return _failure("Could not reset the test wallet: %s" % str(wallet_result.get("reason", "unknown wallet error")))
+	continuation_used = false
+	continuation_loan_amount = 0
+	repeat_day_after_rest = false
+	last_day_success = false
+	last_day_final_wallet = 0
+	last_day_quota = 0
+	# Publish IDLE first so CasinoDayManager clears any previously recorded result,
+	# including a failed Day 10 that would otherwise block the same-day test.
+	_publish_state(false, 0, Phase.IDLE, false)
+	_publish_state(true, requested_day, Phase.APARTMENT, false)
+	_log("Development run reset to Day %d in the Apartment with $1,000." % requested_day)
+	return _success(get_snapshot())
 
 
 ## The progression manager asks for a destination; the elevator never decides game rules.
