@@ -11,10 +11,10 @@
 [ext_resource type="FontFile" uid="uid://ws0yv8acsgcw" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="9_font"]
 
 [sub_resource type="BoxShape3D" id="TableBodyCollisionShape"]
-size = Vector3(2, 0.175, 2.4)
+size = Vector3(2, 0.175, 3.5)
 
 [sub_resource type="BoxShape3D" id="TableTopCollisionShape"]
-size = Vector3(2.04, 0.12, 2.4380908)
+size = Vector3(2.04, 0.12, 3.5)
 
 [sub_resource type="BoxShape3D" id="TableLegCollisionShape"]
 size = Vector3(0.18, 0.82, 0.18)
@@ -32,8 +32,13 @@ albedo_color = Color(0.72, 0.49, 0.19, 1)
 metallic = 0.82
 roughness = 0.24
 
+[sub_resource type="StandardMaterial3D" id="Mat_walnut"]
+albedo_color = Color(0.105, 0.043, 0.021, 1)
+metallic = 0.28
+roughness = 0.31
+
 [sub_resource type="BoxMesh" id="TableTopMesh"]
-size = Vector3(2.04, 0.12, 2.3575497)
+size = Vector3(2.04, 0.12, 3.5)
 
 [sub_resource type="BoxMesh" id="TableLegMesh"]
 size = Vector3(0.18, 0.82, 0.18)
@@ -619,41 +624,41 @@ script = ExtResource("2_visual")
 [node name="TableCollision" type="StaticBody3D" parent="Visuals" unique_id=883358276]
 
 [node name="TableBodyShape" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=986641007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.42)
 shape = SubResource("TableBodyCollisionShape")
 
 [node name="TableTopShape" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1247997684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5527137e-15, 1, 1.3050454)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.42)
 shape = SubResource("TableTopCollisionShape")
 
 [node name="TableLegShape_LF" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1254045125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1.0)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_LB" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=874856088]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, 1.84)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_RF" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1737081827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1.0)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_RB" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=589744396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, 1.84)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableBody" type="MeshInstance3D" parent="Visuals" unique_id=1842099856]
-transform = Transform3D(10.52632, 0, 0, 0, 7, 0, 0, 0, 12.63158, 0, 0.82, 0.6308389)
+transform = Transform3D(10.52632, 0, 0, 0, 7, 0, 0, 0, 38.88889, 0, 0.82, 0.42)
 material_override = SubResource("Mat_dark")
 mesh = SubResource("SpotMesh")
 
 [node name="TableTop" type="MeshInstance3D" parent="Visuals" unique_id=1916261935]
-transform = Transform3D(0.9842894, -0.17656258, -6.8673245e-10, 0.17656258, 0.9842894, 7.717795e-09, -6.8673245e-10, -7.717795e-09, 1, -3.5527137e-15, 1, 1.1907749)
-material_override = SubResource("Mat_gold")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.42)
+material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableTopMesh")
 
 [node name="TableLeg_LF" type="MeshInstance3D" parent="Visuals" unique_id=1384170915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1.0)
 material_override = SubResource("Mat_dark")
 mesh = SubResource("TableLegMesh")
 
@@ -668,12 +673,12 @@ material_override = SubResource("Mat_dark")
 mesh = SubResource("TableLegMesh")
 
 [node name="TableFoot_LB" type="MeshInstance3D" parent="Visuals" unique_id=958975132]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.055, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.055, 1.84)
 material_override = SubResource("Mat_gold")
 mesh = SubResource("TableFootMesh")
 
 [node name="TableLeg_RF" type="MeshInstance3D" parent="Visuals" unique_id=1766873755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1.0)
 material_override = SubResource("Mat_dark")
 mesh = SubResource("TableLegMesh")
 
@@ -688,7 +693,7 @@ material_override = SubResource("Mat_dark")
 mesh = SubResource("TableLegMesh")
 
 [node name="TableFoot_RB" type="MeshInstance3D" parent="Visuals" unique_id=818515139]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.055, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.055, 1.84)
 material_override = SubResource("Mat_gold")
 mesh = SubResource("TableFootMesh")
 
@@ -696,7 +701,7 @@ mesh = SubResource("TableFootMesh")
 transform = Transform3D(-0.028991386, -0.21098737, -0.39687598, -0.0051973574, 1.3313857, -0.06288666, 1.0045682, 0.0007992204, -0.011779021, -1.1730837e-08, 1.1275, 0.9483703)
 
 [node name="BoardFelt" type="MeshInstance3D" parent="Visuals/BettingLayout" unique_id=628968066]
-transform = Transform3D(13.499996, 0, 0, 0, 1, 0, -2.3841858e-07, 0, 18.2, 0, -0.054999948, 0)
+transform = Transform3D(11.0, 0, 0, 0, 1, 0, 0, 0, 37.3, 0.12, -0.055, -0.095)
 material_override = SubResource("Mat_felt")
 mesh = SubResource("SpotMesh")
 
