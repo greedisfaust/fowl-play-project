@@ -897,10 +897,10 @@ func stop_host_simulation() -> void:
 	_leg_controller.call("reset")
 	_leg_pose_active = false
 
-func stop_host_simulation_with_blend(duration: float, recovery_variant: StringName = &"") -> void:
+func stop_host_simulation_with_blend(duration: float, recovery_variant: StringName = &"", use_standing_pose: bool = false) -> void:
 	# Outside modification_processed the host skeleton can contain the
 	# pre-physics (rest) pose. Reconstruct the same final sample sent to clients.
-	var final_pose: PackedInt32Array = capture_quantized_pose()
+	var final_pose: PackedInt32Array = capture_standing_quantized_pose() if use_standing_pose else capture_quantized_pose()
 	var old_skeleton_world: Transform3D = skeleton.global_transform
 	stop_host_simulation()
 	if valid_pose(final_pose):
@@ -916,6 +916,28 @@ func capture_quantized_pose() -> PackedInt32Array:
 	if simulator.is_simulating_physics() and not _latest_host_pose.is_empty():
 		return _latest_host_pose
 	return _encode_current_pose()
+
+## Encode the saved standing pose for recovery after a ragdoll leaves world bounds.
+## Sending this pose prevents remote clients from blending up from far below the map.
+func capture_standing_quantized_pose() -> PackedInt32Array:
+	if _standing_pose.size() != skeleton.get_bone_count() or not _has_valid_bones():
+		return capture_quantized_pose()
+	var data := PackedInt32Array()
+	data.resize(EXPECTED_PHYSICAL_BONES * POSE_VALUES_PER_BONE)
+	for bone_number: int in range(EXPECTED_PHYSICAL_BONES):
+		var pose: Transform3D = _standing_pose[_bone_indices[bone_number]]
+		if not pose.is_finite():
+			return capture_quantized_pose()
+		var rotation: Quaternion = pose.basis.get_rotation_quaternion().normalized()
+		var offset: int = bone_number * POSE_VALUES_PER_BONE
+		data[offset] = roundi(pose.origin.x * POSITION_QUANTIZATION)
+		data[offset + 1] = roundi(pose.origin.y * POSITION_QUANTIZATION)
+		data[offset + 2] = roundi(pose.origin.z * POSITION_QUANTIZATION)
+		data[offset + 3] = roundi(rotation.x * ROTATION_QUANTIZATION)
+		data[offset + 4] = roundi(rotation.y * ROTATION_QUANTIZATION)
+		data[offset + 5] = roundi(rotation.z * ROTATION_QUANTIZATION)
+		data[offset + 6] = roundi(rotation.w * ROTATION_QUANTIZATION)
+	return data
 
 func are_physical_bones_slow() -> bool:
 	if not simulator.is_simulating_physics() or physical_bones.size() != EXPECTED_PHYSICAL_BONES:

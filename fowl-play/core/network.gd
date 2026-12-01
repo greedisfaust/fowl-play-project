@@ -472,9 +472,10 @@ func stop_ragdoll_spike(owner_id: int, reason: String = "manual") -> bool:
 	var rig: Node3D = player.get("rig") as Node3D
 	if rig == null:
 		return false
-	var final_pose: PackedInt32Array = rig.call("capture_quantized_pose")
+	var use_standing_pose: bool = reason == "out of bounds"
+	var final_pose: PackedInt32Array = rig.call("capture_standing_quantized_pose") if use_standing_pose else rig.call("capture_quantized_pose")
 	var recovery_variant: StringName = rig.call("get_recovery_variant")
-	if not bool(player.call("stop_host_limp", recovery_variant)):
+	if not bool(player.call("stop_host_limp", recovery_variant, use_standing_pose)):
 		return false
 	if peer != null:
 		_ragdoll_end.rpc(
@@ -1648,6 +1649,8 @@ func _release_carried(owner_id: int, carrier: Node, linear: Vector3, angular: Ve
 	var at: Vector3 = item.global_position
 	if item.has_method("get_carry_world_position"):
 		at = Vector3(item.call("get_carry_world_position"))
+	if not at.is_finite():
+		at = item.global_position
 	carrier.call("detach_item")
 	item.call("apply_release", at, linear, angular)
 	if peer != null:
@@ -1689,6 +1692,26 @@ func force_drop_carry(owner_id: int, reason: String) -> void:
 	var inherited: Vector3 = Vector3(player.get("velocity")).limit_length(TUNING.PLAYER_SPEED_MPS)
 	_release_carried(owner_id, carrier, inherited, Vector3.ZERO)
 	_debug_log("Carry forced drop peer=%d (%s)" % [owner_id, reason])
+
+## Host-only: find and release whichever player is carrying this specific item.
+## Used by the ragdoll bounds guard when a carried body leaves the world.
+func force_drop_item(item: Node3D, reason: String) -> void:
+	if peer != null and not is_host:
+		return
+	if not is_instance_valid(item):
+		return
+	for owner_key: Variant in movement_players.keys():
+		var owner_id: int = int(owner_key)
+		var player: Node = movement_players.get(owner_id)
+		if not is_instance_valid(player):
+			continue
+		var carrier: Node = player.get_node_or_null("Carrier")
+		if carrier == null or carrier.get("held_item") != item:
+			continue
+		var inherited: Vector3 = Vector3(player.get("velocity")).limit_length(TUNING.PLAYER_SPEED_MPS)
+		_release_carried(owner_id, carrier, inherited, Vector3.ZERO)
+		_debug_log("Carry forced drop item=%s by peer=%d (%s)" % [item.name, owner_id, reason])
+		return
  
 @rpc("authority", "call_remote", "reliable", 0)
 func _carry_begin(owner_id: int, item_path: NodePath) -> void:

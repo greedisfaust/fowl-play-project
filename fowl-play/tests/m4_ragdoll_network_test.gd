@@ -1,12 +1,17 @@
 ## Run as two processes to verify reliable limp state and moving client poses.
 extends SceneTree
 
+const TUNING = preload("res://core/tuning.gd")
+
 var _role: String = "host"
 var _target: String = "host"
 var _late_join: bool = false
 var _join_after_settled: bool = false
 var _test_rate_hz: int = 30
 var _auto_recovery: bool = false
+var _test_out_of_bounds: bool = false
+var _client_start_position: Vector3 = Vector3.ZERO
+var _client_start_position_captured: bool = false
 var _host_wire_bps: float = 0.0
 var _arena: Node3D
 var _network: Node
@@ -40,6 +45,8 @@ func _initialize() -> void:
 			_test_rate_hz = int(argument.trim_prefix("--test-rate="))
 		elif argument == "--test-auto-recovery":
 			_auto_recovery = true
+		elif argument == "--test-out-of-bounds":
+			_test_out_of_bounds = true
 	_setup.call_deferred()
 
 func _setup() -> void:
@@ -67,6 +74,9 @@ func _process(_delta: float) -> bool:
 			if child.name != "1":
 				target_id = int(child.name)
 	var host_player: CharacterBody3D = players.get_node(str(target_id)) as CharacterBody3D
+	if _role == "client" and not _client_start_position_captured:
+		_client_start_position = host_player.global_position
+		_client_start_position_captured = true
 	if _role == "client" and _target == "client" and is_nan(_client_camera_start_y):
 		_client_camera_start_y = (host_player.get_node("Head/Camera3D") as Camera3D).global_position.y
 	if _role == "host":
@@ -82,7 +92,16 @@ func _process(_delta: float) -> bool:
 				_finish(false, "host start rejected")
 				return false
 			_started_at_ms = Time.get_ticks_msec()
-		if _auto_recovery and not _stopped and _started_at_ms > 0 and not bool(host_player.get("is_limp")):
+			if _test_out_of_bounds:
+				var hips_bone: PhysicalBone3D = rig.get("_hips_physical_bone") as PhysicalBone3D
+				if not is_instance_valid(hips_bone):
+					_finish(false, "could not locate host hips physical bone")
+					return false
+				hips_bone.global_position.y = TUNING.RAGDOLL_KILL_PLANE_Y_M - 1.0
+		if (_auto_recovery or _test_out_of_bounds) and not _stopped and _started_at_ms > 0 and not bool(host_player.get("is_limp")):
+			if _test_out_of_bounds and host_player.global_position.distance_to(Vector3(host_player.get("_limp_start_position"))) > 0.25:
+				_finish(false, "out-of-bounds recovery did not return to the saved safe position")
+				return false
 			_stopped = true
 			_stopped_at_ms = Time.get_ticks_msec()
 		if _late_join and _started_at_ms > 0 and Time.get_ticks_msec() - _started_at_ms > 1700:
@@ -135,6 +154,12 @@ func _process(_delta: float) -> bool:
 		elif bool(host_player.get("is_recovering")):
 			if bool(rig.call("is_pose_blending")):
 				_saw_client_recovery_blend = true
+			if _test_out_of_bounds and _saw_client_recovery_blend:
+				if host_player.global_position.distance_to(_client_start_position) > 0.25:
+					_finish(false, "client did not receive the safe recovery position")
+				else:
+					_finish(true, "client received reliable out-of-bounds recovery and safe position")
+				return false
 			if bool(rig.get("_pose_blend_active")):
 				var targets: Array = rig.get("_pose_blend_target")
 				var animation_player: AnimationPlayer = rig.get_node("RecoveryAnimationPlayer") as AnimationPlayer

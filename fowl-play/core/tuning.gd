@@ -99,6 +99,7 @@ const RAGDOLL_INTERP_DELAY_S: float = 0.04
 const BODY_SNAPSHOT_HZ: int = 15
 const BODY_MAX_SPEED_MPS: float = 20.0
 const BODY_KILL_PLANE_Y_M: float = -10.0
+const RAGDOLL_KILL_PLANE_Y_M: float = -10.0
 const HIPS_SYNC_TOLERANCE_M: float = 0.25
 
 ## Wall clearance for ragdoll recovery placement.
