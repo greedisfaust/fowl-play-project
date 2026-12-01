@@ -146,7 +146,7 @@ func _configure_terminal_bet_buttons(root: Node3D) -> void:
 
 func _collect_terminal_buttons(parent_node: Node, output: Array[Node]) -> void:
 	for child: Node in parent_node.get_children():
-		if child.get("button_id") != null:
+		if child.has_method("get_interaction_world_position"):
 			output.append(child)
 		_collect_terminal_buttons(child, output)
 
