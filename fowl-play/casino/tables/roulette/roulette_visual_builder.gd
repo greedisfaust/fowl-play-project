@@ -48,6 +48,12 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _remote_snapshot_received: bool = false
 var _remote_target_ball_transform: Transform3D = Transform3D.IDENTITY
 var _remote_target_rotor_angle: float = 0.0
+var _ball_spin_elapsed: float = 0.0
+var _ball_spin_duration: float = 9.0
+var _ball_spin_start_angle: float = 0.0
+var _ball_spin_start_radius: float = 0.88
+var _ball_spin_direction: float = 1.0
+var _ball_target_number: int = -1
 @export_range(4.0, 30.0, 0.5) var remote_smoothing_rate: float = 18.0
 
 
@@ -941,37 +947,56 @@ func begin_authoritative_spin(direction: float = -1.0) -> void:
 	_remote_snapshot_received = false
 	if not is_instance_valid(ball) or not is_instance_valid(ball_spawn) or not is_instance_valid(wheel_rotor):
 		return
+	# The previous free rigid-body launch was unstable against the overlapping
+	# legacy track colliders: the ball could tunnel through the race or escape
+	# the bowl. Keep the visible ball collisionless and drive a controlled,
+	# deterministic roulette path in wheel-local space instead.
 	ball.freeze = true
 	ball.sleeping = false
-	var spawn_transform: Transform3D = ball_spawn.global_transform
-	spawn_transform.basis = spawn_transform.basis.orthonormalized()
-	ball.global_transform = spawn_transform
-	var spawn_local: Vector3 = wheel_rotor.to_local(ball_spawn.global_position)
-	var spawn_offset: float = _rng.randf_range(-spawn_angle_variation, spawn_angle_variation)
-	ball.global_position = wheel_rotor.to_global(Basis(Vector3.UP, spawn_offset) * spawn_local)
+	ball.collision_layer = 0
+	ball.collision_mask = 0
 	ball.linear_velocity = Vector3.ZERO
 	ball.angular_velocity = Vector3.ZERO
 	ball.visible = true
-	ball.freeze = false
-	var radial: Vector3 = ball.global_position - wheel_rotor.global_position
-	radial.y = 0.0
-	if radial.length_squared() < 0.0001:
-		radial = Vector3(1.0, 0.0, 0.0)
-	radial = radial.normalized()
-	var tangent: Vector3 = Vector3(radial.z, 0.0, -radial.x) * signf(direction)
-	var ball_speed: float = initial_ball_speed * _rng.randf_range(1.0 - ball_speed_variation, 1.0 + ball_speed_variation)
-	var ball_lift: float = initial_ball_lift * _rng.randf_range(0.85, 1.15)
-	ball.apply_central_impulse(tangent * ball_speed * ball.mass)
-	# A small inward component starts the ball's spiral down the sloped race.
-	# Gravity and the physical ramp then carry it onto the numbered wheelhead.
-	var inward_speed: float = ball_speed * 0.025 * _rng.randf_range(0.85, 1.15)
-	ball.apply_central_impulse(-radial * inward_speed * ball.mass)
-	ball.apply_central_impulse(Vector3.UP * ball_lift * ball.mass)
-	ball.apply_torque_impulse(Vector3(_rng.randf_range(-0.025, 0.025), _rng.randf_range(-0.008, 0.008), _rng.randf_range(-0.025, 0.025)))
+	var spawn_local: Vector3 = wheel_rotor.to_local(ball_spawn.global_position)
+	_ball_spin_start_angle = atan2(spawn_local.x, spawn_local.z) + _rng.randf_range(-spawn_angle_variation, spawn_angle_variation)
+	_ball_spin_start_radius = clampf(Vector2(spawn_local.x, spawn_local.z).length(), 0.79, 0.94)
+	_ball_spin_direction = signf(direction)
+	_ball_spin_elapsed = 0.0
+	_ball_spin_duration = _rng.randf_range(8.0, 10.0)
+	_ball_target_number = _rng.randi_range(0, Rules.POCKET_COUNT - 1)
 	var rotor_speed: float = initial_rotor_speed * _rng.randf_range(1.0 - rotor_speed_variation, 1.0 + rotor_speed_variation)
 	rotor_angular_speed = -signf(direction) * rotor_speed
+	_update_controlled_ball(0.0)
 	if is_instance_valid(_wheel_glow):
 		_wheel_glow.light_energy = 2.0
+
+
+func advance_ball(delta: float) -> void:
+	if not is_instance_valid(ball) or not ball.visible or _ball_spin_duration <= 0.0:
+		return
+	if _ball_spin_elapsed >= _ball_spin_duration:
+		return
+	_ball_spin_elapsed = minf(_ball_spin_elapsed + delta, _ball_spin_duration)
+	_update_controlled_ball(delta)
+
+
+func _update_controlled_ball(_delta: float) -> void:
+	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor):
+		return
+	var progress: float = clampf(_ball_spin_elapsed / maxf(_ball_spin_duration, 0.001), 0.0, 1.0)
+	# Multiple fast revolutions slow naturally, then the ball spirals inward.
+	var revolutions: float = 7.0 * progress - 2.2 * progress * progress
+	var angle: float = _ball_spin_start_angle + TAU * revolutions * _ball_spin_direction
+	var radius: float = lerpf(_ball_spin_start_radius, 0.655, smoothstep(0.48, 1.0, progress))
+	var height: float = lerpf(0.12, 0.035, smoothstep(0.55, 1.0, progress))
+	if progress >= 1.0 and _ball_target_number >= 0 and _ball_target_number < pocket_anchors.size():
+		var target_anchor: Node3D = pocket_anchors[_ball_target_number]
+		var target_local: Vector3 = wheel_rotor.to_local(target_anchor.global_position)
+		ball.global_position = wheel_rotor.to_global(Vector3(target_local.x, target_local.y + ball_radius * 0.64, target_local.z))
+		return
+	ball.global_position = wheel_rotor.to_global(Vector3(sin(angle) * radius, height, cos(angle) * radius))
+	ball.rotate_object_local(Vector3.UP, delta * 18.0 * (1.0 - progress * 0.8))
 
 
 func begin_remote_spin() -> void:
@@ -991,10 +1016,8 @@ func advance_rotor(delta: float) -> void:
 	rotor_angular_speed = move_toward(rotor_angular_speed, 0.0, rotor_deceleration * delta)
 
 
-func is_ball_settled(linear_threshold: float, angular_threshold: float) -> bool:
-	if not is_instance_valid(ball):
-		return false
-	return ball.linear_velocity.length() <= linear_threshold and ball.angular_velocity.length() <= angular_threshold and absf(rotor_angular_speed) <= 0.12
+func is_ball_settled(_linear_threshold: float, _angular_threshold: float) -> bool:
+	return is_instance_valid(ball) and _ball_spin_duration > 0.0 and _ball_spin_elapsed >= _ball_spin_duration and absf(rotor_angular_speed) <= 0.12
 
 
 func get_landed_number() -> int:
@@ -1041,6 +1064,7 @@ func freeze_ball() -> void:
 		ball.linear_velocity = Vector3.ZERO
 		ball.angular_velocity = Vector3.ZERO
 		ball.freeze = true
+	_ball_spin_elapsed = _ball_spin_duration
 	rotor_angular_speed = 0.0
 
 
