@@ -345,6 +345,7 @@ func _rpc_show_spin_result(segment_index: int, title: String, detail: String, mu
 	_show_spin_result(segment_index, title, detail, multiplier, amount_text, outcome)
 	_spinning = false
 	_active_result_index = -1
+	_active_final_angle = 0.0
 	_selected_wagers.clear()
 	_last_selected_peer_id = 0
 	_update_terminal_status()
