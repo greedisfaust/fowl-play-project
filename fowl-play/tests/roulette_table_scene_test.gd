@@ -66,15 +66,17 @@ func _run() -> void:
 	_check(instance.get_node_or_null("BettingKeypad") != null, "Shared BettingKeypad is connected")
 	_check(instance.get_node_or_null("BettingTerminalDisplay") != null, "Betting terminal display exists")
 	if is_instance_valid(visuals):
-		_check(visuals.find_children("Label", "Label3D", true, false).size() == 75, "All number, street, outside, and special-bet labels are authored")
-	var zero_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_straight_00/Label") as Label3D
-	var red_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_red/Label") as Label3D
-	var street_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_street_1/Label") as Label3D
-	_check(is_instance_valid(zero_label) and zero_label.text == "0", "Zero pocket is visibly labelled")
-	_check(is_instance_valid(zero_label) and zero_label.pixel_size >= 0.0015, "Betting labels use the larger readable size")
-	_check(is_instance_valid(zero_label) and zero_label.position.y > 0.01, "Betting labels sit visibly above the felt panel")
-	_check(is_instance_valid(red_label) and red_label.text == "RED", "Outside bets are visibly labelled")
-	_check(is_instance_valid(street_label) and street_label.position.y < 0.0, "Intersection labels remain printed on the felt beside their gold rings")
+		_check(visuals.find_children("ButtonLabel", "MeshInstance3D", true, false).size() == 46, "All 46 betting positions use the shared physical TerminalButton label")
+	var zero_label: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_straight_00/Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
+	var red_label: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_red/Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
+	var dozen_label: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_dozen_1/Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
+	var high_label: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_high/Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
+	_check(is_instance_valid(zero_label) and (zero_label.mesh as TextMesh).text == "0", "Zero pocket is visibly labelled on its physical button")
+	_check(is_instance_valid(red_label) and (red_label.mesh as TextMesh).text == "RED", "Red outside bet is visibly labelled on its physical button")
+	_check(is_instance_valid(dozen_label) and (dozen_label.mesh as TextMesh).text == "1ST 12", "First dozen uses the requested physical button label")
+	_check(is_instance_valid(high_label) and (high_label.mesh as TextMesh).text == "19-36", "High outside bet is presented as 19-36")
+	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_column_1") == null, "Column betting buttons are removed from the board")
+	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_split_1_2") == null, "Split betting labels and hit zones are removed from the board")
 
 	var pocket_root: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/PocketAnchors")
 	var pocket_numbers: Dictionary = {}
@@ -134,8 +136,8 @@ func _run() -> void:
 		actual_keys[key] = true
 		type_counts[bet_type] = int(type_counts.get(bet_type, 0)) + 1
 	var expected: Array[String] = RULES.expected_bet_placement_keys()
-	_check(actual_keys.size() == expected.size(), "All 157 betting positions are present")
-	_check(actual_spot_ids.size() == 157, "All 157 physical betting spot IDs are unique")
+	_check(actual_keys.size() == expected.size(), "Exactly 46 simplified betting positions are present")
+	_check(actual_spot_ids.size() == 157, "All 46 physical TerminalButton betting IDs are unique")
 	for first_index: int in range(spot_bounds.size()):
 		for second_index: int in range(first_index + 1, spot_bounds.size()):
 			var first: Dictionary = spot_bounds[first_index]
@@ -156,7 +158,7 @@ func _run() -> void:
 
 	if is_instance_valid(visuals):
 		_check(bool(instance.get("_visuals_ready")), "Visual builder binds the complete authored wheel and betting layout")
-		_check(visuals.get("bet_spots").size() == 46, "Visual builder binds all 157 betting positions")
+		_check(visuals.get("bet_spots").size() == 46, "Visual builder binds all 46 betting positions")
 		var chip_mesh: CylinderMesh = visuals.get("_chip_base_mesh") as CylinderMesh
 		_check(is_instance_valid(chip_mesh) and chip_mesh.top_radius >= 0.017, "Player chips use the enlarged, more readable table scale")
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
