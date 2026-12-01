@@ -287,10 +287,8 @@ func _finish_spin_visual(record: Dictionary) -> void:
 	var payout: int = verified_payout
 	var jackpot: bool = payout >= int(record.get("stake", 0)) * 20 and payout > 0
 	var stake: int = int(record.get("stake", 0))
-	var result_text: String = "TRY AGAIN"
-	if payout > 0:
-		result_text = "GOLDEN JACKPOT" if jackpot else "CLUCKPOT WIN"
 	var outcome: StringName = &"success" if payout > stake else (&"warning" if payout == stake else &"failure")
+	var result_text: String = "GOLDEN JACKPOT" if jackpot else ("CLUCKPOT WIN" if outcome == &"success" else ("BREAK EVEN" if outcome == &"warning" else "TRY AGAIN"))
 	var result_multiplier: float = float(payout) / float(stake) if payout > 0 and stake > 0 else -1.0
 	var amount_text: String = "RETURN  " + _format_money(payout) if payout > 0 else "LOST  " + _format_money(stake)
 	var result_detail: String = "%s  /  STAKE %s" % [str(record.get("nickname", "PLAYER")).to_upper(), _format_money(stake)]
