@@ -127,9 +127,6 @@ collision_mask = 1
 position = Vector3(0, 0.045, 0)
 shape = SubResource("RotorFloorShape")
 
-[node name="RotorOuterRail" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0, 0.13, 0)
-shape = SubResource("RotorOuterRailShape")
 
 [node name="RotorVisualDisc" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
 position = Vector3(0, 0.045, 0)
@@ -140,6 +137,192 @@ material_override = SubResource("Mat_gold")
 position = Vector3(0, 0.105, 0)
 mesh = SubResource("WheelHubMesh")
 material_override = SubResource("Mat_dark")
+
+
+[node name="OuterRail_00" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.00000, 0.13, 0.90000)
+rotation = Vector3(0, 0.000000, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_01" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.15210, 0.13, 0.88705)
+rotation = Vector3(0, 0.169816, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_02" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.29983, 0.13, 0.84859)
+rotation = Vector3(0, 0.339632, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_03" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.43893, 0.13, 0.78571)
+rotation = Vector3(0, 0.509447, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_04" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.56540, 0.13, 0.70023)
+rotation = Vector3(0, 0.679263, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_05" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.67561, 0.13, 0.59461)
+rotation = Vector3(0, 0.849079, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_06" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.76638, 0.13, 0.47188)
+rotation = Vector3(0, 1.018895, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_07" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.83510, 0.13, 0.33557)
+rotation = Vector3(0, 1.188711, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_08" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.87980, 0.13, 0.18961)
+rotation = Vector3(0, 1.358527, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_09" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.89919, 0.13, 0.03820)
+rotation = Vector3(0, 1.528342, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_10" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.89271, 0.13, -0.11432)
+rotation = Vector3(0, 1.698158, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_11" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.86055, 0.13, -0.26354)
+rotation = Vector3(0, 1.867974, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_12" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.80363, 0.13, -0.40518)
+rotation = Vector3(0, 2.037790, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_13" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.72360, 0.13, -0.53517)
+rotation = Vector3(0, 2.207606, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_14" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.62274, 0.13, -0.64976)
+rotation = Vector3(0, 2.377421, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_15" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.50398, 0.13, -0.74566)
+rotation = Vector3(0, 2.547237, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_16" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.37071, 0.13, -0.82011)
+rotation = Vector3(0, 2.717053, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_17" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.22678, 0.13, -0.87096)
+rotation = Vector3(0, 2.886869, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_18" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.07633, 0.13, -0.89676)
+rotation = Vector3(0, 3.056685, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_19" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.07633, 0.13, -0.89676)
+rotation = Vector3(0, 3.226501, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_20" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.22678, 0.13, -0.87096)
+rotation = Vector3(0, 3.396316, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_21" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.37071, 0.13, -0.82011)
+rotation = Vector3(0, 3.566132, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_22" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.50398, 0.13, -0.74566)
+rotation = Vector3(0, 3.735948, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_23" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.62274, 0.13, -0.64976)
+rotation = Vector3(0, 3.905764, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_24" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.72360, 0.13, -0.53517)
+rotation = Vector3(0, 4.075580, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_25" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.80363, 0.13, -0.40518)
+rotation = Vector3(0, 4.245395, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_26" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.86055, 0.13, -0.26354)
+rotation = Vector3(0, 4.415211, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_27" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.89271, 0.13, -0.11432)
+rotation = Vector3(0, 4.585027, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_28" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.89919, 0.13, 0.03820)
+rotation = Vector3(0, 4.754843, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_29" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.87980, 0.13, 0.18961)
+rotation = Vector3(0, 4.924659, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_30" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.83510, 0.13, 0.33557)
+rotation = Vector3(0, 5.094475, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_31" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.76638, 0.13, 0.47188)
+rotation = Vector3(0, 5.264290, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_32" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.67561, 0.13, 0.59461)
+rotation = Vector3(0, 5.434106, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_33" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.56540, 0.13, 0.70023)
+rotation = Vector3(0, 5.603922, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_34" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.43893, 0.13, 0.78571)
+rotation = Vector3(0, 5.773738, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_35" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.29983, 0.13, 0.84859)
+rotation = Vector3(0, 5.943554, 0)
+shape = SubResource("RotorOuterRailShape")
+
+[node name="OuterRail_36" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.15210, 0.13, 0.88705)
+rotation = Vector3(0, 6.113369, 0)
+shape = SubResource("RotorOuterRailShape")
 
 [node name="PocketAnchors" type="Node3D" parent="Visuals/WheelAssembly/WheelRotor"]
 
