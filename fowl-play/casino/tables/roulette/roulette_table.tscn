@@ -37,7 +37,7 @@ albedo_color = Color(0.035, 0.34, 0.18, 1)
 roughness = 0.38
 
 [sub_resource type="BoxMesh" id="TableTopMesh"]
-size = Vector3(2.72, 0.12, 3.46)
+size = Vector3(2.04, 0.12, 1.04)
 
 [sub_resource type="BoxMesh" id="TableLegMesh"]
 size = Vector3(0.18, 0.82, 0.18)
@@ -46,10 +46,10 @@ size = Vector3(0.18, 0.82, 0.18)
 size = Vector3(0.22, 0.08, 0.22)
 
 [sub_resource type="BoxShape3D" id="TableBodyCollisionShape"]
-size = Vector3(2.66, 0.175, 5.605)
+size = Vector3(2.0, 0.175, 2.4)
 
 [sub_resource type="BoxShape3D" id="TableTopCollisionShape"]
-size = Vector3(2.72, 0.12, 3.46)
+size = Vector3(2.04, 0.12, 1.04)
 
 [sub_resource type="BoxShape3D" id="TableLegCollisionShape"]
 size = Vector3(0.18, 0.82, 0.18)
@@ -618,7 +618,6 @@ terminal_display = NodePath("BettingTerminalDisplay")
 spin_interactable = NodePath("Visuals/WheelAssembly/SpinControl/TerminalButton/Interactable")
 
 [node name="Visuals" type="Node3D" parent="."]
-position = Vector3(0, 0, -0.565)
 script = ExtResource("2_visual")
 
 
@@ -627,79 +626,79 @@ collision_layer = 1
 collision_mask = 1
 
 [node name="TableBodyShape" type="CollisionShape3D" parent="Visuals/TableCollision"]
-position = Vector3(0, 0.82, 0.565)
+position = Vector3(0, 0.82, 0)
 shape = SubResource("TableBodyCollisionShape")
 
 [node name="TableTopShape" type="CollisionShape3D" parent="Visuals/TableCollision"]
-position = Vector3(0, 1.0, 1.56)
+position = Vector3(0, 1.0, 0.68)
 shape = SubResource("TableTopCollisionShape")
 
 [node name="TableLegShape_LF" type="CollisionShape3D" parent="Visuals/TableCollision"]
-position = Vector3(-1.150, 0.41, -1.865)
+position = Vector3(-0.820, 0.41, -1.000)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_LB" type="CollisionShape3D" parent="Visuals/TableCollision"]
-position = Vector3(-1.150, 0.41, 2.995)
+position = Vector3(-0.820, 0.41, 1.000)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_RF" type="CollisionShape3D" parent="Visuals/TableCollision"]
-position = Vector3(1.150, 0.41, -1.865)
+position = Vector3(0.820, 0.41, -1.000)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_RB" type="CollisionShape3D" parent="Visuals/TableCollision"]
-position = Vector3(1.150, 0.41, 2.995)
+position = Vector3(0.820, 0.41, 1.000)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableBody" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(0, 0.82, 0.565)
+position = Vector3(0, 0.82, 0)
 mesh = SubResource("SpotMesh")
-scale = Vector3(14, 7, 29.5)
+scale = Vector3(10.52632, 7, 12.63158)
 material_override = SubResource("Mat_dark")
 
 [node name="TableTop" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(0, 1.0, 1.56)
+position = Vector3(0, 1.0, 0.68)
 mesh = SubResource("TableTopMesh")
 material_override = SubResource("Mat_gold")
 material_override = SubResource("Mat_dark")
 
 
 [node name="TableLeg_LF" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(-1.150, 0.41, -1.865)
+position = Vector3(-0.820, 0.41, -1.000)
 mesh = SubResource("TableLegMesh")
 material_override = SubResource("Mat_dark")
 
 [node name="TableFoot_LF" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(-1.150, 0.055, -1.865)
+position = Vector3(-0.820, 0.055, -1.000)
 mesh = SubResource("TableFootMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TableLeg_LB" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(-1.150, 0.41, 2.995)
+position = Vector3(-0.820, 0.41, 1.000)
 mesh = SubResource("TableLegMesh")
 material_override = SubResource("Mat_dark")
 
 [node name="TableFoot_LB" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(-1.150, 0.055, 2.995)
+position = Vector3(-0.820, 0.055, 1.000)
 mesh = SubResource("TableFootMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TableLeg_RF" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(1.150, 0.41, -1.865)
+position = Vector3(0.820, 0.41, -1.000)
 mesh = SubResource("TableLegMesh")
 material_override = SubResource("Mat_dark")
 
 [node name="TableFoot_RF" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(1.150, 0.055, -1.865)
+position = Vector3(0.820, 0.055, -1.000)
 mesh = SubResource("TableFootMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="TableLeg_RB" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(1.150, 0.41, 2.995)
+position = Vector3(0.820, 0.41, 1.000)
 mesh = SubResource("TableLegMesh")
 material_override = SubResource("Mat_dark")
 
 [node name="TableFoot_RB" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(1.150, 0.055, 2.995)
+position = Vector3(0.820, 0.055, 1.000)
 mesh = SubResource("TableFootMesh")
 material_override = SubResource("Mat_gold")
 
@@ -713,7 +712,8 @@ scale = Vector3(13.5, 1.0, 18.2)
 material_override = SubResource("Mat_felt")
 
 [node name="WheelAssembly" type="Node3D" parent="Visuals"]
-position = Vector3(0, 1.02, -1.12)
+position = Vector3(0, 1.12, -0.59)
+scale = Vector3(0.64, 0.64, 0.64)
 
 [node name="WheelBase" type="MeshInstance3D" parent="Visuals/WheelAssembly"]
 position = Vector3(0, -0.08, 0)
@@ -3049,7 +3049,7 @@ button_id = &"SPIN"
 display_text = "SPIN"
 
 [node name="ResultPlaque" type="Node3D" parent="Visuals/WheelAssembly"]
-position = Vector3(0, 0.34, -1.06)
+position = Vector3(0, 0.34, -0.90)
 
 [node name="ResultText" type="MeshInstance3D" parent="Visuals/WheelAssembly/ResultPlaque"]
 mesh = SubResource("Text_Result")
@@ -3069,11 +3069,11 @@ collision_mask = 16
 shape = SubResource("ProximityShape")
 
 [node name="SlimWorldScreen" parent="." instance=ExtResource("7_screen")]
-position = Vector3(-2.45, 1.78, -0.15)
+position = Vector3(-0.75, 1.62, 0.20)
 rotation = Vector3(0, 0.10, 0)
 
 [node name="BettingKeypad" parent="." instance=ExtResource("8_keypad")]
-position = Vector3(-2.5, 1.2, 1.35)
+position = Vector3(-0.75, 1.18, 0.70)
 rotation = Vector3(-0.85, 0.0, 0.0)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." node_paths=PackedStringArray("table", "screen_text")]
