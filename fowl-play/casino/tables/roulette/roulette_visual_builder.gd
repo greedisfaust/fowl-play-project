@@ -292,7 +292,9 @@ func _create_betting_panel_frames() -> void:
 	for spot: Dictionary in bet_spots:
 		var bet_type: StringName = StringName(str(spot.get("bet_type", "")))
 		var anchor: Node3D = spot.get("anchor") as Node3D
-		var panel_visual: MeshInstance3D = anchor.get_node_or_null("Visual") as MeshInstance3D if is_instance_valid(anchor) else null
+		var panel_visual: MeshInstance3D = null
+		if is_instance_valid(anchor):
+			panel_visual = anchor.get_node_or_null("Visual") as MeshInstance3D
 		if not _is_primary_panel_bet_type(bet_type):
 			if is_instance_valid(panel_visual):
 				panel_visual.visible = false
@@ -301,8 +303,12 @@ func _create_betting_panel_frames() -> void:
 		if not is_instance_valid(anchor):
 			continue
 		var hit_body: StaticBody3D = anchor.get_node_or_null("InteractionBody") as StaticBody3D
-		var hit_shape: CollisionShape3D = hit_body.get_node_or_null("CollisionShape3D") as CollisionShape3D if is_instance_valid(hit_body) else null
-		var box: BoxShape3D = hit_shape.shape as BoxShape3D if is_instance_valid(hit_shape) else null
+		var hit_shape: CollisionShape3D = null
+		if is_instance_valid(hit_body):
+			hit_shape = hit_body.get_node_or_null("CollisionShape3D") as CollisionShape3D
+		var box: BoxShape3D = null
+		if is_instance_valid(hit_shape):
+			box = hit_shape.shape as BoxShape3D
 		if not is_instance_valid(box):
 			continue
 
