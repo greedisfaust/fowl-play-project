@@ -45,6 +45,16 @@ func _run() -> void:
 		_check(bool(keypad_controller.get("selection_only")), "keypad confirmation selects a wager without reserving funds")
 		_check(bool(keypad_controller.get("one_wager_per_player")), "each player has one confirmed wager per spin")
 	_check(table.has_method("set_selected_wager") and table.has_method("start_spin"), "table exposes wager selection and spin actions")
+	_check(table.has_method("_rpc_begin_spin") and table.has_method("_rpc_show_spin_result"), "wheel start and result presentation have authority RPC paths")
+	table.set("_selected_wagers", {1: 250, 2: 500})
+	var selected_rows: Array[Dictionary] = table.get_round_wagers()
+	_check(selected_rows.size() == 2 and int(selected_rows[0].get("stake", 0)) > 0, "confirmed wagers are visible on the terminal before funds are reserved")
+	table.set("_selected_wagers", {})
+	table.visuals.show_result(15)
+	var result_text := table.get_node("Visuals/WheelAssembly/ResultPlaque/ResultText") as MeshInstance3D
+	_check((result_text.mesh as TextMesh).text == "JACKPOT  /  5X", "the top multiplier receives a distinct jackpot reveal")
+	table.visuals.clear_result()
+	_check((result_text.mesh as TextMesh).text == "READY TO SPIN", "wheel returns to its ready presentation for the next round")
 	_check(table.get_wager_limits().get("minimum", 0) >= 0, "table exposes the shared live wager limits")
 
 	table.queue_free()
