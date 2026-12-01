@@ -6714,6 +6714,7 @@ metadata/roulette_spot_id = "high"
 
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_00"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6728,6 +6729,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_01"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6742,6 +6744,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_02"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6756,6 +6759,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_03"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6770,6 +6774,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_04"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6784,6 +6789,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_05"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6798,6 +6804,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_06"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6812,6 +6819,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_07"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6826,6 +6834,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_08"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6840,6 +6849,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_09"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6854,6 +6864,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_10"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6868,6 +6879,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_11"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6882,6 +6894,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_12"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6896,6 +6909,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_13"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6910,6 +6924,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_14"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6924,6 +6939,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_15"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6938,6 +6954,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_16"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6952,6 +6969,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_17"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6966,6 +6984,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_18"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6980,6 +6999,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_19"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -6994,6 +7014,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_20"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7008,6 +7029,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_21"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7022,6 +7044,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_22"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7036,6 +7059,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_23"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7050,6 +7074,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_24"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7064,6 +7089,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_25"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7078,6 +7104,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_26"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7092,6 +7119,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_27"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7106,6 +7134,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_28"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7120,6 +7149,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_29"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7134,6 +7164,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_30"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7148,6 +7179,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_31"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7162,6 +7194,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_32"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7176,6 +7209,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_33"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7190,6 +7224,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_34"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7204,6 +7239,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_35"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7218,6 +7254,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_36"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7232,6 +7269,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_1"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7246,6 +7284,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_4"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7260,6 +7299,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_7"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7274,6 +7314,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_10"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7288,6 +7329,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_13"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7302,6 +7344,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_16"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7316,6 +7359,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_19"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7330,6 +7374,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_22"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7344,6 +7389,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_25"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7358,6 +7404,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_28"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7372,6 +7419,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_31"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7386,6 +7434,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_34"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7400,6 +7449,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_1"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7414,6 +7464,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_4"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7428,6 +7479,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_7"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7442,6 +7494,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_10"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7456,6 +7509,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_13"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7470,6 +7524,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_16"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7484,6 +7539,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_19"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7498,6 +7554,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_22"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7512,6 +7569,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_25"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7526,6 +7584,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_28"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7540,6 +7599,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_31"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7554,6 +7614,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_trio_0_1_2"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7568,6 +7629,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_trio_0_2_3"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7582,6 +7644,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_first_four_0_1_2_3"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7596,6 +7659,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_1"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7610,6 +7674,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_1"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7624,6 +7689,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_2"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7638,6 +7704,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_2"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7652,6 +7719,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_3"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7666,6 +7734,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_3"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7680,6 +7749,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_red"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7694,6 +7764,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_black"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7708,6 +7779,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_odd"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7722,6 +7794,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_even"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7736,6 +7809,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_low"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
@@ -7750,6 +7824,7 @@ vertical_alignment = 1
 shaded = false
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_high"]
+font = ExtResource("9_font")
 position = Vector3(0, -0.012, 0)
 rotation = Vector3(-1.570796, 0, 0)
 scale = Vector3(1.33333, 3.33333, 1)
