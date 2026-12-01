@@ -58,6 +58,7 @@ func _run() -> void:
 	var red_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_red/Label") as Label3D
 	_check(is_instance_valid(zero_label) and zero_label.text == "0", "Zero pocket is visibly labelled")
 	_check(is_instance_valid(zero_label) and zero_label.pixel_size >= 0.0012, "Betting labels use the improved readable size")
+	_check(is_instance_valid(zero_label) and zero_label.position.y > 0.01, "Betting labels sit visibly above the felt panel")
 	_check(is_instance_valid(red_label) and red_label.text == "RED", "Outside bets are visibly labelled")
 
 	var pocket_root: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/PocketAnchors")
@@ -136,9 +137,11 @@ func _run() -> void:
 		_check(bool(instance.get("_visuals_ready")), "Visual builder binds the complete authored wheel and betting layout")
 		_check(visuals.get("bet_spots").size() == 157, "Visual builder binds all 157 betting positions")
 		var panel_frames: MultiMeshInstance3D = visuals.get("_bet_panel_frame_instance") as MultiMeshInstance3D
-		_check(is_instance_valid(panel_frames) and panel_frames.multimesh.instance_count == 157, "Every betting position receives a batched bronze panel frame")
+		_check(is_instance_valid(panel_frames) and panel_frames.multimesh.instance_count == 49, "Number and outside-bet panels receive the batched bronze frame")
 		var chip_mesh: CylinderMesh = visuals.get("_chip_base_mesh") as CylinderMesh
 		_check(is_instance_valid(chip_mesh) and chip_mesh.top_radius >= 0.017, "Player chips use the enlarged, more readable table scale")
+		var intersection_markers: MultiMeshInstance3D = visuals.get("_bet_intersection_marker_instance") as MultiMeshInstance3D
+		_check(is_instance_valid(intersection_markers) and intersection_markers.multimesh.instance_count == 108, "All 108 split, street, corner, trio, and line bets use clear intersection markers")
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
 		var wheel_assembly: Node3D = instance.get_node("Visuals/WheelAssembly") as Node3D
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
