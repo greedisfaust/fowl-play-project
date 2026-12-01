@@ -22,7 +22,6 @@ class_name CasinoCeilingBuilder
 
 @export_group("Perimeter Cove")
 @export var generate_perimeter_cove: bool = true
-@export_range(0.2, 1.2, 0.05) var cove_inset: float = 0.62
 @export_range(0.015, 0.08, 0.005) var cove_light_width: float = 0.035
 
 @export_group("Gaming Floor Details")
@@ -51,17 +50,6 @@ class_name CasinoCeilingBuilder
 			call_deferred("_rebuild_geometry")
 
 const GENERATED_ROOT_NAME: String = "_GeneratedCeiling"
-
-func _get_ceiling_footprint() -> PackedVector2Array:
-	# PackedVector2Array construction is not permitted in a GDScript const.
-	# Build this small, fixed footprint when geometry is generated instead.
-	return PackedVector2Array([
-		Vector2(-24.0, -18.665),
-		Vector2(-14.0, -28.665),
-		Vector2(11.0, -28.665),
-		Vector2(11.0, -1.665),
-		Vector2(-24.0, -1.665)
-	])
 
 func _ready() -> void:
 	# Generated children are serialized into the scene. Preserve editor-authored
@@ -198,24 +186,6 @@ func _build_vault_ribs(parent: Node3D, material: Material, scene_root: Node) -> 
 		parent.add_child(rib)
 		rib.owner = scene_root
 
-func _build_ceiling_slab(parent: Node3D, material: Material, scene_root: Node) -> void:
-	# Match the floor's CSGPolygon3D orientation: local polygon Y maps to world Z,
-	# and the extrusion points down from the 4.2m ceiling line.
-	var ceiling_basis: Basis = Basis(
-		Vector3.RIGHT,
-		Vector3(0.0, 0.0, 1.0),
-		Vector3(0.0, -1.0, 0.0)
-	)
-	var slab: CSGPolygon3D = CSGPolygon3D.new()
-	slab.name = "Ceiling_SculptedFootprint"
-	slab.polygon = _get_ceiling_footprint()
-	slab.depth = ceiling_thickness
-	slab.use_collision = true
-	slab.material = material
-	slab.transform = Transform3D(ceiling_basis, Vector3(0.0, ceiling_height, 0.0))
-	parent.add_child(slab)
-	slab.owner = scene_root
-
 func _build_perimeter_cove(
 	parent: Node3D,
 	bronze_material: Material,
@@ -238,12 +208,12 @@ func _build_perimeter_cove(
 		var start_2d: Vector2 = edges[index]
 		var end_2d: Vector2 = edges[index + 1]
 		_add_line(
-			parent, "Vault_Perimeter_Bronze_%02d" % (index / 2),
+			parent, "Vault_Perimeter_Bronze_%02d" % int(index / 2),
 			start_2d, end_2d, 0.035, 0.055,
 			edge_y, bronze_material, scene_root
 		)
 		_add_line(
-			parent, "Vault_Perimeter_Warm_%02d" % (index / 2),
+			parent, "Vault_Perimeter_Warm_%02d" % int(index / 2),
 			start_2d, end_2d, 0.018, cove_light_width,
 			edge_y - 0.055, light_material, scene_root
 		)
