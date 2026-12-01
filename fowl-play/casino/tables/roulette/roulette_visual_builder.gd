@@ -17,7 +17,7 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export_group("Ball Physics")
 @export_range(0.01, 0.15, 0.001) var ball_radius: float = 0.035
 @export_range(0.01, 0.3, 0.005) var ball_mass: float = 0.045
-@export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 8.5
+@export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 6.5
 @export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.35
 @export_range(0.5, 20.0, 0.1) var initial_rotor_speed: float = 7.2
 @export_range(0.1, 3.0, 0.05) var rotor_deceleration: float = 0.62
@@ -241,19 +241,19 @@ func _create_ball() -> void:
 
 func _create_chip_batch() -> void:
 	_chip_base_mesh = CylinderMesh.new()
-	_chip_base_mesh.top_radius = 0.062
-	_chip_base_mesh.bottom_radius = 0.062
-	_chip_base_mesh.height = 0.018
+	_chip_base_mesh.top_radius = 0.014
+	_chip_base_mesh.bottom_radius = 0.014
+	_chip_base_mesh.height = 0.008
 	_chip_base_mesh.radial_segments = 24
 	_chip_rim_mesh = TorusMesh.new()
-	_chip_rim_mesh.inner_radius = 0.049
-	_chip_rim_mesh.outer_radius = 0.063
+	_chip_rim_mesh.inner_radius = 0.011
+	_chip_rim_mesh.outer_radius = 0.015
 	_chip_rim_mesh.rings = 6
 	_chip_rim_mesh.ring_segments = 24
 	_chip_center_mesh = CylinderMesh.new()
-	_chip_center_mesh.top_radius = 0.035
-	_chip_center_mesh.bottom_radius = 0.035
-	_chip_center_mesh.height = 0.004
+	_chip_center_mesh.top_radius = 0.008
+	_chip_center_mesh.bottom_radius = 0.008
+	_chip_center_mesh.height = 0.003
 	_chip_center_mesh.radial_segments = 20
 	_chip_base_instance = _make_chip_instance("RouletteChips_Base", _chip_base_mesh)
 	_chip_rim_instance = _make_chip_instance("RouletteChips_Rim", _chip_rim_mesh)
@@ -312,15 +312,16 @@ func _rebuild_chip_batch() -> void:
 		var peer_slot: int = int(record.get("peer_slot", posmod(peer_id - 1, 4)))
 		var peer_offset: Vector3 = Vector3.ZERO
 		match posmod(peer_slot, 4):
-			0: peer_offset = Vector3(-0.072, 0.0, -0.072)
-			1: peer_offset = Vector3(0.072, 0.0, -0.072)
-			2: peer_offset = Vector3(-0.072, 0.0, 0.072)
-			3: peer_offset = Vector3(0.072, 0.0, 0.072)
-		var stack_height: float = minf(float(stack_index), 8.0) * 0.021
+			0: peer_offset = Vector3(-0.016, 0.0, -0.016)
+			1: peer_offset = Vector3(0.016, 0.0, -0.016)
+			2: peer_offset = Vector3(-0.016, 0.0, 0.016)
+			3: peer_offset = Vector3(0.016, 0.0, 0.016)
+		var stack_height: float = minf(float(stack_index), 8.0) * 0.01
 		var chip_transform: Transform3D = anchor.global_transform
-		chip_transform.origin += anchor.global_basis.x * peer_offset.x
-		chip_transform.origin += anchor.global_basis.z * peer_offset.z
-		chip_transform.origin += anchor.global_basis.y * (0.014 + stack_height)
+		chip_transform.basis = anchor.global_basis.orthonormalized()
+		chip_transform.origin += anchor.global_basis.x.normalized() * peer_offset.x
+		chip_transform.origin += anchor.global_basis.z.normalized() * peer_offset.z
+		chip_transform.origin += anchor.global_basis.y.normalized() * (0.006 + stack_height)
 		transforms.append(global_transform.affine_inverse() * chip_transform)
 		colors.append(player_color)
 	_set_multimesh_data(_chip_base_instance, transforms, colors, 0.0)
