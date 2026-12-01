@@ -609,7 +609,7 @@ class _ReportGraph extends Control:
 					fill.append(Vector2(visible_path[0].x, zero_y))
 					for point: Vector2 in visible_path:
 						fill.append(point)
-				fill.append(Vector2(visible_path[visible_path.size() - 1].x, zero_y))
+					fill.append(Vector2(visible_path[visible_path.size() - 1].x, zero_y))
 					draw_colored_polygon(fill, Color(color.r, color.g, color.b, 0.10))
 					draw_polyline(visible_path, Color(color.r, color.g, color.b, 0.22), 7.0, true)
 					draw_polyline(visible_path, color, 2.8, true)
