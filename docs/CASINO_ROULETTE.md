@@ -38,7 +38,8 @@ Required children:
     │   │   ├── OuterTrack              [StaticBody3D, segmented stationary track, rails, deflectors]
     │   │   ├── WheelRotor              [AnimatableBody3D]
     │   │   │   ├── rotating pocket disc and hub
-    │   │   │   ├── 37 recessed pocket floors and colored surfaces\n│   │   │   ├── visible European pocket numbers in standard wheel order
+    │   │   │   ├── 37 recessed pocket floors and colored surfaces
+│   │   │   ├── visible European pocket numbers in standard wheel order
     │   │   │   ├── pocket entry lips, separators, and one inner core
     │   │   │   └── PocketAnchors
     │   │   │       ├── Pocket_00        [Marker3D, metadata roulette_number=0]
