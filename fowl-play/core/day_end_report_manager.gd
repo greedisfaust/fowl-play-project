@@ -22,6 +22,8 @@ var _day_number := 0
 var _player_totals: Dictionary = {}
 var _player_series: Dictionary = {}
 var _events: Array[Dictionary] = []
+var _table_announcements: Array[Dictionary] = []
+var _table_announcement_sources: Dictionary = {}
 var _root: Control
 var _title: Label
 var _subtitle: Label
@@ -49,7 +51,9 @@ func _ready() -> void:
 		_day_manager.day_finished.connect(_on_day_finished)
 	if is_instance_valid(_wallet) and _wallet.has_signal("wager_changed"):
 		_wallet.wager_changed.connect(_on_wager_changed)
+	get_tree().node_added.connect(_on_scene_node_added)
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	call_deferred("_connect_existing_table_sources")
 	visible = false
 
 
@@ -60,6 +64,7 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_player_totals.clear()
 		_player_series.clear()
 		_events.clear()
+		_table_announcements.clear()
 		_skip_votes.clear()
 		_report_pending = false
 		_report_data_is_ready = false
@@ -68,10 +73,46 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_player_totals.clear()
 		_player_series.clear()
 		_events.clear()
+		_table_announcements.clear()
 		_skip_votes.clear()
 		_report_pending = false
 		_report_data_is_ready = false
 		_initialize_player_series()
+		call_deferred("_connect_existing_table_sources")
+
+
+func _connect_existing_table_sources() -> void:
+	for table: Node in get_tree().get_nodes_in_group("casino_tables"):
+		_try_connect_table_source(table)
+
+
+func _on_scene_node_added(node: Node) -> void:
+	call_deferred("_try_connect_table_source", node)
+
+
+func _try_connect_table_source(node: Node) -> void:
+	if not is_instance_valid(node) or not node.is_in_group("casino_tables"):
+		return
+	var instance_id := node.get_instance_id()
+	if _table_announcement_sources.has(instance_id) or not node.has_signal("global_announcement"):
+		return
+	node.connect("global_announcement", Callable(self, "_on_table_global_announcement").bind(node))
+	_table_announcement_sources[instance_id] = true
+
+
+func _on_table_global_announcement(message: String, category: String, priority: int, source: Node) -> void:
+	if not multiplayer.is_server() or not is_instance_valid(_day_manager) or not bool(_day_manager.get("day_active")):
+		return
+	if message.strip_edges().is_empty():
+		return
+	_table_announcements.append({
+		"message": message.strip_edges(),
+		"category": category.strip_edges().to_upper(),
+		"priority": clampi(priority, 0, 3),
+		"table": str(source.get("table_id")) if is_instance_valid(source) else "",
+	})
+	if _table_announcements.size() > 80:
+		_table_announcements.pop_front()
 
 
 func _on_wager_changed(wager_id: String, status: String) -> void:
@@ -170,15 +211,11 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 			"total": int(_player_totals[peer_id]),
 			"points": _player_series.get(peer_id, [0]).duplicate(),
 		})
-	# Keep a compact chronological feed so the report shows the team's actual
-	# table moments, not just one cherry-picked win and one loss.
 	var featured_events: Array[Dictionary] = []
-	var first_event: int = maxi(0, _events.size() - 5)
+	var first_event: int = maxi(0, _events.size() - 8)
 	for event_index: int in range(first_event, _events.size()):
-		var event: Dictionary = _events[event_index].duplicate(true)
-		var net := int(event.get("net", 0))
-		event["headline"] = "THE HOUSE NOTICED" if net > 0 else "A PAINFUL DONATION"
-		featured_events.append(event)
+		featured_events.append(_events[event_index].duplicate(true))
+	var announcements := _build_house_announcements(featured_events)
 	var highlights: Array[String] = []
 	if featured_events.is_empty():
 		highlights.append("NO SETTLED WAGERS. A FINANCIALLY RESPONSIBLE BUNCH.")
@@ -197,7 +234,53 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 		highlights.append("THE HOUSE IS EXTENDING YOUR CREDIT. +%s FOR %s — 50%% OF TODAY'S OPENING WALLET. DON'T FAIL THEM AGAIN." % [_money(house_advance), continuation_destination])
 	elif game_over:
 		highlights.append("THE HOUSE ALREADY GAVE YOU A CHANCE. NO FURTHER CREDIT. CONTRACT TERMINATED.")
-	return {"day": day_number, "success": success, "game_over": game_over, "wallet": final_wallet, "quota": quota, "players": players, "events": featured_events, "highlights": highlights}
+	return {"day": day_number, "success": success, "game_over": game_over, "wallet": final_wallet, "quota": quota, "players": players, "events": featured_events, "announcements": announcements, "highlights": highlights}
+
+
+func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for event_value: Variant in _table_announcements:
+		var event: Dictionary = event_value
+		var message := str(event.get("message", ""))
+		var key := message.to_lower()
+		if message.is_empty() or seen.has(key):
+			continue
+		seen[key] = true
+		result.append({
+			"tag": str(event.get("category", "THE HOUSE NOTICED")),
+			"text": message,
+			"color": "D6B36A" if int(event.get("priority", 0)) < 2 else "F0C878",
+			"priority": int(event.get("priority", 0)),
+		})
+	var best_win: Dictionary = {}
+	var worst_loss: Dictionary = {}
+	for event: Dictionary in featured_events:
+		var net := int(event.get("net", 0))
+		if net > int(best_win.get("net", 0)):
+			best_win = event
+		if net < int(worst_loss.get("net", 0)):
+			worst_loss = event
+	if not best_win.is_empty():
+		result.append({
+			"tag": "THE HOUSE REMEMBERS",
+			"text": "%s finished with the day's biggest net win: %s at %s." % [str(best_win.get("name", "A PLAYER")), _money(int(best_win.get("net", 0))), str(best_win.get("table", "THE TABLE"))],
+			"color": str(best_win.get("color", "D6B36A")),
+			"priority": 2,
+		})
+	if not worst_loss.is_empty():
+		result.append({
+			"tag": "A GENEROUS DONATION",
+			"text": "%s donated %s at %s. The House appreciates your contribution." % [str(worst_loss.get("name", "A PLAYER")), _money(absi(int(worst_loss.get("net", 0)))), str(worst_loss.get("table", "THE TABLE"))],
+			"color": "FF7777",
+			"priority": 2,
+		})
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("priority", 0)) > int(b.get("priority", 0)))
+	if result.size() > 4:
+		result.resize(4)
+	if result.is_empty():
+		result.append({"tag": "THE HOUSE HAS BEEN WATCHING", "text": "A quiet ledger today. The House expects more interesting decisions tomorrow.", "color": "AAB3BF", "priority": 0})
+	return result
 
 
 func _extract_event_amount(event_text: String) -> int:
@@ -441,38 +524,32 @@ func _build_report_ui() -> void:
 	_left_column.modulate.a = 0.0
 	_left_column.add_theme_constant_override("separation", 18)
 	layout.add_child(_left_column)
-	for event_value: Variant in _report_snapshot.get("events", []):
-		var event: Dictionary = event_value
-		var net := int(event.get("net", 0))
-		var player_color := Color.from_string(str(event.get("color", "ffffff")), Color.WHITE)
-		var money_color := Color("#58D68D") if net > 0 else Color("#FF6268")
-		var money_text := "+%s" % _money(net) if net > 0 else "-%s" % _money(absi(net))
+	for announcement_value: Variant in _report_snapshot.get("announcements", []):
+		var announcement: Dictionary = announcement_value
+		var accent := Color.from_string(str(announcement.get("color", "D6B36A")), COLOR_GOLD)
 		var card := PanelContainer.new()
-		card.custom_minimum_size = Vector2(0, 78)
+		card.custom_minimum_size = Vector2(0, 64)
 		var card_style := StyleBoxFlat.new()
 		card_style.bg_color = Color(0.055, 0.068, 0.083, 0.94)
-		card_style.border_color = player_color.darkened(0.18)
+		card_style.border_color = accent.darkened(0.18)
 		card_style.border_width_left = 3
 		card_style.border_width_top = 1
 		card_style.border_width_right = 1
 		card_style.border_width_bottom = 1
-		card_style.corner_radius_top_left = 3
-		card_style.corner_radius_top_right = 3
-		card_style.corner_radius_bottom_left = 3
-		card_style.corner_radius_bottom_right = 3
+		card_style.set_corner_radius_all(3)
 		card_style.content_margin_left = 14
 		card_style.content_margin_right = 12
-		card_style.content_margin_top = 8
-		card_style.content_margin_bottom = 8
+		card_style.content_margin_top = 7
+		card_style.content_margin_bottom = 7
 		card.add_theme_stylebox_override("panel", card_style)
 		var card_text := RichTextLabel.new()
 		card_text.bbcode_enabled = true
 		card_text.fit_content = true
 		card_text.scroll_active = false
-		card_text.custom_minimum_size.y = 58
-		card_text.add_theme_font_size_override("normal_font_size", 13)
-		card_text.add_theme_font_size_override("bold_font_size", 13)
-		card_text.text = "[color=#AAB3BF][b]%s[/b][/color]     [color=%s][b]%s[/b][/color]\n[color=#%s][b]%s[/b][/color]   [color=#AAB3BF]%s[/color]" % [str(event.get("headline", "TABLE NEWS")), money_color.to_html(false), money_text, player_color.to_html(false), str(event.get("name", "PLAYER")).to_upper(), str(event.get("table", "CASINO"))]
+		card_text.custom_minimum_size.y = 48
+		card_text.add_theme_font_size_override("normal_font_size", 12)
+		card_text.add_theme_font_size_override("bold_font_size", 12)
+		card_text.text = "[color=#%s][b]%s[/b][/color]\n[color=#E1E5EA]%s[/color]" % [accent.to_html(false), str(announcement.get("tag", "THE HOUSE")), str(announcement.get("text", ""))]
 		card.add_child(card_text)
 		_left_column.add_child(card)
 	for item: String in _report_snapshot.get("highlights", []):
