@@ -232,9 +232,9 @@ static func _pending_amount_font_size(amount_text: String, base_font_size: int) 
 	# The entered wager is a readout, not a headline. Keep ordinary amounts at
 	# the terminal's normal type size and scale only unusually long values down.
 	var scale: float = 1.0
-	if amount_text.length() >= 8:
+	if amount_text.length() >= 9:
 		scale = 0.78
-	elif amount_text.length() >= 6:
+	elif amount_text.length() >= 7:
 		scale = 0.88
 	return maxi(12, roundi(float(base_font_size) * scale))
 
