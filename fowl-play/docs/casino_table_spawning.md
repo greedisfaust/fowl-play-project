@@ -31,7 +31,7 @@ Each Marker3D exposes:
 - `footprint_size`: preview width/depth in metres. Default is 3.2 x 2.4.
 - `show_indicator`: toggles the editor footprint.
 
-Create six enabled slots to match the six-game daily selection. The production catalog is ready with the six current games; additional games can be registered later, and the manager will still select six from the nine-game catalog. Keep the IDs unique. The spawner sorts enabled slots by `slot_id`, then assigns the selected games in CasinoManager's selection order. This makes the mapping deterministic across peers.
+Create six enabled slots to match the six-game daily selection. The production catalog currently contains seven games, including European Roulette. CasinoManager selects six from the seven-game catalog; the catalog can expand to nine without changing the six physical slots. Keep the IDs unique. The spawner sorts enabled slots by `slot_id`, then assigns the selected games in CasinoManager's selection order. This makes the mapping deterministic across peers.
 
 The footprint is centered on the Marker3D origin. Rotate the Marker3D to control the future table's facing direction. Move the Marker3D to position the footprint. Set its Y coordinate to the actual floor level at that location (gaming floor or bar floor). The indicator is editor-only and hidden in game.
 
@@ -68,7 +68,7 @@ Run `tests/run_casino_table_spawner_checks.bat`. It checks daily game definition
 
 ### Two-instance multiplayer checklist
 
-With the current six-game catalog (and again when future games are added):
+With the current seven-game catalog (and again when future games are added):
 
 1. Start a host and join a client.
 2. Enter the Casino on both instances.
