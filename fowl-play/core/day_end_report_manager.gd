@@ -619,6 +619,7 @@ func _rpc_start_game_over() -> void:
 		return
 	_game_over_running = true
 	visible = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	_game_over_votes.clear()
 	_game_over_result = 0
 	_build_game_over_ui()
