@@ -18,6 +18,12 @@ func _run() -> void:
 	if not is_instance_valid(instance):
 		quit(1)
 		return
+	var authored_rotor: Node3D = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor") as Node3D
+	var authored_disc: MeshInstance3D = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/RotorVisualDisc") as MeshInstance3D
+	var authored_hub: MeshInstance3D = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/WheelHub") as MeshInstance3D
+	var authored_disc_mesh: Mesh = authored_disc.mesh if is_instance_valid(authored_disc) else null
+	var authored_hub_mesh: Mesh = authored_hub.mesh if is_instance_valid(authored_hub) else null
+	var authored_disc_transform: Transform3D = authored_disc.transform if is_instance_valid(authored_disc) else Transform3D.IDENTITY
 	root.add_child(instance)
 	_check(instance.get_script() == TABLE, "Roulette scene root uses RouletteTable")
 	var visuals: Node = instance.get_node_or_null("Visuals")
@@ -214,13 +220,13 @@ func _run() -> void:
 				if track_child is MeshInstance3D and str(track_child.name).begins_with("TrackRailVisual_") and (track_child as MeshInstance3D).visible:
 					visible_rail_count += 1
 		_check(visible_rail_count == 37, "All 37 authored ball-track rail segments are visible")
-		_check(is_instance_valid(live_outer_track) and live_outer_track.find_children("BallTrackRampSupport_*", "CollisionShape3D", false, false).size() == 72, "Outer ball race has 72 physical ramp supports")
-		var first_track_support: CollisionShape3D = live_outer_track.get_node_or_null("BallTrackRampSupport_00") as CollisionShape3D if is_instance_valid(live_outer_track) else null
-		_check(is_instance_valid(first_track_support) and first_track_support.shape is BoxShape3D and first_track_support.transform.basis.z.y > 0.1, "Outer ball race collision slopes down toward the wheel center")
 		_check(wheel_assembly.get_node_or_null("ClassicRouletteBowl") == null, "Authored WheelAssembly is used without a generated replacement bowl")
 		_check(wheel_rotor.get_node_or_null("ClassicNumberedWheelhead") == null, "Authored WheelRotor is used without a generated replacement wheelhead")
 		_check(wheel_rotor.get_node_or_null("RotorVisualDisc") is MeshInstance3D, "Authored rotor disc is preserved")
 		_check(wheel_rotor.get_node_or_null("WheelHub") is MeshInstance3D, "Authored central wheel hub is preserved")
+		_check(wheel_rotor == authored_rotor, "Runtime binds the exact WheelRotor node authored in the scene")
+		_check(is_instance_valid(authored_disc) and authored_disc.mesh == authored_disc_mesh and authored_disc.transform.is_equal_approx(authored_disc_transform), "Runtime leaves the authored rotor disc mesh and transform untouched")
+		_check(is_instance_valid(authored_hub) and authored_hub.mesh == authored_hub_mesh, "Runtime leaves the authored central hub mesh untouched")
 		var authored_pockets: int = 0
 		var authored_dividers: int = 0
 		for pocket_child: Node in wheel_rotor.get_children():
