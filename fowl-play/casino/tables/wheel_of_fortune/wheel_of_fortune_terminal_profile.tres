@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BettingTerminalProfile" format=3]
+
+[ext_resource type="Script" path="res://casino/terminals/resources/betting_terminal_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+game_title = "WHEEL OF FORTUNE"
+game_description = "SET YOUR WAGER, CONFIRM, THEN PRESS SPIN. EVERY PLAYER WITH A CONFIRMED WAGER SHARES THE SAME RESULT."
+pending_heading = "YOUR WAGER"
+player_list_heading = "PLAYERS IN ROUND"
+valid_message = "READY TO SPIN"
+invalid_message = "ENTER WAGER"
+insufficient_funds_message = "WALLET BALANCE EXCEEDED"
+no_wagers_message = "NO WAGERS YET"
+total_reserved_label = "TOTAL ON WHEEL"
+minimum_wager = 1
+maximum_wager = 9223372036854775807
+accent_color = Color(0.91, 0.73, 0.38, 1)
+body_color = Color(0.91, 0.94, 0.97, 1)
+left_column_width = 22
+right_column_width = 24
