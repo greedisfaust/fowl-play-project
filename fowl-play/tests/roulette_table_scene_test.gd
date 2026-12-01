@@ -46,6 +46,11 @@ func _run() -> void:
 	_check(instance.get_node_or_null("SlimWorldScreen") != null, "Shared SlimWorldScreen is connected")
 	_check(instance.get_node_or_null("BettingKeypad") != null, "Shared BettingKeypad is connected")
 	_check(instance.get_node_or_null("BettingTerminalDisplay") != null, "Betting terminal display exists")
+	_check(visuals.find_children("Label", "Label3D", true, false).size() == 75, "All number, street, outside, and special-bet labels are authored")
+	var zero_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_straight_00/Label") as Label3D
+	var red_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_red/Label") as Label3D
+	_check(is_instance_valid(zero_label) and zero_label.text == "0", "Zero pocket is visibly labelled")
+	_check(is_instance_valid(red_label) and red_label.text == "RED", "Outside bets are visibly labelled")
 
 	var pocket_root: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/PocketAnchors")
 	var pocket_numbers: Dictionary = {}
