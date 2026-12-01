@@ -124,7 +124,7 @@ func _configure_tile_hitbox(button: Node3D) -> void:
 		push_error("Eggsweeper tile %s is missing its box interaction hitbox." % button.name)
 		return
 	var tile_shape := collision.shape.duplicate() as BoxShape3D
-	tile_shape.size = Vector3(0.16, 0.06, 0.115)
+	tile_shape.size = Vector3(0.16, 0.06, 0.10)
 	collision.shape = tile_shape
 
 func _on_tile_button_activated(_button_id: StringName, peer_id: int, tile_index: int) -> void:
@@ -137,6 +137,9 @@ func set_tile_revealed(index: int, is_golden: bool) -> void:
 	if index < 0 or index >= tile_buttons.size():
 		return
 	var button := tile_buttons[index]
+	if not is_instance_valid(button) or not is_instance_valid(tile_key_meshes[index]):
+		push_error("Eggsweeper tile %d is not bound to a valid physical button." % (index + 1))
+		return
 	# The tile's material is its state indicator. Keep every physical key face
 	# text-free so the board stays clean and the colors do the communication.
 	button.set("display_text", "")
@@ -167,7 +170,7 @@ func _spawn_bomb_burst(button: Node3D) -> void:
 	# short, local feedback effect.
 	var particles := CPUParticles3D.new()
 	particles.name = "EggsweeperBombBurst"
-	particles.amount = 26
+	particles.amount = 38
 	particles.lifetime = 0.58
 	particles.one_shot = true
 	particles.explosiveness = 1.0
@@ -178,16 +181,16 @@ func _spawn_bomb_burst(button: Node3D) -> void:
 	# a ParticleProcessMaterial resource (that belongs to GPUParticles3D).
 	particles.direction = Vector3.UP
 	particles.spread = 180.0
-	particles.initial_velocity_min = 1.8
-	particles.initial_velocity_max = 4.2
+	particles.initial_velocity_min = 2.4
+	particles.initial_velocity_max = 5.2
 	particles.gravity = Vector3(0.0, -2.8, 0.0)
-	particles.scale_amount_min = 0.035
-	particles.scale_amount_max = 0.075
+	particles.scale_amount_min = 0.85
+	particles.scale_amount_max = 1.25
 	particles.color = Color("#ff3b2f")
 
 	var particle_mesh := SphereMesh.new()
-	particle_mesh.radius = 0.035
-	particle_mesh.height = 0.07
+	particle_mesh.radius = 0.065
+	particle_mesh.height = 0.13
 	var particle_material := StandardMaterial3D.new()
 	particle_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	particle_material.albedo_color = Color("#ff4a32")
