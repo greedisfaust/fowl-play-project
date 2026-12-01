@@ -5,6 +5,7 @@ class_name RouletteVisualBuilder
 const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 
 @export_group("Authored Scene")
+@export var wheel_assembly_path: NodePath = ^"WheelAssembly"
 @export var wheel_rotor_path: NodePath = ^"WheelAssembly/WheelRotor"
 @export var ball_spawn_path: NodePath = ^"WheelAssembly/BallSpawn"
 @export var pocket_anchors_path: NodePath = ^"WheelAssembly/WheelRotor"
@@ -25,6 +26,7 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export_range(0.0, 0.2, 0.01) var rotor_speed_variation: float = 0.08
 @export_range(0.0, 0.5, 0.01) var spawn_angle_variation: float = 0.2
 
+var wheel_assembly: Node3D
 var wheel_rotor: Node3D
 var ball_spawn: Node3D
 var spin_interactable: Interactable
@@ -72,6 +74,7 @@ func _process(delta: float) -> void:
 func bind_scene() -> bool:
 	if _bound:
 		return true
+	wheel_assembly = get_node_or_null(wheel_assembly_path) as Node3D
 	wheel_rotor = get_node_or_null(wheel_rotor_path) as Node3D
 	ball_spawn = get_node_or_null(ball_spawn_path) as Node3D
 	var spots_root: Node3D = get_node_or_null(betting_spots_root_path) as Node3D
@@ -79,8 +82,8 @@ func bind_scene() -> bool:
 	var spin_button: Node3D = get_node_or_null(spin_button_path) as Node3D
 	_result_text = get_node_or_null(result_text_path) as MeshInstance3D
 	_wheel_glow = get_node_or_null(wheel_glow_path) as OmniLight3D
-	if not is_instance_valid(wheel_rotor) or not is_instance_valid(ball_spawn):
-		push_error("RouletteVisualBuilder requires WheelRotor and BallSpawn scene references.")
+	if not is_instance_valid(wheel_assembly) or not is_instance_valid(wheel_rotor) or not is_instance_valid(ball_spawn):
+		push_error("RouletteVisualBuilder requires WheelAssembly, WheelRotor and BallSpawn scene references.")
 		return false
 	if not (wheel_rotor is AnimatableBody3D):
 		push_error("Roulette WheelRotor must be an AnimatableBody3D so its collision assembly moves correctly during the spin.")
@@ -562,7 +565,7 @@ func begin_authoritative_spin(direction: float = -1.0) -> void:
 	ball.linear_velocity = Vector3.ZERO
 	ball.angular_velocity = Vector3.ZERO
 	ball.visible = true
-	var spawn_local: Vector3 = wheel_rotor.to_local(ball_spawn.global_position)
+	var spawn_local: Vector3 = wheel_assembly.to_local(ball_spawn.global_position)
 	_ball_spin_start_angle = atan2(spawn_local.x, spawn_local.z) + _rng.randf_range(-spawn_angle_variation, spawn_angle_variation)
 	_ball_spin_start_radius = clampf(Vector2(spawn_local.x, spawn_local.z).length(), 0.79, 0.94)
 	_ball_spin_direction = signf(direction)
@@ -580,6 +583,7 @@ func advance_ball(delta: float) -> void:
 	if not is_instance_valid(ball) or not ball.visible or _ball_spin_duration <= 0.0:
 		return
 	if _ball_spin_elapsed >= _ball_spin_duration:
+		_update_controlled_ball(0.0)
 		return
 	_ball_spin_elapsed = minf(_ball_spin_elapsed + delta, _ball_spin_duration)
 	_update_controlled_ball(delta)
@@ -596,15 +600,19 @@ func _update_controlled_ball(_delta: float) -> void:
 	# The ball is outside the wheel's uniformly 0.64-scaled assembly, so
 	# convert its world-space radius into wheel-local units. Its center must sit
 	# one full radius ABOVE every running surface or it visibly clips through.
-	var wheel_scale: float = maxf(wheel_rotor.global_basis.y.length(), 0.001)
+	var wheel_scale: float = maxf(wheel_assembly.global_basis.y.length(), 0.001)
 	var local_ball_radius: float = ball_radius / wheel_scale
 	var height: float = lerpf(0.155, 0.062, smoothstep(0.55, 1.0, progress))
 	if progress >= 1.0 and _ball_target_number >= 0 and _ball_target_number < pocket_anchors.size():
+		# The ball now rides the selected pocket while the rotor completes its
+		# deceleration, then remains centered in that pocket for settlement.
 		var target_anchor: Node3D = pocket_anchors[_ball_target_number]
-		var target_local: Vector3 = wheel_rotor.to_local(target_anchor.global_position)
-		ball.global_position = wheel_rotor.to_global(Vector3(target_local.x, target_local.y + local_ball_radius, target_local.z))
+		var wheel_up: Vector3 = wheel_assembly.global_basis.y.normalized()
+		ball.global_position = target_anchor.global_position + wheel_up * ball_radius
 		return
-	ball.global_position = wheel_rotor.to_global(Vector3(sin(angle) * radius, height, cos(angle) * radius))
+	# Orbit in the stationary assembly's coordinate space. Using WheelRotor
+	# here made the opposite-moving rotor cancel the ball's world-space motion.
+	ball.global_position = wheel_assembly.to_global(Vector3(sin(angle) * radius, height, cos(angle) * radius))
 	ball.rotate_object_local(Vector3.UP, _delta * 18.0 * (1.0 - progress * 0.8))
 
 
