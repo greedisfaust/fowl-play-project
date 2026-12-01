@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dkt01fer1v5l5" path="res://casino/tables/roulette/roulette_table.gd" id="1_table"]
 [ext_resource type="Script" uid="uid://sq33htuguo2k" path="res://casino/tables/roulette/roulette_visual_builder.gd" id="2_visual"]
-[ext_resource type="PackedScene" uid="uid://bdeoylmurx7ov" path="res://casino/tables/roulette/roulette_bet_button.tscn" id="4_terminal_button"]
+[ext_resource type="PackedScene" path="res://casino/tables/roulette/roulette_bet_button.tscn" id="4_terminal_button"]
 [ext_resource type="Script" uid="uid://dmvo854545ehc" path="res://casino/terminals/display/betting_terminal_display.gd" id="5_display"]
 [ext_resource type="Resource" path="res://casino/tables/roulette/roulette_terminal_profile.tres" id="6_profile"]
 [ext_resource type="PackedScene" uid="uid://bohm84tw787n0" path="res://environment/kit/slim_world_screen.tscn" id="7_screen"]
