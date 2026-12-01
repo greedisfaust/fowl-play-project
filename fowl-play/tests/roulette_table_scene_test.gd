@@ -40,8 +40,8 @@ func _run() -> void:
 	var betting_layout: Node3D = instance.get_node_or_null("Visuals/BettingLayout") as Node3D
 	_check(is_instance_valid(betting_layout) and betting_layout.transform.is_equal_approx(Transform3D(Basis.IDENTITY, Vector3(0.0, 1.09, 0.94837))), "Betting layout uses a clean, unscaled tabletop transform")
 	var board_felt: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/BoardFelt") as MeshInstance3D
-	_check(is_instance_valid(board_felt) and board_felt.mesh is BoxMesh and (board_felt.mesh as BoxMesh).size.is_equal_approx(Vector3(1.86, 0.04, 2.72)), "Emerald betting felt is fitted to the complete button layout")
-	_check(is_instance_valid(board_felt) and board_felt.position.is_equal_approx(Vector3(0.0, -0.065, 0.3065)), "Betting felt sits directly beneath the terminal buttons")
+	_check(is_instance_valid(board_felt) and board_felt.mesh is BoxMesh and (board_felt.mesh as BoxMesh).size.is_equal_approx(Vector3(1.86, 0.04, 3.0)), "Emerald betting felt is fitted to the complete button layout")
+	_check(is_instance_valid(board_felt) and board_felt.position.is_equal_approx(Vector3(0.0, -0.065, 0.195)), "Betting felt sits directly beneath the terminal buttons")
 	_check((instance.get_node("Visuals/TableTop").get("mesh") as BoxMesh).size.is_equal_approx(Vector3(2.04, 0.12, 3.5)), "Visible tabletop spans the full roulette betting board")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_0") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_1") is MeshInstance3D, "Number grid has subtle row separators")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberColumnGuide_00") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/NumberColumnGuide_10") is MeshInstance3D, "Number grid has subtle column separators")
