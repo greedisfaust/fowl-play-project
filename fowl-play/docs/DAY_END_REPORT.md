@@ -12,11 +12,12 @@ The final wallet and quota come from CasinoDayManager's recorded day result. The
 
 - JetBrains Mono typography, restrained dark panel, gold report accent.
 - Day number fades in and moves into the header.
-- House commentary first appears centered, then moves into the left report column. It is derived from actual settled wins/losses, selecting the largest win and largest loss, plus the quota verdict.
+- House commentary uses compact player-colored event cards, with green net gains and red net losses. It selects the largest settled win and largest settled loss, plus the quota verdict.
+- The report animates in with staggered card movement and a compact player-colored graph.
 - Day 10 distinguishes contract completion, the first failed attempt with its real 50% House continuation advance, and a final failure after that continuation has already been used.
 - Player lines use the current PlayerIdentity palette, draw left-to-right, share a zero baseline, and show their final net result.
 - All peers receive the same host-built report snapshot.
-- Players can vote with E or Space after the opening sequence. The report advances when every connected peer votes, or after the 13-second presentation timeout. The report replaces the normal 3-second arrival hold only on this Casino → Apartment transition.
+- Players can vote with E or Space after a short opening delay. A visible countdown automatically closes the report after 15 seconds; unanimous team votes can close it earlier. The report replaces the normal 3-second arrival hold only on this Casino → Apartment transition.
 
 ## Verification
 
