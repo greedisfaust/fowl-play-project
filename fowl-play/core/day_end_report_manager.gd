@@ -391,6 +391,8 @@ func _build_house_announcements(all_events: Array[Dictionary]) -> Array[Dictiona
 			streak["current_direction"] = direction
 		if direction != 0:
 			streak["current_table"] = str(event.get("table", "TABLE"))
+			streak["player_name"] = str(event.get("name", _player_name(peer_id)))
+			streak["player_color"] = str(event.get("color", _player_color(peer_id).to_html(false)))
 			if int(streak.get("current_count", 0)) > int(streak.get("best_count", 0)):
 				streak["best_count"] = int(streak.get("current_count", 0))
 				streak["best_direction"] = direction
@@ -428,16 +430,18 @@ func _build_house_announcements(all_events: Array[Dictionary]) -> Array[Dictiona
 		if count < 3:
 			continue
 		var winning_streak := int(streak.get("best_direction", 0)) > 0
+		var streak_name := str(streak.get("player_name", _player_name(streak_peer_id)))
+		var streak_color := str(streak.get("player_color", _player_color(streak_peer_id).to_html(false)))
 		result.append({
 			"tag": "UNUSUALLY HOT HAND" if winning_streak else "THE HOUSE SEES A PATTERN",
 			"text": "%s %s %d rounds in a row%s. %s." % [
-				_player_name(streak_peer_id),
+				streak_name,
 				"won" if winning_streak else "lost",
 				count,
 				" at %s" % str(streak.get("best_table", "THE TABLE")),
 				"The House is beginning to take this personally" if winning_streak else "Perhaps try a different strategy",
 			],
-			"color": _player_color(streak_peer_id).to_html(false) if winning_streak else "FF7777",
+			"color": streak_color if winning_streak else "FF7777",
 			"priority": 4,
 		})
 
