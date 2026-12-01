@@ -31,6 +31,9 @@ func _ready() -> void:
 	super._ready()
 	_rng.randomize()
 	_network = get_node_or_null("/root/Network")
+	if is_instance_valid(_network) and _network.has_signal("roster_changed"):
+		_network.roster_changed.connect(_on_network_roster_changed)
+	participant_left_after_start.connect(_on_participant_left_after_start)
 	if is_instance_valid(terminal_display):
 		var terminal_profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
 		if terminal_profile != null:
@@ -63,6 +66,10 @@ func _exit_tree() -> void:
 			visuals.control_interacted.disconnect(_on_control_interacted)
 	if round_auto_resolution_requested.is_connected(_on_auto_resolution_requested):
 		round_auto_resolution_requested.disconnect(_on_auto_resolution_requested)
+	if participant_left_after_start.is_connected(_on_participant_left_after_start):
+		participant_left_after_start.disconnect(_on_participant_left_after_start)
+	if is_instance_valid(_network) and _network.has_signal("roster_changed") and _network.roster_changed.is_connected(_on_network_roster_changed):
+		_network.roster_changed.disconnect(_on_network_roster_changed)
 	super._exit_tree()
 
 func get_wager_limits() -> Dictionary:
@@ -445,6 +452,31 @@ func _on_auto_resolution_requested(_table_id: String, _round_id: String, reason:
 			_settle_success("AUTO CASH OUT  /  " + reason.to_upper())
 		else:
 			_settle_loss()
+
+## A solo wager must never remain locked after its owner leaves the table or session.
+func _on_participant_left_after_start(peer_id: int, _table_id: String, _round_id: String) -> void:
+	if peer_id == _owner_peer_id:
+		_resolve_owner_departure("LEFT TABLE")
+
+func _on_network_roster_changed() -> void:
+	if not _is_authority() or _owner_peer_id <= 0 or _round_over or state != TableState.RUNNING:
+		return
+	if not is_instance_valid(_network) or _network.get("peer") == null:
+		return
+	var roster_value: Variant = _network.get("roster")
+	if typeof(roster_value) != TYPE_ARRAY:
+		return
+	var roster: Array = roster_value
+	if not roster.has(_owner_peer_id):
+		_resolve_owner_departure("DISCONNECTED")
+
+func _resolve_owner_departure(reason: String) -> void:
+	if not _is_authority() or _round_over or state != TableState.RUNNING:
+		return
+	if _golden_found > 0:
+		_settle_success("AUTO CASH OUT  /  " + reason)
+	else:
+		_settle_loss()
 
 func _clear_round_data_deferred() -> void:
 	# Keep the final board visible briefly; the next confirmed wager clears it.
