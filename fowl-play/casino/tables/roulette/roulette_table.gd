@@ -135,6 +135,7 @@ func _physics_process(delta: float) -> void:
 	_elapsed_spin_seconds += delta
 	_snapshot_elapsed += delta
 	visuals.advance_rotor(delta)
+	visuals.advance_ball(delta)
 	if _snapshot_elapsed >= snapshot_interval:
 		_snapshot_elapsed = 0.0
 		if _is_network_session_active():
