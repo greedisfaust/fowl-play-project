@@ -1,0 +1,49 @@
+## Deterministic checks for Wheel of Fortune segment odds and payout math.
+extends SceneTree
+
+const Rules = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_rules.gd")
+var _failed: bool = false
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	_check(Rules.SEGMENT_COUNT == 16, "wheel has sixteen equal-probability segments")
+	_check(Rules.MULTIPLIERS.size() == Rules.SEGMENT_COUNT, "every segment has one multiplier")
+	_check(is_equal_approx(Rules.theoretical_return_rate(), 0.96875), "published segment distribution has a 96.875% gross return rate")
+	_check(is_equal_approx(Rules.theoretical_house_edge(), 0.03125), "published segment distribution has a 3.125% house edge")
+	_check(Rules.calculate_gross_return(100, 0.0) == 0, "0x loses the full stake")
+	_check(Rules.calculate_gross_return(101, 0.5) == 50, "0.5x returns half the stake, rounded down")
+	_check(Rules.calculate_gross_return(100, 1.0) == 100, "1x returns the original stake")
+	_check(Rules.calculate_gross_return(100, 5.0) == 500, "5x returns five times the stake")
+	_check(Rules.calculate_gross_return(0, 5.0) == 0, "zero stake cannot produce a payout")
+	_check(not Rules.is_valid_segment(-1) and not Rules.is_valid_segment(16), "out-of-range wheel segments are rejected")
+	_check(Rules.format_multiplier(0.5) == "0.5X" and Rules.format_multiplier(5.0) == "5X", "multiplier labels are formatted consistently")
+
+	var wagers: Array[Dictionary] = [
+		{"wager_id": "locked_a", "stake": 100, "status": "locked"},
+		{"wager_id": "locked_b", "stake": 250, "status": "locked"},
+		{"wager_id": "reserved_c", "stake": 500, "status": "reserved"},
+	]
+	var payouts: Dictionary = Rules.calculate_round_payouts(wagers, 15)
+	_check(payouts.size() == 2 and int(payouts.get("locked_a", -1)) == 500 and int(payouts.get("locked_b", -1)) == 1250, "one authoritative 5x result pays every locked wager")
+	_check(not payouts.has("reserved_c"), "unlocked wagers are never included in settlement")
+	_check(Rules.calculate_round_payouts(wagers, 16).is_empty(), "invalid result indices cannot settle wagers")
+
+	for segment_index: int in range(Rules.SEGMENT_COUNT):
+		var final_angle: float = Rules.calculate_final_angle(0.0, segment_index, 8)
+		var landed_angle: float = fposmod(PI * 0.5 + float(segment_index) * Rules.SEGMENT_ANGLE + final_angle, TAU)
+		var angular_error: float = absf(wrapf(landed_angle - PI * 0.5, -PI, PI))
+		_check(angular_error < 0.0001, "segment %d centers beneath the fixed pointer after the spin" % segment_index)
+
+	if _failed:
+		push_error("WHEEL OF FORTUNE RULES FAIL")
+		quit(1)
+		return
+	print("WHEEL OF FORTUNE RULES PASS: 16 segments, 96.875% RTP, payouts, and pointer alignment")
+	quit(0)
+
+func _check(condition: bool, description: String) -> void:
+	if not condition:
+		_failed = true
+		push_error("Wheel of Fortune rules check failed: %s" % description)
