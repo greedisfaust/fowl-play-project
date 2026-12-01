@@ -709,7 +709,8 @@ mesh = SubResource("TableFootMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="BettingLayout" type="Node3D" parent="Visuals"]
-position = Vector3(0, 1.16, 1.48)
+position = Vector3(0, 1.16, 0.68)
+scale = Vector3(0.75, 1, 0.30)
 
 [node name="BoardFelt" type="MeshInstance3D" parent="Visuals/BettingLayout"]
 position = Vector3(0, -0.055, 0)
