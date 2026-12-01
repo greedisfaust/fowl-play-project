@@ -213,10 +213,10 @@ func _run() -> void:
 		_check(visuals.has_method("get_ball_tracking_number") and visuals.has_method("is_spin_active"), "Wheel exposes live tracking and physical spin-state checks")
 		var wheel_assembly: Node3D = instance.get_node("Visuals/WheelAssembly") as Node3D
 		_check(wheel_assembly.get_node_or_null("RouletteTrackRim") is MeshInstance3D, "A continuous brass rim replaces the segmented wire-like rail visuals")
-		var outer_track: Node = wheel_assembly.get_node_or_null("OuterTrack")
+		var live_outer_track: Node = wheel_assembly.get_node_or_null("OuterTrack")
 		var visible_rail_count: int = 0
-		if is_instance_valid(outer_track):
-			for track_child: Node in outer_track.get_children():
+		if is_instance_valid(live_outer_track):
+			for track_child: Node in live_outer_track.get_children():
 				if track_child is MeshInstance3D and str(track_child.name).begins_with("TrackRailVisual_") and (track_child as MeshInstance3D).visible:
 					visible_rail_count += 1
 		_check(visible_rail_count == 0, "The old upright wire-like rail meshes are hidden without removing collision containment")
