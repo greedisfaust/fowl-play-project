@@ -194,14 +194,14 @@ static func build_game_result_markup(title: String, detail: String = "", multipl
 	var safe_title: String = _escape_bbcode(title)
 	var markup: String = ""
 	if multiplier >= 0.0:
-		markup += "[center][color=%s][font_size=68][b]%s[/b][/font_size][/color][/center]\\n" % [accent_hex, safe_title]
+		markup += "[center][color=%s][font_size=68][b]%s[/b][/font_size][/color][/center]\n" % [accent_hex, safe_title]
 		markup += "[center][color=%s][font_size=250][b]%.2fX[/b][/font_size][/color][/center]" % [accent_hex, multiplier]
 	else:
 		markup += "[center][color=%s][font_size=250][b]%s[/b][/font_size][/color][/center]" % [accent_hex, safe_title]
 	if not detail.strip_edges().is_empty():
-		markup += "\\n[center][color=#f4eee2][font_size=64]%s[/font_size][/color][/center]" % _escape_bbcode(detail)
+		markup += "\n[center][color=#f4eee2][font_size=64]%s[/font_size][/color][/center]" % _escape_bbcode(detail)
 	if not amount_text.strip_edges().is_empty():
-		markup += "\\n[center][color=%s][font_size=200][b]%s[/b][/font_size][/color][/center]" % [amount_hex, _escape_bbcode(amount_text)]
+		markup += "\n[center][color=%s][font_size=200][b]%s[/b][/font_size][/color][/center]" % [amount_hex, _escape_bbcode(amount_text)]
 	return markup
 
 
