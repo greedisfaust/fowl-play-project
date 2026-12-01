@@ -418,6 +418,8 @@ func _reject(peer_id: int, message: String) -> Dictionary:
 func _restore_terminal_identity() -> void:
 	if not is_instance_valid(terminal_display):
 		return
+	if terminal_display.has_method("clear_presentation_override"):
+		terminal_display.call("clear_presentation_override")
 	var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
 	if profile == null:
 		return
@@ -431,42 +433,30 @@ func _restore_terminal_identity() -> void:
 		screen_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	terminal_display.call("refresh_display")
 
-func _show_failure_terminal(owner_label: String, lost_amount: int) -> void:
-	if not is_instance_valid(terminal_display):
+func _show_failure_terminal(_owner_label: String, _lost_amount: int) -> void:
+	if not is_instance_valid(terminal_display) or not terminal_display.has_method("set_presentation_override"):
 		return
 	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
-	if is_instance_valid(screen_text):
-		screen_text.modulate = Color.WHITE
-		screen_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		screen_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
-	if profile == null:
+	if not is_instance_valid(screen_text):
 		return
-	profile.game_title = "GREED CONSUMES YOU"
-	profile.game_description = "RUN FAILED. %s LOST %s. THE BOMB ENDED YOUR RUN." % [owner_label.to_upper(), _money(lost_amount)]
-	profile.accent_color = Color("#e34b55")
-	profile.invalid_color = Color("#ff4d5a")
-	terminal_display.call("refresh_display")
+	var font_size: int = clampi(roundi(float(screen_text.get_effective_font_size()) * 1.5), 28, 80)
+	var markup: String = "[center][color=#ff6570][font_size=%d][b]GREED WILL CONSUME YOU[/b][/font_size][/color][/center]" % font_size
+	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
 
 func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
-	if not is_instance_valid(terminal_display):
+	if not is_instance_valid(terminal_display) or not terminal_display.has_method("set_presentation_override"):
 		return
 	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
 	if not is_instance_valid(screen_text):
 		return
 
-	# The active-round terminal becomes a deliberately minimal, centered payout readout.
-	screen_text.clear_screen()
-	screen_text.scroll_active = false
-	screen_text.scroll_following = false
-	screen_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	screen_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var base_size: int = screen_text.get_effective_font_size()
 	var multiplier_size: int = clampi(roundi(float(base_size) * 1.75), 28, 220)
 	var cashout_size: int = clampi(roundi(float(base_size) * 1.35), 24, 180)
 	var gold_hex: String = Color("#ffd36a").to_html(false)
-	screen_text.append_text("[center][color=#%s][font_size=%d][b]%.2fX[/b][/font_size][/color][/center]\n" % [gold_hex, multiplier_size, multiplier])
-	screen_text.append_text("\n[center][color=#fff1cf][font_size=%d][b]%s[/b][/font_size][/color][/center]" % [cashout_size, _money(cashout_value)])
+	var markup: String = "[center][color=#%s][font_size=%d][b]%.2fX[/b][/font_size][/color][/center]\n" % [gold_hex, multiplier_size, multiplier]
+	markup += "\n[center][color=#fff1cf][font_size=%d][b]%s[/b][/font_size][/color][/center]" % [cashout_size, _money(cashout_value)]
+	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
 
 	# Brief warm flash, then return to the terminal's normal white modulation.
 	if _terminal_flash_tween != null and _terminal_flash_tween.is_running():
