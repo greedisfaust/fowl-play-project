@@ -115,7 +115,7 @@ func _bind_betting_spots(root: Node3D) -> void:
 		if not interactable.has_meta("roulette_bet_type"):
 			continue
 		var bet_type: StringName = StringName(str(interactable.get_meta("roulette_bet_type", "")))
-		var selection: Variant = interactable.get_meta("roulette_selection", null)
+		var selection: Variant = interactable.get_meta("roulette_selection") if interactable.has_meta("roulette_selection") else null
 		if not Rules.is_valid_bet(bet_type, selection):
 			push_warning("Roulette ignored invalid betting spot '%s' (%s)." % [str(interactable.get_path()), String(bet_type)])
 			continue
