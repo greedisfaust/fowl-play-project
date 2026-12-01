@@ -83,9 +83,11 @@ func _process(_delta: float) -> bool:
 		if _started_at_ms == 0 and Time.get_ticks_msec() - _pair_at_ms > 250:
 			# M4's manual-stop measurements keep recovery disabled.
 			host_player.set("auto_recovery_enabled", _auto_recovery)
-			# Give the physics body room to fall, without moving the Player root.
+			# Give the ordinary ragdoll tests room to fall. The bounds test places
+			# the hips directly below the kill plane and keeps the authored rig offset.
 			var rig: Node3D = host_player.get_node("Rig") as Node3D
-			rig.position.y += 1.0
+			if not _test_out_of_bounds:
+				rig.position.y += 1.0
 			var connection: ENetConnection = (_network.get("peer") as ENetMultiplayerPeer).host
 			connection.pop_statistic(ENetConnection.HOST_TOTAL_SENT_DATA)
 			if not bool(_network.call("start_ragdoll_spike", target_id)):

@@ -906,7 +906,8 @@ func stop_host_simulation_with_blend(duration: float, recovery_variant: StringNa
 	if valid_pose(final_pose):
 		_apply_pose(final_pose, final_pose, 0.0)
 	var start_pose: Array[Transform3D] = _capture_skeleton_pose()
-	_rebase_pose(start_pose, skeleton.global_transform.affine_inverse() * old_skeleton_world)
+	if not use_standing_pose:
+		_rebase_pose(start_pose, skeleton.global_transform.affine_inverse() * old_skeleton_world)
 	_begin_recovery(start_pose, duration, recovery_variant)
 
 func is_pose_blending() -> bool:
@@ -1212,14 +1213,16 @@ func end_remote_pose() -> void:
 func end_remote_pose_with_blend(
 	duration: float,
 	final_pose: PackedInt32Array,
-	recovery_variant: StringName = &""
+	recovery_variant: StringName = &"",
+	use_standing_pose: bool = false
 ) -> void:
 	if valid_pose(final_pose):
 		_apply_pose(final_pose, final_pose, 0.0)
 	var start_pose: Array[Transform3D] = _capture_skeleton_pose()
 	var old_skeleton_world: Transform3D = skeleton.global_transform
 	end_remote_pose()
-	_rebase_pose(start_pose, skeleton.global_transform.affine_inverse() * old_skeleton_world)
+	if not use_standing_pose:
+		_rebase_pose(start_pose, skeleton.global_transform.affine_inverse() * old_skeleton_world)
 	_begin_recovery(start_pose, duration, recovery_variant)
 
 func get_recovery_variant() -> StringName:

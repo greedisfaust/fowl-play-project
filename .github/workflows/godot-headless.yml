@@ -40,6 +40,9 @@ jobs:
       - name: Import project and validate resources
         run: ${GODOT_BIN} --headless --editor --path fowl-play --import
 
+      - name: Run host-client ragdoll bounds recovery check
+        run: bash fowl-play/tests/run_m4_ragdoll_bounds_check.sh "${GODOT_BIN}"
+
       - name: Run casino and Perya headless tests
         shell: bash
         run: |

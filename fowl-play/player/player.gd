@@ -888,12 +888,13 @@ func end_remote_limp(
 	epoch: int,
 	standing_at: Vector3,
 	final_pose: PackedInt32Array,
-	recovery_variant: StringName
+	recovery_variant: StringName,
+	use_standing_pose: bool = false
 ) -> bool:
 	if not is_limp or epoch != limp_epoch or rig == null or not standing_at.is_finite():
 		return false
 	global_position = standing_at
-	rig.call("end_remote_pose_with_blend", TUNING.GET_UP_BLEND_SECONDS, final_pose, recovery_variant)
+	rig.call("end_remote_pose_with_blend", TUNING.GET_UP_BLEND_SECONDS, final_pose, recovery_variant, use_standing_pose)
 	is_limp = false
 	is_recovering = true
 	_set_limp_interaction_proxy(false)
