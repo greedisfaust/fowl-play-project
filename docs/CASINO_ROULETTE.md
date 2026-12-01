@@ -1,6 +1,6 @@
 # European Roulette
 
-Status: rules, wallet integration, bet placement, chip batching, host-side physical spin controller, and an initial editor-authored Roulette scene are committed. The scene still requires Godot import/parser validation and in-game physics calibration before it can be considered production-ready.
+Status: the European rules, multiplayer betting controller, batched chips, host-authoritative physics controller, physical Roulette scene, complete betting layout, and CasinoManager registration are committed. Godot import/parser tests and live physics/multiplayer calibration remain unverified.
 
 ## Decisions
 
@@ -28,14 +28,14 @@ Required root:
 - Assign BettingTerminalDisplay.table to the RouletteTable root.
 - Assign BettingTerminalDisplay.screen_text to SlimWorldScreen/WorldScreen/SubViewport/ScreenText.
 - Assign res://casino/tables/roulette/roulette_terminal_profile.tres to BettingTerminalDisplay.profile.
-- Leave spin_interactable empty; the visual builder resolves it from the shared TerminalButton. Do not add a BettingKeypadController manually; RouletteTable creates it under BettingKeypad at runtime.
+- `spin_interactable` is bound to `Visuals/WheelAssembly/SpinControl/TerminalButton/Interactable`; the visual builder also resolves and validates the shared button. Do not add a BettingKeypadController manually; RouletteTable creates it under BettingKeypad at runtime.
 
 Required children:
 
     RouletteTable
     ├── Visuals                         [roulette_visual_builder.gd]
     │   ├── WheelAssembly
-    │   │   ├── OuterTrack              [StaticBody3D, stationary collision rail]\n│   │   ├── WheelRotor              [AnimatableBody3D]
+    │   │   ├── OuterTrack              [StaticBody3D, segmented stationary track, rails, deflectors]\n│   │   ├── WheelRotor              [AnimatableBody3D]
     │   │   │   ├── authored wheel meshes
     │   │   │   ├── pocket walls / separators / inner bowl collision
     │   │   │   └── PocketAnchors
@@ -145,9 +145,9 @@ The following checks are included in fowl-play/tests/run_casino_checks.bat:
 
 These checks are authored but have not been run in Godot. Physical ball behavior, collision bias, and multiplayer interpolation still require an in-game host/client playtest.
 
-## Not yet complete
+## Remaining verification
 
-- The editor-authored roulette_table.tscn and its physical wheel / betting layout.
-- A scene smoke test for the 37 pocket anchors, complete betting position metadata, and collision assembly.
-- CasinoManager registration and development-test fallback update. Do these only after the scene exists and passes its scene smoke test.
-- Physical distribution calibration. Track slope, friction, ball speed, rotor speed, and deflector geometry can bias outcomes; inspect a large result sample before calling the wheel fair.
+- Import the branch in Godot 4.7.2 and run the complete casino regression suite, including the Roulette scene contract test.
+- Calibrate ball/rotor friction, deflector geometry, and pocket capture using a large host-side result sample; the scene is physics-driven, but fairness must be measured rather than assumed.
+- Run a real host/client session to verify replicated betting, independent chip selections, spin snapshots, final pocket agreement, and day-end refunds.
+- Confirm the wheel and full betting layout look correct at player eye level and that the interaction hit zones are comfortable to target.
