@@ -209,6 +209,7 @@ max_participants = 1
 
 [node name="ProximityArea" type="Area3D" parent="." unique_id=531783428]
 collision_layer = 0
+collision_mask = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=13065307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.9916992)
