@@ -366,10 +366,8 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 	_add_roulette_mesh(bowl, "BowlOuterTimberLip", outer_wood, timber, Vector3(0.0, 0.035, 0.0))
 	var brass_outer := _make_torus(0.985, 0.012, 128)
 	_add_roulette_mesh(bowl, "BowlOuterBrassInlay", brass_outer, brass, Vector3(0.0, 0.072, 0.0))
-	# A continuous sloped track surface under the ball. Its collision ramp is
+	# The outer ball race is a continuous inward slope. Its collision ramp is
 	# built from overlapping radial supports immediately below.
-	# The outer ball race is also sloped inward. This gives the ball a
-	# continuous gravity-driven route from the rim toward the apron.
 	var track_surface := _make_sloped_annulus(0.755, 0.965, 144, 0.078, 0.115)
 	_add_roulette_mesh(bowl, "ContinuousBallTrackVisual", track_surface, dark_track, Vector3.ZERO)
 	var track_inner := _make_torus(0.755, 0.018, 128)
@@ -387,10 +385,7 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 		var track_basis: Basis = Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, track_ramp_angle)
 		track_support.transform = Transform3D(track_basis, Vector3(sin(angle) * 0.86, 0.0965, cos(angle) * 0.86))
 		outer_track.add_child(track_support)
-	# The apron slopes inward from the ball track to the numbered rotor. It is
-	# deliberately broad and green so the eight diamonds are easy to read.
-	# The apron is a real inward slope, not a flat decorative ring. Its outer
-	# edge meets the ball race and its inner edge drops the ball into the rotor.
+	# The broad green apron slopes from the ball race down to the numbered rotor.
 	var apron := _make_sloped_annulus(0.735, 0.825, 128, 0.022, 0.078)
 	_add_roulette_mesh(bowl, "SlopedRouletteApron", apron, green_felt, Vector3.ZERO)
 	var apron_inner := _make_torus(0.735, 0.012, 128)
