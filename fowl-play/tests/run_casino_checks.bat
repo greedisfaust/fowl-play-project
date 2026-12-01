@@ -41,6 +41,10 @@ echo Running casino manager checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/casino_manager_test.gd
 if errorlevel 1 goto failed
 echo.
+echo Running day-end report checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/day_end_report_test.gd
+if errorlevel 1 goto failed
+echo.
 echo Running casino table spawner checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/casino_table_spawner_test.gd
 if errorlevel 1 goto failed
