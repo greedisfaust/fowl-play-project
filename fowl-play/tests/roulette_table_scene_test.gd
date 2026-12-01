@@ -220,11 +220,29 @@ func _run() -> void:
 			var bowl_mesh: MeshInstance3D = classic_bowl.get_node_or_null(bowl_part) as MeshInstance3D if is_instance_valid(classic_bowl) else null
 			_check(is_instance_valid(bowl_mesh) and bowl_mesh.visible and is_instance_valid(bowl_mesh.mesh), "Classic roulette bowl includes %s" % bowl_part)
 		_check(is_instance_valid(classic_bowl) and classic_bowl.find_children("ApronDeflector_*", "MeshInstance3D", false, false).size() == 8, "Eight visible diamond deflectors surround the apron")
-		_check(is_instance_valid(live_outer_track) and live_outer_track.find_children("ApronSupport_*", "CollisionShape3D", false, false).size() == 72, "Apron has continuous physical support beneath the ball")
+		_check(is_instance_valid(live_outer_track) and live_outer_track.find_children("ApronSupport_*", "CollisionShape3D", false, false).size() == 72, "Apron has 72 physical ramp supports beneath the ball")
+		var first_apron_support: CollisionShape3D = live_outer_track.get_node_or_null("ApronSupport_00") as CollisionShape3D if is_instance_valid(live_outer_track) else null
+		_check(is_instance_valid(first_apron_support) and first_apron_support.shape is BoxShape3D and first_apron_support.transform.basis.z.y > 0.4, "Apron support collision is tilted inward to guide the ball down the slope")
+		var apron_surface: MeshInstance3D = classic_bowl.get_node_or_null("SlopedRouletteApron") as MeshInstance3D if is_instance_valid(classic_bowl) else null
+		var apron_mesh: ArrayMesh = apron_surface.mesh as ArrayMesh if is_instance_valid(apron_surface) else null
+		var apron_has_height_change: bool = false
+		if is_instance_valid(apron_mesh) and apron_mesh.get_surface_count() > 0:
+			var apron_arrays: Array = apron_mesh.surface_get_arrays(0)
+			var apron_vertices: PackedVector3Array = apron_arrays[Mesh.ARRAY_VERTEX]
+			var apron_min_y: float = INF
+			var apron_max_y: float = -INF
+			for apron_vertex: Vector3 in apron_vertices:
+				apron_min_y = minf(apron_min_y, apron_vertex.y)
+				apron_max_y = maxf(apron_max_y, apron_vertex.y)
+			apron_has_height_change = apron_max_y - apron_min_y > 0.05
+		_check(apron_has_height_change, "Green apron mesh is physically shaped as an inward slope")
 		_check(is_instance_valid(live_outer_track) and live_outer_track.find_children("ApronDeflectorCollision_*", "CollisionShape3D", false, false).size() == 8, "Eight deflectors have matching physical collision")
 		var classic_rotor: Node3D = wheel_rotor.get_node_or_null("ClassicNumberedWheelhead") as Node3D
 		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedCup_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 individual colored pocket compartments")
 		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedFret_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 visible metal pocket separators")
+		_check(wheel_rotor.find_children("NumberedPocketFloor_*", "CollisionShape3D", false, false).size() == 37, "All 37 numbered pockets have physical collision floors")
+		var zero_pocket_floor: CollisionShape3D = wheel_rotor.get_node_or_null("NumberedPocketFloor_00") as CollisionShape3D
+		_check(is_instance_valid(zero_pocket_floor) and zero_pocket_floor.shape is BoxShape3D and (zero_pocket_floor.shape as BoxShape3D).size.x > 0.08, "Pocket floor is wide enough to physically catch the roulette ball")
 		_check(is_instance_valid(classic_rotor) and classic_rotor.get_node_or_null("NumberedWheelheadBacking") is MeshInstance3D, "New wheelhead has its own solid timber backing plate")
 		_check(wheel_rotor.get_node_or_null("RotorVisualDisc") == null and wheel_rotor.get_node_or_null("WheelHub") == null, "Legacy flat rotor disc and block hub are removed, not layered underneath")
 		var legacy_surface: MeshInstance3D = wheel_rotor.get_node_or_null("PocketSurface_00") as MeshInstance3D
