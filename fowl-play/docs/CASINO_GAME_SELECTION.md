@@ -4,7 +4,7 @@ CasinoManager is an Autoload at /root/CasinoManager. It owns the selectable game
 
 ## Approved selection rules
 
-- The catalog supports up to 9 game types; 7 are currently registered, including European Roulette.
+- The catalog supports up to 9 game types; 6 are currently registered. Roulette is intentionally excluded from daily selection.
 - Exactly 6 unique game types are selected for each casino day.
 - Every registered game has equal inclusion probability.
 - A game may appear on consecutive days; yesterday's selection does not affect today's odds.
@@ -16,7 +16,7 @@ CasinoManager is an Autoload at /root/CasinoManager. It owns the selectable game
 
 ## Current catalog status
 
-Seven game scenes are currently registered: Chicken Cross, Egg Plinko, Cluckpot, Perya, Eggsweeper, Wheel of Fortune, and European Roulette. CasinoManager selects six unique games from this seven-game catalog each day, so Roulette participates in the same random daily rotation as the existing tables. The catalog can expand to nine game types without changing the six-table daily requirement.
+Six game scenes are currently registered: Chicken Cross, Egg Plinko, Cluckpot, Perya, Eggsweeper, and Wheel of Fortune. Roulette is not part of the active daily catalog. CasinoManager selects all six registered games each day. The catalog can expand to nine game types without changing the six-table daily requirement.
 
 All registered definitions must provide an instantiable table scene before the catalog can be used. The manager refuses incomplete or invalid definitions rather than creating placeholder IDs.
 
@@ -47,7 +47,7 @@ The same day cannot be rerolled. Consecutive days are independent draws, so repe
 - RunManager: supplies current run/day/phase and signals Casino arrival.
 - CasinoDayManager: independent quota and timer lifecycle.
 
-CasinoTableSpawner maps the six selected game definitions to the six editor-authored casino table locations. The catalog contains seven available games, but only six tables are spawned each day.
+CasinoTableSpawner maps the six selected game definitions to the six editor-authored casino table locations. The catalog currently contains exactly six available games, so all six are spawned each day.
 
 ## DebugHub watches
 
@@ -61,4 +61,4 @@ Logs use the casino_games category.
 
 ## Tests
 
-Run tests/casino_manager_test.gd through tests/run_casino_checks.bat. It tests the seven built-in registrations including Roulette, catalog expansion to nine, duplicate-ID rejection, exactly six unique daily selections, stable same-day selection, fresh-run reset, seeded draw eligibility, and invalid draw inputs.
+Run tests/casino_manager_test.gd through tests/run_casino_checks.bat. It tests the six built-in registrations without Roulette, catalog expansion to nine, duplicate-ID rejection, exactly six unique daily selections, stable same-day selection, fresh-run reset, seeded draw eligibility, and invalid draw inputs.
