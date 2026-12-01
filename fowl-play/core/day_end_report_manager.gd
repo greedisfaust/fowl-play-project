@@ -231,11 +231,16 @@ func _start_presentation() -> void:
 	_close_started = false
 	_elapsed = 0.0
 	_skip_votes.clear()
+	set_process(true)
 	_build_report_ui()
 	visible = true
 	_root.modulate.a = 0.0
-	var fade := create_tween()
-	fade.tween_property(_root, "modulate:a", 1.0, 0.45)
+	_root.scale = Vector2(0.985, 0.985)
+	_root.pivot_offset = get_viewport().get_visible_rect().size * 0.5
+	var entrance := create_tween().set_parallel(true)
+	entrance.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	entrance.tween_property(_root, "modulate:a", 1.0, 0.65)
+	entrance.tween_property(_root, "scale", Vector2.ONE, 0.85)
 	_title.position = Vector2(0.0, 220.0)
 	_title.modulate.a = 0.0
 	_subtitle.position = Vector2(0.0, 272.0)
@@ -245,34 +250,40 @@ func _start_presentation() -> void:
 	title_tween.parallel().tween_property(_title, "position:y", 44.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	title_tween.parallel().tween_property(_subtitle, "modulate:a", 1.0, 0.45)
 	title_tween.parallel().tween_property(_subtitle, "position:y", 90.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	await get_tree().create_timer(1.05).timeout
-	if not _report_running:
-		return
-	var notices_in := create_tween()
-	notices_in.tween_property(_left_column, "modulate:a", 1.0, 0.35)
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.9).timeout
 	if not _report_running:
 		return
 	var left_tween := create_tween()
 	left_tween.set_parallel(true)
-	left_tween.tween_property(_left_column, "anchor_left", 0.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "anchor_right", 0.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_left", 44.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_right", 474.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_top", 125.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_bottom", 525.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "anchor_left", 0.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "anchor_right", 0.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_left", 42.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_right", 492.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_top", 145.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_bottom", 480.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	await left_tween.finished
-	for child: Node in _left_column.get_children():
-		if child is Label:
-			(child as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	if not _report_running:
 		return
+	var stagger := 0.0
+	for child: Control in _left_column.get_children():
+		child.modulate.a = 0.0
+		child.position.x -= 16.0
+		child.scale = Vector2(0.985, 0.985)
+		var item_tween := create_tween().set_parallel(true)
+		item_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		item_tween.tween_property(child, "modulate:a", 1.0, 0.38).set_delay(stagger)
+		item_tween.tween_property(child, "position:x", child.position.x + 16.0, 0.55).set_delay(stagger)
+		item_tween.tween_property(child, "scale", Vector2.ONE, 0.55).set_delay(stagger)
+		stagger += 0.11
 	var graph_in := create_tween()
-	graph_in.tween_property(_graph, "modulate:a", 1.0, 0.55)
+	graph_in.tween_property(_graph, "modulate:a", 1.0, 0.75).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await graph_in.finished
-	if _graph.has_method("begin_draw"):
-		_graph.call("begin_draw")
-	_skip_label.modulate.a = 1.0
+	if not _report_running:
+		return
+	_graph.call("begin_draw")
+	_skip_label.modulate.a = 0.0
+	var footer_in := create_tween()
+	footer_in.tween_property(_skip_label, "modulate:a", 1.0, 0.45)
 
 
 func _process(delta: float) -> void:
