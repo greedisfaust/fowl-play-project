@@ -36,9 +36,11 @@ func _run() -> void:
 		_check(visuals.tile_buttons[tile_index] != null and visuals.tile_buttons[tile_index].name == expected_name, "Tile index %d maps to %s" % [tile_index, expected_name])
 		var tile_collision: CollisionShape3D = visuals.tile_buttons[tile_index].get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
 		var tile_shape: BoxShape3D = tile_collision.shape as BoxShape3D if tile_collision != null else null
-		_check(tile_shape != null and tile_shape.size.is_equal_approx(Vector3(0.13, 0.05, 0.13)) and is_equal_approx(tile_collision.position.y, 0.047), "%s has a keycap-matched interaction hitbox" % expected_name)
+		_check(tile_shape != null and tile_shape.size.is_equal_approx(Vector3(0.12, 0.045, 0.12)) and is_equal_approx(tile_collision.position.y, 0.047), "%s has a keycap-matched interaction hitbox" % expected_name)
 		var tile_interactable: Interactable = visuals.tile_buttons[tile_index].get("interactable") as Interactable
 		_check(tile_interactable != null and tile_interactable.availability_check.is_valid(), "%s validates round/tile availability before click feedback" % expected_name)
+		var tile_button: Node = visuals.tile_buttons[tile_index]
+		_check(tile_button.has_method("get_interaction_world_position") and Vector3(tile_button.call("get_interaction_world_position")).is_equal_approx(tile_collision.global_position), "%s raycasts to the actual interaction volume" % expected_name)
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
 	_check(table.has_method("_trigger_bomb_reaction"), "Bomb failure has a host-authoritative player ragdoll reaction")
 	var hidden_faces_blank: bool = true
