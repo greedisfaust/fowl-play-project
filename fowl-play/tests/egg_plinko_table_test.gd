@@ -21,6 +21,7 @@ func _run() -> void:
 	root.add_child(table)
 	await process_frame
 	var display: Node = table.get_node("BettingTerminalDisplay")
+	_check(display.has_method("show_game_result"), "Egg Plinko terminal supports shared multiplier and payout results")
 	var profile: Resource = display.get("profile")
 	var screen: Node3D = table.get_node("SlimWorldScreen") as Node3D
 	_check(screen.get("display_size") == Vector2(2.45, 1.12), "Terminal display retains its original physical size")
