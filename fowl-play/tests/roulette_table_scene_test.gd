@@ -22,6 +22,11 @@ func _run() -> void:
 	_check(instance.get_script() == TABLE, "Roulette scene root uses RouletteTable")
 	var visuals: Node = instance.get_node_or_null("Visuals")
 	_check(is_instance_valid(visuals) and visuals.get_script() == BUILDER, "Visuals uses RouletteVisualBuilder")
+	if is_instance_valid(visuals):
+		var roulette_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
+		_check(is_instance_valid(roulette_ball) and roulette_ball.get_parent() == visuals, "Physics ball is parented outside the scaled wheel assembly")
+		if is_instance_valid(roulette_ball):
+			_check(roulette_ball.global_basis.is_equal_approx(Basis.IDENTITY), "Physics ball uses an unscaled world-space basis")
 	_check(instance.get_node_or_null("ProximityArea") is Area3D, "Table proximity Area3D exists")
 	var table_collision: Node = instance.get_node_or_null("Visuals/TableCollision")
 	_check(table_collision is StaticBody3D and table_collision.get_child_count() == 6, "Physical table body, tabletop, and four legs have collision")
