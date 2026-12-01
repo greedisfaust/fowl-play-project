@@ -1,6 +1,6 @@
 # European Roulette
 
-Status: rules, wallet integration, bet placement, chip batching, and host-side physical spin controller are authored. The editor-authored Roulette scene is not yet assembled; the scripts are therefore UNTESTED in Godot and cannot be registered in CasinoManager until the scene exists.
+Status: rules, wallet integration, bet placement, chip batching, host-side physical spin controller, and an initial editor-authored Roulette scene are committed. The scene still requires Godot import/parser validation and in-game physics calibration before it can be considered production-ready.
 
 ## Decisions
 
@@ -15,7 +15,7 @@ Status: rules, wallet integration, bet placement, chip batching, and host-side p
 
 ## Scene ownership and exact hierarchy
 
-Create fowl-play/casino/tables/roulette/roulette_table.tscn in the Godot editor. Do not generate the wheel, betting board, collision geometry, or node hierarchy from a script.
+The scene is authored at fowl-play/casino/tables/roulette/roulette_table.tscn. Treat its geometry and hierarchy as the starting implementation; refine it in the Godot editor after importing the branch. Do not replace the authored scene with a runtime-generated mesh hierarchy.
 
 Required root:
 
