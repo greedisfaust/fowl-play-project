@@ -77,6 +77,7 @@ func _run() -> void:
 	report.set("_report_pending", false)
 	var captured_combat_stats: Dictionary = report.get("_combat_stats")
 	_check(int(captured_combat_stats.get(1, {}).get("dealt", 0)) == 1 and int(captured_combat_stats.get(2, {}).get("received", 0)) == 1, "Host knockdown events attribute attacker and victim correctly")
+	var empty_events: Array[Dictionary] = []
 	report.set("_combat_stats", {1: {"dealt": 2, "received": 1}})
 	var combat_announcements: Array = report.call("_build_house_announcements", empty_events)
 	var has_combat_callout := false
@@ -88,7 +89,6 @@ func _run() -> void:
 	_check(has_combat_callout and has_knockdown_callout, "Combat report records knockdowns dealt and received")
 
 	report.set("_combat_stats", {})
-	var empty_events: Array[Dictionary] = []
 	var commentary_history: Array = report.get("_house_commentary_history")
 	commentary_history.clear()
 	var rare_observations: Array[String] = []
