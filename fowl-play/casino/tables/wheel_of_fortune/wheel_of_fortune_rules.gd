@@ -3,15 +3,16 @@
 class_name WheelOfFortuneRules
 extends RefCounted
 
-const SEGMENT_COUNT: int = 16
+const SEGMENT_COUNT: int = 32
 const SEGMENT_ANGLE: float = TAU / float(SEGMENT_COUNT)
-## Six losing wedges, three half-return wedges, four even-money wedges, and
-## one each of 2x, 3x and 5x. Gross RTP is 96.875% (3.125% house edge).
+## One 20x jackpot, one 2x prize, three 1x returns, seven 0.5x,
+## seven 0.25x, one 0.75x, and twelve losing wedges.
+## Gross RTP is 96.875% (3.125% house edge).
 const MULTIPLIERS: Array[float] = [
-	0.0, 1.0, 0.0, 0.5,
-	0.0, 1.0, 0.0, 0.5,
-	0.0, 1.0, 0.0, 2.0,
-	0.5, 1.0, 3.0, 5.0,
+	0.0, 0.25, 0.5, 0.0, 0.25, 1.0, 0.0, 0.5,
+	0.25, 0.0, 0.5, 2.0, 0.25, 0.0, 0.5, 0.25,
+	1.0, 0.0, 0.5, 0.25, 0.0, 0.5, 0.75, 1.0,
+	0.0, 0.5, 0.25, 0.0, 0.0, 0.0, 20.0, 0.0,
 ]
 
 static func get_multiplier(segment_index: int) -> float:
@@ -22,10 +23,15 @@ static func get_multiplier(segment_index: int) -> float:
 static func format_multiplier(multiplier: float) -> String:
 	if is_equal_approx(multiplier, roundf(multiplier)):
 		return "%dX" % roundi(multiplier)
-	return "%.1fX" % multiplier
+	var formatted: String = "%.2f" % multiplier
+	if formatted.ends_with("0"):
+		formatted = formatted.trim_suffix("0")
+	if formatted.ends_with("."):
+		formatted = formatted.trim_suffix(".")
+	return formatted + "X"
 
-## Gross return includes the original stake. 0x loses the stake; 0.5x returns
-## half; 1x breaks even; larger multipliers return a profit.
+## Gross return includes the original stake. Values below 1x return only part
+## of the stake; 1x breaks even; larger multipliers return a profit.
 static func calculate_gross_return(stake: int, multiplier: float) -> int:
 	if stake <= 0 or multiplier < 0.0:
 		return 0
