@@ -153,6 +153,8 @@ func _collect_terminal_buttons(parent_node: Node, output: Array[Node]) -> void:
 
 func _style_betting_button(button: Node, bet_type: StringName, selection: Variant) -> void:
 	# Preserve the shared TerminalButton geometry, label proportions and collision.
+	var key_mesh := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
+	var housing := button.get_node_or_null("Visuals/ButtonHousing") as MeshInstance3D
 	var face_color := Color("#173c35")
 	if bet_type == &"straight":
 		match Rules.pocket_color(int(selection)):
