@@ -5,6 +5,8 @@ class_name WheelOfFortuneVisualBuilder
 
 const Rules = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_rules.gd")
 
+signal spin_finished
+
 @export var wheel_rotor_path: NodePath = ^"WheelAssembly/WheelRotor"
 @export var spin_button_path: NodePath = ^"WheelAssembly/SpinControl/TerminalButton"
 @export var pointer_pivot_path: NodePath = ^"WheelAssembly/PointerPivot"
@@ -20,6 +22,7 @@ var _wheel_glow: OmniLight3D
 var _label_nodes: Array[Node3D] = []
 var _spin_tween: Tween
 var _pointer_tween: Tween
+var _spin_was_cancelled: bool = false
 var _bound: bool = false
 
 func _ready() -> void:
@@ -78,31 +81,52 @@ func set_spin_ready(ready: bool, spinning: bool) -> void:
 func play_spin(final_angle: float, duration: float = 7.2) -> void:
 	if not is_instance_valid(wheel_rotor):
 		return
-	if _spin_tween != null and _spin_tween.is_running():
+	if is_spin_running():
 		_spin_tween.kill()
+		_spin_tween = null
+		_spin_was_cancelled = true
+		spin_finished.emit()
+	_spin_was_cancelled = false
 	if _pointer_tween != null and _pointer_tween.is_running():
 		_pointer_tween.kill()
 	if is_instance_valid(_wheel_glow):
 		var glow_tween := create_tween()
 		glow_tween.tween_property(_wheel_glow, "light_energy", 2.4, 0.35)
 		glow_tween.tween_property(_wheel_glow, "light_energy", 1.1, duration)
-	_spin_tween = create_tween()
-	_spin_tween.set_trans(Tween.TRANS_QUINT)
-	_spin_tween.set_ease(Tween.EASE_OUT)
-	_spin_tween.tween_property(wheel_rotor, "rotation:z", final_angle, maxf(duration, 0.5))
-	await _spin_tween.finished
+	var active_tween := create_tween()
+	_spin_tween = active_tween
+	active_tween.set_trans(Tween.TRANS_QUINT)
+	active_tween.set_ease(Tween.EASE_OUT)
+	active_tween.finished.connect(_on_spin_tween_finished.bind(active_tween), CONNECT_ONE_SHOT)
+	active_tween.tween_property(wheel_rotor, "rotation:z", final_angle, maxf(duration, 0.5))
+	await spin_finished
+	if _spin_was_cancelled:
+		return
 	_play_pointer_settle()
+
+func _on_spin_tween_finished(completed_tween: Tween) -> void:
+	if _spin_tween == completed_tween:
+		_spin_tween = null
+	spin_finished.emit()
 
 func is_spin_running() -> bool:
 	return _spin_tween != null and _spin_tween.is_running()
 
-func accelerate_spin_for_resolution() -> void:
-	if is_spin_running():
-		_spin_tween.set_speed_scale(18.0)
+func finish_spin_immediately(final_angle: float) -> void:
+	var had_running_tween: bool = is_spin_running()
+	if had_running_tween:
+		_spin_tween.kill()
+	_spin_tween = null
+	_spin_was_cancelled = false
+	if is_instance_valid(wheel_rotor):
+		wheel_rotor.rotation.z = final_angle
+	spin_finished.emit()
+	if not had_running_tween:
+		_play_pointer_settle()
 
 func wait_for_spin() -> void:
 	if is_spin_running():
-		await _spin_tween.finished
+		await spin_finished
 
 func _play_pointer_settle() -> void:
 	if not is_instance_valid(_pointer_pivot):
@@ -156,7 +180,10 @@ func clear_result() -> void:
 		_wheel_glow.light_energy = 1.1
 
 func cancel_spin() -> void:
-	if _spin_tween != null and _spin_tween.is_running():
+	_spin_was_cancelled = true
+	if is_spin_running():
 		_spin_tween.kill()
+	_spin_tween = null
+	spin_finished.emit()
 	if _pointer_tween != null and _pointer_tween.is_running():
 		_pointer_tween.kill()
