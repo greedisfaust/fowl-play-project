@@ -649,7 +649,7 @@ shape = SubResource("TableLegCollisionShape")
 
 [node name="TableBody" type="MeshInstance3D" parent="Visuals" unique_id=1842099856]
 transform = Transform3D(10.52632, 0, 0, 0, 7, 0, 0, 0, 38.88889, 0, 0.82, 0.42)
-material_override = SubResource("Mat_dark")
+material_override = SubResource("Mat_walnut")
 mesh = SubResource("SpotMesh")
 
 [node name="TableTop" type="MeshInstance3D" parent="Visuals" unique_id=1916261935]
@@ -659,7 +659,7 @@ mesh = SubResource("TableTopMesh")
 
 [node name="TableLeg_LF" type="MeshInstance3D" parent="Visuals" unique_id=1384170915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1.0)
-material_override = SubResource("Mat_dark")
+material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableLegMesh")
 
 [node name="TableFoot_LF" type="MeshInstance3D" parent="Visuals" unique_id=1062406984]
@@ -669,7 +669,7 @@ mesh = SubResource("TableFootMesh")
 
 [node name="TableLeg_LB" type="MeshInstance3D" parent="Visuals" unique_id=838827934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, 1.84)
-material_override = SubResource("Mat_dark")
+material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableLegMesh")
 
 [node name="TableFoot_LB" type="MeshInstance3D" parent="Visuals" unique_id=958975132]
@@ -679,7 +679,7 @@ mesh = SubResource("TableFootMesh")
 
 [node name="TableLeg_RF" type="MeshInstance3D" parent="Visuals" unique_id=1766873755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1.0)
-material_override = SubResource("Mat_dark")
+material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableLegMesh")
 
 [node name="TableFoot_RF" type="MeshInstance3D" parent="Visuals" unique_id=348847597]
@@ -689,7 +689,7 @@ mesh = SubResource("TableFootMesh")
 
 [node name="TableLeg_RB" type="MeshInstance3D" parent="Visuals" unique_id=1433489974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, 1.84)
-material_override = SubResource("Mat_dark")
+material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableLegMesh")
 
 [node name="TableFoot_RB" type="MeshInstance3D" parent="Visuals" unique_id=818515139]
