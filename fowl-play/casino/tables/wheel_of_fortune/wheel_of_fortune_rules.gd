@@ -5,14 +5,15 @@ extends RefCounted
 
 const SEGMENT_COUNT: int = 32
 const SEGMENT_ANGLE: float = TAU / float(SEGMENT_COUNT)
-## One 20x jackpot, one 2x prize, three 1x returns, seven 0.5x,
-## seven 0.25x, one 0.75x, and twelve losing wedges.
-## Gross RTP is 96.875% (3.125% house edge).
+## Player-friendly 32-segment distribution:
+## 20x x1, 5x x2, 3x x2, 2x x4, 1.5x x5, 1x x2,
+## 0.8x x8, 0.5x x5, and 0.25x x3. No zero-return wedges.
+## Theoretical gross RTP is 197.34375%; this intentionally favors players.
 const MULTIPLIERS: Array[float] = [
-	0.0, 0.25, 0.5, 0.0, 0.25, 1.0, 0.0, 0.5,
-	0.25, 0.0, 0.5, 2.0, 0.25, 0.0, 0.5, 0.25,
-	1.0, 0.0, 0.5, 0.25, 0.0, 0.5, 0.75, 1.0,
-	0.0, 0.5, 0.25, 0.0, 0.0, 0.0, 20.0, 0.0,
+	1.5, 0.8, 2.0, 0.5, 1.5, 0.25, 2.0, 0.8,
+	3.0, 0.5, 1.5, 0.8, 5.0, 0.25, 2.0, 0.8,
+	1.0, 0.5, 1.5, 0.8, 3.0, 0.25, 2.0, 0.5,
+	5.0, 0.8, 1.5, 0.8, 1.0, 0.5, 20.0, 0.8,
 ]
 
 static func get_multiplier(segment_index: int) -> float:
