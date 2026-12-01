@@ -66,6 +66,10 @@ func _run() -> void:
 			pocket_numbers[number] = true
 			pocket_nodes[number] = pocket
 	_check(pocket_numbers.size() == RULES.POCKET_COUNT, "All 37 European pocket anchors exist")
+	if is_instance_valid(wheel_rotor):
+		for number: int in range(RULES.POCKET_COUNT):
+			var pocket_label: Label3D = wheel_rotor.get_node_or_null("PocketLabel_%02d" % number) as Label3D
+			_check(is_instance_valid(pocket_label) and pocket_label.text == str(number), "Wheel rim visibly labels pocket %d" % number)
 	var european_order: Array[int] = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26]
 	for pocket_index: int in range(european_order.size()):
 		var number: int = european_order[pocket_index]
