@@ -286,10 +286,18 @@ func _finish_spin_visual(record: Dictionary) -> void:
 	last_spin_result = record.duplicate(true)
 	var payout: int = verified_payout
 	var jackpot: bool = payout >= int(record.get("stake", 0)) * 20 and payout > 0
+	var stake: int = int(record.get("stake", 0))
 	var result_text: String = "TRY AGAIN"
 	if payout > 0:
-		result_text = ("GOLDEN JACKPOT! " if jackpot else "WIN ") + _format_money(payout)
-	_set_status(result_text, "STAKE %s  /  RETURN %s" % [_format_money(int(record.get("stake", 0))), _format_money(payout)])
+		result_text = "GOLDEN JACKPOT" if jackpot else "CLUCKPOT WIN"
+	var outcome: StringName = &"success" if payout > stake else (&"warning" if payout == stake else &"failure")
+	var result_multiplier: float = float(payout) / float(stake) if payout > 0 and stake > 0 else -1.0
+	var amount_text: String = "RETURN  " + _format_money(payout) if payout > 0 else "LOST  " + _format_money(stake)
+	var result_detail: String = "%s  /  STAKE %s" % [str(record.get("nickname", "PLAYER")).to_upper(), _format_money(stake)]
+	if is_instance_valid(_display) and _display.has_method("show_game_result"):
+		_display.call("show_game_result", result_text, result_detail, result_multiplier, amount_text, outcome)
+	else:
+		_set_status(result_text, result_detail + "  /  " + amount_text)
 	_flash_win(payout > 0, jackpot)
 	if payout > 0:
 		_play_win_confetti(jackpot)
