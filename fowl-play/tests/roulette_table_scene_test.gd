@@ -134,6 +134,10 @@ func _run() -> void:
 	if is_instance_valid(visuals):
 		_check(bool(instance.get("_visuals_ready")), "Visual builder binds the complete authored wheel and betting layout")
 		_check(visuals.get("bet_spots").size() == 157, "Visual builder binds all 157 betting positions")
+		var panel_frames: MultiMeshInstance3D = visuals.get("_bet_panel_frame_instance") as MultiMeshInstance3D
+		_check(is_instance_valid(panel_frames) and panel_frames.multimesh.instance_count == 157, "Every betting position receives a batched bronze panel frame")
+		var chip_mesh: CylinderMesh = visuals.get("_chip_base_mesh") as CylinderMesh
+		_check(is_instance_valid(chip_mesh) and chip_mesh.top_radius >= 0.017, "Player chips use the enlarged, more readable table scale")
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
 		var wheel_assembly: Node3D = instance.get_node("Visuals/WheelAssembly") as Node3D
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
