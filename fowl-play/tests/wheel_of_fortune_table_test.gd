@@ -38,6 +38,7 @@ func _run() -> void:
 
 	_check(is_instance_valid(table.proximity_area) and table.proximity_area.collision_mask == 16, "proximity sensor detects healthy player bodies")
 	_check(is_instance_valid(table.spin_interactable), "SPIN control has a bound Interactable")
+	_check(table.visuals.has_method("finish_spin_immediately") and table.visuals.has_method("wait_for_spin"), "spin animation supports synchronized day-end resolution")
 	_check(is_instance_valid(table.terminal_display) and table.terminal_display.has_method("show_game_result"), "table uses the shared result terminal API")
 	var keypad_controller := table.get_node_or_null("BettingKeypad/BettingKeypadController")
 	_check(is_instance_valid(keypad_controller), "shared betting keypad controller is attached")
