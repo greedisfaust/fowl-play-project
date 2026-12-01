@@ -35,6 +35,8 @@ var _root: Control
 var _title: Label
 var _subtitle: Label
 var _left_column: VBoxContainer
+var _bulletin_scroll: ScrollContainer
+var _bulletin_content: VBoxContainer
 var _graph: Control
 var _skip_label: Label
 var _timer_bar: ProgressBar
@@ -51,6 +53,7 @@ var _game_over_running := false
 var _game_over_votes: Dictionary = {}
 var _game_over_root: Control
 var _game_over_status: Label
+var _is_contract_ending := false
 var _game_over_result := 0
 
 
@@ -676,6 +679,10 @@ func _watchdog_report_completion() -> void:
 		_rpc_close_report()
 
 
+func _is_final_contract_victory() -> bool:
+	return bool(_report_snapshot.get("success", false)) and int(_report_snapshot.get("day", 0)) == 10
+
+
 func present_for_transition() -> void:
 	if multiplayer.is_server():
 		if not _report_pending and is_instance_valid(_day_manager):
@@ -705,7 +712,8 @@ func present_for_transition() -> void:
 		await report_started
 	if _report_running:
 		await report_completed
-	if not bool(_report_snapshot.get("game_over", false)):
+	var is_final_victory := _is_final_contract_victory()
+	if not bool(_report_snapshot.get("game_over", false)) and not is_final_victory:
 		return
 	if multiplayer.is_server():
 		if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
@@ -724,6 +732,7 @@ func present_for_transition() -> void:
 func _rpc_start_game_over() -> void:
 	if _game_over_running:
 		return
+	_is_contract_ending = _is_final_contract_victory()
 	_game_over_running = true
 	visible = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -769,17 +778,22 @@ func _build_game_over_ui() -> void:
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 18)
 	panel.add_child(content)
-	var title := _make_label("GAME OVER", 38, Color("#FF6268"), true)
+	var title_text := "THE HOUSE" if _is_contract_ending else "GAME OVER"
+	var title_color := COLOR_GOLD if _is_contract_ending else Color("#FF6268")
+	var title := _make_label(title_text, 38, title_color, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(title)
-	var contract := _make_label("DEBT STILL OWED", 15, COLOR_GOLD, true)
+	var contract_text := "CONTRACT NULLIFIED" if _is_contract_ending else "DEBT STILL OWED"
+	var contract := _make_label(contract_text, 15, COLOR_GOLD, true)
 	contract.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(contract)
-	var message := _make_label("YOU'VE EXHAUSTED THE HOUSE'S ONE-TIME EXTENSION.\nYOUR DEBT REMAINS. YOUR CONTRACT IS STILL IN FORCE.", 13, COLOR_TEXT, true)
+	var ending_message := "YOUR DEBT HAS BEEN SETTLED.\nTHE CONTRACT IS TERMINATED. THE HOUSE HAS NO FURTHER CLAIM." if _is_contract_ending else "YOU'VE EXHAUSTED THE HOUSE'S ONE-TIME EXTENSION.\nYOUR DEBT REMAINS. YOUR CONTRACT IS STILL IN FORCE."
+	var message := _make_label(ending_message, 13, COLOR_TEXT, true)
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(message)
-	var prompt := _make_label("WILL YOU TAKE ANOTHER RUN AT CLEARING YOUR CONTRACT?", 13, COLOR_MUTED, true)
+	var prompt_text := "THE HOUSE ACKNOWLEDGES YOUR DEPARTURE. WILL YOU RETURN FOR ANOTHER RUN?" if _is_contract_ending else "WILL YOU TAKE ANOTHER RUN AT CLEARING YOUR CONTRACT?"
+	var prompt := _make_label(prompt_text, 13, COLOR_MUTED, true)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(prompt)
 	_game_over_status = _make_label("EVERY PLAYER MUST VOTE.", 11, COLOR_MUTED, false)
@@ -790,7 +804,7 @@ func _build_game_over_ui() -> void:
 	buttons.add_theme_constant_override("separation", 20)
 	content.add_child(buttons)
 	var play_button := Button.new()
-	play_button.text = "TRY AGAIN  /  DAY 01  /  $1,000"
+	play_button.text = "PLAY AGAIN  /  DAY 01  /  $1,000" if _is_contract_ending else "TRY AGAIN  /  DAY 01  /  $1,000"
 	play_button.custom_minimum_size = Vector2(300, 58)
 	play_button.add_theme_font_size_override("font_size", 13)
 	play_button.pressed.connect(_submit_game_over_vote.bind(GAME_OVER_PLAY_AGAIN))
@@ -961,20 +975,31 @@ func _build_report_ui() -> void:
 	_subtitle.offset_bottom = 294
 	layout.add_child(_subtitle)
 	_left_column = VBoxContainer.new()
-	# Fixed left-side geometry avoids the old center-anchor tween that could
-	# leave the announcement stack outside the visible report panel.
+	# The bulletin has a fixed viewport inside the report frame. Long reports
+	# remain accessible by scrolling instead of pushing content off-screen.
 	_left_column.anchor_left = 0.0
 	_left_column.anchor_right = 0.0
 	_left_column.offset_left = -480.0
 	_left_column.offset_top = 145.0
 	_left_column.offset_right = -12.0
 	_left_column.offset_bottom = 560.0
-	_left_column.modulate.a = 1.0
+	_left_column.clip_contents = true
 	_left_column.add_theme_constant_override("separation", 7)
 	layout.add_child(_left_column)
 	var bulletin_heading := _make_label("HOUSE BULLETIN  /  DAILY OBSERVATIONS", 11, COLOR_GOLD, true)
 	bulletin_heading.custom_minimum_size.y = 18
 	_left_column.add_child(bulletin_heading)
+	_bulletin_scroll = ScrollContainer.new()
+	_bulletin_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_bulletin_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_bulletin_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_bulletin_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_bulletin_scroll.clip_contents = true
+	_left_column.add_child(_bulletin_scroll)
+	_bulletin_content = VBoxContainer.new()
+	_bulletin_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_bulletin_content.add_theme_constant_override("separation", 7)
+	_bulletin_scroll.add_child(_bulletin_content)
 	for announcement_value: Variant in _report_snapshot.get("announcements", []):
 		var announcement: Dictionary = announcement_value
 		var accent := Color.from_string(str(announcement.get("color", "D6B36A")), COLOR_GOLD)
@@ -1002,21 +1027,21 @@ func _build_report_ui() -> void:
 		card_text.add_theme_font_size_override("bold_font_size", 11)
 		card_text.text = "[color=#%s][b]%s[/b][/color]\n[color=#E1E5EA]%s[/color]" % [accent.to_html(false), str(announcement.get("tag", "THE HOUSE")), str(announcement.get("text", ""))]
 		card.add_child(card_text)
-		_left_column.add_child(card)
+		_bulletin_content.add_child(card)
 	for item: String in _report_snapshot.get("highlights", []):
 		var notice_color := COLOR_GOLD if item.contains("THE HOUSE IS EXTENDING") else Color("#FF6268") if item.contains("DEBT UNPAID") else COLOR_TEXT
 		var notice := _make_label(item, 12, notice_color, true)
 		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		notice.custom_minimum_size.y = 44
-		_left_column.add_child(notice)
+		_bulletin_content.add_child(notice)
 	var verdict_text := "CONTRACT NULLIFIED" if bool(_report_snapshot.get("success", false)) and int(_report_snapshot.get("day", 0)) == 10 else "QUOTA CLEARED" if bool(_report_snapshot.get("success", false)) else "GAME OVER" if bool(_report_snapshot.get("game_over", false)) else "QUOTA MISSED"
 	var verdict_color := COLOR_GOLD if bool(_report_snapshot.get("success", false)) else Color("#FF6268")
 	var verdict := _make_label("RESULT: %s" % verdict_text, 16, verdict_color, true)
 	verdict.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_left_column.add_child(verdict)
+	_bulletin_content.add_child(verdict)
 	var wallet_line := _make_label("WALLET  %s     QUOTA  %s" % [_money(int(_report_snapshot.get("wallet", 0))), _money(int(_report_snapshot.get("quota", 0)))], 13, COLOR_TEXT, false)
 	wallet_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_left_column.add_child(wallet_line)
+	_bulletin_content.add_child(wallet_line)
 	for child: Control in _left_column.get_children():
 		child.modulate.a = 0.0
 		child.scale = Vector2(0.96, 0.96)

@@ -61,10 +61,14 @@ func _run() -> void:
 	report.set("_report_snapshot", snapshot)
 	report.call("_build_report_ui")
 	var bulletin: VBoxContainer = report.get("_left_column") as VBoxContainer
+	var bulletin_scroll: ScrollContainer = report.get("_bulletin_scroll") as ScrollContainer
+	var bulletin_content: VBoxContainer = report.get("_bulletin_content") as VBoxContainer
 	var graph_control: Control = report.get("_graph") as Control
 	var bulletin_heading: Label = bulletin.get_child(0) as Label if is_instance_valid(bulletin) and bulletin.get_child_count() > 0 else null
 	_check(is_instance_valid(bulletin) and is_equal_approx(bulletin.anchor_left, 0.0) and bulletin.offset_left < 0.0, "House bulletin has a fixed left-side entrance position")
 	_check(is_instance_valid(bulletin_heading) and bulletin_heading.text.begins_with("HOUSE BULLETIN"), "Daily report visibly labels the announcement column")
+	_check(is_instance_valid(bulletin_scroll) and bulletin_scroll.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_AUTO and bulletin_scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "House bulletin clips overflow and scrolls vertically inside its fixed viewport")
+	_check(is_instance_valid(bulletin_content) and bulletin_content.get_parent() == bulletin_scroll, "All announcement cards and report details stay inside the scrollable bulletin content")
 	_check(is_instance_valid(graph_control) and is_equal_approx(graph_control.modulate.a, 0.0), "Line graph stays hidden until the House bulletin reveal completes")
 
 	var streak_events: Array[Dictionary] = [
@@ -148,6 +152,8 @@ func _run() -> void:
 		for highlight_value: Variant in day_ten_success.get("highlights", []):
 			success_text += str(highlight_value) + " "
 		_check(success_text.contains("CONTRACT NULLIFIED"), "Successful Day 10 quota settlement nullifies the contract")
+		report.set("_report_snapshot", day_ten_success)
+		_check(bool(report.call("_is_final_contract_victory")), "Successful Day 10 report triggers the dedicated House ending")
 		run_manager.set("continuation_used", true)
 		run_manager.set("continuation_loan_amount", 500)
 		run_manager.set("phase", 3)
