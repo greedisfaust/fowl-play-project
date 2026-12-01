@@ -165,7 +165,7 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 			"name": _player_name(peer_id),
 			"color": _player_color(peer_id).to_html(false),
 			"total": int(_player_totals[peer_id]),
-			"points": (_player_series.get(peer_id, [0]) as Array).duplicate(),
+			"points": _player_series.get(peer_id, [0]).duplicate(),
 		})
 	var best_win: Dictionary = {}
 	var worst_loss: Dictionary = {}
@@ -422,7 +422,7 @@ func _build_report_ui() -> void:
 		var net := int(event.get("net", 0))
 		var money_color := "#58D68D" if net > 0 else "#FF6268"
 		var money_text := "+%s" % _money(net) if net > 0 else "-%s" % _money(absi(net))
-		notice.text = "[color=#8B96A5][b]%s[/b][/color]\\n[color=#%s][b]%s[/b][/color]  [color=%s][b]%s[/b][/color]\\n[color=#8B96A5]%s[/color]" % [str(event.get("headline", "TABLE NEWS")), player_color, str(event.get("name", "PLAYER")).to_upper(), money_color, money_text, str(event.get("table", "CASINO"))]
+		notice.text = "[color=#8B96A5][b]%s[/b][/color]\n[color=#%s][b]%s[/b][/color]  [color=%s][b]%s[/b][/color]\n[color=#8B96A5]%s[/color]" % [str(event.get("headline", "TABLE NEWS")), player_color, str(event.get("name", "PLAYER")).to_upper(), money_color, money_text, str(event.get("table", "CASINO"))]
 		_left_column.add_child(notice)
 	for item: String in _report_snapshot.get("highlights", []):
 		var notice := _make_label(item, 12, COLOR_TEXT, true)
