@@ -40,7 +40,7 @@ func _run() -> void:
 		var tile_interactable: Interactable = visuals.tile_buttons[tile_index].get("interactable") as Interactable
 		_check(tile_interactable != null and tile_interactable.availability_check.is_valid(), "%s validates round/tile availability before click feedback" % expected_name)
 		var tile_button: Node = visuals.tile_buttons[tile_index]
-		_check(tile_button.has_method("get_interaction_world_position") and Vector3(tile_button.call("get_interaction_world_position")).is_equal_approx(tile_collision.global_position), "%s raycasts to the actual interaction volume" % expected_name)
+		_check(tile_collision != null and tile_button.has_method("get_interaction_world_position") and Vector3(tile_button.call("get_interaction_world_position")).is_equal_approx(tile_collision.global_position), "%s raycasts to the actual interaction volume" % expected_name)
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
 	_check(table.has_method("_trigger_bomb_reaction"), "Bomb failure has a host-authoritative player ragdoll reaction")
 	var hidden_faces_blank: bool = true
