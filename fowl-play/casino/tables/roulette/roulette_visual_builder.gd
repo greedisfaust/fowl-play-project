@@ -461,6 +461,12 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 	if is_instance_valid(previous_wheelhead):
 		rotor.remove_child(previous_wheelhead)
 		previous_wheelhead.queue_free()
+	# Pocket floors are generated alongside the wheelhead; remove the prior
+	# generation as a set so repeated builds never stack invisible collisions.
+	for child: Node in rotor.get_children():
+		if str(child.name).begins_with("NumberedPocketFloor_"):
+			rotor.remove_child(child)
+			child.queue_free()
 	# The old scene wheel was a flat disc with small square pocket tiles and a
 	# block hub. Remove every legacy rotor mesh, not just the few known names.
 	# Keep CollisionShape3D nodes and Label3D number plaques: physics and the
