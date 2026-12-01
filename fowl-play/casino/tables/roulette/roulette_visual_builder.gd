@@ -522,7 +522,14 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 func _hide_legacy_rotor_meshes(rotor: Node) -> void:
 	for child: Node in rotor.get_children():
 		if child is MeshInstance3D:
-			(child as MeshInstance3D).visible = false
+			# PocketSurface nodes are the stable numbered anchors used by the
+			# physics/result resolver. Keep the nodes but remove their old square
+			# tile meshes. All other legacy rotor artwork is obsolete and deleted.
+			if str(child.name).begins_with("PocketSurface_"):
+				(child as MeshInstance3D).visible = false
+				(child as MeshInstance3D).mesh = null
+			else:
+				child.queue_free()
 		elif child is Node:
 			_hide_legacy_rotor_meshes(child)
 
