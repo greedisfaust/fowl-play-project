@@ -760,7 +760,7 @@ func get_ball_tracking_number() -> int:
 
 
 func is_spin_active() -> bool:
-	return is_instance_valid(ball) and ball.visible and not ball.freeze and absf(rotor_angular_speed) > 0.1
+	return is_instance_valid(ball) and ball.visible and _ball_spin_duration > 0.0 and absf(rotor_angular_speed) > 0.1
 
 
 func _create_ball() -> void:
