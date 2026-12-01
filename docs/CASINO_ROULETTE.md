@@ -36,9 +36,10 @@ Required children:
     ├── Visuals                         [roulette_visual_builder.gd]
     │   ├── WheelAssembly
     │   │   ├── OuterTrack              [StaticBody3D, segmented stationary track, rails, deflectors]
-│   │   ├── WheelRotor              [AnimatableBody3D]
-    │   │   │   ├── authored wheel meshes
-    │   │   │   ├── pocket walls / separators / inner bowl collision
+    │   │   ├── WheelRotor              [AnimatableBody3D]
+    │   │   │   ├── rotating pocket disc and hub
+    │   │   │   ├── 37 recessed pocket floors and colored surfaces
+    │   │   │   ├── pocket entry lips, separators, and inner guards
     │   │   │   └── PocketAnchors
     │   │   │       ├── Pocket_00        [Marker3D, metadata roulette_number=0]
     │   │   │       ├── Pocket_01        [Marker3D, metadata roulette_number=1]
@@ -49,8 +50,7 @@ Required children:
     │   │   │   └── ResultText          [MeshInstance3D with TextMesh]
     │   │   └── SpinControl
     │   │       └── TerminalButton      [shared terminal_button.tscn, button_id=SPIN]
-    │   └── BettingLayout
-    │       └── authored bet positions, each with an Interactable child
+    │   └── BettingLayout               [157 authored bet positions]
     ├── ProximityArea                   [Area3D, collision_mask=16]
     │   └── CollisionShape3D
     ├── SlimWorldScreen                 [slim_world_screen.tscn]
