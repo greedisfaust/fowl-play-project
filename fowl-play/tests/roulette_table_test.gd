@@ -49,7 +49,7 @@ func _test_multiple_independent_bets(wallet: Node) -> void:
 	_check(locked_wagers.size() == 3, "All player wagers remain in the same shared round")
 	for wager: Dictionary in locked_wagers:
 		_check(str(wager.get("status", "")) == "locked", "Starting locks every reserved Roulette wager")
-	var payouts: Dictionary = Rules.calculate_round_payouts(locked_wagers, 17)
+	var payouts: Dictionary = Rules.calculate_round_payouts(locked_wagers, 19)
 	_check(payouts.size() == 3, "One physical result calculates every independent wager")
 	var straight_id: String = ""
 	var red_id: String = ""
@@ -60,11 +60,11 @@ func _test_multiple_independent_bets(wallet: Node) -> void:
 			"straight": straight_id = str(wager.get("wager_id", ""))
 			"red": red_id = str(wager.get("wager_id", ""))
 			"black": black_id = str(wager.get("wager_id", ""))
-	_check(int(payouts.get(straight_id, 0)) == 3600, "Straight-up win returns 36x gross including stake")
-	_check(int(payouts.get(red_id, 0)) == 200, "Red bet wins independently on red 17")
-	_check(int(payouts.get(black_id, -1)) == 0, "Black bet loses independently on red 17")
+	_check(int(payouts.get(straight_id, -1)) == 0, "Straight-up wager on 17 loses when the wheel lands on 19")
+	_check(int(payouts.get(red_id, 0)) == 200, "Red bet wins independently on red 19")
+	_check(int(payouts.get(black_id, -1)) == 0, "Black bet loses independently on red 19")
 	_check_result(table.call("settle_round", payouts), true, "The shared Roulette round settles atomically")
-	_check(int(wallet.call("get_snapshot").get("available_balance", 0)) == 4500, "Wallet receives the sum of all gross returns")
+	_check(int(wallet.call("get_snapshot").get("available_balance", 0)) == 900, "Wallet receives the sum of the winning independent gross returns")
 	_check(int(table.get("state")) == 0 and str(table.get("current_round_id")) == "", "Settled Roulette round returns to IDLE")
 	var visuals: Node = table.get("visuals") as Node
 	table.free()
