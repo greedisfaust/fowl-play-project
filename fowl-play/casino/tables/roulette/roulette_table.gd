@@ -705,7 +705,7 @@ func _update_live_spin_tracker() -> void:
 	var motion_text: String = "LIVE PHYSICS" if _is_authority() else "HOST SYNC"
 	var speed_text: String = ""
 	if _is_authority() and is_instance_valid(visuals.ball):
-		speed_text = "BALL  %.1f M/S    WHEEL  %.1F RAD/S" % [
+		speed_text = "BALL  %.1f M/S    WHEEL  %.1f RAD/S" % [
 			visuals.ball.linear_velocity.length(),
 			absf(visuals.rotor_angular_speed),
 		]
