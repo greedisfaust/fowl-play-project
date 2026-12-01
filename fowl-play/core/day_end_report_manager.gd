@@ -26,6 +26,8 @@ var _day_number := 0
 var _player_totals: Dictionary = {}
 var _player_series: Dictionary = {}
 var _events: Array[Dictionary] = []
+var _combat_stats: Dictionary = {}
+var _house_commentary_history: Array[String] = []
 var _table_announcements: Array[Dictionary] = []
 var _table_announcement_sources: Dictionary = {}
 var _root: Control
@@ -62,6 +64,8 @@ func _ready() -> void:
 		_day_manager.day_finished.connect(_on_day_finished)
 	if is_instance_valid(_wallet) and _wallet.has_signal("wager_changed"):
 		_wallet.wager_changed.connect(_on_wager_changed)
+	if is_instance_valid(_network) and _network.has_signal("combat_knockdown"):
+		_network.combat_knockdown.connect(_on_combat_knockdown)
 	get_tree().node_added.connect(_on_scene_node_added)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
@@ -80,6 +84,8 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_player_totals.clear()
 		_player_series.clear()
 		_events.clear()
+		_combat_stats.clear()
+		_house_commentary_history.clear()
 		_table_announcements.clear()
 		_skip_votes.clear()
 		_report_data_is_ready = false
@@ -90,6 +96,7 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_player_totals.clear()
 		_player_series.clear()
 		_events.clear()
+		_combat_stats.clear()
 		_table_announcements.clear()
 		_skip_votes.clear()
 		_report_pending = false
@@ -104,6 +111,7 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_player_totals.clear()
 		_player_series.clear()
 		_events.clear()
+		_combat_stats.clear()
 		_table_announcements.clear()
 		_skip_votes.clear()
 		_report_received_for_transition = false
@@ -145,6 +153,21 @@ func _on_table_global_announcement(message: String, category: String, priority: 
 	})
 	if _table_announcements.size() > 80:
 		_table_announcements.pop_front()
+
+
+func _on_combat_knockdown(attacker_id: int, target_id: int) -> void:
+	if not multiplayer.is_server() or attacker_id <= 0 or target_id <= 0:
+		return
+	if not is_instance_valid(_day_manager):
+		return
+	if not bool(_day_manager.get("day_active")) and not _report_pending:
+		return
+	var attacker_stats: Dictionary = _combat_stats.get(attacker_id, {"dealt": 0, "received": 0})
+	attacker_stats["dealt"] = int(attacker_stats.get("dealt", 0)) + 1
+	_combat_stats[attacker_id] = attacker_stats
+	var target_stats: Dictionary = _combat_stats.get(target_id, {"dealt": 0, "received": 0})
+	target_stats["received"] = int(target_stats.get("received", 0)) + 1
+	_combat_stats[target_id] = target_stats
 
 
 func _on_wager_changed(wager_id: String, status: String) -> void:
@@ -302,7 +325,7 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 	}
 
 
-func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dictionary]:
+func _build_house_announcements(all_events: Array[Dictionary]) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var seen: Dictionary = {}
 	for event_value: Variant in _table_announcements:
@@ -324,36 +347,51 @@ func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dic
 	var net_total := 0
 	var win_count := 0
 	var loss_count := 0
-	var streaks: Dictionary = {}
-	for event: Dictionary in featured_events:
+	var player_streaks: Dictionary = {}
+	for event: Dictionary in all_events:
 		var net := int(event.get("net", 0))
 		net_total += net
 		var peer_id := int(event.get("peer_id", 0))
-		var table_name := str(event.get("table", "TABLE"))
-		var streak_key := "%d::%s" % [peer_id, table_name]
+		if peer_id <= 0:
+			continue
 		if net > 0:
 			win_count += 1
 			if net > int(best_win.get("net", 0)):
 				best_win = event
-			var win_streak: Dictionary = streaks.get(streak_key, {"peer_id": peer_id, "table": table_name, "count": 0, "direction": 0})
-			win_streak["count"] = int(win_streak.get("count", 0)) + 1 if int(win_streak.get("direction", 0)) == 1 else 1
-			win_streak["direction"] = 1
-			streaks[streak_key] = win_streak
 		elif net < 0:
 			loss_count += 1
 			if net < int(worst_loss.get("net", 0)):
 				worst_loss = event
-			var loss_streak: Dictionary = streaks.get(streak_key, {"peer_id": peer_id, "table": table_name, "count": 0, "direction": 0})
-			loss_streak["count"] = int(loss_streak.get("count", 0)) + 1 if int(loss_streak.get("direction", 0)) == -1 else 1
-			loss_streak["direction"] = -1
-			streaks[streak_key] = loss_streak
-		else:
-			streaks.erase(streak_key)
 
-	if not featured_events.is_empty():
+		var streak: Dictionary = player_streaks.get(peer_id, {
+			"current_count": 0,
+			"current_direction": 0,
+			"current_table": "",
+			"best_count": 0,
+			"best_direction": 0,
+			"best_table": "",
+		})
+		var direction := 1 if net > 0 else -1 if net < 0 else 0
+		if direction == 0:
+			streak["current_count"] = 0
+			streak["current_direction"] = 0
+		elif int(streak.get("current_direction", 0)) == direction:
+			streak["current_count"] = int(streak.get("current_count", 0)) + 1
+		else:
+			streak["current_count"] = 1
+			streak["current_direction"] = direction
+		if direction != 0:
+			streak["current_table"] = str(event.get("table", "TABLE"))
+			if int(streak.get("current_count", 0)) > int(streak.get("best_count", 0)):
+				streak["best_count"] = int(streak.get("current_count", 0))
+				streak["best_direction"] = direction
+				streak["best_table"] = str(streak.get("current_table", "TABLE"))
+		player_streaks[peer_id] = streak
+
+	if not all_events.is_empty():
 		result.append({
 			"tag": "THE HOUSE'S LEDGER",
-			"text": "The team settled %d rounds: %d wins, %d losses. Net result: %s." % [featured_events.size(), win_count, loss_count, _money(net_total)],
+			"text": "The team settled %d rounds: %d wins, %d losses. Net result: %s." % [all_events.size(), win_count, loss_count, _money(net_total)],
 			"color": "D6B36A",
 			"priority": 1,
 		})
@@ -371,29 +409,84 @@ func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dic
 			"color": "FF7777",
 			"priority": 2,
 		})
-	for streak_value: Variant in streaks.values():
-		var streak: Dictionary = streak_value
-		var count := int(streak.get("count", 0))
+
+	var streak_peers: Array = player_streaks.keys()
+	streak_peers.sort()
+	for peer_value: Variant in streak_peers:
+		var peer_id := int(peer_value)
+		var streak: Dictionary = player_streaks[peer_id]
+		var count := int(streak.get("best_count", 0))
 		if count < 3:
 			continue
-		var peer_id := int(streak.get("peer_id", 0))
-		var winning_streak := int(streak.get("direction", 0)) > 0
+		var winning_streak := int(streak.get("best_direction", 0)) > 0
 		result.append({
-			"tag": "A RUN OF LUCK" if winning_streak else "THE HOUSE SEES A PATTERN",
-			"text": "%s %s %d consecutive rounds at %s." % [_player_name(peer_id), "won" if winning_streak else "lost", count, str(streak.get("table", "TABLE"))],
+			"tag": "UNUSUALLY HOT HAND" if winning_streak else "THE HOUSE SEES A PATTERN",
+			"text": "%s %s %d rounds in a row%s. %s." % [
+				_player_name(peer_id),
+				"won" if winning_streak else "lost",
+				count,
+				" at %s" % str(streak.get("best_table", "THE TABLE")),
+				"The House is beginning to take this personally" if winning_streak else "Perhaps try a different strategy",
+			],
 			"color": _player_color(peer_id).to_html(false) if winning_streak else "FF7777",
-			"priority": 3,
+			"priority": 4,
 		})
-	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("priority", 0)) > int(b.get("priority", 0)))
-	if result.size() > 3:
-		result.resize(3)
-	if result.is_empty():
+
+	var combat_peers: Array = _combat_stats.keys()
+	combat_peers.sort()
+	for peer_value: Variant in combat_peers:
+		var peer_id := int(peer_value)
+		var stats: Dictionary = _combat_stats[peer_id]
+		var dealt := int(stats.get("dealt", 0))
+		var received := int(stats.get("received", 0))
+		if dealt > 0:
+			result.append({
+				"tag": "PUBLIC MENACE",
+				"text": "%s put %d player(s) on the floor. The House recommends keeping those hands in sight." % [_player_name(peer_id), dealt],
+				"color": _player_color(peer_id).to_html(false),
+				"priority": 3,
+			})
+		if received > 0:
+			result.append({
+				"tag": "GRAVITY'S FAVORITE",
+				"text": "%s took %d knockdown(s). The floor sends its regards." % [_player_name(peer_id), received],
+				"color": "FF7777",
+				"priority": 3,
+			})
+
+	var rare_commentary: Array[String] = [
+		"The security cameras have requested hazard pay after reviewing today's footage.",
+		"The House admires your confidence. Your risk assessment remains under investigation.",
+		"Somewhere, a calculator has quietly handed in its resignation.",
+		"The chandeliers have seen many things. They would prefer not to discuss this afternoon.",
+		"Your decisions have been forwarded to the Department of Unusual Financial Behaviour.",
+		"The House reminds you that the felt is a table covering, not a financial safety net.",
+		"An anonymous dealer has described today's play as 'educational'. The dealer has been reassigned.",
+		"Your continued patronage is appreciated. The new marble floor thanks you personally.",
+		"The House has reviewed the footage. It has decided to keep the footage.",
+		"Please remember: confidence is not a multiplier.",
+		"The night staff has started a betting pool about tomorrow. The House disapproves, naturally.",
+		"Your strategy is difficult to explain. Fortunately, the House does not need to explain it.",
+	]
+	var commentary_start := posmod(hash("%d:%d:%d" % [_day_number, net_total, _house_commentary_history.size()]), rare_commentary.size())
+	var selected_commentary := ""
+	for offset: int in range(rare_commentary.size()):
+		var candidate: String = rare_commentary[(commentary_start + offset) % rare_commentary.size()]
+		if not _house_commentary_history.has(candidate):
+			selected_commentary = candidate
+			break
+	if not selected_commentary.is_empty():
+		_house_commentary_history.append(selected_commentary)
 		result.append({
-			"tag": "THE HOUSE HAS BEEN WATCHING",
-			"text": "No settled table moments made today's ledger. The House expects more interesting decisions tomorrow.",
-			"color": "AAB3BF",
-			"priority": 0,
+			"tag": "A RARE HOUSE OBSERVATION",
+			"text": selected_commentary,
+			"color": "C8A66A",
+			"priority": 1,
 		})
+
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("priority", 0)) > int(b.get("priority", 0)))
+	if result.size() > 4:
+		result.resize(4)
 	return result
 
 func _extract_event_amount(event_text: String) -> int:
