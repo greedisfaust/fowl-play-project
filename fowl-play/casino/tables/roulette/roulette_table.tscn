@@ -3416,7 +3416,7 @@ rotation = Vector3(0, 2.292514, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="Spot_straight_00" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -1.4430)
+position = Vector3(-0.1520, -0.03, -1.4430)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_00"]
 mesh = SubResource("SpotMesh")
@@ -3437,7 +3437,7 @@ metadata/roulette_selection = 0
 metadata/roulette_spot_id = "straight_00"
 
 [node name="Spot_straight_01" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -1.2200)
+position = Vector3(-0.4200, -0.03, -1.2200)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_01"]
 mesh = SubResource("SpotMesh")
@@ -3458,7 +3458,7 @@ metadata/roulette_selection = 1
 metadata/roulette_spot_id = "straight_01"
 
 [node name="Spot_straight_02" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -1.2200)
+position = Vector3(-0.1520, -0.03, -1.2200)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_02"]
 mesh = SubResource("SpotMesh")
@@ -3479,7 +3479,7 @@ metadata/roulette_selection = 2
 metadata/roulette_spot_id = "straight_02"
 
 [node name="Spot_straight_03" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -1.2200)
+position = Vector3(0.1160, -0.03, -1.2200)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_03"]
 mesh = SubResource("SpotMesh")
@@ -3500,7 +3500,7 @@ metadata/roulette_selection = 3
 metadata/roulette_spot_id = "straight_03"
 
 [node name="Spot_straight_04" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.9970)
+position = Vector3(-0.4200, -0.03, -0.9970)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_04"]
 mesh = SubResource("SpotMesh")
@@ -3521,7 +3521,7 @@ metadata/roulette_selection = 4
 metadata/roulette_spot_id = "straight_04"
 
 [node name="Spot_straight_05" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.9970)
+position = Vector3(-0.1520, -0.03, -0.9970)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_05"]
 mesh = SubResource("SpotMesh")
@@ -3542,7 +3542,7 @@ metadata/roulette_selection = 5
 metadata/roulette_spot_id = "straight_05"
 
 [node name="Spot_straight_06" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.9970)
+position = Vector3(0.1160, -0.03, -0.9970)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_06"]
 mesh = SubResource("SpotMesh")
@@ -3563,7 +3563,7 @@ metadata/roulette_selection = 6
 metadata/roulette_spot_id = "straight_06"
 
 [node name="Spot_straight_07" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.7740)
+position = Vector3(-0.4200, -0.03, -0.7740)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_07"]
 mesh = SubResource("SpotMesh")
@@ -3584,7 +3584,7 @@ metadata/roulette_selection = 7
 metadata/roulette_spot_id = "straight_07"
 
 [node name="Spot_straight_08" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.7740)
+position = Vector3(-0.1520, -0.03, -0.7740)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_08"]
 mesh = SubResource("SpotMesh")
@@ -3605,7 +3605,7 @@ metadata/roulette_selection = 8
 metadata/roulette_spot_id = "straight_08"
 
 [node name="Spot_straight_09" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.7740)
+position = Vector3(0.1160, -0.03, -0.7740)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_09"]
 mesh = SubResource("SpotMesh")
@@ -3626,7 +3626,7 @@ metadata/roulette_selection = 9
 metadata/roulette_spot_id = "straight_09"
 
 [node name="Spot_straight_10" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.5510)
+position = Vector3(-0.4200, -0.03, -0.5510)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_10"]
 mesh = SubResource("SpotMesh")
@@ -3647,7 +3647,7 @@ metadata/roulette_selection = 10
 metadata/roulette_spot_id = "straight_10"
 
 [node name="Spot_straight_11" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.5510)
+position = Vector3(-0.1520, -0.03, -0.5510)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_11"]
 mesh = SubResource("SpotMesh")
@@ -3668,7 +3668,7 @@ metadata/roulette_selection = 11
 metadata/roulette_spot_id = "straight_11"
 
 [node name="Spot_straight_12" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.5510)
+position = Vector3(0.1160, -0.03, -0.5510)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_12"]
 mesh = SubResource("SpotMesh")
@@ -3689,7 +3689,7 @@ metadata/roulette_selection = 12
 metadata/roulette_spot_id = "straight_12"
 
 [node name="Spot_straight_13" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.3280)
+position = Vector3(-0.4200, -0.03, -0.3280)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_13"]
 mesh = SubResource("SpotMesh")
@@ -3710,7 +3710,7 @@ metadata/roulette_selection = 13
 metadata/roulette_spot_id = "straight_13"
 
 [node name="Spot_straight_14" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.3280)
+position = Vector3(-0.1520, -0.03, -0.3280)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_14"]
 mesh = SubResource("SpotMesh")
@@ -3731,7 +3731,7 @@ metadata/roulette_selection = 14
 metadata/roulette_spot_id = "straight_14"
 
 [node name="Spot_straight_15" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.3280)
+position = Vector3(0.1160, -0.03, -0.3280)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_15"]
 mesh = SubResource("SpotMesh")
@@ -3752,7 +3752,7 @@ metadata/roulette_selection = 15
 metadata/roulette_spot_id = "straight_15"
 
 [node name="Spot_straight_16" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.1050)
+position = Vector3(-0.4200, -0.03, -0.1050)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_16"]
 mesh = SubResource("SpotMesh")
@@ -3773,7 +3773,7 @@ metadata/roulette_selection = 16
 metadata/roulette_spot_id = "straight_16"
 
 [node name="Spot_straight_17" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.1050)
+position = Vector3(-0.1520, -0.03, -0.1050)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_17"]
 mesh = SubResource("SpotMesh")
@@ -3794,7 +3794,7 @@ metadata/roulette_selection = 17
 metadata/roulette_spot_id = "straight_17"
 
 [node name="Spot_straight_18" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.1050)
+position = Vector3(0.1160, -0.03, -0.1050)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_18"]
 mesh = SubResource("SpotMesh")
@@ -3815,7 +3815,7 @@ metadata/roulette_selection = 18
 metadata/roulette_spot_id = "straight_18"
 
 [node name="Spot_straight_19" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.1180)
+position = Vector3(-0.4200, -0.03, 0.1180)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_19"]
 mesh = SubResource("SpotMesh")
@@ -3836,7 +3836,7 @@ metadata/roulette_selection = 19
 metadata/roulette_spot_id = "straight_19"
 
 [node name="Spot_straight_20" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.1180)
+position = Vector3(-0.1520, -0.03, 0.1180)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_20"]
 mesh = SubResource("SpotMesh")
@@ -3857,7 +3857,7 @@ metadata/roulette_selection = 20
 metadata/roulette_spot_id = "straight_20"
 
 [node name="Spot_straight_21" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.1180)
+position = Vector3(0.1160, -0.03, 0.1180)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_21"]
 mesh = SubResource("SpotMesh")
@@ -3878,7 +3878,7 @@ metadata/roulette_selection = 21
 metadata/roulette_spot_id = "straight_21"
 
 [node name="Spot_straight_22" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.3410)
+position = Vector3(-0.4200, -0.03, 0.3410)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_22"]
 mesh = SubResource("SpotMesh")
@@ -3899,7 +3899,7 @@ metadata/roulette_selection = 22
 metadata/roulette_spot_id = "straight_22"
 
 [node name="Spot_straight_23" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.3410)
+position = Vector3(-0.1520, -0.03, 0.3410)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_23"]
 mesh = SubResource("SpotMesh")
@@ -3920,7 +3920,7 @@ metadata/roulette_selection = 23
 metadata/roulette_spot_id = "straight_23"
 
 [node name="Spot_straight_24" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.3410)
+position = Vector3(0.1160, -0.03, 0.3410)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_24"]
 mesh = SubResource("SpotMesh")
@@ -3941,7 +3941,7 @@ metadata/roulette_selection = 24
 metadata/roulette_spot_id = "straight_24"
 
 [node name="Spot_straight_25" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.5640)
+position = Vector3(-0.4200, -0.03, 0.5640)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_25"]
 mesh = SubResource("SpotMesh")
@@ -3962,7 +3962,7 @@ metadata/roulette_selection = 25
 metadata/roulette_spot_id = "straight_25"
 
 [node name="Spot_straight_26" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.5640)
+position = Vector3(-0.1520, -0.03, 0.5640)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_26"]
 mesh = SubResource("SpotMesh")
@@ -3983,7 +3983,7 @@ metadata/roulette_selection = 26
 metadata/roulette_spot_id = "straight_26"
 
 [node name="Spot_straight_27" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.5640)
+position = Vector3(0.1160, -0.03, 0.5640)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_27"]
 mesh = SubResource("SpotMesh")
@@ -4004,7 +4004,7 @@ metadata/roulette_selection = 27
 metadata/roulette_spot_id = "straight_27"
 
 [node name="Spot_straight_28" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.7870)
+position = Vector3(-0.4200, -0.03, 0.7870)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_28"]
 mesh = SubResource("SpotMesh")
@@ -4025,7 +4025,7 @@ metadata/roulette_selection = 28
 metadata/roulette_spot_id = "straight_28"
 
 [node name="Spot_straight_29" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.7870)
+position = Vector3(-0.1520, -0.03, 0.7870)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_29"]
 mesh = SubResource("SpotMesh")
@@ -4046,7 +4046,7 @@ metadata/roulette_selection = 29
 metadata/roulette_spot_id = "straight_29"
 
 [node name="Spot_straight_30" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.7870)
+position = Vector3(0.1160, -0.03, 0.7870)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_30"]
 mesh = SubResource("SpotMesh")
@@ -4067,7 +4067,7 @@ metadata/roulette_selection = 30
 metadata/roulette_spot_id = "straight_30"
 
 [node name="Spot_straight_31" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 1.0100)
+position = Vector3(-0.4200, -0.03, 1.0100)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_31"]
 mesh = SubResource("SpotMesh")
@@ -4088,7 +4088,7 @@ metadata/roulette_selection = 31
 metadata/roulette_spot_id = "straight_31"
 
 [node name="Spot_straight_32" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 1.0100)
+position = Vector3(-0.1520, -0.03, 1.0100)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_32"]
 mesh = SubResource("SpotMesh")
@@ -4109,7 +4109,7 @@ metadata/roulette_selection = 32
 metadata/roulette_spot_id = "straight_32"
 
 [node name="Spot_straight_33" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 1.0100)
+position = Vector3(0.1160, -0.03, 1.0100)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_33"]
 mesh = SubResource("SpotMesh")
@@ -4130,7 +4130,7 @@ metadata/roulette_selection = 33
 metadata/roulette_spot_id = "straight_33"
 
 [node name="Spot_straight_34" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 1.2330)
+position = Vector3(-0.4200, -0.03, 1.2330)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_34"]
 mesh = SubResource("SpotMesh")
@@ -4151,7 +4151,7 @@ metadata/roulette_selection = 34
 metadata/roulette_spot_id = "straight_34"
 
 [node name="Spot_straight_35" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 1.2330)
+position = Vector3(-0.1520, -0.03, 1.2330)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_35"]
 mesh = SubResource("SpotMesh")
@@ -4172,7 +4172,7 @@ metadata/roulette_selection = 35
 metadata/roulette_spot_id = "straight_35"
 
 [node name="Spot_straight_36" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 1.2330)
+position = Vector3(0.1160, -0.03, 1.2330)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_straight_36"]
 mesh = SubResource("SpotMesh")
@@ -4193,7 +4193,7 @@ metadata/roulette_selection = 36
 metadata/roulette_spot_id = "straight_36"
 
 [node name="Spot_split_1_2" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -1.2200)
+position = Vector3(-0.2860, -0.03, -1.2200)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_1_2"]
 mesh = SubResource("SpotMesh")
@@ -4214,7 +4214,7 @@ metadata/roulette_selection = [1, 2]
 metadata/roulette_spot_id = "split_1_2"
 
 [node name="Spot_split_2_3" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -1.2200)
+position = Vector3(-0.0180, -0.03, -1.2200)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_2_3"]
 mesh = SubResource("SpotMesh")
@@ -4235,7 +4235,7 @@ metadata/roulette_selection = [2, 3]
 metadata/roulette_spot_id = "split_2_3"
 
 [node name="Spot_split_4_5" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.9970)
+position = Vector3(-0.2860, -0.03, -0.9970)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_4_5"]
 mesh = SubResource("SpotMesh")
@@ -4256,7 +4256,7 @@ metadata/roulette_selection = [4, 5]
 metadata/roulette_spot_id = "split_4_5"
 
 [node name="Spot_split_5_6" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.9970)
+position = Vector3(-0.0180, -0.03, -0.9970)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_5_6"]
 mesh = SubResource("SpotMesh")
@@ -4277,7 +4277,7 @@ metadata/roulette_selection = [5, 6]
 metadata/roulette_spot_id = "split_5_6"
 
 [node name="Spot_split_7_8" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.7740)
+position = Vector3(-0.2860, -0.03, -0.7740)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_7_8"]
 mesh = SubResource("SpotMesh")
@@ -4298,7 +4298,7 @@ metadata/roulette_selection = [7, 8]
 metadata/roulette_spot_id = "split_7_8"
 
 [node name="Spot_split_8_9" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.7740)
+position = Vector3(-0.0180, -0.03, -0.7740)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_8_9"]
 mesh = SubResource("SpotMesh")
@@ -4319,7 +4319,7 @@ metadata/roulette_selection = [8, 9]
 metadata/roulette_spot_id = "split_8_9"
 
 [node name="Spot_split_10_11" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.5510)
+position = Vector3(-0.2860, -0.03, -0.5510)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_10_11"]
 mesh = SubResource("SpotMesh")
@@ -4340,7 +4340,7 @@ metadata/roulette_selection = [10, 11]
 metadata/roulette_spot_id = "split_10_11"
 
 [node name="Spot_split_11_12" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.5510)
+position = Vector3(-0.0180, -0.03, -0.5510)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_11_12"]
 mesh = SubResource("SpotMesh")
@@ -4361,7 +4361,7 @@ metadata/roulette_selection = [11, 12]
 metadata/roulette_spot_id = "split_11_12"
 
 [node name="Spot_split_13_14" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.3280)
+position = Vector3(-0.2860, -0.03, -0.3280)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_13_14"]
 mesh = SubResource("SpotMesh")
@@ -4382,7 +4382,7 @@ metadata/roulette_selection = [13, 14]
 metadata/roulette_spot_id = "split_13_14"
 
 [node name="Spot_split_14_15" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.3280)
+position = Vector3(-0.0180, -0.03, -0.3280)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_14_15"]
 mesh = SubResource("SpotMesh")
@@ -4403,7 +4403,7 @@ metadata/roulette_selection = [14, 15]
 metadata/roulette_spot_id = "split_14_15"
 
 [node name="Spot_split_16_17" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.1050)
+position = Vector3(-0.2860, -0.03, -0.1050)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_16_17"]
 mesh = SubResource("SpotMesh")
@@ -4424,7 +4424,7 @@ metadata/roulette_selection = [16, 17]
 metadata/roulette_spot_id = "split_16_17"
 
 [node name="Spot_split_17_18" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.1050)
+position = Vector3(-0.0180, -0.03, -0.1050)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_17_18"]
 mesh = SubResource("SpotMesh")
@@ -4445,7 +4445,7 @@ metadata/roulette_selection = [17, 18]
 metadata/roulette_spot_id = "split_17_18"
 
 [node name="Spot_split_19_20" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.1180)
+position = Vector3(-0.2860, -0.03, 0.1180)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_19_20"]
 mesh = SubResource("SpotMesh")
@@ -4466,7 +4466,7 @@ metadata/roulette_selection = [19, 20]
 metadata/roulette_spot_id = "split_19_20"
 
 [node name="Spot_split_20_21" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.1180)
+position = Vector3(-0.0180, -0.03, 0.1180)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_20_21"]
 mesh = SubResource("SpotMesh")
@@ -4487,7 +4487,7 @@ metadata/roulette_selection = [20, 21]
 metadata/roulette_spot_id = "split_20_21"
 
 [node name="Spot_split_22_23" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.3410)
+position = Vector3(-0.2860, -0.03, 0.3410)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_22_23"]
 mesh = SubResource("SpotMesh")
@@ -4508,7 +4508,7 @@ metadata/roulette_selection = [22, 23]
 metadata/roulette_spot_id = "split_22_23"
 
 [node name="Spot_split_23_24" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.3410)
+position = Vector3(-0.0180, -0.03, 0.3410)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_23_24"]
 mesh = SubResource("SpotMesh")
@@ -4529,7 +4529,7 @@ metadata/roulette_selection = [23, 24]
 metadata/roulette_spot_id = "split_23_24"
 
 [node name="Spot_split_25_26" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.5640)
+position = Vector3(-0.2860, -0.03, 0.5640)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_25_26"]
 mesh = SubResource("SpotMesh")
@@ -4550,7 +4550,7 @@ metadata/roulette_selection = [25, 26]
 metadata/roulette_spot_id = "split_25_26"
 
 [node name="Spot_split_26_27" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.5640)
+position = Vector3(-0.0180, -0.03, 0.5640)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_26_27"]
 mesh = SubResource("SpotMesh")
@@ -4571,7 +4571,7 @@ metadata/roulette_selection = [26, 27]
 metadata/roulette_spot_id = "split_26_27"
 
 [node name="Spot_split_28_29" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.7870)
+position = Vector3(-0.2860, -0.03, 0.7870)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_28_29"]
 mesh = SubResource("SpotMesh")
@@ -4592,7 +4592,7 @@ metadata/roulette_selection = [28, 29]
 metadata/roulette_spot_id = "split_28_29"
 
 [node name="Spot_split_29_30" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.7870)
+position = Vector3(-0.0180, -0.03, 0.7870)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_29_30"]
 mesh = SubResource("SpotMesh")
@@ -4613,7 +4613,7 @@ metadata/roulette_selection = [29, 30]
 metadata/roulette_spot_id = "split_29_30"
 
 [node name="Spot_split_31_32" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 1.0100)
+position = Vector3(-0.2860, -0.03, 1.0100)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_31_32"]
 mesh = SubResource("SpotMesh")
@@ -4634,7 +4634,7 @@ metadata/roulette_selection = [31, 32]
 metadata/roulette_spot_id = "split_31_32"
 
 [node name="Spot_split_32_33" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 1.0100)
+position = Vector3(-0.0180, -0.03, 1.0100)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_32_33"]
 mesh = SubResource("SpotMesh")
@@ -4655,7 +4655,7 @@ metadata/roulette_selection = [32, 33]
 metadata/roulette_spot_id = "split_32_33"
 
 [node name="Spot_split_34_35" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 1.2330)
+position = Vector3(-0.2860, -0.03, 1.2330)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_34_35"]
 mesh = SubResource("SpotMesh")
@@ -4676,7 +4676,7 @@ metadata/roulette_selection = [34, 35]
 metadata/roulette_spot_id = "split_34_35"
 
 [node name="Spot_split_35_36" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 1.2330)
+position = Vector3(-0.0180, -0.03, 1.2330)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_35_36"]
 mesh = SubResource("SpotMesh")
@@ -4697,7 +4697,7 @@ metadata/roulette_selection = [35, 36]
 metadata/roulette_spot_id = "split_35_36"
 
 [node name="Spot_split_1_4" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -1.1085)
+position = Vector3(-0.4200, -0.03, -1.1085)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_1_4"]
 mesh = SubResource("SpotMesh")
@@ -4718,7 +4718,7 @@ metadata/roulette_selection = [1, 4]
 metadata/roulette_spot_id = "split_1_4"
 
 [node name="Spot_split_2_5" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -1.1085)
+position = Vector3(-0.1520, -0.03, -1.1085)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_2_5"]
 mesh = SubResource("SpotMesh")
@@ -4739,7 +4739,7 @@ metadata/roulette_selection = [2, 5]
 metadata/roulette_spot_id = "split_2_5"
 
 [node name="Spot_split_3_6" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -1.1085)
+position = Vector3(0.1160, -0.03, -1.1085)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_3_6"]
 mesh = SubResource("SpotMesh")
@@ -4760,7 +4760,7 @@ metadata/roulette_selection = [3, 6]
 metadata/roulette_spot_id = "split_3_6"
 
 [node name="Spot_split_4_7" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.8855)
+position = Vector3(-0.4200, -0.03, -0.8855)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_4_7"]
 mesh = SubResource("SpotMesh")
@@ -4781,7 +4781,7 @@ metadata/roulette_selection = [4, 7]
 metadata/roulette_spot_id = "split_4_7"
 
 [node name="Spot_split_5_8" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.8855)
+position = Vector3(-0.1520, -0.03, -0.8855)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_5_8"]
 mesh = SubResource("SpotMesh")
@@ -4802,7 +4802,7 @@ metadata/roulette_selection = [5, 8]
 metadata/roulette_spot_id = "split_5_8"
 
 [node name="Spot_split_6_9" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.8855)
+position = Vector3(0.1160, -0.03, -0.8855)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_6_9"]
 mesh = SubResource("SpotMesh")
@@ -4823,7 +4823,7 @@ metadata/roulette_selection = [6, 9]
 metadata/roulette_spot_id = "split_6_9"
 
 [node name="Spot_split_7_10" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.6625)
+position = Vector3(-0.4200, -0.03, -0.6625)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_7_10"]
 mesh = SubResource("SpotMesh")
@@ -4844,7 +4844,7 @@ metadata/roulette_selection = [7, 10]
 metadata/roulette_spot_id = "split_7_10"
 
 [node name="Spot_split_8_11" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.6625)
+position = Vector3(-0.1520, -0.03, -0.6625)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_8_11"]
 mesh = SubResource("SpotMesh")
@@ -4865,7 +4865,7 @@ metadata/roulette_selection = [8, 11]
 metadata/roulette_spot_id = "split_8_11"
 
 [node name="Spot_split_9_12" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.6625)
+position = Vector3(0.1160, -0.03, -0.6625)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_9_12"]
 mesh = SubResource("SpotMesh")
@@ -4886,7 +4886,7 @@ metadata/roulette_selection = [9, 12]
 metadata/roulette_spot_id = "split_9_12"
 
 [node name="Spot_split_10_13" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.4395)
+position = Vector3(-0.4200, -0.03, -0.4395)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_10_13"]
 mesh = SubResource("SpotMesh")
@@ -4907,7 +4907,7 @@ metadata/roulette_selection = [10, 13]
 metadata/roulette_spot_id = "split_10_13"
 
 [node name="Spot_split_11_14" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.4395)
+position = Vector3(-0.1520, -0.03, -0.4395)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_11_14"]
 mesh = SubResource("SpotMesh")
@@ -4928,7 +4928,7 @@ metadata/roulette_selection = [11, 14]
 metadata/roulette_spot_id = "split_11_14"
 
 [node name="Spot_split_12_15" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.4395)
+position = Vector3(0.1160, -0.03, -0.4395)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_12_15"]
 mesh = SubResource("SpotMesh")
@@ -4949,7 +4949,7 @@ metadata/roulette_selection = [12, 15]
 metadata/roulette_spot_id = "split_12_15"
 
 [node name="Spot_split_13_16" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -0.2165)
+position = Vector3(-0.4200, -0.03, -0.2165)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_13_16"]
 mesh = SubResource("SpotMesh")
@@ -4970,7 +4970,7 @@ metadata/roulette_selection = [13, 16]
 metadata/roulette_spot_id = "split_13_16"
 
 [node name="Spot_split_14_17" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -0.2165)
+position = Vector3(-0.1520, -0.03, -0.2165)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_14_17"]
 mesh = SubResource("SpotMesh")
@@ -4991,7 +4991,7 @@ metadata/roulette_selection = [14, 17]
 metadata/roulette_spot_id = "split_14_17"
 
 [node name="Spot_split_15_18" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -0.2165)
+position = Vector3(0.1160, -0.03, -0.2165)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_15_18"]
 mesh = SubResource("SpotMesh")
@@ -5012,7 +5012,7 @@ metadata/roulette_selection = [15, 18]
 metadata/roulette_spot_id = "split_15_18"
 
 [node name="Spot_split_16_19" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.0065)
+position = Vector3(-0.4200, -0.03, 0.0065)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_16_19"]
 mesh = SubResource("SpotMesh")
@@ -5033,7 +5033,7 @@ metadata/roulette_selection = [16, 19]
 metadata/roulette_spot_id = "split_16_19"
 
 [node name="Spot_split_17_20" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.0065)
+position = Vector3(-0.1520, -0.03, 0.0065)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_17_20"]
 mesh = SubResource("SpotMesh")
@@ -5054,7 +5054,7 @@ metadata/roulette_selection = [17, 20]
 metadata/roulette_spot_id = "split_17_20"
 
 [node name="Spot_split_18_21" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.0065)
+position = Vector3(0.1160, -0.03, 0.0065)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_18_21"]
 mesh = SubResource("SpotMesh")
@@ -5075,7 +5075,7 @@ metadata/roulette_selection = [18, 21]
 metadata/roulette_spot_id = "split_18_21"
 
 [node name="Spot_split_19_22" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.2295)
+position = Vector3(-0.4200, -0.03, 0.2295)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_19_22"]
 mesh = SubResource("SpotMesh")
@@ -5096,7 +5096,7 @@ metadata/roulette_selection = [19, 22]
 metadata/roulette_spot_id = "split_19_22"
 
 [node name="Spot_split_20_23" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.2295)
+position = Vector3(-0.1520, -0.03, 0.2295)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_20_23"]
 mesh = SubResource("SpotMesh")
@@ -5117,7 +5117,7 @@ metadata/roulette_selection = [20, 23]
 metadata/roulette_spot_id = "split_20_23"
 
 [node name="Spot_split_21_24" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.2295)
+position = Vector3(0.1160, -0.03, 0.2295)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_21_24"]
 mesh = SubResource("SpotMesh")
@@ -5138,7 +5138,7 @@ metadata/roulette_selection = [21, 24]
 metadata/roulette_spot_id = "split_21_24"
 
 [node name="Spot_split_22_25" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.4525)
+position = Vector3(-0.4200, -0.03, 0.4525)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_22_25"]
 mesh = SubResource("SpotMesh")
@@ -5159,7 +5159,7 @@ metadata/roulette_selection = [22, 25]
 metadata/roulette_spot_id = "split_22_25"
 
 [node name="Spot_split_23_26" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.4525)
+position = Vector3(-0.1520, -0.03, 0.4525)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_23_26"]
 mesh = SubResource("SpotMesh")
@@ -5180,7 +5180,7 @@ metadata/roulette_selection = [23, 26]
 metadata/roulette_spot_id = "split_23_26"
 
 [node name="Spot_split_24_27" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.4525)
+position = Vector3(0.1160, -0.03, 0.4525)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_24_27"]
 mesh = SubResource("SpotMesh")
@@ -5201,7 +5201,7 @@ metadata/roulette_selection = [24, 27]
 metadata/roulette_spot_id = "split_24_27"
 
 [node name="Spot_split_25_28" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.6755)
+position = Vector3(-0.4200, -0.03, 0.6755)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_25_28"]
 mesh = SubResource("SpotMesh")
@@ -5222,7 +5222,7 @@ metadata/roulette_selection = [25, 28]
 metadata/roulette_spot_id = "split_25_28"
 
 [node name="Spot_split_26_29" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.6755)
+position = Vector3(-0.1520, -0.03, 0.6755)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_26_29"]
 mesh = SubResource("SpotMesh")
@@ -5243,7 +5243,7 @@ metadata/roulette_selection = [26, 29]
 metadata/roulette_spot_id = "split_26_29"
 
 [node name="Spot_split_27_30" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.6755)
+position = Vector3(0.1160, -0.03, 0.6755)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_27_30"]
 mesh = SubResource("SpotMesh")
@@ -5264,7 +5264,7 @@ metadata/roulette_selection = [27, 30]
 metadata/roulette_spot_id = "split_27_30"
 
 [node name="Spot_split_28_31" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 0.8985)
+position = Vector3(-0.4200, -0.03, 0.8985)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_28_31"]
 mesh = SubResource("SpotMesh")
@@ -5285,7 +5285,7 @@ metadata/roulette_selection = [28, 31]
 metadata/roulette_spot_id = "split_28_31"
 
 [node name="Spot_split_29_32" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 0.8985)
+position = Vector3(-0.1520, -0.03, 0.8985)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_29_32"]
 mesh = SubResource("SpotMesh")
@@ -5306,7 +5306,7 @@ metadata/roulette_selection = [29, 32]
 metadata/roulette_spot_id = "split_29_32"
 
 [node name="Spot_split_30_33" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 0.8985)
+position = Vector3(0.1160, -0.03, 0.8985)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_30_33"]
 mesh = SubResource("SpotMesh")
@@ -5327,7 +5327,7 @@ metadata/roulette_selection = [30, 33]
 metadata/roulette_spot_id = "split_30_33"
 
 [node name="Spot_split_31_34" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, 1.1215)
+position = Vector3(-0.4200, -0.03, 1.1215)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_31_34"]
 mesh = SubResource("SpotMesh")
@@ -5348,7 +5348,7 @@ metadata/roulette_selection = [31, 34]
 metadata/roulette_spot_id = "split_31_34"
 
 [node name="Spot_split_32_35" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, 1.1215)
+position = Vector3(-0.1520, -0.03, 1.1215)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_32_35"]
 mesh = SubResource("SpotMesh")
@@ -5369,7 +5369,7 @@ metadata/roulette_selection = [32, 35]
 metadata/roulette_spot_id = "split_32_35"
 
 [node name="Spot_split_33_36" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, 1.1215)
+position = Vector3(0.1160, -0.03, 1.1215)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_33_36"]
 mesh = SubResource("SpotMesh")
@@ -5390,7 +5390,7 @@ metadata/roulette_selection = [33, 36]
 metadata/roulette_spot_id = "split_33_36"
 
 [node name="Spot_split_0_1" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.4200, 0.015, -1.3315)
+position = Vector3(-0.4200, -0.03, -1.3315)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_0_1"]
 mesh = SubResource("SpotMesh")
@@ -5411,7 +5411,7 @@ metadata/roulette_selection = [0, 1]
 metadata/roulette_spot_id = "split_0_1"
 
 [node name="Spot_split_0_2" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1520, 0.015, -1.3315)
+position = Vector3(-0.1520, -0.03, -1.3315)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_0_2"]
 mesh = SubResource("SpotMesh")
@@ -5432,7 +5432,7 @@ metadata/roulette_selection = [0, 2]
 metadata/roulette_spot_id = "split_0_2"
 
 [node name="Spot_split_0_3" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1160, 0.015, -1.3315)
+position = Vector3(0.1160, -0.03, -1.3315)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_split_0_3"]
 mesh = SubResource("SpotMesh")
@@ -5453,7 +5453,7 @@ metadata/roulette_selection = [0, 3]
 metadata/roulette_spot_id = "split_0_3"
 
 [node name="Spot_street_1" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, -1.2200)
+position = Vector3(0.5560, -0.03, -1.2200)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_1"]
 mesh = SubResource("SpotMesh")
@@ -5474,7 +5474,7 @@ metadata/roulette_selection = 1
 metadata/roulette_spot_id = "street_1"
 
 [node name="Spot_street_4" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, -0.9970)
+position = Vector3(0.5560, -0.03, -0.9970)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_4"]
 mesh = SubResource("SpotMesh")
@@ -5495,7 +5495,7 @@ metadata/roulette_selection = 4
 metadata/roulette_spot_id = "street_4"
 
 [node name="Spot_street_7" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, -0.7740)
+position = Vector3(0.5560, -0.03, -0.7740)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_7"]
 mesh = SubResource("SpotMesh")
@@ -5516,7 +5516,7 @@ metadata/roulette_selection = 7
 metadata/roulette_spot_id = "street_7"
 
 [node name="Spot_street_10" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, -0.5510)
+position = Vector3(0.5560, -0.03, -0.5510)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_10"]
 mesh = SubResource("SpotMesh")
@@ -5537,7 +5537,7 @@ metadata/roulette_selection = 10
 metadata/roulette_spot_id = "street_10"
 
 [node name="Spot_street_13" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, -0.3280)
+position = Vector3(0.5560, -0.03, -0.3280)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_13"]
 mesh = SubResource("SpotMesh")
@@ -5558,7 +5558,7 @@ metadata/roulette_selection = 13
 metadata/roulette_spot_id = "street_13"
 
 [node name="Spot_street_16" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, -0.1050)
+position = Vector3(0.5560, -0.03, -0.1050)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_16"]
 mesh = SubResource("SpotMesh")
@@ -5579,7 +5579,7 @@ metadata/roulette_selection = 16
 metadata/roulette_spot_id = "street_16"
 
 [node name="Spot_street_19" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, 0.1180)
+position = Vector3(0.5560, -0.03, 0.1180)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_19"]
 mesh = SubResource("SpotMesh")
@@ -5600,7 +5600,7 @@ metadata/roulette_selection = 19
 metadata/roulette_spot_id = "street_19"
 
 [node name="Spot_street_22" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, 0.3410)
+position = Vector3(0.5560, -0.03, 0.3410)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_22"]
 mesh = SubResource("SpotMesh")
@@ -5621,7 +5621,7 @@ metadata/roulette_selection = 22
 metadata/roulette_spot_id = "street_22"
 
 [node name="Spot_street_25" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, 0.5640)
+position = Vector3(0.5560, -0.03, 0.5640)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_25"]
 mesh = SubResource("SpotMesh")
@@ -5642,7 +5642,7 @@ metadata/roulette_selection = 25
 metadata/roulette_spot_id = "street_25"
 
 [node name="Spot_street_28" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, 0.7870)
+position = Vector3(0.5560, -0.03, 0.7870)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_28"]
 mesh = SubResource("SpotMesh")
@@ -5663,7 +5663,7 @@ metadata/roulette_selection = 28
 metadata/roulette_spot_id = "street_28"
 
 [node name="Spot_street_31" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, 1.0100)
+position = Vector3(0.5560, -0.03, 1.0100)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_31"]
 mesh = SubResource("SpotMesh")
@@ -5684,7 +5684,7 @@ metadata/roulette_selection = 31
 metadata/roulette_spot_id = "street_31"
 
 [node name="Spot_street_34" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.5560, 0.015, 1.2330)
+position = Vector3(0.5560, -0.03, 1.2330)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_street_34"]
 mesh = SubResource("SpotMesh")
@@ -5705,7 +5705,7 @@ metadata/roulette_selection = 34
 metadata/roulette_spot_id = "street_34"
 
 [node name="Spot_trio_0_1_2" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -1.6200)
+position = Vector3(-0.2860, -0.03, -1.6200)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_trio_0_1_2"]
 mesh = SubResource("SpotMesh")
@@ -5726,7 +5726,7 @@ metadata/roulette_selection = [0, 1, 2]
 metadata/roulette_spot_id = "trio_0_1_2"
 
 [node name="Spot_trio_0_2_3" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -1.6200)
+position = Vector3(-0.0180, -0.03, -1.6200)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_trio_0_2_3"]
 mesh = SubResource("SpotMesh")
@@ -5747,7 +5747,7 @@ metadata/roulette_selection = [0, 2, 3]
 metadata/roulette_spot_id = "trio_0_2_3"
 
 [node name="Spot_corner_1" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -1.1085)
+position = Vector3(-0.2860, -0.03, -1.1085)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_1"]
 mesh = SubResource("SpotMesh")
@@ -5768,7 +5768,7 @@ metadata/roulette_selection = 1
 metadata/roulette_spot_id = "corner_1"
 
 [node name="Spot_corner_2" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -1.1085)
+position = Vector3(-0.0180, -0.03, -1.1085)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_2"]
 mesh = SubResource("SpotMesh")
@@ -5789,7 +5789,7 @@ metadata/roulette_selection = 2
 metadata/roulette_spot_id = "corner_2"
 
 [node name="Spot_corner_4" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.8855)
+position = Vector3(-0.2860, -0.03, -0.8855)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_4"]
 mesh = SubResource("SpotMesh")
@@ -5810,7 +5810,7 @@ metadata/roulette_selection = 4
 metadata/roulette_spot_id = "corner_4"
 
 [node name="Spot_corner_5" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.8855)
+position = Vector3(-0.0180, -0.03, -0.8855)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_5"]
 mesh = SubResource("SpotMesh")
@@ -5831,7 +5831,7 @@ metadata/roulette_selection = 5
 metadata/roulette_spot_id = "corner_5"
 
 [node name="Spot_corner_7" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.6625)
+position = Vector3(-0.2860, -0.03, -0.6625)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_7"]
 mesh = SubResource("SpotMesh")
@@ -5852,7 +5852,7 @@ metadata/roulette_selection = 7
 metadata/roulette_spot_id = "corner_7"
 
 [node name="Spot_corner_8" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.6625)
+position = Vector3(-0.0180, -0.03, -0.6625)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_8"]
 mesh = SubResource("SpotMesh")
@@ -5873,7 +5873,7 @@ metadata/roulette_selection = 8
 metadata/roulette_spot_id = "corner_8"
 
 [node name="Spot_corner_10" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.4395)
+position = Vector3(-0.2860, -0.03, -0.4395)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_10"]
 mesh = SubResource("SpotMesh")
@@ -5894,7 +5894,7 @@ metadata/roulette_selection = 10
 metadata/roulette_spot_id = "corner_10"
 
 [node name="Spot_corner_11" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.4395)
+position = Vector3(-0.0180, -0.03, -0.4395)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_11"]
 mesh = SubResource("SpotMesh")
@@ -5915,7 +5915,7 @@ metadata/roulette_selection = 11
 metadata/roulette_spot_id = "corner_11"
 
 [node name="Spot_corner_13" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, -0.2165)
+position = Vector3(-0.2860, -0.03, -0.2165)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_13"]
 mesh = SubResource("SpotMesh")
@@ -5936,7 +5936,7 @@ metadata/roulette_selection = 13
 metadata/roulette_spot_id = "corner_13"
 
 [node name="Spot_corner_14" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, -0.2165)
+position = Vector3(-0.0180, -0.03, -0.2165)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_14"]
 mesh = SubResource("SpotMesh")
@@ -5957,7 +5957,7 @@ metadata/roulette_selection = 14
 metadata/roulette_spot_id = "corner_14"
 
 [node name="Spot_corner_16" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.0065)
+position = Vector3(-0.2860, -0.03, 0.0065)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_16"]
 mesh = SubResource("SpotMesh")
@@ -5978,7 +5978,7 @@ metadata/roulette_selection = 16
 metadata/roulette_spot_id = "corner_16"
 
 [node name="Spot_corner_17" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.0065)
+position = Vector3(-0.0180, -0.03, 0.0065)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_17"]
 mesh = SubResource("SpotMesh")
@@ -5999,7 +5999,7 @@ metadata/roulette_selection = 17
 metadata/roulette_spot_id = "corner_17"
 
 [node name="Spot_corner_19" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.2295)
+position = Vector3(-0.2860, -0.03, 0.2295)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_19"]
 mesh = SubResource("SpotMesh")
@@ -6020,7 +6020,7 @@ metadata/roulette_selection = 19
 metadata/roulette_spot_id = "corner_19"
 
 [node name="Spot_corner_20" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.2295)
+position = Vector3(-0.0180, -0.03, 0.2295)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_20"]
 mesh = SubResource("SpotMesh")
@@ -6041,7 +6041,7 @@ metadata/roulette_selection = 20
 metadata/roulette_spot_id = "corner_20"
 
 [node name="Spot_corner_22" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.4525)
+position = Vector3(-0.2860, -0.03, 0.4525)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_22"]
 mesh = SubResource("SpotMesh")
@@ -6062,7 +6062,7 @@ metadata/roulette_selection = 22
 metadata/roulette_spot_id = "corner_22"
 
 [node name="Spot_corner_23" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.4525)
+position = Vector3(-0.0180, -0.03, 0.4525)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_23"]
 mesh = SubResource("SpotMesh")
@@ -6083,7 +6083,7 @@ metadata/roulette_selection = 23
 metadata/roulette_spot_id = "corner_23"
 
 [node name="Spot_corner_25" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.6755)
+position = Vector3(-0.2860, -0.03, 0.6755)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_25"]
 mesh = SubResource("SpotMesh")
@@ -6104,7 +6104,7 @@ metadata/roulette_selection = 25
 metadata/roulette_spot_id = "corner_25"
 
 [node name="Spot_corner_26" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.6755)
+position = Vector3(-0.0180, -0.03, 0.6755)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_26"]
 mesh = SubResource("SpotMesh")
@@ -6125,7 +6125,7 @@ metadata/roulette_selection = 26
 metadata/roulette_spot_id = "corner_26"
 
 [node name="Spot_corner_28" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 0.8985)
+position = Vector3(-0.2860, -0.03, 0.8985)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_28"]
 mesh = SubResource("SpotMesh")
@@ -6146,7 +6146,7 @@ metadata/roulette_selection = 28
 metadata/roulette_spot_id = "corner_28"
 
 [node name="Spot_corner_29" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 0.8985)
+position = Vector3(-0.0180, -0.03, 0.8985)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_29"]
 mesh = SubResource("SpotMesh")
@@ -6167,7 +6167,7 @@ metadata/roulette_selection = 29
 metadata/roulette_spot_id = "corner_29"
 
 [node name="Spot_corner_31" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.2860, 0.015, 1.1215)
+position = Vector3(-0.2860, -0.03, 1.1215)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_31"]
 mesh = SubResource("SpotMesh")
@@ -6188,7 +6188,7 @@ metadata/roulette_selection = 31
 metadata/roulette_spot_id = "corner_31"
 
 [node name="Spot_corner_32" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.0180, 0.015, 1.1215)
+position = Vector3(-0.0180, -0.03, 1.1215)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_corner_32"]
 mesh = SubResource("SpotMesh")
@@ -6209,7 +6209,7 @@ metadata/roulette_selection = 32
 metadata/roulette_spot_id = "corner_32"
 
 [node name="Spot_first_four_0_1_2_3" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.8000, 0.015, -1.3315)
+position = Vector3(-0.8000, -0.03, -1.3315)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_first_four_0_1_2_3"]
 mesh = SubResource("SpotMesh")
@@ -6230,7 +6230,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "first_four_0_1_2_3"
 
 [node name="Spot_six_line_1" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, -1.1085)
+position = Vector3(-0.6500, -0.03, -1.1085)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_1"]
 mesh = SubResource("SpotMesh")
@@ -6251,7 +6251,7 @@ metadata/roulette_selection = 1
 metadata/roulette_spot_id = "six_line_1"
 
 [node name="Spot_six_line_4" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, -0.8855)
+position = Vector3(-0.6500, -0.03, -0.8855)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_4"]
 mesh = SubResource("SpotMesh")
@@ -6272,7 +6272,7 @@ metadata/roulette_selection = 4
 metadata/roulette_spot_id = "six_line_4"
 
 [node name="Spot_six_line_7" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, -0.6625)
+position = Vector3(-0.6500, -0.03, -0.6625)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_7"]
 mesh = SubResource("SpotMesh")
@@ -6293,7 +6293,7 @@ metadata/roulette_selection = 7
 metadata/roulette_spot_id = "six_line_7"
 
 [node name="Spot_six_line_10" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, -0.4395)
+position = Vector3(-0.6500, -0.03, -0.4395)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_10"]
 mesh = SubResource("SpotMesh")
@@ -6314,7 +6314,7 @@ metadata/roulette_selection = 10
 metadata/roulette_spot_id = "six_line_10"
 
 [node name="Spot_six_line_13" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, -0.2165)
+position = Vector3(-0.6500, -0.03, -0.2165)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_13"]
 mesh = SubResource("SpotMesh")
@@ -6335,7 +6335,7 @@ metadata/roulette_selection = 13
 metadata/roulette_spot_id = "six_line_13"
 
 [node name="Spot_six_line_16" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, 0.0065)
+position = Vector3(-0.6500, -0.03, 0.0065)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_16"]
 mesh = SubResource("SpotMesh")
@@ -6356,7 +6356,7 @@ metadata/roulette_selection = 16
 metadata/roulette_spot_id = "six_line_16"
 
 [node name="Spot_six_line_19" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, 0.2295)
+position = Vector3(-0.6500, -0.03, 0.2295)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_19"]
 mesh = SubResource("SpotMesh")
@@ -6377,7 +6377,7 @@ metadata/roulette_selection = 19
 metadata/roulette_spot_id = "six_line_19"
 
 [node name="Spot_six_line_22" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, 0.4525)
+position = Vector3(-0.6500, -0.03, 0.4525)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_22"]
 mesh = SubResource("SpotMesh")
@@ -6398,7 +6398,7 @@ metadata/roulette_selection = 22
 metadata/roulette_spot_id = "six_line_22"
 
 [node name="Spot_six_line_25" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, 0.6755)
+position = Vector3(-0.6500, -0.03, 0.6755)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_25"]
 mesh = SubResource("SpotMesh")
@@ -6419,7 +6419,7 @@ metadata/roulette_selection = 25
 metadata/roulette_spot_id = "six_line_25"
 
 [node name="Spot_six_line_28" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, 0.8985)
+position = Vector3(-0.6500, -0.03, 0.8985)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_28"]
 mesh = SubResource("SpotMesh")
@@ -6440,7 +6440,7 @@ metadata/roulette_selection = 28
 metadata/roulette_spot_id = "six_line_28"
 
 [node name="Spot_six_line_31" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6500, 0.015, 1.1215)
+position = Vector3(-0.6500, -0.03, 1.1215)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_31"]
 mesh = SubResource("SpotMesh")
@@ -6461,7 +6461,7 @@ metadata/roulette_selection = 31
 metadata/roulette_spot_id = "six_line_31"
 
 [node name="Spot_dozen_1" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.7800, 0.015, -0.8450)
+position = Vector3(0.7800, -0.03, -0.8450)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_dozen_1"]
 mesh = SubResource("SpotMesh")
@@ -6482,7 +6482,7 @@ metadata/roulette_selection = 1
 metadata/roulette_spot_id = "dozen_1"
 
 [node name="Spot_column_1" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(1.0400, 0.015, -0.8450)
+position = Vector3(1.0400, -0.03, -0.8450)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_column_1"]
 mesh = SubResource("SpotMesh")
@@ -6503,7 +6503,7 @@ metadata/roulette_selection = 1
 metadata/roulette_spot_id = "column_1"
 
 [node name="Spot_dozen_2" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.7800, 0.015, -0.0950)
+position = Vector3(0.7800, -0.03, -0.0950)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_dozen_2"]
 mesh = SubResource("SpotMesh")
@@ -6524,7 +6524,7 @@ metadata/roulette_selection = 2
 metadata/roulette_spot_id = "dozen_2"
 
 [node name="Spot_column_2" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(1.0400, 0.015, -0.0950)
+position = Vector3(1.0400, -0.03, -0.0950)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_column_2"]
 mesh = SubResource("SpotMesh")
@@ -6545,7 +6545,7 @@ metadata/roulette_selection = 2
 metadata/roulette_spot_id = "column_2"
 
 [node name="Spot_dozen_3" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.7800, 0.015, 0.6550)
+position = Vector3(0.7800, -0.03, 0.6550)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_dozen_3"]
 mesh = SubResource("SpotMesh")
@@ -6566,7 +6566,7 @@ metadata/roulette_selection = 3
 metadata/roulette_spot_id = "dozen_3"
 
 [node name="Spot_column_3" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(1.0400, 0.015, 0.6550)
+position = Vector3(1.0400, -0.03, 0.6550)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_column_3"]
 mesh = SubResource("SpotMesh")
@@ -6587,7 +6587,7 @@ metadata/roulette_selection = 3
 metadata/roulette_spot_id = "column_3"
 
 [node name="Spot_red" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.6000, 0.015, 1.4300)
+position = Vector3(-0.6000, -0.03, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_red"]
 mesh = SubResource("SpotMesh")
@@ -6608,7 +6608,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "red"
 
 [node name="Spot_black" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.3600, 0.015, 1.4300)
+position = Vector3(-0.3600, -0.03, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_black"]
 mesh = SubResource("SpotMesh")
@@ -6629,7 +6629,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "black"
 
 [node name="Spot_odd" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(-0.1200, 0.015, 1.4300)
+position = Vector3(-0.1200, -0.03, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_odd"]
 mesh = SubResource("SpotMesh")
@@ -6650,7 +6650,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "odd"
 
 [node name="Spot_even" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.1200, 0.015, 1.4300)
+position = Vector3(0.1200, -0.03, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_even"]
 mesh = SubResource("SpotMesh")
@@ -6671,7 +6671,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "even"
 
 [node name="Spot_low" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.3600, 0.015, 1.4300)
+position = Vector3(0.3600, -0.03, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_low"]
 mesh = SubResource("SpotMesh")
@@ -6692,7 +6692,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "low"
 
 [node name="Spot_high" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.6000, 0.015, 1.4300)
+position = Vector3(0.6000, -0.03, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_high"]
 mesh = SubResource("SpotMesh")
@@ -6711,3 +6711,1054 @@ script = ExtResource("3_interactable")
 metadata/roulette_bet_type = "high"
 metadata/roulette_selection = null
 metadata/roulette_spot_id = "high"
+
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_00"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "0"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_01"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "1"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_02"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "2"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_03"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "3"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_04"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "4"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_05"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "5"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_06"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "6"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_07"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "7"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_08"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "8"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_09"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "9"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_10"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "10"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_11"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "11"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_12"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "12"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_13"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "13"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_14"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "14"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_15"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "15"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_16"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "16"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_17"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "17"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_18"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "18"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_19"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "19"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_20"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "20"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_21"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "21"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_22"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "22"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_23"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "23"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_24"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "24"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_25"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "25"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_26"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "26"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_27"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "27"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_28"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "28"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_29"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "29"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_30"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "30"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_31"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "31"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_32"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "32"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_33"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "33"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_34"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "34"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_35"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "35"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_36"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "36"
+font_size = 32
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_1"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "1-2-3"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_4"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "4-5-6"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_7"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "7-8-9"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_10"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "10-11-12"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_13"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "13-14-15"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_16"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "16-17-18"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_19"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "19-20-21"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_22"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "22-23-24"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_25"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "25-26-27"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_28"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "28-29-30"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_31"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "31-32-33"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_34"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "34-35-36"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_1"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "1-6"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_4"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "4-9"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_7"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "7-12"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_10"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "10-15"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_13"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "13-18"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_16"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "16-21"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_19"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "19-24"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_22"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "22-27"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_25"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "25-30"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_28"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "28-33"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_31"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "31-36"
+font_size = 16
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_trio_0_1_2"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "0-1-2"
+font_size = 14
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_trio_0_2_3"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "0-2-3"
+font_size = 14
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_first_four_0_1_2_3"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "0-1-2-3"
+font_size = 12
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_1"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "1ST 12"
+font_size = 18
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_1"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "COL 1"
+font_size = 18
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_2"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "2ND 12"
+font_size = 18
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_2"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "COL 2"
+font_size = 18
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_3"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "3RD 12"
+font_size = 18
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_3"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "COL 3"
+font_size = 18
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_red"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "RED"
+font_size = 20
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_black"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "BLACK"
+font_size = 20
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_odd"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "ODD"
+font_size = 20
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_even"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "EVEN"
+font_size = 20
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_low"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "1-18"
+font_size = 20
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
+
+[node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_high"]
+position = Vector3(0, -0.012, 0)
+rotation = Vector3(-1.570796, 0, 0)
+scale = Vector3(1.33333, 3.33333, 1)
+text = "19-36"
+font_size = 20
+pixel_size = 0.001
+outline_size = 3
+outline_modulate = Color(0, 0, 0, 0.9)
+modulate = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+shaded = false
