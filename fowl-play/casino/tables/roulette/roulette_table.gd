@@ -416,7 +416,11 @@ func _finish_spin(serial: int, winning_number: int) -> void:
 		return
 	var settlement: Dictionary = settle_round(payouts)
 	if not bool(settlement.get("ok", false)):
-		push_error("Roulette settlement failed: %s" % str(settlement.get("reason", "")))
+		# Wallet settlement validates the complete payout map before mutating
+		# anything. If a payout map is rejected, immediately settle the same
+		# locked wagers as a full refund instead of leaving the wheel in motion.
+		push_error("Roulette payout settlement failed; voiding and refunding the round: %s" % str(settlement.get("reason", "")))
+		_void_failed_spin(serial, "SETTLEMENT FAILED — ALL BETS REFUNDED")
 		return
 	_last_settled_serial = serial
 	_last_result_number = winning_number
@@ -473,10 +477,19 @@ func _void_failed_spin(serial: int, void_reason: String = "PHYSICAL BALL DID NOT
 		peers[int(wager.get("peer_id", 0))] = true
 	if refunds.is_empty():
 		push_error("Roulette physical spin failed without any locked wagers to refund.")
+		# Do not leave the presentation claiming that the ball is still moving.
+		_spinning = false
+		_show_terminal_result("ROUND ERROR", "NO LOCKED WAGERS FOUND", "NO PAYOUT", &"failure")
+		_update_terminal_status()
 		return
 	var settlement: Dictionary = settle_round(refunds)
 	if not bool(settlement.get("ok", false)):
 		push_error("Roulette failed-spin refund could not settle: %s" % str(settlement.get("reason", "")))
+		# Surface the actual ledger failure. Keep the round locked for inspection,
+		# but never leave the stale BALL IN MOTION override on the screen.
+		_spinning = false
+		_show_terminal_result("SETTLEMENT ERROR", "WAGERS REMAIN LOCKED — HOST CHECK REQUIRED", void_reason, &"failure")
+		_update_terminal_status()
 		return
 	_last_settled_serial = serial
 	_last_result_number = -1
@@ -486,6 +499,7 @@ func _void_failed_spin(serial: int, void_reason: String = "PHYSICAL BALL DID NOT
 	if is_instance_valid(visuals):
 		visuals.freeze_ball()
 		visuals.clear_chips()
+	_show_terminal_result("SPIN VOID", "NO WINNING NUMBER — ALL BETS REFUNDED", void_reason, &"warning")
 	for peer_value: Variant in peers.keys():
 		report_player_feedback(int(peer_value), "ROULETTE SPIN VOID  /  %s  /  BET REFUNDED" % void_reason, &"warning")
 	report_global_announcement("ROULETTE SPIN VOID  /  ALL BETS REFUNDED", "EUROPEAN ROULETTE", 2)
@@ -516,6 +530,7 @@ func _rpc_show_void_result(ball_transform: Transform3D, rotor_angle: float) -> v
 		visuals.clear_chips()
 	if is_instance_valid(visuals):
 		visuals.clear_result()
+	_show_terminal_result("SPIN VOID", "NO WINNING NUMBER — ALL BETS REFUNDED", "ALL WAGERS RETURNED", &"warning")
 	_replicated_bet_count = 0
 	_spinning = false
 	_update_terminal_status()
