@@ -1,4 +1,4 @@
-## Headless checks for the seven-game production roster, future catalog expansion, and unique daily draws.
+## Headless checks for the six-game production roster, future catalog expansion, and unique daily draws.
 extends SceneTree
 
 const CasinoGameDefinitionScript = preload("res://casino/casino_game_definition.gd")
@@ -17,8 +17,8 @@ func _run() -> void:
 		return
 
 	var initial_ids: Array[StringName] = manager.call("get_registered_game_ids")
-	_check(initial_ids.size() == 7 and initial_ids.has(&"chicken_cross") and initial_ids.has(&"egg_plinko") and initial_ids.has(&"cluckpot") and initial_ids.has(&"perya") and initial_ids.has(&"eggsweeper") and initial_ids.has(&"wheel_of_fortune") and initial_ids.has(&"roulette"), "All seven production games, including Roulette, are registered")
-	_check(bool(manager.call("is_catalog_complete")), "The seven-game production roster is ready immediately")
+	_check(initial_ids.size() == 6 and initial_ids.has(&"chicken_cross") and initial_ids.has(&"egg_plinko") and initial_ids.has(&"cluckpot") and initial_ids.has(&"perya") and initial_ids.has(&"eggsweeper") and initial_ids.has(&"wheel_of_fortune") and not initial_ids.has(&"roulette"), "The six active production games are registered and Roulette is excluded")
+	_check(bool(manager.call("is_catalog_complete")), "The six-game production roster is ready immediately")
 	var first_selection: Dictionary = manager.call("select_games_for_day", 1, 42)
 	_check(bool(first_selection.get("ok", false)), "The six current games can be selected without future games")
 	var first_ids: Array[StringName] = manager.call("get_selected_game_ids")
@@ -33,7 +33,7 @@ func _run() -> void:
 	_check(manager.call("get_selected_game_ids") == first_ids, "The active day's selection cannot be rerolled")
 
 	# Future additions must remain possible without changing today's six-table requirement.
-	for index: int in range(2):
+	for index: int in range(3):
 		var definition: Resource = CasinoGameDefinitionScript.new()
 		definition.set("game_id", StringName("future_game_%02d" % index))
 		definition.set("display_name", "Future Game %02d" % index)
@@ -104,7 +104,7 @@ func _run() -> void:
 	if _failed:
 		quit(1)
 		return
-	print("CASINO MANAGER PASS: seven-game production roster including European Roulette, expandable nine-game catalog, six unique daily selections, stable active-day draw, and fair-roster eligibility")
+	print("CASINO MANAGER PASS: six-game production roster without Roulette, expandable nine-game catalog, six unique daily selections, stable active-day draw, and fair-roster eligibility")
 	quit(0)
 
 

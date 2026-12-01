@@ -12,6 +12,7 @@ const COLOR_MUTED := Color(0.53, 0.57, 0.62)
 const COLOR_PANEL := Color(0.035, 0.045, 0.058, 0.97)
 const SKIP_VOTE_DELAY_SECONDS := 3.0
 const REPORT_DURATION_SECONDS := 15.0
+const REPORT_COMPLETION_WATCHDOG_SECONDS := 20.0
 
 var _wallet: Node
 var _network: Node
@@ -233,6 +234,7 @@ func _start_presentation() -> void:
 	_elapsed = 0.0
 	_skip_votes.clear()
 	set_process(true)
+	_watchdog_report_completion.call_deferred()
 	_build_report_ui()
 	visible = true
 	_root.modulate.a = 0.0
@@ -296,10 +298,21 @@ func _process(delta: float) -> void:
 		_skip_label.text = "PRESS [E] / [SPACE] TO VOTE  •  AUTO CONTINUE IN %02d" % remaining
 	if is_instance_valid(_timer_bar):
 		_timer_bar.value = clampf((_elapsed / REPORT_DURATION_SECONDS) * 100.0, 0.0, 100.0)
-	if not multiplayer.is_server() or _close_started:
+	if _close_started:
+		return
+	# The host coordinates the normal close. Each peer also has a local timeout
+	# fallback so a delayed/missed close RPC cannot strand its world transition.
+	if _elapsed >= REPORT_DURATION_SECONDS:
+		_close_started = true
+		if multiplayer.is_server():
+			_broadcast_report_close()
+		else:
+			_rpc_close_report()
+		return
+	if not multiplayer.is_server():
 		return
 	var expected := multiplayer.get_peers().size() + 1
-	if (_elapsed >= SKIP_VOTE_DELAY_SECONDS and _skip_votes.size() >= expected) or _elapsed >= REPORT_DURATION_SECONDS:
+	if _elapsed >= SKIP_VOTE_DELAY_SECONDS and _skip_votes.size() >= expected:
 		_close_started = true
 		_broadcast_report_close()
 
@@ -329,6 +342,7 @@ func _rpc_submit_skip_vote() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _broadcast_report_close() -> void:
+	_close_started = true
 	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		_rpc_close_report()
 	else:
@@ -338,6 +352,7 @@ func _broadcast_report_close() -> void:
 func _rpc_close_report() -> void:
 	if not _report_running:
 		return
+	_close_started = true
 	_report_running = false
 	_report_pending = false
 	var fade := create_tween()
@@ -349,6 +364,16 @@ func _rpc_close_report() -> void:
 		_root.queue_free()
 	_root = null
 	report_completed.emit()
+
+
+func _watchdog_report_completion() -> void:
+	# This timer continues even if the game tree is paused. It is deliberately
+	# longer than the visible countdown and fade, and only acts if the report
+	# is still active.
+	await get_tree().create_timer(REPORT_COMPLETION_WATCHDOG_SECONDS, true).timeout
+	if _report_running:
+		push_warning("Day-End Report completion watchdog released a stalled transition.")
+		_rpc_close_report()
 
 
 func present_for_transition() -> void:
