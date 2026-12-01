@@ -1,4 +1,3 @@
-@tool
 ## Binds the authored Roulette table and builds its numbered wheel, bowl collision, chips, and physical ball.
 extends Node3D
 class_name RouletteVisualBuilder
@@ -59,18 +58,7 @@ var _ball_target_number: int = -1
 
 func _ready() -> void:
 	_rng.randomize()
-	if Engine.is_editor_hint():
-		# The editor preview and the runtime wheel use the exact same builder.
-		# Do not bind gameplay interactables, create chips, or spawn physics here.
-		call_deferred("_build_editor_wheel_preview")
-		return
 	bind_scene()
-
-
-func _build_editor_wheel_preview() -> void:
-	if not Engine.is_editor_hint() or not is_inside_tree():
-		return
-	_refine_wheel_track_visuals()
 
 
 func _process(delta: float) -> void:
@@ -328,42 +316,35 @@ func _reinforce_ball_containment() -> void:
 
 
 func _refine_wheel_track_visuals() -> void:
-	# Remove the previous generated wire/ring experiments if this script is
-	# hot-reloaded in an existing editor session. The redo is a classic wheel:
-	# fixed wooden bowl, visible ball track, sloped apron, deflectors, numbered
-	# pocket cups, metal frets, and a central turret.
+	# WheelAssembly is the authored, approved roulette model. Keep its meshes,
+	# numbered pocket surfaces, labels, rotor hub and collision nodes intact.
+	# Earlier generated replacements deleted this model and caused the runtime
+	# empty-bowl mismatch. The visual builder now binds/animates this assembly;
+	# it does not generate or replace the wheel geometry.
 	var assembly: Node3D = get_node_or_null("WheelAssembly") as Node3D
 	var rotor: Node3D = get_node_or_null("WheelAssembly/WheelRotor") as Node3D
-	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
-	if not is_instance_valid(assembly) or not is_instance_valid(rotor) or not is_instance_valid(outer_track):
+	if not is_instance_valid(assembly) or not is_instance_valid(rotor):
+		push_error("Roulette requires the authored WheelAssembly/WheelRotor.")
 		return
-	for old_name: String in ["RouletteWheelHousing", "RouletteTrackRim", "NumberedPocketCups", "ContinuousBallRaceFloor", "InnerBallRaceCurb"]:
-		var old_node: Node = assembly.get_node_or_null(old_name)
-		if is_instance_valid(old_node):
-			old_node.queue_free()
-	# Restore the original authored track/floor/deflector artwork. Earlier
-	# experiments hid these pieces, which removed the actual roulette silhouette.
-	for child: Node in outer_track.get_children():
+	for generated_name: String in ["ClassicRouletteBowl", "ClassicNumberedWheelhead"]:
+		var generated: Node = assembly.get_node_or_null(generated_name)
+		if not is_instance_valid(generated):
+			generated = rotor.get_node_or_null(generated_name)
+		if is_instance_valid(generated):
+			generated.get_parent().remove_child(generated)
+			generated.queue_free()
+	for child: Node in rotor.get_children():
 		if child is MeshInstance3D:
-			var visual: MeshInstance3D = child as MeshInstance3D
-			visual.visible = true
-			if str(visual.name).begins_with("TrackRailVisual_"):
-				visual.material_override = _roulette_material(Color("#b88b4a"), 0.82, 0.22)
-			elif str(visual.name).begins_with("TrackFloorVisual_"):
-				visual.material_override = _roulette_material(Color("#24282a"), 0.58, 0.3)
-			elif str(visual.name).begins_with("TrackDeflectorVisual_"):
-				# Replace the old six oversized track blocks with eight classic
-				# diamonds on the sloped apron below the ball race.
-				visual.visible = false
-		elif child is CollisionShape3D and str(child.name).begins_with("TrackDeflector_"):
-			(child as CollisionShape3D).disabled = true
-	# These two calls are the sole source of truth for wheel appearance.
-	# Clear generated geometry synchronously before rebuilding so there is no
-	# stale editor/runtime copy and no frame with duplicate wheel assemblies.
-	_build_classic_bowl(assembly, outer_track)
-	_build_classic_rotor(rotor)
-	_validate_generated_wheel(assembly, rotor)
-
+			(child as MeshInstance3D).visible = true
+		elif child is CollisionShape3D:
+			(child as CollisionShape3D).disabled = false
+	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
+	if is_instance_valid(outer_track):
+		for child: Node in outer_track.get_children():
+			if child is MeshInstance3D:
+				(child as MeshInstance3D).visible = true
+			elif child is CollisionShape3D:
+				(child as CollisionShape3D).disabled = false
 
 func _validate_generated_wheel(assembly: Node3D, rotor: Node3D) -> void:
 	var bowl: Node3D = assembly.get_node_or_null("ClassicRouletteBowl") as Node3D
@@ -1001,7 +982,7 @@ func _update_controlled_ball(_delta: float) -> void:
 		ball.global_position = wheel_rotor.to_global(Vector3(target_local.x, target_local.y + local_ball_radius, target_local.z))
 		return
 	ball.global_position = wheel_rotor.to_global(Vector3(sin(angle) * radius, height, cos(angle) * radius))
-	ball.rotate_object_local(Vector3.UP, delta * 18.0 * (1.0 - progress * 0.8))
+	ball.rotate_object_local(Vector3.UP, _delta * 18.0 * (1.0 - progress * 0.8))
 
 
 func begin_remote_spin() -> void:
