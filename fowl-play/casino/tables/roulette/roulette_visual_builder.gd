@@ -8,7 +8,7 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export_group("Authored Scene")
 @export var wheel_rotor_path: NodePath = ^"WheelAssembly/WheelRotor"
 @export var ball_spawn_path: NodePath = ^"WheelAssembly/BallSpawn"
-@export var pocket_anchors_path: NodePath = ^"WheelAssembly/WheelRotor/PocketAnchors"
+@export var pocket_anchors_path: NodePath = ^"WheelAssembly/WheelRotor"
 @export var betting_spots_root_path: NodePath = ^"BettingLayout"
 @export var spin_button_path: NodePath = ^"WheelAssembly/SpinControl/TerminalButton"
 @export var result_text_path: NodePath = ^"WheelAssembly/ResultPlaque/ResultText"
@@ -100,7 +100,6 @@ func bind_scene() -> bool:
 		return false
 	_create_chip_batch()
 	_create_betting_board_surface(spots_root)
-	_create_premium_table_trim()
 	_create_ball()
 	spin_interactable.prompt_text = "START ROULETTE"
 	set_spin_ready(false, false)
@@ -269,55 +268,43 @@ func _validate_complete_betting_layout() -> bool:
 
 
 func _bind_pocket_anchors(root: Node3D) -> void:
+	# The authored scene uses each numbered PocketSurface as its pocket center.
+	# Bind those existing nodes directly; there is no separate PocketAnchors group.
 	pocket_anchors.clear()
 	var by_number: Array[Node3D] = []
 	by_number.resize(Rules.POCKET_COUNT)
 	for child: Node in root.get_children():
-		if not child is Node3D or not child.has_meta("roulette_number"):
+		if not child is Node3D:
 			continue
-		var number: int = int(child.get_meta("roulette_number", -1))
+		var number: int = -1
+		if child.has_meta("roulette_number"):
+			number = int(child.get_meta("roulette_number", -1))
+		elif str(child.name).begins_with("PocketSurface_"):
+			var suffix: String = str(child.name).trim_prefix("PocketSurface_")
+			if suffix.is_valid_int():
+				number = int(suffix)
 		if not Rules.is_valid_number(number) or is_instance_valid(by_number[number]):
 			continue
 		by_number[number] = child as Node3D
 	for number: int in range(Rules.POCKET_COUNT):
 		if not is_instance_valid(by_number[number]):
-			push_error("Roulette is missing a pocket anchor with roulette_number=%d." % number)
+			push_error("Roulette is missing its authored PocketSurface_%02d." % number)
 			return
 		pocket_anchors.append(by_number[number])
 
 
 func _refine_wheel_track_visuals() -> void:
-	# The old segmented upright rail meshes read as a cage of loose wires.
-	# Keep every collision rail for containment, but replace only the visuals
-	# with one continuous brass rim around the physical ball track.
+	# Remove the generated upright ring that obscures the wheel in first-person.
+	# Keep the authored collision rails untouched; no replacement mesh is added.
 	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
-	var wheel_assembly: Node3D = get_node_or_null("WheelAssembly") as Node3D
-	if not is_instance_valid(outer_track) or not is_instance_valid(wheel_assembly):
+	if not is_instance_valid(outer_track):
 		return
 	for child: Node in outer_track.get_children():
 		if child is MeshInstance3D and str(child.name).begins_with("TrackRailVisual_"):
 			(child as MeshInstance3D).visible = false
-	if is_instance_valid(wheel_assembly.get_node_or_null("RouletteTrackRim")):
-		return
-	var brass := StandardMaterial3D.new()
-	brass.albedo_color = Color("#c18a42")
-	brass.metallic = 0.82
-	brass.roughness = 0.22
-	brass.emission_enabled = true
-	brass.emission = Color("#9b6327")
-	brass.emission_energy_multiplier = 0.12
-	var rim_mesh := TorusMesh.new()
-	rim_mesh.inner_radius = 0.895
-	rim_mesh.outer_radius = 0.925
-	rim_mesh.rings = 16
-	rim_mesh.ring_segments = 96
-	var rim := MeshInstance3D.new()
-	rim.name = "RouletteTrackRim"
-	rim.mesh = rim_mesh
-	rim.material_override = brass
-	rim.position = Vector3(0.0, 0.16, 0.0)
-	rim.rotation.x = PI * 0.5
-	wheel_assembly.add_child(rim)
+	var generated_rim: Node = get_node_or_null("WheelAssembly/RouletteTrackRim")
+	if is_instance_valid(generated_rim):
+		generated_rim.queue_free()
 
 
 func get_ball_tracking_number() -> int:
@@ -414,13 +401,11 @@ func _create_chip_batch() -> void:
 
 
 func _create_betting_board_surface(spots_root: Node3D) -> void:
-	# Board follows the clean, unscaled BettingLayout transform and sits on the
-	# extended tabletop beside the wheel.
+	# One simple felt surface under the existing shared TerminalButtons.
 	var felt_material := StandardMaterial3D.new()
 	felt_material.albedo_color = Color("#07513b")
 	felt_material.metallic = 0.025
 	felt_material.roughness = 0.88
-
 	var felt_mesh := BoxMesh.new()
 	felt_mesh.size = Vector3(1.86, 0.04, 3.0)
 	var felt := MeshInstance3D.new()
@@ -429,81 +414,6 @@ func _create_betting_board_surface(spots_root: Node3D) -> void:
 	felt.material_override = felt_material
 	felt.position = Vector3(0.0, -0.065, 0.195)
 	spots_root.add_child(felt)
-
-	var guide_material := StandardMaterial3D.new()
-	guide_material.albedo_color = Color("#6d9b7d")
-	guide_material.metallic = 0.12
-	guide_material.roughness = 0.72
-
-	var row_guide_mesh := BoxMesh.new()
-	row_guide_mesh.size = Vector3(0.005, 0.0025, 2.5)
-	for guide_index: int in range(2):
-		var guide := MeshInstance3D.new()
-		guide.name = "NumberRowGuide_%d" % guide_index
-		guide.mesh = row_guide_mesh
-		guide.material_override = guide_material
-		guide.position = Vector3(-0.134 + float(guide_index) * 0.268, -0.043, 0.3065)
-		spots_root.add_child(guide)
-
-	var column_guide_mesh := BoxMesh.new()
-	column_guide_mesh.size = Vector3(0.76, 0.0025, 0.003)
-	for column_index: int in range(11):
-		var guide := MeshInstance3D.new()
-		guide.name = "NumberColumnGuide_%02d" % column_index
-		guide.mesh = column_guide_mesh
-		guide.material_override = guide_material
-		guide.position = Vector3(0.0, -0.043, -0.8085 + float(column_index) * 0.223)
-		spots_root.add_child(guide)
-
-	var band_guide_mesh := BoxMesh.new()
-	band_guide_mesh.size = Vector3(0.006, 0.0025, 2.62)
-	for guide_index: int in range(2):
-		var guide := MeshInstance3D.new()
-		guide.name = "BettingBandDivider_%d" % guide_index
-		guide.mesh = band_guide_mesh
-		guide.material_override = guide_material
-		var divider_x: float = 0.49 if guide_index == 0 else -0.49
-		guide.position = Vector3(divider_x, -0.0425, 0.3065)
-		spots_root.add_child(guide)
-
-
-func _create_premium_table_trim() -> void:
-	# A continuous walnut-and-brass furniture silhouette ties the wheel and
-	# betting layout into one purpose-built roulette table.
-	var brass := StandardMaterial3D.new()
-	brass.albedo_color = Color("#a77b3f")
-	brass.metallic = 0.78
-	brass.roughness = 0.26
-
-	var table_trim_root := Node3D.new()
-	table_trim_root.name = "RoulettePremiumTableTrim"
-	add_child(table_trim_root)
-	_add_trim_box(table_trim_root, "OuterRail_Left", Vector3(0.028, 0.018, 3.46), Vector3(-1.005, 1.061, 1.299364), brass)
-	_add_trim_box(table_trim_root, "OuterRail_Right", Vector3(0.028, 0.018, 3.46), Vector3(1.005, 1.061, 1.299364), brass)
-	_add_trim_box(table_trim_root, "OuterRail_Front", Vector3(2.02, 0.018, 0.028), Vector3(0.0, 1.061, -0.450636), brass)
-	_add_trim_box(table_trim_root, "OuterRail_Back", Vector3(2.02, 0.018, 0.028), Vector3(0.0, 1.061, 3.049364), brass)
-
-	var board_root := Node3D.new()
-	board_root.name = "RouletteInsetBoardTrim"
-	var board_layout: Node3D = get_node_or_null(betting_spots_root_path) as Node3D
-	if not is_instance_valid(board_layout):
-		return
-	board_layout.add_child(board_root)
-	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.018, 3.0), Vector3(-0.93, -0.038, 0.195), brass)
-	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.018, 3.0), Vector3(0.93, -0.038, 0.195), brass)
-	_add_trim_box(board_root, "BoardRail_Front", Vector3(1.86, 0.018, 0.026), Vector3(0.0, -0.038, -1.305), brass)
-	_add_trim_box(board_root, "BoardRail_Back", Vector3(1.86, 0.018, 0.026), Vector3(0.0, -0.038, 1.695), brass)
-
-
-func _add_trim_box(parent_node: Node3D, node_name: String, dimensions: Vector3, position: Vector3, material: Material) -> void:
-	var mesh_instance := MeshInstance3D.new()
-	mesh_instance.name = node_name
-	var box := BoxMesh.new()
-	box.size = dimensions
-	mesh_instance.mesh = box
-	mesh_instance.material_override = material
-	mesh_instance.position = position
-	parent_node.add_child(mesh_instance)
 
 
 func _make_chip_instance(instance_name: String, mesh: Mesh) -> MultiMeshInstance3D:
