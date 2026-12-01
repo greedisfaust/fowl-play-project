@@ -373,7 +373,7 @@ func _create_betting_intersection_markers() -> void:
 		var world_basis: Basis = anchor.global_basis.orthonormalized()
 		var marker_basis: Basis = world_basis.scaled_local(Vector3(marker_diameter, 1.0, marker_diameter))
 		var normal: Vector3 = anchor.global_basis.y.normalized()
-		var marker_origin: Vector3 = anchor.global_position + normal * 0.012
+		var marker_origin: Vector3 = anchor.global_position - normal * 0.012
 		var local_transform: Transform3D = inverse_root * Transform3D(marker_basis, marker_origin)
 		multimesh.instance_count = marker_index + 1
 		multimesh.set_instance_transform(marker_index, local_transform)
