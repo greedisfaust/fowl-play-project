@@ -38,6 +38,17 @@ func _run() -> void:
 		if not bool(table.get("_spinning")):
 			_finish(table, false, "Physical spin %d did not start" % (spin_index + 1))
 			return
+				var spin_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
+		var initial_ball_position: Vector3 = spin_ball.global_position
+		var initial_rotor_angle: float = float(visuals.call("get_rotor_angle"))
+		_check(is_instance_valid(spin_ball) and spin_ball.visible and not spin_ball.freeze, "Spin %d visibly launches the physical roulette ball" % (spin_index + 1))
+		_check(bool(visuals.call("is_spin_active")), "Spin %d starts the live rotor and ball physics" % (spin_index + 1))
+		for launch_frame: int in range(12):
+			await physics_frame
+		_check(spin_ball.global_position.distance_to(initial_ball_position) > 0.005, "Spin %d physically moves the ball from its launch position" % (spin_index + 1))
+		_check(absf(wrapf(float(visuals.call("get_rotor_angle")) - initial_rotor_angle, -PI, PI)) > 0.05, "Spin %d visibly rotates the wheel rotor" % (spin_index + 1))
+		var terminal: Node = table.get("terminal_display")
+		_check(bool(terminal.get("_presentation_override_active")) and str(terminal.get("_presentation_override_markup")).contains("BALL IN MOTION"), "Terminal shows the live roulette spin tracker")
 		var maximum_frames: int = int(float(table.get("maximum_spin_seconds")) * float(Engine.physics_ticks_per_second)) + 120
 		var containment_escape_detected: bool = false
 		var containment_escape_trace: String = ""
