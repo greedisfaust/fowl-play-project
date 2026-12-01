@@ -37,7 +37,7 @@ albedo_color = Color(0.035, 0.34, 0.18, 1)
 roughness = 0.38
 
 [sub_resource type="BoxMesh" id="TableTopMesh"]
-size = Vector3(2.04, 0.12, 1.04)
+size = Vector3(2.04, 0.12, 1.188)
 
 [sub_resource type="BoxMesh" id="TableLegMesh"]
 size = Vector3(0.18, 0.82, 0.18)
@@ -630,7 +630,7 @@ position = Vector3(0, 0.82, 0)
 shape = SubResource("TableBodyCollisionShape")
 
 [node name="TableTopShape" type="CollisionShape3D" parent="Visuals/TableCollision"]
-position = Vector3(0, 1.0, 0.68)
+position = Vector3(0, 1.0, 0.606)
 shape = SubResource("TableTopCollisionShape")
 
 [node name="TableLegShape_LF" type="CollisionShape3D" parent="Visuals/TableCollision"]
@@ -656,7 +656,7 @@ scale = Vector3(10.52632, 7, 12.63158)
 material_override = SubResource("Mat_dark")
 
 [node name="TableTop" type="MeshInstance3D" parent="Visuals"]
-position = Vector3(0, 1.0, 0.68)
+position = Vector3(0, 1.0, 0.606)
 mesh = SubResource("TableTopMesh")
 material_override = SubResource("Mat_gold")
 material_override = SubResource("Mat_dark")
