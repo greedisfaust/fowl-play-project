@@ -131,6 +131,9 @@ func request_day_end_cleanup(reason: String) -> Dictionary:
 		result_record["status"] = "settled"
 		result_record["finish_reason"] = reason
 		_recent_results.append(result_record)
+		_show_egg_terminal_result(result_record)
+		if multiplayer.multiplayer_peer != null:
+			_rpc_show_egg_terminal_result.rpc(result_record)
 		while _recent_results.size() > 8:
 			_recent_results.pop_front()
 		egg_settled.emit(result_record, settlement.duplicate(true))
