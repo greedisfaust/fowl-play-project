@@ -82,7 +82,8 @@ func _run() -> void:
 	_check(has_combat_callout and has_knockdown_callout, "Combat report records knockdowns dealt and received")
 
 	report.set("_combat_stats", {})
-	report.set("_house_commentary_history", [])
+	var commentary_history: Array = report.get("_house_commentary_history")
+	commentary_history.clear()
 	var rare_observations: Array[String] = []
 	for index: int in range(10):
 		var rare_announcements: Array = report.call("_build_house_announcements", [])
@@ -90,7 +91,10 @@ func _run() -> void:
 			var announcement: Dictionary = announcement_value
 			if str(announcement.get("tag", "")) == "A RARE HOUSE OBSERVATION":
 				rare_observations.append(str(announcement.get("text", "")))
-	_check(rare_observations.size() == 10 and rare_observations.size() == rare_observations.duplicate().size(), "Rare House commentary does not repeat across ten reports")
+	var rare_seen: Dictionary = {}
+	for observation: String in rare_observations:
+		rare_seen[observation] = true
+	_check(rare_observations.size() == 10 and rare_seen.size() == 10, "Rare House commentary does not repeat across ten reports")
 
 	report.call("_on_day_state_changed", {"day_number": 0})
 	report.call("_on_day_state_changed", {"day_number": 1})
