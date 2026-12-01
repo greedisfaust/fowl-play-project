@@ -3055,7 +3055,7 @@ metadata/roulette_selection = 1
 metadata/roulette_spot_id = "street_1"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_1" unique_id=503547307]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "1-2-3"
@@ -3085,7 +3085,7 @@ metadata/roulette_selection = 4
 metadata/roulette_spot_id = "street_4"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_4" unique_id=322469555]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "4-5-6"
@@ -3115,7 +3115,7 @@ metadata/roulette_selection = 7
 metadata/roulette_spot_id = "street_7"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_7" unique_id=648328004]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "7-8-9"
@@ -3145,7 +3145,7 @@ metadata/roulette_selection = 10
 metadata/roulette_spot_id = "street_10"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_10" unique_id=1161497854]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "10-11-12"
@@ -3175,7 +3175,7 @@ metadata/roulette_selection = 13
 metadata/roulette_spot_id = "street_13"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_13" unique_id=257273473]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "13-14-15"
@@ -3205,7 +3205,7 @@ metadata/roulette_selection = 16
 metadata/roulette_spot_id = "street_16"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_16" unique_id=1170770028]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "16-17-18"
@@ -3235,7 +3235,7 @@ metadata/roulette_selection = 19
 metadata/roulette_spot_id = "street_19"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_19" unique_id=1527876315]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "19-20-21"
@@ -3265,7 +3265,7 @@ metadata/roulette_selection = 22
 metadata/roulette_spot_id = "street_22"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_22" unique_id=1735955328]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "22-23-24"
@@ -3295,7 +3295,7 @@ metadata/roulette_selection = 25
 metadata/roulette_spot_id = "street_25"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_25" unique_id=1551472261]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "25-26-27"
@@ -3325,7 +3325,7 @@ metadata/roulette_selection = 28
 metadata/roulette_spot_id = "street_28"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_28" unique_id=1106103452]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "28-29-30"
@@ -3355,7 +3355,7 @@ metadata/roulette_selection = 31
 metadata/roulette_spot_id = "street_31"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_31" unique_id=380428957]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "31-32-33"
@@ -3385,7 +3385,7 @@ metadata/roulette_selection = 34
 metadata/roulette_spot_id = "street_34"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_34" unique_id=125287879]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "34-35-36"
@@ -3415,7 +3415,7 @@ metadata/roulette_selection = [0, 1, 2]
 metadata/roulette_spot_id = "trio_0_1_2"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_trio_0_1_2" unique_id=1633434778]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "0-1-2"
@@ -3445,7 +3445,7 @@ metadata/roulette_selection = [0, 2, 3]
 metadata/roulette_spot_id = "trio_0_2_3"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_trio_0_2_3" unique_id=1265769625]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "0-2-3"
@@ -3936,7 +3936,7 @@ metadata/roulette_bet_type = "first_four"
 metadata/roulette_spot_id = "first_four_0_1_2_3"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_first_four_0_1_2_3" unique_id=718349974]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "0-1-2-3"
@@ -3966,7 +3966,7 @@ metadata/roulette_selection = 1
 metadata/roulette_spot_id = "six_line_1"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_1" unique_id=695575757]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "1-6"
@@ -3996,7 +3996,7 @@ metadata/roulette_selection = 4
 metadata/roulette_spot_id = "six_line_4"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_4" unique_id=465186540]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "4-9"
@@ -4026,7 +4026,7 @@ metadata/roulette_selection = 7
 metadata/roulette_spot_id = "six_line_7"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_7" unique_id=284957820]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "7-12"
@@ -4056,7 +4056,7 @@ metadata/roulette_selection = 10
 metadata/roulette_spot_id = "six_line_10"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_10" unique_id=44888116]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "10-15"
@@ -4086,7 +4086,7 @@ metadata/roulette_selection = 13
 metadata/roulette_spot_id = "six_line_13"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_13" unique_id=282205731]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "13-18"
@@ -4116,7 +4116,7 @@ metadata/roulette_selection = 16
 metadata/roulette_spot_id = "six_line_16"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_16" unique_id=233592491]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "16-21"
@@ -4146,7 +4146,7 @@ metadata/roulette_selection = 19
 metadata/roulette_spot_id = "six_line_19"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_19" unique_id=1825854456]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "19-24"
@@ -4176,7 +4176,7 @@ metadata/roulette_selection = 22
 metadata/roulette_spot_id = "six_line_22"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_22" unique_id=1824134768]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "22-27"
@@ -4206,7 +4206,7 @@ metadata/roulette_selection = 25
 metadata/roulette_spot_id = "six_line_25"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_25" unique_id=1860971064]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "25-30"
@@ -4236,7 +4236,7 @@ metadata/roulette_selection = 28
 metadata/roulette_spot_id = "six_line_28"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_28" unique_id=1341556844]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "28-33"
@@ -4266,7 +4266,7 @@ metadata/roulette_selection = 31
 metadata/roulette_spot_id = "six_line_31"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_31" unique_id=1259359297]
-transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
+transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
 pixel_size = 0.0012
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "31-36"
