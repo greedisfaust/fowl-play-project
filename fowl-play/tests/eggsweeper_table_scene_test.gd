@@ -32,12 +32,37 @@ func _run() -> void:
 	_check(confirm_button != null and confirm_button.is_connected("button_activated", confirm_callback), "Physical keypad CONFIRM is connected to the wager controller")
 	_check(visuals.tile_buttons.size() == Rules.TILE_COUNT, "All thirty tiles use the shared TerminalButton scene")
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
+	_check(not table.has_method("_trigger_owner_blast"), "Bomb failure does not invoke the multiplayer ragdoll path")
 	var hidden_faces_blank: bool = true
 	for tile_button: Node in visuals.tile_buttons:
 		if str(tile_button.get("display_text")) != "":
 			hidden_faces_blank = false
 			break
 	_check(hidden_faces_blank, "Unrevealed tile faces start blank without visible numbers")
+	visuals.call("set_tile_revealed", 0, true)
+	var revealed_egg: Node = visuals.tile_buttons[0]
+	var egg_interactable: Node = revealed_egg.get("interactable")
+	_check(str(revealed_egg.get("display_text")) == "", "Golden egg tile remains text-free")
+	_check(egg_interactable != null and str(egg_interactable.get("prompt_text")) == "", "Golden egg tile has no redundant interaction prompt")
+	visuals.call("set_tile_revealed", 1, false)
+	var revealed_bomb: Node = visuals.tile_buttons[1]
+	var bomb_interactable: Node = revealed_bomb.get("interactable")
+	_check(str(revealed_bomb.get("display_text")) == "", "Bomb tile remains text-free")
+	_check(bomb_interactable != null and str(bomb_interactable.get("prompt_text")) == "", "Bomb tile has no redundant interaction prompt")
+	_check(visuals.get_children().any(func(child: Node) -> bool: return child is CPUParticles3D and child.name == "EggsweeperBombBurst"), "Bomb reveal creates the local burst effect")
+
+	var terminal_display: Node = table.get_node("BettingTerminalDisplay")
+	table.call("_show_payout_terminal", 2.5, 2500)
+	_check(bool(terminal_display.get("_presentation_override_active")), "Golden egg result activates persistent terminal presentation")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("2.50X"), "Golden egg terminal shows the multiplier")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("$2,500"), "Golden egg terminal shows the cash-out amount")
+	terminal_display.call("refresh_display")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("2.50X"), "Normal terminal refresh preserves the golden payout")
+	table.call("_show_failure_terminal", "TEST", 1000)
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("GREED WILL CONSUME YOU"), "Failure terminal uses the single-line failure indication")
+	table.call("_restore_terminal_identity")
+	_check(not bool(terminal_display.get("_presentation_override_active")), "Restoring the betting terminal clears the result presentation")
+
 	_check(visuals.control_interactables.size() == 2, "START and CASH OUT use shared TerminalButton instances")
 	_check(visuals.control_interactables.has(&"START"), "Round start control exists")
 	_check(visuals.control_interactables.has(&"CASH_OUT"), "Shared cash-out control exists")
