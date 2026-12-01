@@ -3,6 +3,8 @@
 
 extends Node
 
+signal combat_knockdown(attacker_id: int, target_id: int)
+
 const TUNING = preload("res://core/tuning.gd")
 const LAYERS = preload("res://core/layers.gd")
 const PlayerIdentity = preload("res://core/player_identity.gd")
@@ -1099,6 +1101,7 @@ func _apply_charged_lunge_hit(result: Dictionary, attacker_id: int, attack_direc
 	var launch_direction: Vector3 = get_charged_launch_direction(attacker.global_position, impact_position, attack_direction)
 	var impulse_applied: bool = bool(target_rig.call("apply_combat_impulse", launch_direction, impact_position, TUNING.CHARGED_PUNCH_LAUNCH_SPEED_MPS, TUNING.COMBAT_LAUNCH_VERTICAL_BONUS_RATIO))
 	combat_lunge_hits += 1
+	combat_knockdown.emit(attacker_id, target_id)
 	_combat_log("Charged lunge hit attacker=%d target=%d launch=%s impulse=%s" % [attacker_id, target_id, str(launch_direction), impulse_applied])
 	return true
 
@@ -1260,6 +1263,7 @@ func _resolve_parry(attacker_id: int, defender_id: int, impact_position: Vector3
 	if peer != null and is_host:
 		_parry_hit.rpc(defender_id, impact_position)
 	combat_parries += 1
+	combat_knockdown.emit(defender_id, attacker_id)
 	_finish_parry(defender_id, true, "punch reflected")
 	_combat_log("Parry reflected attacker=%d defender=%d launch=%s impulse=%s" % [attacker_id, defender_id, str(reflected_direction), impulse_applied])
 	return true
