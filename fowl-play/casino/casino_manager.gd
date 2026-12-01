@@ -12,6 +12,7 @@ const CLUCKPOT_SCENE: PackedScene = preload("res://casino/tables/cluckpot/cluckp
 const PERYA_SCENE: PackedScene = preload("res://casino/tables/perya/perya_table.tscn")
 const EGGSWEEPER_SCENE: PackedScene = preload("res://casino/tables/eggsweeper/eggsweeper_table.tscn")
 const WHEEL_OF_FORTUNE_SCENE: PackedScene = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_table.tscn")
+const ROULETTE_SCENE: PackedScene = preload("res://casino/tables/roulette/roulette_table.tscn")
 
 signal game_catalog_changed(registered_count: int, required_count: int)
 signal daily_selection_changed(day_number: int, game_ids: Array)
@@ -104,6 +105,14 @@ func _register_builtin_games() -> void:
 	var wheel_result: Dictionary = register_game(wheel_of_fortune)
 	if not bool(wheel_result.get("ok", false)):
 		_log("Could not register Wheel of Fortune: %s" % str(wheel_result.get("reason", "")))
+
+	var roulette: CasinoGameDefinition = CasinoGameDefinition.new()
+	roulette.game_id = &"roulette"
+	roulette.display_name = "European Roulette"
+	roulette.table_scene = ROULETTE_SCENE
+	var roulette_result: Dictionary = register_game(roulette)
+	if not bool(roulette_result.get("ok", false)):
+		_log("Could not register European Roulette: %s" % str(roulette_result.get("reason", "")))
 
 
 ## Registration is local static catalog setup, so every peer registers the same definitions.

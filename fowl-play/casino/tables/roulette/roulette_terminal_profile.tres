@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BettingTerminalProfile" format=3]
+
+[ext_resource type="Script" path="res://casino/terminals/resources/betting_terminal_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+game_title = "EUROPEAN ROULETTE"
+game_description = "SET CHIP VALUE, CONFIRM, THEN PLACE CHIPS ON THE BETTING LAYOUT. ANY PLAYER CAN SPIN."
+pending_heading = "CHIP VALUE"
+player_list_heading = "TABLE BETS"
+valid_message = "CHIP VALUE SELECTED"
+invalid_message = "ENTER CHIP VALUE"
+insufficient_funds_message = "WALLET BALANCE EXCEEDED"
+no_wagers_message = "PLACE A BET TO BEGIN"
+total_reserved_label = "TOTAL ON TABLE"
+minimum_wager = 1
+maximum_wager = 9223372036854775807
+accent_color = Color(0.91, 0.73, 0.38, 1)
+body_color = Color(0.91, 0.94, 0.97, 1)
+left_column_width = 22
+right_column_width = 24

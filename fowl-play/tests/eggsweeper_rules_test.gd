@@ -25,10 +25,18 @@ func _run() -> void:
 	_check(is_equal_approx(Rules.survival_probability(1), 0.4), "First pick survival chance is 12 in 30")
 	_check(Rules.survival_probability(12) > 0.0, "Finding all twelve eggs has a nonzero probability")
 	var previous: float = 0.0
+	var reached_cap: bool = false
 	for count: int in range(1, 13):
 		var multiplier: float = Rules.multiplier_for_eggs(count)
-		_check(multiplier > previous, "Multiplier rises after egg %d" % count)
+		_check(multiplier >= previous, "Multiplier never decreases after egg %d" % count)
+		if reached_cap:
+			_check(is_equal_approx(multiplier, previous), "Multiplier remains at its safety cap after egg %d" % count)
+		else:
+			_check(multiplier > previous, "Multiplier rises before reaching its safety cap after egg %d" % count)
+			if multiplier >= Rules.MAX_GROSS_MULTIPLIER:
+				reached_cap = true
 		previous = multiplier
+	_check(reached_cap, "Multiplier reaches the configured 500x safety cap")
 	_check(Rules.calculate_gross_return(100, 1) == 240, "First safe pick returns 2.40x gross")
 	_check(Rules.calculate_gross_return(100, 0) == 0, "A bomb returns zero")
 	_check(Rules.multiplier_for_eggs(0) == 0.0 and Rules.multiplier_for_eggs(13) == 0.0, "Invalid egg counts cannot produce a multiplier")

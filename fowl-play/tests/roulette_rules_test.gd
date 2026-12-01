@@ -62,6 +62,13 @@ func _run() -> void:
 	_check(not Rules.is_valid_bet(&"straight", 37), "invalid straight number is rejected")
 	_check(not Rules.is_valid_bet(&"dozen", 4), "invalid dozen is rejected")
 	_check(not Rules.is_valid_bet(&"column", 0), "invalid column is rejected")
+	var expected_spots: Array[String] = Rules.expected_bet_placement_keys()
+	_check(expected_spots.size() == 157, "complete European betting board contains 157 standard positions")
+	var unique_spots: Dictionary = {}
+	for spot_key: String in expected_spots:
+		unique_spots[spot_key] = true
+	_check(unique_spots.size() == 157, "complete betting board has no duplicate placements")
+	_check(Rules.bet_placement_key(&"split", [20, 17]) == Rules.bet_placement_key(&"split", [17, 20]), "split placement keys are order-independent")
 
 	_check(Rules.calculate_gross_return(100, &"straight", 17, 17) == 3600, "straight win returns 36x gross")
 	_check(Rules.calculate_gross_return(100, &"straight", 17, 18) == 0, "straight loss returns zero")
@@ -73,26 +80,58 @@ func _run() -> void:
 	_check(Rules.calculate_gross_return(100, &"six_line", 16, 21) == 600, "six-line win returns 6x gross")
 	_check(Rules.calculate_gross_return(100, &"dozen", 2, 24) == 300, "dozen win returns 3x gross")
 	_check(Rules.calculate_gross_return(100, &"column", 3, 36) == 300, "column win returns 3x gross")
-	_check(Rules.calculate_gross_return(100, &"red", null, 17) == 200, "red win returns 2x gross")
+	_check(Rules.calculate_gross_return(100, &"red", null, 19) == 200, "red win returns 2x gross")
 	_check(Rules.calculate_gross_return(100, &"black", null, 0) == 0, "zero loses black")
 	_check(Rules.calculate_gross_return(100, &"even", null, 0) == 0, "zero loses even")
 	_check(Rules.calculate_gross_return(100, &"low", null, 18) == 200, "low win returns 2x gross")
 	_check(Rules.calculate_gross_return(0, &"red", null, 17) == 0, "zero stake cannot pay")
 	_check(Rules.calculate_gross_return(100, &"red", null, 37) == 0, "invalid result cannot pay")
+	var maximum_stake_cases: Dictionary = {
+		&"straight": [1, 1],
+		&"split": [[1, 2], 1],
+		&"street": [1, 1],
+		&"trio": [[0, 1, 2], 1],
+		&"corner": [1, 1],
+		&"first_four": [null, 1],
+		&"six_line": [1, 1],
+		&"dozen": [1, 1],
+		&"column": [1, 1],
+		&"red": [null, 1],
+		&"black": [null, 2],
+		&"odd": [null, 1],
+		&"even": [null, 2],
+		&"low": [null, 1],
+		&"high": [null, 19],
+	}
+	for bet_type: StringName in Rules.BET_GROSS_MULTIPLIERS.keys():
+		var test_case: Array = maximum_stake_cases[bet_type]
+		var selection: Variant = test_case[0]
+		var winning_number: int = int(test_case[1])
+		var multiplier: int = int(Rules.BET_GROSS_MULTIPLIERS[bet_type])
+		var safe_stake: int = Rules.maximum_safe_stake(bet_type)
+		_check(safe_stake == Rules.MAX_INT64 / multiplier, "%s uses exact integer stake division" % String(bet_type))
+		_check(
+			Rules.calculate_gross_return(safe_stake, bet_type, selection, winning_number) == safe_stake * multiplier,
+			"%s maximum safe stake settles without overflow" % String(bet_type)
+		)
+		_check(
+			Rules.calculate_gross_return(safe_stake + 1, bet_type, selection, winning_number) == -1,
+			"%s stake above the safe maximum is rejected" % String(bet_type)
+		)
 
 	var wagers: Array[Dictionary] = [
-		{"wager_id": "W1", "stake": 100, "status": "locked", "payload": {"bet_type": "straight", "selection": 17}},
+		{"wager_id": "W1", "stake": 100, "status": "locked", "payload": {"bet_type": "straight", "selection": 19}},
 		{"wager_id": "W2", "stake": 50, "status": "locked", "payload": {"bet_type": "red"}},
 		{"wager_id": "W3", "stake": 75, "status": "locked", "payload": {"bet_type": "black"}},
 		{"wager_id": "W4", "stake": 200, "status": "locked", "payload": {"bet_type": "dozen", "selection": 2}},
 		{"wager_id": "W5", "stake": 999, "status": "reserved", "payload": {"bet_type": "straight", "selection": 17}},
 	]
-	var payouts: Dictionary = Rules.calculate_round_payouts(wagers, 17)
+	var payouts: Dictionary = Rules.calculate_round_payouts(wagers, 19)
 	_check(payouts.size() == 4, "only locked wagers are settled")
 	_check(int(payouts.get("W1", -1)) == 3600, "straight wager receives its own 36x gross return")
-	_check(int(payouts.get("W2", -1)) == 100, "red wager wins independently on 17")
-	_check(int(payouts.get("W3", -1)) == 0, "black wager loses on 17")
-	_check(int(payouts.get("W4", -1)) == 600, "second dozen wager wins on 17")
+	_check(int(payouts.get("W2", -1)) == 100, "red wager wins independently on 19")
+	_check(int(payouts.get("W3", -1)) == 0, "black wager loses on 19")
+	_check(int(payouts.get("W4", -1)) == 600, "second dozen wager wins on 19")
 	_check(Rules.calculate_round_payouts(wagers, 37).is_empty(), "invalid result cannot produce payouts")
 
 	var malformed_wagers: Array[Dictionary] = [
@@ -104,6 +143,11 @@ func _run() -> void:
 		{"wager_id": "DUP", "stake": 100, "status": "locked", "payload": {"bet_type": "black"}},
 	]
 	_check(Rules.calculate_round_payouts(duplicate_wagers, 1).is_empty(), "duplicate wager IDs reject settlement")
+	var safe_straight_stake: int = Rules.maximum_safe_stake(&"straight")
+	var overflowing_wagers: Array[Dictionary] = [
+		{"wager_id": "OVERFLOW", "stake": safe_straight_stake + 1, "status": "locked", "payload": {"bet_type": "straight", "selection": 17}},
+	]
+	_check(Rules.calculate_round_payouts(overflowing_wagers, 17).is_empty(), "overflowing gross return rejects the entire round settlement")
 
 	if _failed:
 		push_error("ROULETTE RULES FAIL")

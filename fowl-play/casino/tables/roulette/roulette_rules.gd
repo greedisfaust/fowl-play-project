@@ -10,6 +10,7 @@ extends RefCounted
 const POCKET_COUNT: int = 37
 const MIN_NUMBER: int = 0
 const MAX_NUMBER: int = 36
+const MAX_INT64: int = 9223372036854775807
 
 const RED_NUMBERS: Array[int] = [
 	1, 3, 5, 7, 9, 12, 14, 16, 18,
@@ -129,7 +130,65 @@ static func is_valid_bet(bet_type: StringName, selection: Variant = null) -> boo
 	return not numbers_for_bet(bet_type, selection).is_empty()
 
 
+## Stable canonical key used to validate that the authored board exposes every standard placement.
+static func bet_placement_key(bet_type: StringName, selection: Variant = null) -> String:
+	var selection_key: String = ""
+	if selection is Array:
+		var values: Array[int] = _selection_as_numbers(selection)
+		values.sort()
+		for number: int in values:
+			if not selection_key.is_empty():
+				selection_key += ","
+			selection_key += str(number)
+	elif selection is int:
+		selection_key = str(int(selection))
+	return "%s:%s" % [String(bet_type), selection_key]
+
+
+static func expected_bet_placement_keys() -> Array[String]:
+	var expected: Array[String] = []
+	for pocket_number: int in range(POCKET_COUNT):
+		expected.append(bet_placement_key(&"straight", pocket_number))
+	for horizontal_row_index: int in range(12):
+		var horizontal_row_start: int = 1 + horizontal_row_index * 3
+		expected.append(bet_placement_key(&"split", [horizontal_row_start, horizontal_row_start + 1]))
+		expected.append(bet_placement_key(&"split", [horizontal_row_start + 1, horizontal_row_start + 2]))
+	for vertical_row_index: int in range(11):
+		for split_column_index: int in range(3):
+			var vertical_number: int = 1 + vertical_row_index * 3 + split_column_index
+			expected.append(bet_placement_key(&"split", [vertical_number, vertical_number + 3]))
+	for zero_number: int in [1, 2, 3]:
+		expected.append(bet_placement_key(&"split", [0, zero_number]))
+	for street_start: int in range(1, 35, 3):
+		expected.append(bet_placement_key(&"street", street_start))
+	expected.append(bet_placement_key(&"trio", [0, 1, 2]))
+	expected.append(bet_placement_key(&"trio", [0, 2, 3]))
+	for corner_row_index: int in range(11):
+		for corner_column_index: int in range(2):
+			var corner_start: int = 1 + corner_row_index * 3 + corner_column_index
+			expected.append(bet_placement_key(&"corner", corner_start))
+	expected.append(bet_placement_key(&"first_four"))
+	for line_start: int in range(1, 32, 3):
+		expected.append(bet_placement_key(&"six_line", line_start))
+	for dozen_number: int in range(1, 4):
+		expected.append(bet_placement_key(&"dozen", dozen_number))
+		expected.append(bet_placement_key(&"column", dozen_number))
+	for outside_type: StringName in [&"red", &"black", &"odd", &"even", &"low", &"high"]:
+		expected.append(bet_placement_key(outside_type))
+	return expected
+
+
+## Maximum stake whose winning gross return fits in the signed 64-bit wallet.
+static func maximum_safe_stake(bet_type: StringName) -> int:
+	if not BET_GROSS_MULTIPLIERS.has(bet_type):
+		return 0
+	var multiplier: int = int(BET_GROSS_MULTIPLIERS[bet_type])
+	# Both operands are ints, so GDScript performs exact integer division here.
+	return MAX_INT64 / multiplier
+
+
 ## Gross return includes the original stake, matching CasinoWallet.settle_round().
+## Returns -1 when a winning payout would overflow the wallet integer range.
 static func calculate_gross_return(
 	stake: int,
 	bet_type: StringName,
@@ -138,6 +197,8 @@ static func calculate_gross_return(
 ) -> int:
 	if stake <= 0 or not is_valid_number(winning_number):
 		return 0
+	if not BET_GROSS_MULTIPLIERS.has(bet_type) or stake > maximum_safe_stake(bet_type):
+		return -1
 	var covered_numbers: Array[int] = numbers_for_bet(bet_type, selection)
 	if covered_numbers.is_empty() or not covered_numbers.has(winning_number):
 		return 0
@@ -166,7 +227,10 @@ static func calculate_round_payouts(
 		var selection: Variant = payload.get("selection", null)
 		if wager_id.is_empty() or payouts.has(wager_id) or stake <= 0 or not is_valid_bet(bet_type, selection):
 			return {}
-		payouts[wager_id] = calculate_gross_return(stake, bet_type, selection, winning_number)
+		var gross_return: int = calculate_gross_return(stake, bet_type, selection, winning_number)
+		if gross_return < 0:
+			return {}
+		payouts[wager_id] = gross_return
 	return payouts
 
 
