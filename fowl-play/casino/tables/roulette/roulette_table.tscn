@@ -148,10 +148,6 @@ script = ExtResource("2_visual")
 [node name="BettingLayout" type="Node3D" parent="Visuals" unique_id=113356287]
 transform = Transform3D(-0.028991386, -0.21098737, -0.39687598, -0.0051973574, 1.3313857, -0.06288666, 1.0045682, 0.0007992204, -0.011779021, -1.1730837e-08, 1.1275, 0.9483703)
 
-[node name="NumberButtons" type="Node3D" parent="Visuals/BettingLayout"]
-
-[node name="OutsideBets" type="Node3D" parent="Visuals/BettingLayout"]
-
 [node name="Dozens" type="Node3D" parent="Visuals/BettingLayout"]
 
 [node name="Number_00" parent="Visuals/BettingLayout/NumberButtons" unique_id=165095837 instance=ExtResource("4_terminal_button")]
@@ -383,6 +379,10 @@ display_text = "1-18"
 transform = Transform3D(2.72, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 1.0500, -0.03, 0.5000)
 button_id = &"BET_HIGH"
 display_text = "19-36"
+
+[node name="NumberButtons" type="Node3D" parent="Visuals/BettingLayout"]
+
+[node name="OutsideBets" type="Node3D" parent="Visuals/BettingLayout"]
 
 [node name="TableCollision" type="StaticBody3D" parent="Visuals" unique_id=883358276]
 
