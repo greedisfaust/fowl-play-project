@@ -6,6 +6,7 @@ class_name WheelOfFortuneVisualBuilder
 const Rules = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_rules.gd")
 
 signal spin_finished
+signal live_multiplier_changed(multiplier: float)
 
 @export var wheel_rotor_path: NodePath = ^"WheelAssembly/WheelRotor"
 @export var spin_button_path: NodePath = ^"WheelAssembly/SpinControl/TerminalButton"
@@ -24,6 +25,7 @@ var _label_base_rotations: Array[float] = []
 var _spin_tween: Tween
 var _pointer_tween: Tween
 var _spin_was_cancelled: bool = false
+var _last_live_segment_index: int = -1
 var _bound: bool = false
 
 func _ready() -> void:
@@ -39,6 +41,8 @@ func _process(_delta: float) -> void:
 		if is_instance_valid(label):
 			var base_rotation: float = _label_base_rotations[index] if index < _label_base_rotations.size() else 0.0
 			label.rotation.z = base_rotation - wheel_rotor.rotation.z
+	if is_spin_running():
+		_emit_live_multiplier_for_pointer()
 
 func bind_scene() -> void:
 	_bind_authored_scene()
@@ -94,6 +98,7 @@ func play_spin(final_angle: float, duration: float = 7.2) -> void:
 		_spin_was_cancelled = true
 		spin_finished.emit()
 	_spin_was_cancelled = false
+	_last_live_segment_index = -1
 	if _pointer_tween != null and _pointer_tween.is_running():
 		_pointer_tween.kill()
 	if is_instance_valid(_wheel_glow):
@@ -114,7 +119,24 @@ func play_spin(final_angle: float, duration: float = 7.2) -> void:
 func _on_spin_tween_finished(completed_tween: Tween) -> void:
 	if _spin_tween == completed_tween:
 		_spin_tween = null
+	_emit_live_multiplier_for_pointer()
 	spin_finished.emit()
+
+## The pointer is fixed at the top; convert the rotating wheel's local angle
+## into the segment currently passing beneath it.
+func get_current_pointer_segment_index() -> int:
+	if not is_instance_valid(wheel_rotor):
+		return -1
+	var local_angle: float = fposmod(PI * 0.5 - wheel_rotor.rotation.z, TAU)
+	var segment_offset: float = fposmod(local_angle - PI * 0.5, TAU)
+	return posmod(roundi(segment_offset / Rules.SEGMENT_ANGLE), Rules.SEGMENT_COUNT)
+
+func _emit_live_multiplier_for_pointer() -> void:
+	var segment_index: int = get_current_pointer_segment_index()
+	if not Rules.is_valid_segment(segment_index) or segment_index == _last_live_segment_index:
+		return
+	_last_live_segment_index = segment_index
+	live_multiplier_changed.emit(Rules.get_multiplier(segment_index))
 
 func is_spin_running() -> bool:
 	return _spin_tween != null and _spin_tween.is_running()

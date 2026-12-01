@@ -327,10 +327,10 @@ func _build_player_rows() -> Array[String]:
 		for index: int in range(visible_count):
 			var peer_id: int = int(peer_ids[index])
 			_player_row_colors[rows.size()] = _get_player_color(peer_id)
-			rows.append("%s — %s" % [_get_player_label(peer_id), _format_money(int(totals_by_peer[peer_id]))])
+			rows.append("%s — %s" % [_get_player_label(peer_id), _format_compact_money(int(totals_by_peer[peer_id]))])
 		if peer_ids.size() > visible_count:
 			rows.append("+ %d MORE" % (peer_ids.size() - visible_count))
-	rows.append("%s: %s" % [profile.total_reserved_label, _format_money(total_reserved)])
+	rows.append("%s: %s" % [profile.total_reserved_label, _format_compact_money(total_reserved)])
 	return rows
 
 func _is_pending_wager_valid(minimum_value: int, maximum_value: int, available_balance: int, amount: int = -1) -> bool:

@@ -34,6 +34,8 @@ func _ready() -> void:
 	_rng.randomize()
 	if is_instance_valid(visuals):
 		visuals.bind_scene()
+		if not visuals.live_multiplier_changed.is_connected(_on_live_multiplier_changed):
+			visuals.live_multiplier_changed.connect(_on_live_multiplier_changed)
 		if not is_instance_valid(spin_interactable):
 			spin_interactable = visuals.spin_interactable
 	if is_instance_valid(proximity_area):
@@ -475,6 +477,10 @@ func _prepare_terminal_profile() -> void:
 	var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
 	if is_instance_valid(profile):
 		terminal_display.set("profile", profile.duplicate(true))
+
+func _on_live_multiplier_changed(multiplier: float) -> void:
+	if is_instance_valid(terminal_display) and terminal_display.has_method("show_live_multiplier"):
+		terminal_display.call("show_live_multiplier", multiplier)
 
 func _update_terminal_status() -> void:
 	var has_wagers: bool = not _selected_wagers.is_empty()
