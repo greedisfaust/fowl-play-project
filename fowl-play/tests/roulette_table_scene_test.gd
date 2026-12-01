@@ -103,6 +103,16 @@ func _run() -> void:
 		var spot_anchor: Node3D = interactable.get_parent() as Node3D
 		var hit_shape: CollisionShape3D = spot_anchor.get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
 		_check(is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D, "Every betting position has a box-shaped physical hit zone")
+		var bet_visual: MeshInstance3D = spot_anchor.get_node_or_null("Visual") as MeshInstance3D
+		var is_panel_bet: bool = bet_type in [&"straight", &"dozen", &"column", &"red", &"black", &"odd", &"even", &"low", &"high"]
+		_check(is_instance_valid(bet_visual), "Every betting position has a visual representation")
+		if is_panel_bet and is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D and is_instance_valid(bet_visual):
+			var panel_mesh: BoxMesh = bet_visual.mesh as BoxMesh
+			var hit_box: BoxShape3D = hit_shape.shape as BoxShape3D
+			_check(bet_visual.visible and is_instance_valid(panel_mesh), "Number and outside bets use visible panel geometry")
+			_check(is_instance_valid(panel_mesh) and panel_mesh.size.is_equal_approx(Vector3(hit_box.size.x, 0.028, hit_box.size.z)), "Panel geometry matches its actual betting hit zone")
+		elif is_instance_valid(bet_visual):
+			_check(not bet_visual.visible, "Intersection bets use compact markers instead of overlapping rectangular panels")
 		var spot_id: String = str(interactable.get_meta("roulette_spot_id", spot_anchor.name))
 		_check(not actual_spot_ids.has(spot_id), "Every physical betting position has a unique spot ID")
 		actual_spot_ids[spot_id] = true
