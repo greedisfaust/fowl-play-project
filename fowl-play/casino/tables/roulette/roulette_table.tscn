@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=184 format=3]
 
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_table.gd" id="1_table"]
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_visual_builder.gd" id="2_visual"]
@@ -82,7 +82,478 @@ height = 0.11
 [sub_resource type="BoxShape3D" id="RotorOuterRailShape"]
 size = Vector3(0.12, 0.15, 0.035)
 
-[node name="RouletteTable" type="Node3D"]
+[sub_resource type="BoxShape3D" id="SpotShape_0"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_1"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_2"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_3"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_4"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_5"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_6"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_7"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_8"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_9"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_10"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_11"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_12"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_13"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_14"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_15"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_16"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_17"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_18"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_19"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_20"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_21"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_22"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_23"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_24"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_25"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_26"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_27"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_28"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_29"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_30"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_31"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_32"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_33"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_34"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_35"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_36"]
+size = Vector3(0.25000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_37"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_38"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_39"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_40"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_41"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_42"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_43"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_44"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_45"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_46"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_47"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_48"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_49"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_50"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_51"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_52"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_53"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_54"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_55"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_56"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_57"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_58"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_59"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_60"]
+size = Vector3(0.05500, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_61"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_62"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_63"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_64"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_65"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_66"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_67"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_68"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_69"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_70"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_71"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_72"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_73"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_74"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_75"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_76"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_77"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_78"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_79"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_80"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_81"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_82"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_83"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_84"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_85"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_86"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_87"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_88"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_89"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_90"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_91"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_92"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_93"]
+size = Vector3(0.25000, 0.10, 0.05001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_94"]
+size = Vector3(0.08001, 0.10, 0.08001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_95"]
+size = Vector3(0.08001, 0.10, 0.08001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_96"]
+size = Vector3(0.08001, 0.10, 0.08001)
+
+[sub_resource type="BoxShape3D" id="SpotShape_97"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_98"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_99"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_100"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_101"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_102"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_103"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_104"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_105"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_106"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_107"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_108"]
+size = Vector3(0.09000, 0.10, 0.20499)
+
+[sub_resource type="BoxShape3D" id="SpotShape_109"]
+size = Vector3(0.12000, 0.10, 0.12000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_110"]
+size = Vector3(0.12000, 0.10, 0.12000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_111"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_112"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_113"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_114"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_115"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_116"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_117"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_118"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_119"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_120"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_121"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_122"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_123"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_124"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_125"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_126"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_127"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_128"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_129"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_130"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_131"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_132"]
+size = Vector3(0.05500, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_133"]
+size = Vector3(0.12000, 0.10, 0.12000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_134"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_135"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_136"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_137"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_138"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_139"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_140"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_141"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_142"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_143"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_144"]
+size = Vector3(0.08001, 0.10, 0.05500)
+
+[sub_resource type="BoxShape3D" id="SpotShape_145"]
+size = Vector3(0.19000, 0.10, 0.19000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_146"]
+size = Vector3(0.19000, 0.10, 0.19000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_147"]
+size = Vector3(0.19000, 0.10, 0.19000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_148"]
+size = Vector3(0.19000, 0.10, 0.19000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_149"]
+size = Vector3(0.19000, 0.10, 0.19000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_150"]
+size = Vector3(0.19000, 0.10, 0.19000)
+
+[sub_resource type="BoxShape3D" id="SpotShape_151"]
+size = Vector3(0.16999, 0.10, 0.16999)
+
+[sub_resource type="BoxShape3D" id="SpotShape_152"]
+size = Vector3(0.16999, 0.10, 0.16999)
+
+[sub_resource type="BoxShape3D" id="SpotShape_153"]
+size = Vector3(0.16999, 0.10, 0.16999)
+
+[sub_resource type="BoxShape3D" id="SpotShape_154"]
+size = Vector3(0.16999, 0.10, 0.16999)
+
+[sub_resource type="BoxShape3D" id="SpotShape_155"]
+size = Vector3(0.16999, 0.10, 0.16999)
+
+[sub_resource type="BoxShape3D" id="SpotShape_156"]
+size = Vector3(0.16999, 0.10, 0.16999)
+
+[node name="RouletteTable" type="Node3D" node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display", "spin_interactable")]
 script = ExtResource("1_table")
 table_id = "roulette_main"
 game_id = "roulette"
@@ -324,6 +795,303 @@ position = Vector3(-0.15210, 0.13, 0.88705)
 rotation = Vector3(0, 6.113369, 0)
 shape = SubResource("RotorOuterRailShape")
 
+
+[node name="PocketLabel_00" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.00000, 0.14, 0.78000)
+rotation = Vector3(-1.570796, 0, 0)
+text = "0"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_32" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.13182, 0.14, 0.76878)
+rotation = Vector3(-1.570796, 0, 0)
+text = "32"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_15" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.25985, 0.14, 0.73544)
+rotation = Vector3(-1.570796, 0, 0)
+text = "15"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_19" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.38040, 0.14, 0.68095)
+rotation = Vector3(-1.570796, 0, 0)
+text = "19"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_04" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.49001, 0.14, 0.60687)
+rotation = Vector3(-1.570796, 0, 0)
+text = "4"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_21" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.58552, 0.14, 0.51533)
+rotation = Vector3(-1.570796, 0, 0)
+text = "21"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_02" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.66419, 0.14, 0.40896)
+rotation = Vector3(-1.570796, 0, 0)
+text = "2"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_25" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.72375, 0.14, 0.29083)
+rotation = Vector3(-1.570796, 0, 0)
+text = "25"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_17" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.76249, 0.14, 0.16433)
+rotation = Vector3(-1.570796, 0, 0)
+text = "17"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_34" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.77930, 0.14, 0.03310)
+rotation = Vector3(-1.570796, 0, 0)
+text = "34"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_06" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.77368, 0.14, -0.09907)
+rotation = Vector3(-1.570796, 0, 0)
+text = "6"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_27" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.74581, 0.14, -0.22840)
+rotation = Vector3(-1.570796, 0, 0)
+text = "27"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_13" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.69648, 0.14, -0.35116)
+rotation = Vector3(-1.570796, 0, 0)
+text = "13"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_36" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.62712, 0.14, -0.46381)
+rotation = Vector3(-1.570796, 0, 0)
+text = "36"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_11" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.53971, 0.14, -0.56313)
+rotation = Vector3(-1.570796, 0, 0)
+text = "11"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_30" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.43678, 0.14, -0.64624)
+rotation = Vector3(-1.570796, 0, 0)
+text = "30"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_08" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.32128, 0.14, -0.71076)
+rotation = Vector3(-1.570796, 0, 0)
+text = "8"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_23" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.19654, 0.14, -0.75483)
+rotation = Vector3(-1.570796, 0, 0)
+text = "23"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_10" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(0.06615, 0.14, -0.77719)
+rotation = Vector3(-1.570796, 0, 0)
+text = "10"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_05" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.06615, 0.14, -0.77719)
+rotation = Vector3(-1.570796, 0, 0)
+text = "5"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_24" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.19654, 0.14, -0.75483)
+rotation = Vector3(-1.570796, 0, 0)
+text = "24"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_16" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.32128, 0.14, -0.71076)
+rotation = Vector3(-1.570796, 0, 0)
+text = "16"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_33" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.43678, 0.14, -0.64624)
+rotation = Vector3(-1.570796, 0, 0)
+text = "33"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_01" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.53971, 0.14, -0.56313)
+rotation = Vector3(-1.570796, 0, 0)
+text = "1"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_20" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.62712, 0.14, -0.46381)
+rotation = Vector3(-1.570796, 0, 0)
+text = "20"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_14" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.69648, 0.14, -0.35116)
+rotation = Vector3(-1.570796, 0, 0)
+text = "14"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_31" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.74581, 0.14, -0.22840)
+rotation = Vector3(-1.570796, 0, 0)
+text = "31"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_09" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.77368, 0.14, -0.09907)
+rotation = Vector3(-1.570796, 0, 0)
+text = "9"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_22" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.77930, 0.14, 0.03310)
+rotation = Vector3(-1.570796, 0, 0)
+text = "22"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_18" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.76249, 0.14, 0.16433)
+rotation = Vector3(-1.570796, 0, 0)
+text = "18"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_29" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.72375, 0.14, 0.29083)
+rotation = Vector3(-1.570796, 0, 0)
+text = "29"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_07" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.66419, 0.14, 0.40896)
+rotation = Vector3(-1.570796, 0, 0)
+text = "7"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_28" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.58552, 0.14, 0.51533)
+rotation = Vector3(-1.570796, 0, 0)
+text = "28"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_12" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.49001, 0.14, 0.60687)
+rotation = Vector3(-1.570796, 0, 0)
+text = "12"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_35" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.38040, 0.14, 0.68095)
+rotation = Vector3(-1.570796, 0, 0)
+text = "35"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_03" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.25985, 0.14, 0.73544)
+rotation = Vector3(-1.570796, 0, 0)
+text = "3"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
+[node name="PocketLabel_26" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
+position = Vector3(-0.13182, 0.14, 0.76878)
+rotation = Vector3(-1.570796, 0, 0)
+text = "26"
+font_size = 28
+pixel_size = 0.0018
+modulate = Color(0.94, 0.83, 0.61, 1)
+
 [node name="PocketAnchors" type="Node3D" parent="Visuals/WheelAssembly/WheelRotor"]
 
 [node name="BallSpawn" type="Marker3D" parent="Visuals/WheelAssembly"]
@@ -332,7 +1100,7 @@ position = Vector3(0.78, 0.30, 0)
 [node name="SpinControl" type="Node3D" parent="Visuals/WheelAssembly"]
 position = Vector3(1.25, 0.12, 0.55)
 
-[node name="TerminalButton" type="Node3D" parent="Visuals/WheelAssembly/SpinControl"]
+[node name="TerminalButton" type="Node3D" parent="Visuals/WheelAssembly/SpinControl" node_paths=PackedStringArray("button_key", "interactable")]
 script = ExtResource("4_terminal_button")
 display_text = "SPIN"
 button_id = &"SPIN"
@@ -347,6 +1115,7 @@ material_override = SubResource("Mat_gold")
 
 [node name="ButtonLabel" type="MeshInstance3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton/ButtonKey"]
 position = Vector3(0, 0.02, 0)
+rotation = Vector3(-1.570796, 0, 0)
 mesh = SubResource("Text_SpinButton")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton"]
@@ -740,7 +1509,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_00/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_0")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_00"]
 script = ExtResource("3_interactable")
@@ -761,7 +1530,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_01/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_1")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_01"]
 script = ExtResource("3_interactable")
@@ -782,7 +1551,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_02/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_2")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_02"]
 script = ExtResource("3_interactable")
@@ -803,7 +1572,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_03/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_3")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_03"]
 script = ExtResource("3_interactable")
@@ -824,7 +1593,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_04/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_4")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_04"]
 script = ExtResource("3_interactable")
@@ -845,7 +1614,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_05/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_5")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_05"]
 script = ExtResource("3_interactable")
@@ -866,7 +1635,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_06/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_6")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_06"]
 script = ExtResource("3_interactable")
@@ -887,7 +1656,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_07/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_7")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_07"]
 script = ExtResource("3_interactable")
@@ -908,7 +1677,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_08/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_8")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_08"]
 script = ExtResource("3_interactable")
@@ -929,7 +1698,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_09/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_9")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_09"]
 script = ExtResource("3_interactable")
@@ -950,7 +1719,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_10/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_10")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_10"]
 script = ExtResource("3_interactable")
@@ -971,7 +1740,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_11/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_11")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_11"]
 script = ExtResource("3_interactable")
@@ -992,7 +1761,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_12/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_12")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_12"]
 script = ExtResource("3_interactable")
@@ -1013,7 +1782,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_13/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_13")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_13"]
 script = ExtResource("3_interactable")
@@ -1034,7 +1803,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_14/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_14")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_14"]
 script = ExtResource("3_interactable")
@@ -1055,7 +1824,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_15/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_15")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_15"]
 script = ExtResource("3_interactable")
@@ -1076,7 +1845,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_16/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_16")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_16"]
 script = ExtResource("3_interactable")
@@ -1097,7 +1866,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_17/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_17")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_17"]
 script = ExtResource("3_interactable")
@@ -1118,7 +1887,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_18/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_18")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_18"]
 script = ExtResource("3_interactable")
@@ -1139,7 +1908,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_19/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_19")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_19"]
 script = ExtResource("3_interactable")
@@ -1160,7 +1929,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_20/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_20")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_20"]
 script = ExtResource("3_interactable")
@@ -1181,7 +1950,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_21/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_21")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_21"]
 script = ExtResource("3_interactable")
@@ -1202,7 +1971,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_22/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_22")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_22"]
 script = ExtResource("3_interactable")
@@ -1223,7 +1992,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_23/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_23")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_23"]
 script = ExtResource("3_interactable")
@@ -1244,7 +2013,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_24/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_24")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_24"]
 script = ExtResource("3_interactable")
@@ -1265,7 +2034,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_25/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_25")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_25"]
 script = ExtResource("3_interactable")
@@ -1286,7 +2055,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_26/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_26")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_26"]
 script = ExtResource("3_interactable")
@@ -1307,7 +2076,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_27/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_27")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_27"]
 script = ExtResource("3_interactable")
@@ -1328,7 +2097,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_28/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_28")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_28"]
 script = ExtResource("3_interactable")
@@ -1349,7 +2118,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_29/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_29")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_29"]
 script = ExtResource("3_interactable")
@@ -1370,7 +2139,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_30/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_30")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_30"]
 script = ExtResource("3_interactable")
@@ -1391,7 +2160,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_31/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_31")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_31"]
 script = ExtResource("3_interactable")
@@ -1412,7 +2181,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_32/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_32")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_32"]
 script = ExtResource("3_interactable")
@@ -1433,7 +2202,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_33/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_33")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_33"]
 script = ExtResource("3_interactable")
@@ -1454,7 +2223,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_34/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_34")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_34"]
 script = ExtResource("3_interactable")
@@ -1475,7 +2244,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_35/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_35")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_35"]
 script = ExtResource("3_interactable")
@@ -1496,7 +2265,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_straight_36/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_36")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_straight_36"]
 script = ExtResource("3_interactable")
@@ -1517,7 +2286,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_1_2/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_37")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_1_2"]
 script = ExtResource("3_interactable")
@@ -1538,7 +2307,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_2_3/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_38")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_2_3"]
 script = ExtResource("3_interactable")
@@ -1559,7 +2328,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_4_5/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_39")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_4_5"]
 script = ExtResource("3_interactable")
@@ -1580,7 +2349,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_5_6/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_40")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_5_6"]
 script = ExtResource("3_interactable")
@@ -1601,7 +2370,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_7_8/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_41")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_7_8"]
 script = ExtResource("3_interactable")
@@ -1622,7 +2391,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_8_9/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_42")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_8_9"]
 script = ExtResource("3_interactable")
@@ -1643,7 +2412,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_10_11/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_43")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_10_11"]
 script = ExtResource("3_interactable")
@@ -1664,7 +2433,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_11_12/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_44")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_11_12"]
 script = ExtResource("3_interactable")
@@ -1685,7 +2454,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_13_14/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_45")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_13_14"]
 script = ExtResource("3_interactable")
@@ -1706,7 +2475,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_14_15/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_46")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_14_15"]
 script = ExtResource("3_interactable")
@@ -1727,7 +2496,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_16_17/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_47")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_16_17"]
 script = ExtResource("3_interactable")
@@ -1748,7 +2517,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_17_18/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_48")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_17_18"]
 script = ExtResource("3_interactable")
@@ -1769,7 +2538,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_19_20/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_49")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_19_20"]
 script = ExtResource("3_interactable")
@@ -1790,7 +2559,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_20_21/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_50")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_20_21"]
 script = ExtResource("3_interactable")
@@ -1811,7 +2580,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_22_23/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_51")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_22_23"]
 script = ExtResource("3_interactable")
@@ -1832,7 +2601,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_23_24/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_52")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_23_24"]
 script = ExtResource("3_interactable")
@@ -1853,7 +2622,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_25_26/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_53")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_25_26"]
 script = ExtResource("3_interactable")
@@ -1874,7 +2643,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_26_27/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_54")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_26_27"]
 script = ExtResource("3_interactable")
@@ -1895,7 +2664,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_28_29/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_55")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_28_29"]
 script = ExtResource("3_interactable")
@@ -1916,7 +2685,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_29_30/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_56")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_29_30"]
 script = ExtResource("3_interactable")
@@ -1937,7 +2706,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_31_32/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_57")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_31_32"]
 script = ExtResource("3_interactable")
@@ -1958,7 +2727,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_32_33/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_58")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_32_33"]
 script = ExtResource("3_interactable")
@@ -1979,7 +2748,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_34_35/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_59")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_34_35"]
 script = ExtResource("3_interactable")
@@ -2000,7 +2769,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_35_36/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_60")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_35_36"]
 script = ExtResource("3_interactable")
@@ -2021,7 +2790,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_1_4/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_61")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_1_4"]
 script = ExtResource("3_interactable")
@@ -2042,7 +2811,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_2_5/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_62")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_2_5"]
 script = ExtResource("3_interactable")
@@ -2063,7 +2832,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_3_6/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_63")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_3_6"]
 script = ExtResource("3_interactable")
@@ -2084,7 +2853,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_4_7/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_64")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_4_7"]
 script = ExtResource("3_interactable")
@@ -2105,7 +2874,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_5_8/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_65")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_5_8"]
 script = ExtResource("3_interactable")
@@ -2126,7 +2895,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_6_9/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_66")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_6_9"]
 script = ExtResource("3_interactable")
@@ -2147,7 +2916,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_7_10/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_67")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_7_10"]
 script = ExtResource("3_interactable")
@@ -2168,7 +2937,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_8_11/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_68")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_8_11"]
 script = ExtResource("3_interactable")
@@ -2189,7 +2958,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_9_12/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_69")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_9_12"]
 script = ExtResource("3_interactable")
@@ -2210,7 +2979,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_10_13/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_70")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_10_13"]
 script = ExtResource("3_interactable")
@@ -2231,7 +3000,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_11_14/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_71")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_11_14"]
 script = ExtResource("3_interactable")
@@ -2252,7 +3021,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_12_15/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_72")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_12_15"]
 script = ExtResource("3_interactable")
@@ -2273,7 +3042,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_13_16/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_73")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_13_16"]
 script = ExtResource("3_interactable")
@@ -2294,7 +3063,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_14_17/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_74")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_14_17"]
 script = ExtResource("3_interactable")
@@ -2315,7 +3084,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_15_18/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_75")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_15_18"]
 script = ExtResource("3_interactable")
@@ -2336,7 +3105,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_16_19/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_76")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_16_19"]
 script = ExtResource("3_interactable")
@@ -2357,7 +3126,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_17_20/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_77")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_17_20"]
 script = ExtResource("3_interactable")
@@ -2378,7 +3147,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_18_21/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_78")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_18_21"]
 script = ExtResource("3_interactable")
@@ -2399,7 +3168,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_19_22/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_79")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_19_22"]
 script = ExtResource("3_interactable")
@@ -2420,7 +3189,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_20_23/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_80")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_20_23"]
 script = ExtResource("3_interactable")
@@ -2441,7 +3210,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_21_24/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_81")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_21_24"]
 script = ExtResource("3_interactable")
@@ -2462,7 +3231,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_22_25/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_82")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_22_25"]
 script = ExtResource("3_interactable")
@@ -2483,7 +3252,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_23_26/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_83")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_23_26"]
 script = ExtResource("3_interactable")
@@ -2504,7 +3273,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_24_27/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_84")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_24_27"]
 script = ExtResource("3_interactable")
@@ -2525,7 +3294,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_25_28/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_85")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_25_28"]
 script = ExtResource("3_interactable")
@@ -2546,7 +3315,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_26_29/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_86")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_26_29"]
 script = ExtResource("3_interactable")
@@ -2567,7 +3336,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_27_30/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_87")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_27_30"]
 script = ExtResource("3_interactable")
@@ -2588,7 +3357,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_28_31/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_88")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_28_31"]
 script = ExtResource("3_interactable")
@@ -2609,7 +3378,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_29_32/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_89")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_29_32"]
 script = ExtResource("3_interactable")
@@ -2630,7 +3399,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_30_33/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_90")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_30_33"]
 script = ExtResource("3_interactable")
@@ -2651,7 +3420,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_31_34/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_91")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_31_34"]
 script = ExtResource("3_interactable")
@@ -2672,7 +3441,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_32_35/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_92")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_32_35"]
 script = ExtResource("3_interactable")
@@ -2693,7 +3462,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_33_36/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_93")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_33_36"]
 script = ExtResource("3_interactable")
@@ -2714,7 +3483,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_0_1/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_94")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_0_1"]
 script = ExtResource("3_interactable")
@@ -2735,7 +3504,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_0_2/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_95")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_0_2"]
 script = ExtResource("3_interactable")
@@ -2756,7 +3525,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_split_0_3/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_96")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_split_0_3"]
 script = ExtResource("3_interactable")
@@ -2777,7 +3546,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_1/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_97")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_1"]
 script = ExtResource("3_interactable")
@@ -2798,7 +3567,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_4/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_98")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_4"]
 script = ExtResource("3_interactable")
@@ -2819,7 +3588,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_7/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_99")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_7"]
 script = ExtResource("3_interactable")
@@ -2840,7 +3609,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_10/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_100")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_10"]
 script = ExtResource("3_interactable")
@@ -2861,7 +3630,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_13/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_101")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_13"]
 script = ExtResource("3_interactable")
@@ -2882,7 +3651,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_16/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_102")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_16"]
 script = ExtResource("3_interactable")
@@ -2903,7 +3672,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_19/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_103")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_19"]
 script = ExtResource("3_interactable")
@@ -2924,7 +3693,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_22/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_104")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_22"]
 script = ExtResource("3_interactable")
@@ -2945,7 +3714,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_25/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_105")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_25"]
 script = ExtResource("3_interactable")
@@ -2966,7 +3735,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_28/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_106")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_28"]
 script = ExtResource("3_interactable")
@@ -2987,7 +3756,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_31/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_107")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_31"]
 script = ExtResource("3_interactable")
@@ -3008,7 +3777,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_street_34/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_108")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_street_34"]
 script = ExtResource("3_interactable")
@@ -3029,7 +3798,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_trio_0_1_2/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_109")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_trio_0_1_2"]
 script = ExtResource("3_interactable")
@@ -3050,7 +3819,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_trio_0_2_3/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_110")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_trio_0_2_3"]
 script = ExtResource("3_interactable")
@@ -3071,7 +3840,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_1/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_111")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_1"]
 script = ExtResource("3_interactable")
@@ -3092,7 +3861,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_2/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_112")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_2"]
 script = ExtResource("3_interactable")
@@ -3113,7 +3882,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_4/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_113")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_4"]
 script = ExtResource("3_interactable")
@@ -3134,7 +3903,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_5/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_114")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_5"]
 script = ExtResource("3_interactable")
@@ -3155,7 +3924,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_7/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_115")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_7"]
 script = ExtResource("3_interactable")
@@ -3176,7 +3945,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_8/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_116")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_8"]
 script = ExtResource("3_interactable")
@@ -3197,7 +3966,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_10/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_117")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_10"]
 script = ExtResource("3_interactable")
@@ -3218,7 +3987,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_11/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_118")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_11"]
 script = ExtResource("3_interactable")
@@ -3239,7 +4008,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_13/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_119")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_13"]
 script = ExtResource("3_interactable")
@@ -3260,7 +4029,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_14/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_120")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_14"]
 script = ExtResource("3_interactable")
@@ -3281,7 +4050,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_16/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_121")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_16"]
 script = ExtResource("3_interactable")
@@ -3302,7 +4071,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_17/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_122")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_17"]
 script = ExtResource("3_interactable")
@@ -3323,7 +4092,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_19/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_123")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_19"]
 script = ExtResource("3_interactable")
@@ -3344,7 +4113,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_20/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_124")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_20"]
 script = ExtResource("3_interactable")
@@ -3365,7 +4134,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_22/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_125")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_22"]
 script = ExtResource("3_interactable")
@@ -3386,7 +4155,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_23/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_126")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_23"]
 script = ExtResource("3_interactable")
@@ -3407,7 +4176,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_25/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_127")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_25"]
 script = ExtResource("3_interactable")
@@ -3428,7 +4197,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_26/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_128")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_26"]
 script = ExtResource("3_interactable")
@@ -3449,7 +4218,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_28/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_129")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_28"]
 script = ExtResource("3_interactable")
@@ -3470,7 +4239,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_29/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_130")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_29"]
 script = ExtResource("3_interactable")
@@ -3491,7 +4260,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_31/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_131")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_31"]
 script = ExtResource("3_interactable")
@@ -3512,7 +4281,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_corner_32/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_132")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_corner_32"]
 script = ExtResource("3_interactable")
@@ -3533,7 +4302,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_first_four_0_1_2_3/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_133")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_first_four_0_1_2_3"]
 script = ExtResource("3_interactable")
@@ -3554,7 +4323,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_1/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_134")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_1"]
 script = ExtResource("3_interactable")
@@ -3575,7 +4344,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_4/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_135")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_4"]
 script = ExtResource("3_interactable")
@@ -3596,7 +4365,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_7/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_136")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_7"]
 script = ExtResource("3_interactable")
@@ -3617,7 +4386,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_10/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_137")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_10"]
 script = ExtResource("3_interactable")
@@ -3638,7 +4407,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_13/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_138")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_13"]
 script = ExtResource("3_interactable")
@@ -3659,7 +4428,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_16/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_139")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_16"]
 script = ExtResource("3_interactable")
@@ -3680,7 +4449,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_19/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_140")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_19"]
 script = ExtResource("3_interactable")
@@ -3701,7 +4470,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_22/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_141")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_22"]
 script = ExtResource("3_interactable")
@@ -3722,7 +4491,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_25/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_142")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_25"]
 script = ExtResource("3_interactable")
@@ -3743,7 +4512,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_28/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_143")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_28"]
 script = ExtResource("3_interactable")
@@ -3764,7 +4533,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_six_line_31/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_144")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_six_line_31"]
 script = ExtResource("3_interactable")
@@ -3785,7 +4554,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_dozen_1/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_145")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_dozen_1"]
 script = ExtResource("3_interactable")
@@ -3806,7 +4575,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_column_1/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_146")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_column_1"]
 script = ExtResource("3_interactable")
@@ -3827,7 +4596,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_dozen_2/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_147")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_dozen_2"]
 script = ExtResource("3_interactable")
@@ -3848,7 +4617,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_column_2/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_148")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_column_2"]
 script = ExtResource("3_interactable")
@@ -3869,7 +4638,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_dozen_3/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_149")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_dozen_3"]
 script = ExtResource("3_interactable")
@@ -3890,7 +4659,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_column_3/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_150")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_column_3"]
 script = ExtResource("3_interactable")
@@ -3911,7 +4680,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_red/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_151")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_red"]
 script = ExtResource("3_interactable")
@@ -3932,7 +4701,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_black/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_152")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_black"]
 script = ExtResource("3_interactable")
@@ -3953,7 +4722,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_odd/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_153")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_odd"]
 script = ExtResource("3_interactable")
@@ -3974,7 +4743,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_even/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_154")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_even"]
 script = ExtResource("3_interactable")
@@ -3995,7 +4764,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_low/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_155")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_low"]
 script = ExtResource("3_interactable")
@@ -4016,7 +4785,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BettingLayout/Spot_high/InteractionBody"]
-shape = SubResource("SpotShape")
+shape = SubResource("SpotShape_156")
 
 [node name="Interactable" type="Node" parent="Visuals/BettingLayout/Spot_high"]
 script = ExtResource("3_interactable")
