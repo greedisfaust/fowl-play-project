@@ -277,10 +277,13 @@ static func get_daily_rotation_quadrant(day_number: int, slot_id: String) -> int
 
 
 static func _get_slot_day_rotation_hash(day_number: int, slot_id: String) -> int:
-	var hash_value: int = 7919
-	for character_index: int in range(slot_id.length()):
-		hash_value = int((hash_value * 31 + slot_id.unicode_at(character_index)) % 2147483647)
-	hash_value = int((hash_value * 1103515245 + day_number * 12345) % 2147483647)
+	var seed_text: String = "%d:%s" % [day_number, slot_id]
+	var hash_value: int = 2166136261
+	for character_index: int in range(seed_text.length()):
+		hash_value = int((hash_value ^ seed_text.unicode_at(character_index)) * 16777619) & 0xffffffff
+	hash_value = int((hash_value ^ (hash_value >> 16)) * 0x45d9f3b) & 0xffffffff
+	hash_value = int((hash_value ^ (hash_value >> 16)) * 0x45d9f3b) & 0xffffffff
+	hash_value = hash_value ^ (hash_value >> 16)
 	return posmod(hash_value, 4)
 
 
