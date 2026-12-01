@@ -454,7 +454,7 @@ func _build_report_ui() -> void:
 		card_text.custom_minimum_size.y = 58
 		card_text.add_theme_font_size_override("normal_font_size", 13)
 		card_text.add_theme_font_size_override("bold_font_size", 13)
-		card_text.text = "[color=#AAB3BF][b]%s[/b][/color]     [color=%s][b]%s[/b][/color]\\n[color=#%s][b]%s[/b][/color]   [color=#AAB3BF]%s[/color]" % [str(event.get("headline", "TABLE NEWS")), money_color.to_html(false), money_text, player_color.to_html(false), str(event.get("name", "PLAYER")).to_upper(), str(event.get("table", "CASINO"))]
+		card_text.text = "[color=#AAB3BF][b]%s[/b][/color]     [color=%s][b]%s[/b][/color]\n[color=#%s][b]%s[/b][/color]   [color=#AAB3BF]%s[/color]" % [str(event.get("headline", "TABLE NEWS")), money_color.to_html(false), money_text, player_color.to_html(false), str(event.get("name", "PLAYER")).to_upper(), str(event.get("table", "CASINO"))]
 		card.add_child(card_text)
 		_left_column.add_child(card)
 	for item: String in _report_snapshot.get("highlights", []):
