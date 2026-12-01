@@ -21,6 +21,7 @@ var _presentation_override_active: bool = false
 var _presentation_override_markup: String = ""
 var _presentation_override_horizontal_alignment: int = HORIZONTAL_ALIGNMENT_CENTER
 var _presentation_override_vertical_alignment: int = VERTICAL_ALIGNMENT_CENTER
+var _result_flash_tween: Tween
 
 func _ready() -> void:
 	_wallet = get_node_or_null("/root/CasinoWallet")
@@ -106,6 +107,39 @@ func clear_presentation_override() -> void:
 	_presentation_override_active = false
 	_presentation_override_markup = ""
 	refresh_display()
+
+## Standard result treatment shared by every casino terminal.
+## multiplier < 0 hides the multiplier line; amount_text is already formatted.
+func show_game_result(title: String, detail: String = "", multiplier: float = -1.0, amount_text: String = "", outcome: StringName = &"success") -> void:
+	if not is_instance_valid(screen_text):
+		return
+	var markup: String = ScreenText.build_game_result_markup(title, detail, multiplier, amount_text, outcome)
+	set_presentation_override(markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
+	_flash_game_result(outcome)
+
+func _flash_game_result(outcome: StringName) -> void:
+	if not is_instance_valid(screen_text):
+		return
+	if _result_flash_tween != null and _result_flash_tween.is_running():
+		_result_flash_tween.kill()
+	var flash_color: Color = Color("#e0ad3d")
+	if outcome == &"failure":
+		flash_color = Color("#e34b55")
+	elif outcome == &"warning":
+		flash_color = Color("#d58b37")
+	var background: ColorRect = screen_text.get_parent().get_node_or_null("Background") as ColorRect
+	if is_instance_valid(background):
+		var base_color: Color = screen_text.background_color
+		background.color = base_color
+		_result_flash_tween = background.create_tween()
+		_result_flash_tween.tween_property(background, "color", base_color.lerp(flash_color, 0.96), 0.18)
+		_result_flash_tween.tween_property(background, "color", base_color, 0.85)
+	else:
+		screen_text.modulate = Color.WHITE
+		_result_flash_tween = screen_text.create_tween()
+		var peak: Color = Color(2.0, 1.65, 0.8, 1.0) if outcome != &"failure" else Color(2.0, 0.7, 0.75, 1.0)
+		_result_flash_tween.tween_property(screen_text, "modulate", peak, 0.18)
+		_result_flash_tween.tween_property(screen_text, "modulate", Color.WHITE, 0.85)
 
 ## Rebuilds the readout as paired rows: each column owns a fixed character budget.
 ## The longest column determines row count; no blank-line positioning is used.
