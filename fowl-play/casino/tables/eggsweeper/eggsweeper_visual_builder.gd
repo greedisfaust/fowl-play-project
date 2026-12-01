@@ -124,8 +124,12 @@ func _configure_tile_hitbox(button: Node3D) -> void:
 		push_error("Eggsweeper tile %s is missing its box interaction hitbox." % button.name)
 		return
 	var tile_shape := collision.shape.duplicate() as BoxShape3D
-	tile_shape.size = Vector3(0.16, 0.06, 0.10)
+	# Match the visible 0.12 m keycap instead of the oversized shared-terminal
+	# hitbox. The old wide/deep volume overlapped neighboring keys at the
+	# board's shallow viewing angle, so the ray could select an adjacent tile.
+	tile_shape.size = Vector3(0.13, 0.05, 0.13)
 	collision.shape = tile_shape
+	collision.position.y = 0.047
 
 func _on_tile_button_activated(_button_id: StringName, peer_id: int, tile_index: int) -> void:
 	tile_interacted.emit(tile_index, peer_id)
