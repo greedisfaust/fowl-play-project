@@ -335,47 +335,47 @@ button_id = &"BET_STRAIGHT_36"
 display_text = "36"
 
 [node name="Dozen_1" parent="BettingControls/Dozens" unique_id=1909629816 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.55, 0, 0, 0, 1.55, 0.78, -0.03, -0.845)
+transform = Transform3D(2.72, 0, 0, 0, 1.55, 0, 0, 0, 1.55, 0.78, -0.03, -0.845)
 button_id = &"BET_DOZEN_1"
 display_text = "1ST 12"
 
 [node name="Dozen_2" parent="BettingControls/Dozens" unique_id=1098514962 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.55, 0, 0, 0, 1.55, 0.78, -0.03, -0.095)
+transform = Transform3D(2.72, 0, 0, 0, 1.55, 0, 0, 0, 1.55, 0.78, -0.03, -0.095)
 button_id = &"BET_DOZEN_2"
 display_text = "2ND 12"
 
 [node name="Dozen_3" parent="BettingControls/Dozens" unique_id=1481313452 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.55, 0, 0, 0, 1.55, 0.78, -0.03, 0.655)
+transform = Transform3D(2.72, 0, 0, 0, 1.55, 0, 0, 0, 1.55, 0.78, -0.03, 0.655)
 button_id = &"BET_DOZEN_3"
 display_text = "3RD 12"
 
 [node name="Outside_red" parent="BettingControls/OutsideBets" unique_id=731272512 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.36, 0, 0, 0, 1.36, -0.48, -0.03, 1.43)
+transform = Transform3D(2.72, 0, 0, 0, 1.36, 0, 0, 0, 1.36, -0.48, -0.03, 1.43)
 button_id = &"BET_RED"
 display_text = "RED"
 
 [node name="Outside_black" parent="BettingControls/OutsideBets" unique_id=1591599084 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.00, -0.03, 1.43)
+transform = Transform3D(2.72, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.00, -0.03, 1.43)
 button_id = &"BET_BLACK"
 display_text = "BLACK"
 
 [node name="Outside_odd" parent="BettingControls/OutsideBets" unique_id=377972767 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.48, -0.03, 1.43)
+transform = Transform3D(2.72, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.48, -0.03, 1.43)
 button_id = &"BET_ODD"
 display_text = "ODD"
 
 [node name="Outside_even" parent="BettingControls/OutsideBets" unique_id=1185735055 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.36, 0, 0, 0, 1.36, -0.48, -0.03, 1.76)
+transform = Transform3D(2.72, 0, 0, 0, 1.36, 0, 0, 0, 1.36, -0.48, -0.03, 1.76)
 button_id = &"BET_EVEN"
 display_text = "EVEN"
 
 [node name="Outside_low" parent="BettingControls/OutsideBets" unique_id=1228692777 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.00, -0.03, 1.76)
+transform = Transform3D(2.72, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.00, -0.03, 1.76)
 button_id = &"BET_LOW"
 display_text = "1-18"
 
 [node name="Outside_high" parent="BettingControls/OutsideBets" unique_id=897177491 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(2.35, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.48, -0.03, 1.76)
+transform = Transform3D(2.72, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.48, -0.03, 1.76)
 button_id = &"BET_HIGH"
 display_text = "19-36"
 
