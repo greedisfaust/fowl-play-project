@@ -15,7 +15,7 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export var wheel_glow_path: NodePath = ^"WheelAssembly/WheelGlow"
 
 @export_group("Ball Physics")
-@export_range(0.01, 0.15, 0.001) var ball_radius: float = 0.035
+@export_range(0.01, 0.15, 0.001) var ball_radius: float = 0.022
 @export_range(0.01, 0.3, 0.005) var ball_mass: float = 0.045
 @export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 5.2
 @export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.18
