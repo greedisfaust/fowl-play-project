@@ -369,12 +369,25 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 	_add_roulette_mesh(bowl, "BowlOuterBrassInlay", brass_outer, brass, Vector3(0.0, 0.072, 0.0))
 	# A continuous, visibly recessed track surface under the ball. The authored
 	# floor collision remains in place; this mesh only closes visual seams.
-	var track_surface := _make_annulus(0.755, 0.965, 144)
-	_add_roulette_mesh(bowl, "ContinuousBallTrackVisual", track_surface, dark_track, Vector3(0.0, 0.081, 0.0))
+	# The outer ball race is also sloped inward. This gives the ball a
+	# continuous gravity-driven route from the rim toward the apron.
+	var track_surface := _make_sloped_annulus(0.755, 0.965, 144, 0.078, 0.15)
+	_add_roulette_mesh(bowl, "ContinuousBallTrackVisual", track_surface, dark_track, Vector3.ZERO)
 	var track_inner := _make_torus(0.755, 0.018, 128)
-	_add_roulette_mesh(bowl, "BallTrackInnerBrassGuide", track_inner, pale_brass, Vector3(0.0, 0.085, 0.0))
+	_add_roulette_mesh(bowl, "BallTrackInnerBrassGuide", track_inner, pale_brass, Vector3(0.0, 0.078, 0.0))
 	var track_outer := _make_torus(0.955, 0.022, 128)
-	_add_roulette_mesh(bowl, "BallTrackOuterBrassRim", track_outer, brass, Vector3(0.0, 0.085, 0.0))
+	_add_roulette_mesh(bowl, "BallTrackOuterBrassRim", track_outer, brass, Vector3(0.0, 0.15, 0.0))
+	var track_ramp_angle: float = -atan2(0.15 - 0.078, 0.965 - 0.755)
+	for index: int in range(72):
+		var angle: float = float(index) / 72.0 * TAU
+		var track_support := CollisionShape3D.new()
+		track_support.name = "BallTrackRampSupport_%02d" % index
+		var track_shape := BoxShape3D.new()
+		track_shape.size = Vector3(0.078, 0.014, 0.23)
+		track_support.shape = track_shape
+		var track_basis: Basis = Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, track_ramp_angle)
+		track_support.transform = Transform3D(track_basis, Vector3(sin(angle) * 0.86, 0.114, cos(angle) * 0.86))
+		outer_track.add_child(track_support)
 	# The apron slopes inward from the ball track to the numbered rotor. It is
 	# deliberately broad and green so the eight diamonds are easy to read.
 	# The apron is a real inward slope, not a flat decorative ring. Its outer
@@ -908,6 +921,10 @@ func begin_authoritative_spin(direction: float = -1.0) -> void:
 	var ball_speed: float = initial_ball_speed * _rng.randf_range(1.0 - ball_speed_variation, 1.0 + ball_speed_variation)
 	var ball_lift: float = initial_ball_lift * _rng.randf_range(0.85, 1.15)
 	ball.apply_central_impulse(tangent * ball_speed * ball.mass)
+	# A small inward component starts the ball's spiral down the sloped race.
+	# Gravity and the physical ramp then carry it onto the numbered wheelhead.
+	var inward_speed: float = ball_speed * 0.12 * _rng.randf_range(0.85, 1.15)
+	ball.apply_central_impulse(-radial * inward_speed * ball.mass)
 	ball.apply_central_impulse(Vector3.UP * ball_lift * ball.mass)
 	ball.apply_torque_impulse(Vector3(_rng.randf_range(-0.025, 0.025), _rng.randf_range(-0.008, 0.008), _rng.randf_range(-0.025, 0.025)))
 	var rotor_speed: float = initial_rotor_speed * _rng.randf_range(1.0 - rotor_speed_variation, 1.0 + rotor_speed_variation)
