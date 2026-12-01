@@ -72,7 +72,8 @@ func _run() -> void:
 
 	var terminal_display: Node = table.get_node("BettingTerminalDisplay")
 	table.call("_show_payout_terminal", 2.5, 2500)
-	_check(str(terminal_display.get("_presentation_override_markup")).contains("CASH OUT VALUE"), "Live egg result is presented as a potential cash-out, not a completed payout")	table.call("_show_payout_terminal", 2.5, 2500, "CASHED OUT")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("CASH OUT VALUE"), "Live egg result is presented as a potential cash-out, not a completed payout")
+	table.call("_show_payout_terminal", 2.5, 2500, "CASHED OUT")
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("CASHED OUT"), "Settled win is explicitly identified as cashed out")
 	_check(bool(terminal_display.get("_presentation_override_active")), "Golden egg result activates persistent terminal presentation")
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("2.50X"), "Golden egg terminal shows the multiplier")
