@@ -81,8 +81,8 @@ func _run() -> void:
 	_check(is_instance_valid(wide_face) and wide_face.mesh is BoxMesh and is_equal_approx((wide_face.mesh as BoxMesh).size.x, 0.42), "Outside bets use a deliberately wider face without stretching the text")
 	_check(is_instance_valid(wide_hit) and wide_hit.shape is BoxShape3D and is_equal_approx((wide_hit.shape as BoxShape3D).size.x, 0.44), "Outside bet hitboxes match their wider physical faces")
 	var number_button: Node3D = instance.get_node_or_null("Visuals/BettingLayout/NumberButtons/Number_01") as Node3D
-	_check(is_instance_valid(number_button) and number_button.scale.is_equal_approx(Vector3.ONE), "Number buttons keep unit scale for readable, undistorted labels")
-	_check(is_instance_valid(wide_bet) and wide_bet.scale.is_equal_approx(Vector3.ONE), "Wide bets use mesh dimensions rather than stretching the entire prefab")
+	_check(is_instance_valid(number_button) and number_button.scale.is_equal_approx(Vector3(1.28, 1.28, 1.28)), "Number buttons retain their original authored scale")
+	_check(is_instance_valid(wide_bet) and wide_bet.scale.is_equal_approx(Vector3(2.72, 1.36, 1.36)), "Wide bets retain their authored two-button scene scale")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_column_1") == null, "Column betting buttons are removed from the board")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_split_1_2") == null, "Split betting labels and hit zones are removed from the board")
 
