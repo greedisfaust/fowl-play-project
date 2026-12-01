@@ -267,10 +267,21 @@ func spawn_tables_for_definitions(day_number: int, definitions: Array[CasinoGame
 ## Stable per-day facing variation. Each physical slot gets a deterministic 0/90/180/270-degree
 ## local-Y offset. The marker's authored position, scale, and base facing remain the source.
 static func get_daily_rotation_quadrant(day_number: int, slot_id: String) -> int:
-	var slot_hash: int = 7919
+	var quadrant: int = _get_slot_day_rotation_hash(day_number, slot_id)
+	if day_number > 1:
+		var previous_quadrant: int = _get_slot_day_rotation_hash(day_number - 1, slot_id)
+		if quadrant == previous_quadrant:
+			var alternate_step: int = 1 + (_get_slot_day_rotation_hash(day_number + 17, slot_id) % 3)
+			quadrant = posmod(quadrant + alternate_step, 4)
+	return quadrant
+
+
+static func _get_slot_day_rotation_hash(day_number: int, slot_id: String) -> int:
+	var hash_value: int = 7919
 	for character_index: int in range(slot_id.length()):
-		slot_hash = int((slot_hash * 31 + slot_id.unicode_at(character_index)) % 2147483647)
-	return posmod(slot_hash + day_number, 4)
+		hash_value = int((hash_value * 31 + slot_id.unicode_at(character_index)) % 2147483647)
+	hash_value = int((hash_value * 1103515245 + day_number * 12345) % 2147483647)
+	return posmod(hash_value, 4)
 
 
 func _apply_daily_facing_rotation(table_node: Node3D, slot: CasinoTableSpawnPoint, day_number: int) -> void:
