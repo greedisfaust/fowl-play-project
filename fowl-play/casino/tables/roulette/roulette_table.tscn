@@ -665,7 +665,6 @@ material_override = SubResource("Mat_dark")
 position = Vector3(0, 1.0, 0.606)
 mesh = SubResource("TableTopMesh")
 material_override = SubResource("Mat_gold")
-material_override = SubResource("Mat_dark")
 
 
 [node name="TableLeg_LF" type="MeshInstance3D" parent="Visuals"]
