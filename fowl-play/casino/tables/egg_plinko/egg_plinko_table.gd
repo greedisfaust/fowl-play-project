@@ -286,6 +286,7 @@ func _on_egg_animation_finished(egg_id: String) -> void:
 	if not _active_eggs.has(egg_id):
 		return
 	var record: Dictionary = _active_eggs[egg_id]
+	_show_egg_terminal_result(record)
 	if _is_authority():
 		var payouts: Dictionary = {str(record["wager_id"]): int(record["gross_return"])}
 		var settlement: Dictionary = _wallet.call("settle_round", table_id, str(record["round_id"]), payouts)
@@ -311,6 +312,23 @@ func _on_egg_animation_finished(egg_id: String) -> void:
 	_egg_nodes.erase(egg_id)
 	_publish_keypad_snapshot()
 	_update_terminal_status()
+
+
+func _show_egg_terminal_result(record: Dictionary) -> void:
+	if not is_instance_valid(terminal_display) or not terminal_display.has_method("show_game_result"):
+		return
+	var stake: int = int(record.get("stake", 0))
+	var gross_return: int = int(record.get("gross_return", 0))
+	var multiplier: float = float(record.get("multiplier", 0.0))
+	var outcome: StringName = &"success" if gross_return > stake else (&"warning" if gross_return == stake else &"failure")
+	var title: String = "PLINKO WIN" if outcome == &"success" else ("BREAK EVEN" if outcome == &"warning" else "PLINKO LOSS")
+	var amount_text: String = "RETURN  " + _format_money(gross_return) if gross_return > 0 else "LOST  " + _format_money(stake)
+	var detail: String = "%s  /  SLOT %02d  /  STAKE %s" % [
+		str(record.get("nickname", "PLAYER")).to_upper(),
+		int(record.get("slot_index", 0)) + 1,
+		_format_money(stake),
+	]
+	terminal_display.call("show_game_result", title, detail, multiplier, amount_text, outcome)
 
 
 func _publish_keypad_snapshot() -> void:
