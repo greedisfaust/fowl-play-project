@@ -126,9 +126,11 @@ func _refresh_early_departure_from_services() -> void:
 		return
 	var wallet_snapshot: Dictionary = _wallet.call("get_snapshot")
 	var available_balance: int = int(wallet_snapshot.get("available_balance", 0))
+	var reserved_total: int = int(wallet_snapshot.get("reserved_total", 0))
+	var bankrupt: bool = available_balance <= 0 and reserved_total <= 0
 	_early_departure_status_known = true
-	_early_departure_eligible = bool(day_snapshot.get("quota_reached", false)) or available_balance <= 0
-	_early_departure_reason = "BANKRUPT" if available_balance <= 0 else "QUOTA"
+	_early_departure_eligible = bool(day_snapshot.get("quota_reached", false)) or bankrupt
+	_early_departure_reason = "BANKRUPT" if bankrupt else "PENDING" if available_balance <= 0 else "QUOTA"
 
 
 func _on_occupants_changed(_peer_ids: Array[int]) -> void:
@@ -186,6 +188,9 @@ func _refresh_display() -> void:
 		elif _early_departure_eligible:
 			departure_status = "BANKRUPT — RETURN NOW" if _early_departure_reason == "BANKRUPT" else "READY TO DEPART"
 			status_color = COLOR_RED if _early_departure_reason == "BANKRUPT" else COLOR_GREEN
+		elif _early_departure_reason == "PENDING":
+			departure_status = "WAITING FOR TABLES"
+			status_color = COLOR_AMBER
 		else:
 			departure_status = "QUOTA NOT MET"
 			status_color = COLOR_RED

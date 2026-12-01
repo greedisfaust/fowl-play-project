@@ -153,11 +153,27 @@ func _run() -> void:
 	if not bool(day_start_result.get("ok", false)):
 		_finish(false, "The bankruptcy test day should start.")
 		return
+	var bankruptcy_round: String = "bankruptcy_round"
+	var open_bankruptcy_round: Dictionary = wallet.call("open_round", "bankruptcy_test", bankruptcy_round)
+	if not bool(open_bankruptcy_round.get("ok", false)):
+		_finish(false, "The bankruptcy test should open a wallet round.")
+		return
+	var reserve_bankruptcy: Dictionary = wallet.call("reserve_wager", multiplayer.get_unique_id(), "bankruptcy_test", bankruptcy_round, 1000)
+	if not bool(reserve_bankruptcy.get("ok", false)):
+		_finish(false, "The bankruptcy test should reserve the complete wallet.")
+		return
+	var bankruptcy_wager_id: String = str(reserve_bankruptcy.get("wager_id", ""))
+	if not bool(wallet.call("lock_round", "bankruptcy_test", bankruptcy_round).get("ok", false)):
+		_finish(false, "The bankruptcy test wager should lock.")
+		return
+	if not bool(wallet.call("settle_round", "bankruptcy_test", bankruptcy_round, {bankruptcy_wager_id: 0}).get("ok", false)):
+		_finish(false, "The bankruptcy test wager should settle with no return.")
+		return
 	day_manager.call("advance_day_timer", 1.0, 0)
 	if int(manager.call("get_departure_destination", 1)) != 0:
-		_finish(false, "An empty shared wallet should unlock the Casino elevator before the five-minute deadline.")
+		_finish(false, "An empty, fully settled shared wallet should unlock the Casino elevator before the five-minute deadline.")
 		return
-	var bankruptcy_departure: Dictionary = day_manager.call("finish_early_departure", 0)
+	var bankruptcy_departure: Dictionary = day_manager.call("finish_early_departure")
 	if not bool(bankruptcy_departure.get("ok", false)):
 		_finish(false, "An empty wallet should record an early failed day.")
 		return
