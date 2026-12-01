@@ -158,7 +158,7 @@ func _run() -> void:
 		for highlight_value: Variant in final_day_ten_failure.get("highlights", []):
 			final_failure_text += str(highlight_value) + " "
 		_check(bool(final_day_ten_failure.get("game_over", false)), "Second failed day enters the dedicated Game Over state")
-		_check(final_failure_text.contains("CONTRACT FAILED"), "Second Day 10 failure reports the final contract result")
+		_check(final_failure_text.contains("YOUR CONTRACT REMAINS IN FORCE") and not final_failure_text.contains("CONTRACT TERMINATED"), "Second Day 10 failure keeps the unpaid contract active")
 		run_manager.set("phase", 0)
 		report.call("_on_day_finished", 10, false, 1000, 2200)
 		report.call("_on_day_state_changed", {"day_number": 0})
