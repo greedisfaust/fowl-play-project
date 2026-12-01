@@ -60,6 +60,18 @@ size = Vector3(6.5, 3.0, 6.5)
 [sub_resource type="SphereShape3D" id="BallShape"]
 radius = 0.035
 
+[sub_resource type="TextMesh" id="Text_SpinButton"]
+text = "SPIN"
+font = ExtResource("9_font")
+font_size = 26
+pixel_size = 0.003
+
+[sub_resource type="TextMesh" id="Text_Result"]
+text = "EUROPEAN ROULETTE  /  0–36"
+font = ExtResource("9_font")
+font_size = 22
+pixel_size = 0.0024
+
 [sub_resource type="BoxShape3D" id="RotorDividerShape"]
 size = Vector3(0.018, 0.075, 0.13)
 
@@ -153,7 +165,7 @@ material_override = SubResource("Mat_gold")
 
 [node name="ButtonLabel" type="MeshInstance3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton/ButtonKey"]
 position = Vector3(0, 0.02, 0)
-mesh = SubResource("SpotMesh")
+mesh = SubResource("Text_SpinButton")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/WheelAssembly/SpinControl/TerminalButton"]
 collision_layer = 2
@@ -170,7 +182,7 @@ prompt_text = "START ROULETTE"
 position = Vector3(0, 0.34, -1.06)
 
 [node name="ResultText" type="MeshInstance3D" parent="Visuals/WheelAssembly/ResultPlaque"]
-mesh = SubResource("SpotMesh")
+mesh = SubResource("Text_Result")
 
 [node name="WheelGlow" type="OmniLight3D" parent="Visuals/WheelAssembly"]
 position = Vector3(0, 0.48, 0)
