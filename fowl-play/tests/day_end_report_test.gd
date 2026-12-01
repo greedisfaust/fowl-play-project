@@ -80,6 +80,19 @@ func _run() -> void:
 			has_player_streak = true
 	_check(has_player_streak, "Three consecutive wins produce player-specific commentary across different tables")
 
+	var loss_events: Array[Dictionary] = [
+		{"peer_id": 2, "name": "CLIENT", "color": "FF5555", "table": "EGG PLINKO", "net": -20},
+		{"peer_id": 2, "name": "CLIENT", "color": "FF5555", "table": "CLUCKPOT", "net": -30},
+		{"peer_id": 2, "name": "CLIENT", "color": "FF5555", "table": "CHICKEN CROSS", "net": -40},
+	]
+	var loss_announcements: Array = report.call("_build_house_announcements", loss_events)
+	var has_player_loss_streak := false
+	for announcement_value: Variant in loss_announcements:
+		var announcement: Dictionary = announcement_value
+		if str(announcement.get("tag", "")) == "THE HOUSE SEES A PATTERN" and str(announcement.get("text", "")).contains("CLIENT"):
+			has_player_loss_streak = true
+	_check(has_player_loss_streak, "Three consecutive losses produce player-specific House commentary")
+
 	report.set("_combat_stats", {})
 	report.set("_report_pending", true)
 	report.call("_on_combat_knockdown", 1, 2)
@@ -99,9 +112,9 @@ func _run() -> void:
 
 	report.set("_combat_stats", {})
 	var rare_observations: Array[String] = []
-	# Three earlier assertions already generated three distinct observations;
-	# consume the remaining nine from the same run without resetting history.
-	for index: int in range(9):
+	# Four earlier assertions already generated four distinct observations;
+	# consume the remaining eight from the same run without resetting history.
+	for index: int in range(8):
 		var rare_announcements: Array = report.call("_build_house_announcements", empty_events)
 		for announcement_value: Variant in rare_announcements:
 			var announcement: Dictionary = announcement_value
@@ -110,7 +123,7 @@ func _run() -> void:
 	var rare_seen: Dictionary = {}
 	for observation: String in rare_observations:
 		rare_seen[observation] = true
-	_check(rare_observations.size() == 9 and rare_seen.size() == 9, "Rare House commentary does not repeat across the remaining reports in a run")
+	_check(rare_observations.size() == 8 and rare_seen.size() == 8, "Rare House commentary does not repeat across the remaining reports in a run")
 
 	report.call("_on_day_state_changed", {"day_number": 0})
 	report.call("_on_day_state_changed", {"day_number": 1})
