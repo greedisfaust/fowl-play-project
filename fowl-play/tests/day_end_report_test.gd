@@ -102,7 +102,7 @@ func _run() -> void:
 	commentary_history.clear()
 	var rare_observations: Array[String] = []
 	for index: int in range(10):
-		var rare_announcements: Array = report.call("_build_house_announcements", [])
+		var rare_announcements: Array = report.call("_build_house_announcements", empty_events)
 		for announcement_value: Variant in rare_announcements:
 			var announcement: Dictionary = announcement_value
 			if str(announcement.get("tag", "")) == "A RARE HOUSE OBSERVATION":
