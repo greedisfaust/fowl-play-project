@@ -142,6 +142,12 @@ func _run() -> void:
 		_check(int(run_manager.get("current_day")) == 10 and int(run_manager.get("phase")) == 1, "run_set_day starts Day 10 in the Apartment")
 		var test_wallet: Dictionary = wallet.call("get_snapshot")
 		_check(int(test_wallet.get("available_balance", 0)) == 1000, "run_set_day resets the shared wallet to $1,000")
+		run_manager.set("phase", 4)
+		var day_ten_success: Dictionary = report.call("_build_report_snapshot", 10, true, 2500, 2200)
+		var success_text := ""
+		for highlight_value: Variant in day_ten_success.get("highlights", []):
+			success_text += str(highlight_value) + " "
+		_check(success_text.contains("CONTRACT NULLIFIED"), "Successful Day 10 quota settlement nullifies the contract")
 		run_manager.set("continuation_used", true)
 		run_manager.set("continuation_loan_amount", 500)
 		run_manager.set("phase", 3)
