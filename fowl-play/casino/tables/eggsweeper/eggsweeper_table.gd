@@ -293,7 +293,7 @@ func _handle_reveal(peer_id: int, tile_index: int) -> Dictionary:
 			_settle_success("ALL 12 GOLDEN EGGS FOUND")
 	else:
 		_apply_tile_result(tile_index, false, _golden_found, _multiplier, "BOMB HIT  /  ROUND LOST")
-		_settle_loss(peer_id)
+		_settle_loss(peer_id, tile_index)
 	return _success({"tile_index": tile_index, "golden": is_golden, "golden_found": _golden_found, "multiplier": _multiplier})
 
 func _apply_tile_result(tile_index: int, golden: bool, found: int, multiplier: float, status: String) -> void:
@@ -345,7 +345,7 @@ func _settle_success(reason: String) -> void:
 	report_global_announcement("%s CASHED OUT  —  %s" % [_owner_name.to_upper(), _money(payout)], "EGGSWEEPER", 2)
 	_clear_round_data_deferred()
 
-func _settle_loss(_bomb_actor_peer_id: int = 0) -> void:
+func _settle_loss(bomb_actor_peer_id: int = 0, bomb_tile_index: int = -1) -> void:
 	if _round_over or not _is_authority():
 		return
 	_round_over = true
@@ -358,15 +358,53 @@ func _settle_loss(_bomb_actor_peer_id: int = 0) -> void:
 		push_error("Eggsweeper loss settlement failed: " + str(result.get("reason", "")))
 		return
 
-	# Keep bomb failure purely local to the table presentation. Starting a
-	# player ragdoll from this result callback was destabilizing the shared
-	# multiplayer session, so the bomb burst remains the failure feedback.
+	# Only the host starts the ragdoll. Apply the impulse after the first
+	# physics frame so PhysicalBoneSimulator3D is active before touching bones.
+	_trigger_bomb_reaction(bomb_actor_peer_id, bomb_tile_index)
 	_show_failure_terminal(owner_label, lost_amount)
 	if multiplayer.multiplayer_peer != null:
 		_rpc_round_finished.rpc("BOMB HIT", 0, false)
 	report_player_feedback(owner, "GREED WILL CONSUME YOU  /  RUN FAILED  /  %s LOST" % _money(lost_amount), &"error")
 	report_global_announcement("%s FAILED EGGSWEEPER — HIT A BOMB — %s LOST" % [owner_label.to_upper(), _money(lost_amount)], "EGGSWEEPER", 2)
 	_clear_round_data_deferred()
+
+
+func _trigger_bomb_reaction(actor_peer_id: int, tile_index: int) -> void:
+	if not _is_authority() or actor_peer_id <= 0 or not is_instance_valid(_network):
+		return
+	if not _network.has_method("start_ragdoll_spike"):
+		push_warning("Eggsweeper bomb reaction: Network has no ragdoll entry point.")
+		return
+	if not bool(_network.call("start_ragdoll_spike", actor_peer_id)):
+		push_warning("Eggsweeper bomb reaction: ragdoll start rejected for peer %d." % actor_peer_id)
+		return
+	_apply_bomb_impulse_after_physics(actor_peer_id, tile_index)
+
+func _apply_bomb_impulse_after_physics(actor_peer_id: int, tile_index: int) -> void:
+	await get_tree().physics_frame
+	if not is_instance_valid(_network):
+		return
+	var players: Dictionary = _network.get("movement_players")
+	var player: Node3D = players.get(actor_peer_id) as Node3D
+	if not is_instance_valid(player) or player.is_queued_for_deletion():
+		return
+	var rig: Node3D = player.get("rig") as Node3D
+	if not is_instance_valid(rig) or not rig.has_method("apply_combat_impulse"):
+		return
+	var blast_origin: Vector3 = global_position
+	if is_instance_valid(visuals) and tile_index >= 0 and tile_index < visuals.tile_buttons.size():
+		var bomb_button: Node3D = visuals.tile_buttons[tile_index]
+		if is_instance_valid(bomb_button):
+			blast_origin = bomb_button.global_position
+	var push_direction: Vector3 = player.global_position - blast_origin
+	push_direction.y = 0.0
+	if push_direction.length_squared() < 0.0001:
+		push_direction = -global_basis.z
+	push_direction = (push_direction.normalized() + Vector3.UP * 0.55).normalized()
+	var hit_position: Vector3 = player.global_position + Vector3.UP * 1.0
+	var applied: bool = bool(rig.call("apply_combat_impulse", push_direction, hit_position, 7.0, 0.24))
+	if not applied:
+		push_warning("Eggsweeper bomb reaction: ragdoll started but impulse was not applied to peer %d." % actor_peer_id)
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_round_finished(_reason: String, _payout: int, won: bool) -> void:
@@ -415,7 +453,7 @@ func _show_failure_terminal(_owner_label: String, _lost_amount: int) -> void:
 	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
 	if not is_instance_valid(screen_text):
 		return
-	var font_size: int = clampi(roundi(float(screen_text.get_effective_font_size()) * 1.35), 26, 64)
+	var font_size: int = 84
 	var markup: String = "[center][color=#ff6570][font_size=%d][b]GREED WILL CONSUME YOU[/b][/font_size][/color][/center]" % font_size
 	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
 	_flash_terminal(Color("#e34b55"))
@@ -427,9 +465,9 @@ func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
 	if not is_instance_valid(screen_text):
 		return
 
-	var base_size: int = screen_text.get_effective_font_size()
-	var multiplier_size: int = clampi(roundi(float(base_size) * 1.65), 28, 96)
-	var cashout_size: int = clampi(roundi(float(base_size) * 1.25), 24, 72)
+	# Result typography is independent of the terminal's dense wager layout.
+	var multiplier_size: int = 108
+	var cashout_size: int = 76
 	var gold_hex: String = Color("#ffd36a").to_html(false)
 	var markup: String = "[center][color=#%s][font_size=%d][b]%.2fX[/b][/font_size][/color][/center]\n" % [gold_hex, multiplier_size, multiplier]
 	markup += "\n[center][color=#fff1cf][font_size=%d][b]%s[/b][/font_size][/color][/center]" % [cashout_size, _money(cashout_value)]
