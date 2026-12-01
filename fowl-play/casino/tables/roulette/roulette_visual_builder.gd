@@ -424,6 +424,11 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 func _build_classic_rotor(rotor: Node3D) -> void:
 	if rotor.get_node_or_null("ClassicNumberedWheelhead") != null:
 		return
+	# The old scene wheel was a flat disc with small square pocket tiles and a
+	# block hub. Remove every legacy rotor mesh, not just the few known names.
+	# Keep CollisionShape3D nodes and Label3D number plaques: physics and the
+	# standard European pocket anchors remain authored and are still required.
+	_hide_legacy_rotor_meshes(rotor)
 	var wheelhead := Node3D.new()
 	wheelhead.name = "ClassicNumberedWheelhead"
 	rotor.add_child(wheelhead)
@@ -432,14 +437,17 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 	var black := _roulette_material(Color("#11151a"), 0.28, 0.3)
 	var green := _roulette_material(Color("#087548"), 0.18, 0.32)
 	var ivory := _roulette_material(Color("#f3e7c9"), 0.08, 0.32)
-	# The rotor's old hub and lip blocks were placeholder geometry. Keep the
-	# disc as a backing plate, darken it, and replace the hub with the turret.
-	var old_hub: MeshInstance3D = rotor.get_node_or_null("WheelHub") as MeshInstance3D
-	if is_instance_valid(old_hub):
-		old_hub.visible = false
-	var old_disc: MeshInstance3D = rotor.get_node_or_null("RotorVisualDisc") as MeshInstance3D
-	if is_instance_valid(old_disc):
-		old_disc.material_override = _roulette_material(Color("#382317"), 0.18, 0.32)
+	# Rebuild the rotating wheelhead as a single coherent assembly: dark timber
+	# backing, 37 colored pocket cups, brass frets, readable number plaques,
+	# and a tapered central turret. No legacy flat-disc artwork remains.
+	var backing := CylinderMesh.new()
+	backing.top_radius = 0.755
+	backing.bottom_radius = 0.765
+	backing.height = 0.055
+	backing.radial_segments = 144
+	_add_roulette_mesh(wheelhead, "NumberedWheelheadBacking", backing, _roulette_material(Color("#3a2418"), 0.28, 0.3), Vector3(0.0, 0.005, 0.0))
+	var backing_inlay := _make_torus(0.748, 0.009, 128)
+	_add_roulette_mesh(wheelhead, "WheelheadOuterBrassInlay", backing_inlay, brass, Vector3(0.0, 0.037, 0.0))
 	# Hide the tiny square tiles; replace them with 37 proper radial pocket
 	# compartments and retain the authored collision floors/frets.
 	for number: int in range(Rules.POCKET_COUNT):
@@ -509,6 +517,14 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 	_add_roulette_mesh(wheelhead, "CentralTurretCap", cap, ivory, Vector3(0.0, 0.34, 0.0))
 	var crown := _make_torus(0.12, 0.012, 48)
 	_add_roulette_mesh(wheelhead, "TurretGoldCollar", crown, brass, Vector3(0.0, 0.265, 0.0))
+
+
+func _hide_legacy_rotor_meshes(rotor: Node) -> void:
+	for child: Node in rotor.get_children():
+		if child is MeshInstance3D:
+			(child as MeshInstance3D).visible = false
+		elif child is Node:
+			_hide_legacy_rotor_meshes(child)
 
 
 func _pocket_angle_for_number(number: int) -> float:
