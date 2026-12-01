@@ -500,37 +500,37 @@ size = Vector3(0.05500, 0.10, 0.05500)
 size = Vector3(0.12000, 0.10, 0.12000)
 
 [sub_resource type="BoxShape3D" id="SpotShape_134"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_135"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_136"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_137"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_138"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_139"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_140"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_141"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_142"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_143"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_144"]
-size = Vector3(0.08001, 0.10, 0.05500)
+size = Vector3(0.80, 0.10, 0.055)
 
 [sub_resource type="BoxShape3D" id="SpotShape_145"]
 size = Vector3(0.19000, 0.10, 0.19000)
