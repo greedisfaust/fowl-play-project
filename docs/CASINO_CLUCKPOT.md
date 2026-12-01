@@ -1,6 +1,6 @@
 # Cluckpot
 
-Cluckpot is a four-cabinet slot-machine bank presented as one selectable casino game. The arcade scene contains four independent `BaseTable` machines with unique wallet table IDs, separate proximity, wager selection, spin state, and keypad controllers. The daily casino spawner still consumes one game slot for Cluckpot, but all four cabinets appear together when selected.
+Cluckpot is a single-cabinet slot machine presented as one selectable casino game. The arcade scene contains exactly one `BaseTable` machine, reducing reel meshes, materials, animations, and active table controllers while retaining the complete slot experience.
 
 ## Cabinet and interaction
 
@@ -12,7 +12,7 @@ Cluckpot is a four-cabinet slot-machine bank presented as one selectable casino 
 - The visual builder is an editor tool. Generated cabinet meshes, textured reel symbols, and collision are owned by the authored scene so they can be inspected and adjusted in Godot.
 - Each cabinet instantiates the existing shared `BettingKeypad` and `BettingKeypadController` in selection-only mode. Confirming a valid wager immediately reserves the stake and starts the spin. There is no extra spin button.
 - All three cylindrical drums rotate around their horizontal axles for a 4–6 second spin, accelerating into a sustained rotation before decelerating and stopping left-to-right. The host outcome is installed into the actual symbol rings before motion. A shared visual seed keeps filler symbols and starting phases identical across clients; each reel finishes at a precise whole-revolution alignment, so the visible final symbols cannot be swapped after the stop. The physical side lever pulls and the cabinet gives a small mechanical kick during the spin.
-- Each machine is independent. A spin locks only that cabinet while its reels animate, so the other three remain available.
+- The single machine owns one spin state and one keypad controller. Its reels animate only while a spin is active.
 - The host validates proximity and the selected wager, reserves the stake in `CasinoWallet`, rolls the outcome, and settles the individual spin. Clients receive the authoritative reel result and play the same staged stop animation.
 - In-flight spins settle using their precomputed payout during casino day-end cleanup.
 
@@ -34,7 +34,7 @@ The single-line multipliers are 4.5× the former per-line values to make the one
 
 ## Files
 
-- `casino/tables/cluckpot/cluckpot_arcade.tscn` — four-machine bank, arranged as two opposing pairs.
+- `casino/tables/cluckpot/cluckpot_arcade.tscn` — single optimized slot machine.
 - `casino/tables/cluckpot/cluckpot_machine.tscn` — one independent cabinet scene.
 - `cluckpot_machine.gd` — host-authoritative spin, wallet, wager, proximity, and presentation logic.
 - `cluckpot_visual_builder.gd` — editor-time cabinet construction and uploaded PNG reel artwork.
@@ -44,7 +44,7 @@ The single-line multipliers are 4.5× the former per-line values to make the one
 
 ## Checks
 
-Run `tests/run_cluckpot_checks.bat` after setting `FOWL_PLAY_GODOT`. The checks cover Golden 7 and wild payouts, all thirty wrapped symbol faces, non-occluding cylindrical drum cores and end caps, exact final-symbol alignment with the host outcome, the enlarged WorldScreen placement, four independent machines, WorldScreen/keypad integration, and host-side wallet settlement.
+Run `tests/run_cluckpot_checks.bat` after setting `FOWL_PLAY_GODOT`. The checks cover Golden 7 and wild payouts, all thirty wrapped symbol faces, non-occluding cylindrical drum cores and end caps, exact final-symbol alignment with the host outcome, the enlarged WorldScreen placement, one machine, WorldScreen/keypad integration, and host-side wallet settlement.
 
 
 ## Repeat-spin convenience

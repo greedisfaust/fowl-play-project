@@ -13,6 +13,7 @@ const COLOR_PANEL := Color(0.035, 0.045, 0.058, 0.97)
 const SKIP_VOTE_DELAY_SECONDS := 3.0
 const REPORT_DURATION_SECONDS := 15.0
 const REPORT_COMPLETION_WATCHDOG_SECONDS := 20.0
+const REPORT_EVENT_LIMIT := 5
 
 var _wallet: Node
 var _network: Node
@@ -169,23 +170,15 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 			"total": int(_player_totals[peer_id]),
 			"points": _player_series.get(peer_id, [0]).duplicate(),
 		})
-	var best_win: Dictionary = {}
-	var worst_loss: Dictionary = {}
-	for event: Dictionary in _events:
-		var net := int(event.get("net", 0))
-		if net > int(best_win.get("net", 0)):
-			best_win = event
-		elif net < int(worst_loss.get("net", 0)):
-			worst_loss = event
+	# Keep a compact chronological feed so the report shows the team's actual
+	# table moments, not just one cherry-picked win and one loss.
 	var featured_events: Array[Dictionary] = []
-	if not best_win.is_empty():
-		var win := best_win.duplicate(true)
-		win["headline"] = "THE HOUSE NOTICED"
-		featured_events.append(win)
-	if not worst_loss.is_empty():
-		var loss := worst_loss.duplicate(true)
-		loss["headline"] = "A PAINFUL DONATION"
-		featured_events.append(loss)
+	var first_event: int = maxi(0, _events.size() - 5)
+	for event_index: int in range(first_event, _events.size()):
+		var event: Dictionary = _events[event_index].duplicate(true)
+		var net := int(event.get("net", 0))
+		event["headline"] = "THE HOUSE NOTICED" if net > 0 else "A PAINFUL DONATION"
+		featured_events.append(event)
 	var highlights: Array[String] = []
 	if featured_events.is_empty():
 		highlights.append("NO SETTLED WAGERS. A FINANCIALLY RESPONSIBLE BUNCH.")
@@ -560,69 +553,137 @@ func _money(amount: int) -> String:
 class _ReportGraph extends Control:
 	const GRAPH_MUTED := Color(0.53, 0.57, 0.62)
 	const GRAPH_TEXT := Color(0.91, 0.92, 0.94)
+	const GRID := Color(0.30, 0.34, 0.39, 0.30)
 	var series: Array = []
 	var draw_progress := 0.0
 	var drawing := false
+	var _range_min := -1.0
+	var _range_max := 1.0
+	var _timeline_count := 1
 
 	func begin_draw() -> void:
 		draw_progress = 0.0
 		drawing = true
 		set_process(true)
+		queue_redraw()
 
 	func _process(delta: float) -> void:
 		if drawing:
-			draw_progress = minf(1.0, draw_progress + delta * 0.48)
+			# Ease the reveal so the line has a deliberate cinematic sweep.
+			draw_progress = minf(1.0, draw_progress + delta * 0.62)
 			queue_redraw()
 			if draw_progress >= 1.0:
 				drawing = false
 				set_process(false)
 
 	func _draw() -> void:
-		var plot := Rect2(Vector2(30, 18), size - Vector2(48, 58))
+		var plot := Rect2(Vector2(42, 22), size - Vector2(58, 78))
+		if plot.size.x <= 0.0 or plot.size.y <= 0.0:
+			return
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.018, 0.026, 0.038, 0.94), true)
 		draw_rect(plot, Color(0.025, 0.035, 0.048), true)
-		draw_line(Vector2(plot.position.x, plot.position.y + plot.size.y * 0.5), Vector2(plot.end.x, plot.position.y + plot.size.y * 0.5), Color(0.45, 0.47, 0.5, 0.6), 1.0)
-		for step in range(1, 4):
-			var y := plot.position.y + plot.size.y * float(step) / 4.0
-			draw_line(Vector2(plot.position.x, y), Vector2(plot.end.x, y), Color(0.28, 0.31, 0.35, 0.35), 1.0)
-		draw_string(ThemeDB.fallback_font, Vector2(0, plot.position.y + 5), "NET", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, GRAPH_MUTED)
-		var legend_y := plot.end.y + 18.0
+		_calculate_range()
+		for step: int in range(5):
+			var t := float(step) / 4.0
+			var y := plot.position.y + plot.size.y * t
+			draw_line(Vector2(plot.position.x, y), Vector2(plot.end.x, y), GRID, 1.0)
+			var value := lerpf(_range_max, _range_min, t)
+			draw_string(ThemeDB.fallback_font, Vector2(2, y + 4), _axis_value(value), HORIZONTAL_ALIGNMENT_LEFT, 38, 9, GRAPH_MUTED)
+		var zero_y := _value_to_y(0.0, plot)
+		draw_line(Vector2(plot.position.x, zero_y), Vector2(plot.end.x, zero_y), Color(0.83, 0.85, 0.88, 0.55), 1.4)
+		draw_string(ThemeDB.fallback_font, Vector2(plot.position.x, plot.position.y - 8), "CUMULATIVE NET", HORIZONTAL_ALIGNMENT_LEFT, 150, 10, GRAPH_MUTED)
+		var legend_y := plot.end.y + 29.0
 		var legend_x := plot.position.x
 		for player_value: Variant in series:
 			var player: Dictionary = player_value
 			var color := Color.from_string(str(player.get("color", "ffffff")), Color.WHITE)
 			var points: Array = player.get("points", [0])
-			var max_abs := 1.0
-			for other_player_value: Variant in series:
-				var other_player: Dictionary = other_player_value
-				for point_value: Variant in other_player.get("points", [0]):
-					max_abs = maxf(max_abs, absf(float(point_value)))
-			var path := PackedVector2Array()
-			for index in range(points.size()):
-				var x := plot.position.x + plot.size.x * float(index) / float(maxi(1, points.size() - 1))
-				var y := plot.position.y + plot.size.y * (0.5 - float(points[index]) / (max_abs * 1.15))
-				path.append(Vector2(x, clampf(y, plot.position.y, plot.end.y)))
-			var visible_count := maxi(2, ceili(float(path.size() - 1) * draw_progress) + 1)
-			var partial := PackedVector2Array()
-			for index in range(mini(visible_count, path.size())):
-				partial.append(path[index])
-			if partial.size() >= 2:
-				draw_polyline(partial, color, 2.5, true)
-				var endpoint: Vector2 = partial[partial.size() - 1]
-				draw_circle(endpoint, 3.5, color)
-				var final_total := int(player.get("total", 0))
-				draw_string(ThemeDB.fallback_font, endpoint + Vector2(-56, -9), _format_net(final_total), HORIZONTAL_ALIGNMENT_RIGHT, 54, 10, color)
-			if legend_x + 160 > size.x:
+			var path := _build_smooth_path(points, plot)
+			if path.size() >= 2:
+				var visible_segments := maxi(1, ceili(float(path.size() - 1) * draw_progress))
+				var visible_path := PackedVector2Array()
+				for point_index: int in range(mini(visible_segments + 1, path.size())):
+					visible_path.append(path[point_index])
+				if visible_path.size() >= 2:
+					var fill := PackedVector2Array()
+					fill.append(Vector2(visible_path[0].x, zero_y))
+					for point: Vector2 in visible_path:
+						fill.append(point)
+				fill.append(Vector2(visible_path[visible_path.size() - 1].x, zero_y))
+					draw_colored_polygon(fill, Color(color.r, color.g, color.b, 0.10))
+					draw_polyline(visible_path, Color(color.r, color.g, color.b, 0.22), 7.0, true)
+					draw_polyline(visible_path, color, 2.8, true)
+					var endpoint: Vector2 = visible_path[visible_path.size() - 1]
+					draw_circle(endpoint, 6.0, Color(color.r, color.g, color.b, 0.18))
+					draw_circle(endpoint, 3.8, color)
+					if draw_progress >= 1.0:
+						draw_string(ThemeDB.fallback_font, endpoint + Vector2(-4, -10), _format_net(int(player.get("total", 0))), HORIZONTAL_ALIGNMENT_RIGHT, 88, 10, color)
+			elif path.size() == 1:
+				draw_circle(path[0], 3.8, color)
+			if legend_x + 150.0 > size.x:
 				legend_x = plot.position.x
-				legend_y += 18
+				legend_y += 17.0
 			draw_circle(Vector2(legend_x + 4, legend_y - 4), 4, color)
-			draw_string(ThemeDB.fallback_font, Vector2(legend_x + 14, legend_y), str(player.get("name", "PLAYER")), HORIZONTAL_ALIGNMENT_LEFT, 145, 10, GRAPH_TEXT)
-			legend_x += 160
+			draw_string(ThemeDB.fallback_font, Vector2(legend_x + 14, legend_y), str(player.get("name", "PLAYER")).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, 130, 9, GRAPH_TEXT)
+			legend_x += 150.0
+		draw_string(ThemeDB.fallback_font, Vector2(plot.position.x, size.y - 5), "DAY ACTIVITY  →", HORIZONTAL_ALIGNMENT_LEFT, 150, 9, GRAPH_MUTED)
+
+	func _calculate_range() -> void:
+		var minimum := 0.0
+		var maximum := 0.0
+		_timeline_count = 1
+		for player_value: Variant in series:
+			var player: Dictionary = player_value
+			var points: Array = player.get("points", [0])
+			_timeline_count = maxi(_timeline_count, points.size())
+			for value: Variant in points:
+				minimum = minf(minimum, float(value))
+				maximum = maxf(maximum, float(value))
+		var span := maxf(1.0, maximum - minimum)
+		var padding := span * 0.16
+		_range_min = minimum - padding
+		_range_max = maximum + padding
+		if is_equal_approx(_range_min, _range_max):
+			_range_min -= 1.0
+			_range_max += 1.0
+
+	func _build_smooth_path(points: Array, plot: Rect2) -> PackedVector2Array:
+		var result := PackedVector2Array()
+		if points.is_empty():
+			return result
+		var raw := PackedVector2Array()
+		for index: int in range(points.size()):
+			var x := plot.position.x + plot.size.x * float(index) / float(maxi(1, _timeline_count - 1))
+			raw.append(Vector2(x, _value_to_y(float(points[index]), plot)))
+		if raw.size() == 1:
+			result.append(raw[0])
+			return result
+		for index: int in range(raw.size() - 1):
+			var p0: Vector2 = raw[maxi(0, index - 1)]
+			var p1: Vector2 = raw[index]
+			var p2: Vector2 = raw[index + 1]
+			var p3: Vector2 = raw[mini(raw.size() - 1, index + 2)]
+			for sample: int in range(7):
+				var t := float(sample) / 7.0
+				var t2 := t * t
+				var t3 := t2 * t
+				var point := 0.5 * ((2.0 * p1) + (-p0 + p2) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2 + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3)
+				result.append(point)
+		result.append(raw[raw.size() - 1])
+		return result
+
+	func _value_to_y(value: float, plot: Rect2) -> float:
+		return plot.position.y + (1.0 - (value - _range_min) / (_range_max - _range_min)) * plot.size.y
+
+	func _axis_value(value: float) -> String:
+		var absolute := absf(value)
+		var prefix := "-" if value < 0.0 else ""
+		if absolute >= 1000000.0:
+			return "%s%.1fM" % [prefix, absolute / 1000000.0]
+		if absolute >= 1000.0:
+			return "%s%.1fK" % [prefix, absolute / 1000.0]
+		return "%s%d" % [prefix, roundi(absolute)]
 
 	func _format_net(amount: int) -> String:
-		var digits := str(absi(amount))
-		var grouped := ""
-		while digits.length() > 3:
-			grouped = "," + digits.substr(digits.length() - 3, 3) + grouped
-			digits = digits.substr(0, digits.length() - 3)
-		grouped = digits + grouped
-		return ("-" if amount < 0 else "+") + "$" + grouped
+		var prefix := "-" if amount < 0 else "+"
+		return prefix + "$" + _axis_value(float(absi(amount)))
