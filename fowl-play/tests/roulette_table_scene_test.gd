@@ -82,6 +82,7 @@ func _run() -> void:
 	var wide_bet: Node3D = instance.get_node_or_null("Visuals/BettingLayout/OutsideBets/Outside_red") as Node3D
 	var wide_face: MeshInstance3D = wide_bet.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D if is_instance_valid(wide_bet) else null
 	var wide_hit: CollisionShape3D = wide_bet.get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D if is_instance_valid(wide_bet) else null
+	var number_button: Node3D = instance.get_node_or_null("Visuals/BettingLayout/NumberButtons/Number_01") as Node3D
 	_check(is_instance_valid(wide_face) and is_instance_valid(wide_hit) and wide_hit.shape is BoxShape3D, "Wide outside bets retain the shared TerminalButton mesh and collision")
 	_check(is_instance_valid(number_button) and number_button.scale.is_equal_approx(Vector3(1.28, 1.28, 1.28)), "Number buttons retain their original authored scale")
 	_check(is_instance_valid(wide_bet) and wide_bet.scale.is_equal_approx(Vector3(2.72, 1.36, 1.36)), "Wide bets retain their authored two-button scene scale")
