@@ -3049,7 +3049,7 @@ material_override = SubResource("Mat_gold")
 [node name="PocketAnchors" type="Node3D" parent="Visuals/WheelAssembly/WheelRotor"]
 
 [node name="BallSpawn" type="Marker3D" parent="Visuals/WheelAssembly"]
-position = Vector3(0.84, 0.115, 0)
+position = Vector3(0.84, 0.135, 0)
 
 [node name="SpinControl" type="Node3D" parent="Visuals/WheelAssembly"]
 position = Vector3(1.25, 0.12, 0.55)
