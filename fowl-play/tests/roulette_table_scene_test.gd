@@ -22,6 +22,11 @@ func _run() -> void:
 	var visuals: Node = instance.get_node_or_null("Visuals")
 	_check(is_instance_valid(visuals) and visuals.get_script() == BUILDER, "Visuals uses RouletteVisualBuilder")
 	_check(instance.get_node_or_null("ProximityArea") is Area3D, "Table proximity Area3D exists")
+	var wheel_rotor: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor")
+	_check(wheel_rotor is AnimatableBody3D, "Wheel rotor is a physics-synchronized AnimatableBody3D")
+	_check(instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack") is StaticBody3D, "Outer ball track remains stationary")
+	var outer_track: Node = instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack")
+	_check(is_instance_valid(outer_track) and outer_track.get_child_count() == 37, "Outer track has a continuous 37-segment rail")
 	_check(instance.get_node_or_null("SlimWorldScreen") != null, "Shared SlimWorldScreen is connected")
 	_check(instance.get_node_or_null("BettingKeypad") != null, "Shared BettingKeypad is connected")
 	_check(instance.get_node_or_null("BettingTerminalDisplay") != null, "Betting terminal display exists")
@@ -50,6 +55,8 @@ func _run() -> void:
 		var key: String = RULES.bet_placement_key(bet_type, selection)
 		_check(RULES.is_valid_bet(bet_type, selection), "Every authored betting position is a valid roulette bet")
 		_check(not actual_keys.has(key), "Betting positions do not duplicate a standard coverage")
+		var spot_anchor: Node = interactable.get_parent()
+		_check(is_instance_valid(spot_anchor.get_node_or_null("InteractionBody/CollisionShape3D")), "Every betting position has a physical hit zone")
 		actual_keys[key] = true
 		type_counts[bet_type] = int(type_counts.get(bet_type, 0)) + 1
 	var expected: Array[String] = RULES.expected_bet_placement_keys()
@@ -64,6 +71,11 @@ func _run() -> void:
 	_check(int(type_counts.get(&"six_line", 0)) == 11, "11 six-line positions exist")
 	_check(int(type_counts.get(&"dozen", 0)) == 3 and int(type_counts.get(&"column", 0)) == 3, "Dozen and column positions exist")
 	_check(int(type_counts.get(&"red", 0)) == 1 and int(type_counts.get(&"black", 0)) == 1 and int(type_counts.get(&"odd", 0)) == 1 and int(type_counts.get(&"even", 0)) == 1 and int(type_counts.get(&"low", 0)) == 1 and int(type_counts.get(&"high", 0)) == 1, "All six outside bets exist")
+
+	if is_instance_valid(visuals):
+		_check(bool(visuals.call("bind_scene")), "Visual builder binds the complete authored wheel and betting layout")
+		_check(visuals.get("bet_spots").size() == 157, "Visual builder binds all 157 betting positions")
+		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
 
 	var spin_button: Node = instance.get_node_or_null("Visuals/WheelAssembly/SpinControl/TerminalButton")
 	_check(is_instance_valid(spin_button), "Physical spin terminal button exists")
