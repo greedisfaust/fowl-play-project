@@ -5,6 +5,8 @@ extends CanvasLayer
 signal report_completed
 signal report_started
 signal report_data_ready
+signal game_over_started
+signal game_over_completed
 
 const COLOR_GOLD := Color(0.91, 0.72, 0.39)
 const COLOR_TEXT := Color(0.91, 0.92, 0.94)
@@ -14,6 +16,8 @@ const SKIP_VOTE_DELAY_SECONDS := 3.0
 const REPORT_DURATION_SECONDS := 15.0
 const REPORT_COMPLETION_WATCHDOG_SECONDS := 20.0
 const REPORT_EVENT_LIMIT := 5
+const GAME_OVER_PLAY_AGAIN := 1
+const GAME_OVER_EXIT := 2
 
 var _wallet: Node
 var _network: Node
@@ -38,6 +42,12 @@ var _report_pending := false
 var _report_data_is_ready := false
 var _skip_votes: Dictionary = {}
 var _report_snapshot: Dictionary = {}
+var _pending_day_result: Dictionary = {}
+var _game_over_running := false
+var _game_over_votes: Dictionary = {}
+var _game_over_root: Control
+var _game_over_status: Label
+var _game_over_result := 0
 
 
 func _ready() -> void:
@@ -53,6 +63,7 @@ func _ready() -> void:
 		_wallet.wager_changed.connect(_on_wager_changed)
 	get_tree().node_added.connect(_on_scene_node_added)
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	call_deferred("_connect_existing_table_sources")
 	visible = false
 
@@ -68,6 +79,7 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_skip_votes.clear()
 		_report_pending = false
 		_report_data_is_ready = false
+		_pending_day_result.clear()
 	elif incoming_day != _day_number:
 		_day_number = incoming_day
 		_player_totals.clear()
@@ -77,6 +89,7 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_skip_votes.clear()
 		_report_pending = false
 		_report_data_is_ready = false
+		_pending_day_result.clear()
 		_initialize_player_series()
 		call_deferred("_connect_existing_table_sources")
 
@@ -137,9 +150,18 @@ func _on_wager_changed(wager_id: String, status: String) -> void:
 		points.append(int(_player_totals.get(tracked_peer, 0)))
 		_player_series[tracked_peer] = points
 	var table_name := str(wager.get("table_id", "casino")).replace("_", " ").to_upper()
-	if net_result != 0:
-		_events.append({"peer_id": peer_id, "name": _player_name(peer_id), "color": _player_color(peer_id).to_html(false), "table": table_name, "net": net_result})
-	if _events.size() > 60:
+	var payload: Dictionary = wager.get("payload", {})
+	_events.append({
+		"peer_id": peer_id,
+		"name": _player_name(peer_id),
+		"color": _player_color(peer_id).to_html(false),
+		"table": table_name,
+		"game": str(payload.get("game", wager.get("table_id", "CASINO"))).to_upper(),
+		"net": net_result,
+		"stake": int(wager.get("stake", 0)),
+		"return_amount": int(wager.get("return_amount", 0)),
+	})
+	if _events.size() > 100:
 		_events.pop_front()
 
 
@@ -155,6 +177,11 @@ func _initialize_player_series() -> void:
 func _on_peer_connected(peer_id: int) -> void:
 	if multiplayer.is_server() and _day_number > 0 and is_instance_valid(_day_manager) and bool(_day_manager.get("day_active")):
 		_ensure_player_series(peer_id)
+
+
+func _on_peer_disconnected(_peer_id: int) -> void:
+	if multiplayer.is_server() and _game_over_running:
+		_try_resolve_game_over_votes()
 
 
 func _ensure_player_series(peer_id: int) -> void:
@@ -185,17 +212,17 @@ func _player_color(peer_id: int) -> Color:
 func _on_day_finished(day_number: int, success: bool, final_wallet: int, quota: int) -> void:
 	if not multiplayer.is_server():
 		return
+	# Do not build the report yet. RunManager resolves the continuation/Game Over
+	# state when MainController emits world_changed, just before this report appears.
+	# Building here would race that transition and show the wrong result.
+	_pending_day_result = {
+		"day": day_number,
+		"success": success,
+		"wallet": final_wallet,
+		"quota": quota,
+	}
 	_report_pending = true
-	# Let CasinoDayManager finish its synchronous table cleanup first. The report
-	# still uses the pre-cleanup wallet snapshot supplied by the day manager.
-	call_deferred("_broadcast_report", day_number, success, final_wallet, quota)
-
-
-func _broadcast_report(day_number: int, success: bool, final_wallet: int, quota: int) -> void:
-	var snapshot := _build_report_snapshot(day_number, success, final_wallet, quota)
-	_report_snapshot = snapshot
-	_report_data_is_ready = true
-	report_data_ready.emit()
+	_report_data_is_ready = false
 
 
 func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, quota: int) -> Dictionary:
@@ -224,17 +251,36 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 	highlights.append("QUOTA %s — FINAL WALLET %s / TARGET %s (%s)" % ["REACHED" if success else "MISSED", _money(final_wallet), _money(quota), margin_text])
 	var run_manager: Node = get_node_or_null("/root/RunManager")
 	var continuation_used := is_instance_valid(run_manager) and bool(run_manager.get("continuation_used"))
-	var game_over := not success and continuation_used
+	var run_phase := int(run_manager.get("phase")) if is_instance_valid(run_manager) else -1
+	var continuation_loan := int(run_manager.get("continuation_loan_amount")) if is_instance_valid(run_manager) else 0
+	var extra_life_used_now := not success and continuation_used and run_phase == 3
+	var game_over := not success and run_phase == 6
 	if day_number == 10 and success:
 		highlights.append("DEBT SETTLED. CONTRACT FULFILLED. THE HOUSE HAS NOTHING LEFT TO SAY.")
+	elif extra_life_used_now:
+		highlights.append("EXTRA LIFE CONSUMED. THE HOUSE EXTENDS %s — 50%% OF YOUR OPENING WALLET. THIS IS YOUR LAST CHANCE." % _money(continuation_loan))
+		if day_number == 10:
+			highlights.append("THE HOUSE IS FORCING ONE FINAL DAY 10 REPLAY. DO NOT WASTE IT.")
+	elif game_over:
+		highlights.append("CONTRACT FAILED. THE HOUSE ALREADY GAVE YOU A CHANCE. NO FURTHER CREDIT. CONTRACT TERMINATED.")
 	elif not success and not continuation_used:
 		var starting_wallet := int(_day_manager.get("starting_wallet")) if is_instance_valid(_day_manager) else 0
 		var house_advance := ceili(float(starting_wallet) * 0.5)
 		var continuation_destination := "A DAY 10 REPLAY" if day_number == 10 else "TOMORROW"
 		highlights.append("THE HOUSE IS EXTENDING YOUR CREDIT. +%s FOR %s — 50%% OF TODAY'S OPENING WALLET. DON'T FAIL THEM AGAIN." % [_money(house_advance), continuation_destination])
-	elif game_over:
-		highlights.append("THE HOUSE ALREADY GAVE YOU A CHANCE. NO FURTHER CREDIT. CONTRACT TERMINATED.")
-	return {"day": day_number, "success": success, "game_over": game_over, "wallet": final_wallet, "quota": quota, "players": players, "events": featured_events, "announcements": announcements, "highlights": highlights}
+	return {
+		"day": day_number,
+		"success": success,
+		"game_over": game_over,
+		"extra_life_used": extra_life_used_now,
+		"continuation_loan": continuation_loan,
+		"wallet": final_wallet,
+		"quota": quota,
+		"players": players,
+		"events": featured_events,
+		"announcements": announcements,
+		"highlights": highlights,
+	}
 
 
 func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dictionary]:
@@ -255,12 +301,46 @@ func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dic
 		})
 	var best_win: Dictionary = {}
 	var worst_loss: Dictionary = {}
+	var net_total := 0
+	var win_count := 0
+	var loss_count := 0
+	var streaks: Dictionary = {}
 	for event: Dictionary in featured_events:
 		var net := int(event.get("net", 0))
-		if net > int(best_win.get("net", 0)):
-			best_win = event
-		if net < int(worst_loss.get("net", 0)):
-			worst_loss = event
+		net_total += net
+		if net > 0:
+			win_count += 1
+			if net > int(best_win.get("net", 0)):
+				best_win = event
+		elif net < 0:
+			loss_count += 1
+			if net < int(worst_loss.get("net", 0)):
+				worst_loss = event
+			var peer_id := int(event.get("peer_id", 0))
+			var streak_key := "%d::%s" % [peer_id, str(event.get("table", "TABLE"))]
+			var streak: Dictionary = streaks.get(streak_key, {"peer_id": peer_id, "table": str(event.get("table", "TABLE")), "count": 0, "direction": 0})
+			streak["count"] = int(streak.get("count", 0)) + 1 if int(streak.get("direction", 0)) == -1 else 1
+			streak["direction"] = -1
+			streaks[streak_key] = streak
+		if net > 0:
+			var peer_id := int(event.get("peer_id", 0))
+			var streak_key := "%d::%s" % [peer_id, str(event.get("table", "TABLE"))]
+			var streak: Dictionary = streaks.get(streak_key, {"peer_id": peer_id, "table": str(event.get("table", "TABLE")), "count": 0, "direction": 0})
+			streak["count"] = int(streak.get("count", 0)) + 1 if int(streak.get("direction", 0)) == 1 else 1
+			streak["direction"] = 1
+			streaks[streak_key] = streak
+		elif net == 0:
+			var peer_id := int(event.get("peer_id", 0))
+			var streak_key := "%d::%s" % [peer_id, str(event.get("table", "TABLE"))]
+			if streaks.has(streak_key):
+				streaks.erase(streak_key)
+	if not featured_events.is_empty():
+		result.append({
+			"tag": "THE HOUSE'S LEDGER",
+			"text": "The team settled %d rounds: %d wins, %d losses. Net result: %s." % [featured_events.size(), win_count, loss_count, _money(net_total)],
+			"color": "D6B36A",
+			"priority": 1,
+		})
 	if not best_win.is_empty():
 		result.append({
 			"tag": "THE HOUSE REMEMBERS",
@@ -274,6 +354,19 @@ func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dic
 			"text": "%s donated %s at %s. The House appreciates your contribution." % [str(worst_loss.get("name", "A PLAYER")), _money(absi(int(worst_loss.get("net", 0)))), str(worst_loss.get("table", "THE TABLE"))],
 			"color": "FF7777",
 			"priority": 2,
+		})
+	for streak_value: Variant in streaks.values():
+		var streak: Dictionary = streak_value
+		var count := int(streak.get("count", 0))
+		if count < 3:
+			continue
+		var peer_id := int(streak.get("peer_id", 0))
+		var winning_streak := int(streak.get("direction", 0)) > 0
+		result.append({
+			"tag": "A RUN OF LUCK" if winning_streak else "THE HOUSE SEES A PATTERN",
+			"text": "%s %s %d consecutive rounds at %s." % [_player_name(peer_id), "won" if winning_streak else "lost", count, str(streak.get("table", "TABLE"))],
+			"color": _player_color(peer_id).to_html(false) if winning_streak else "FF7777",
+			"priority": 3,
 		})
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("priority", 0)) > int(b.get("priority", 0)))
 	if result.size() > 4:
@@ -454,19 +547,227 @@ func _watchdog_report_completion() -> void:
 
 func present_for_transition() -> void:
 	if multiplayer.is_server():
-		if _report_pending and not _report_data_is_ready:
-			await report_data_ready
-		if _report_data_is_ready:
+		if not _report_pending and is_instance_valid(_day_manager):
+			var day_snapshot: Dictionary = _day_manager.call("get_snapshot")
+			if bool(day_snapshot.get("day_result_recorded", false)):
+				_pending_day_result = {
+					"day": int(day_snapshot.get("day_number", 0)),
+					"success": bool(day_snapshot.get("day_success", false)),
+					"wallet": int(day_snapshot.get("final_wallet_snapshot", 0)),
+					"quota": int(day_snapshot.get("daily_quota", 0)),
+				}
+				_report_pending = true
+		if _report_pending:
+			_report_snapshot = _build_report_snapshot(
+				int(_pending_day_result.get("day", 0)),
+				bool(_pending_day_result.get("success", false)),
+				int(_pending_day_result.get("wallet", 0)),
+				int(_pending_day_result.get("quota", 0))
+			)
+			_report_pending = false
+			_pending_day_result.clear()
 			if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 				_rpc_start_report(_report_snapshot)
 			else:
 				rpc("_rpc_start_report", _report_snapshot)
-			_report_data_is_ready = false
-	else:
-		if not _report_running:
-			await report_started
+	elif not _report_running:
+		await report_started
 	if _report_running:
 		await report_completed
+	if not bool(_report_snapshot.get("game_over", false)):
+		return
+	if multiplayer.is_server():
+		if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+			_rpc_start_game_over()
+		else:
+			rpc("_rpc_start_game_over")
+	elif not _game_over_running:
+		await game_over_started
+	if _game_over_running:
+		await game_over_completed
+	if multiplayer.is_server() and _game_over_result == GAME_OVER_EXIT:
+		_exit_game_over_session()
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_start_game_over() -> void:
+	if _game_over_running:
+		return
+	_game_over_running = true
+	_game_over_votes.clear()
+	_game_over_result = 0
+	_build_game_over_ui()
+	game_over_started.emit()
+
+
+func _build_game_over_ui() -> void:
+	if is_instance_valid(_game_over_root):
+		_game_over_root.queue_free()
+	_game_over_root = Control.new()
+	_game_over_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_game_over_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_game_over_root)
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.004, 0.006, 0.010, 0.985)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	_game_over_root.add_child(backdrop)
+	var panel := PanelContainer.new()
+	panel.anchor_left = 0.5
+	panel.anchor_top = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_bottom = 0.5
+	panel.offset_left = -390.0
+	panel.offset_top = -215.0
+	panel.offset_right = 390.0
+	panel.offset_bottom = 215.0
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.025, 0.018, 0.021, 0.99)
+	panel_style.border_color = Color("#9D3939")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(5)
+	panel_style.content_margin_left = 34
+	panel_style.content_margin_right = 34
+	panel_style.content_margin_top = 28
+	panel_style.content_margin_bottom = 28
+	panel.add_theme_stylebox_override("panel", panel_style)
+	_game_over_root.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 18)
+	panel.add_child(content)
+	var title := _make_label("GAME OVER", 38, Color("#FF6268"), true)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(title)
+	var contract := _make_label("CONTRACT TERMINATED", 15, COLOR_GOLD, true)
+	contract.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(contract)
+	var message := _make_label("THE HOUSE GAVE YOU ONE EXTRA LIFE. YOU SPENT IT.\nYOUR DEBT REMAINS UNPAID.", 13, COLOR_TEXT, true)
+	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(message)
+	var prompt := _make_label("WOULD YOU LIKE TO SIGN A NEW CONTRACT?", 13, COLOR_MUTED, true)
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(prompt)
+	_game_over_status = _make_label("EVERY PLAYER MUST VOTE.", 11, COLOR_MUTED, false)
+	_game_over_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(_game_over_status)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 20)
+	content.add_child(buttons)
+	var play_button := Button.new()
+	play_button.text = "PLAY AGAIN  /  DAY 01  /  $1,000"
+	play_button.custom_minimum_size = Vector2(300, 58)
+	play_button.add_theme_font_size_override("font_size", 13)
+	play_button.pressed.connect(_submit_game_over_vote.bind(GAME_OVER_PLAY_AGAIN))
+	buttons.add_child(play_button)
+	var exit_button := Button.new()
+	exit_button.text = "EXIT  /  LEAVE SESSION"
+	exit_button.custom_minimum_size = Vector2(230, 58)
+	exit_button.add_theme_font_size_override("font_size", 13)
+	exit_button.pressed.connect(_submit_game_over_vote.bind(GAME_OVER_EXIT))
+	buttons.add_child(exit_button)
+	_game_over_root.modulate.a = 0.0
+	var entrance := create_tween()
+	entrance.tween_property(_game_over_root, "modulate:a", 1.0, 0.6)
+
+
+func _submit_game_over_vote(choice: int) -> void:
+	if not _game_over_running or choice not in [GAME_OVER_PLAY_AGAIN, GAME_OVER_EXIT]:
+		return
+	var local_peer := multiplayer.get_unique_id()
+	if multiplayer.is_server():
+		_register_game_over_vote(local_peer, choice)
+	else:
+		rpc_id(1, "_rpc_submit_game_over_vote", choice)
+	_set_game_over_buttons_disabled(true)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_submit_game_over_vote(choice: int) -> void:
+	if not multiplayer.is_server() or not _game_over_running:
+		return
+	var sender := multiplayer.get_remote_sender_id()
+	if sender <= 0 or not multiplayer.get_peers().has(sender):
+		return
+	if choice not in [GAME_OVER_PLAY_AGAIN, GAME_OVER_EXIT]:
+		return
+	_register_game_over_vote(sender, choice)
+
+
+func _register_game_over_vote(peer_id: int, choice: int) -> void:
+	if _game_over_votes.has(peer_id):
+		return
+	_game_over_votes[peer_id] = choice
+	_update_game_over_status()
+	_try_resolve_game_over_votes()
+
+
+func _try_resolve_game_over_votes() -> void:
+	if not multiplayer.is_server() or not _game_over_running:
+		return
+	var expected := multiplayer.get_peers().size() + 1
+	if _game_over_votes.size() < expected:
+		_update_game_over_status()
+		return
+	var replay := true
+	for vote_value: Variant in _game_over_votes.values():
+		if int(vote_value) != GAME_OVER_PLAY_AGAIN:
+			replay = false
+			break
+	if replay:
+		var run_manager: Node = get_node_or_null("/root/RunManager")
+		if not is_instance_valid(run_manager):
+			_game_over_status.text = "RUN MANAGER UNAVAILABLE — CANNOT RESTART."
+			return
+		var restart_result: Dictionary = run_manager.call("begin_new_run")
+		if not bool(restart_result.get("ok", false)):
+			_game_over_status.text = "RESTART FAILED: %s" % str(restart_result.get("reason", "UNKNOWN"))
+			return
+		_game_over_result = GAME_OVER_PLAY_AGAIN
+	else:
+		_game_over_result = GAME_OVER_EXIT
+	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		_rpc_finish_game_over(_game_over_result)
+	else:
+		rpc("_rpc_finish_game_over", _game_over_result)
+
+
+func _update_game_over_status() -> void:
+	if not is_instance_valid(_game_over_status):
+		return
+	var expected := multiplayer.get_peers().size() + 1
+	_game_over_status.text = "VOTES RECEIVED: %d / %d  —  WAITING FOR THE WHOLE CREW" % [_game_over_votes.size(), expected]
+
+
+func _set_game_over_buttons_disabled(disabled: bool) -> void:
+	if not is_instance_valid(_game_over_root):
+		return
+	for button: Button in _game_over_root.find_children("*", "Button", true, false):
+		button.disabled = disabled
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_finish_game_over(choice: int) -> void:
+	_game_over_result = choice
+	_game_over_running = false
+	if is_instance_valid(_game_over_root):
+		var fade := create_tween()
+		fade.tween_property(_game_over_root, "modulate:a", 0.0, 0.4)
+		await fade.finished
+		_game_over_root.queue_free()
+	_game_over_root = null
+	game_over_completed.emit()
+
+
+func _exit_game_over_session() -> void:
+	var network: Node = get_node_or_null("/root/Network")
+	if is_instance_valid(network) and network.get("peer") != null:
+		network.call_deferred("shutdown")
+	else:
+		var run_manager: Node = get_node_or_null("/root/RunManager")
+		if is_instance_valid(run_manager):
+			run_manager.call("reset_for_session_end")
 
 
 func _build_report_ui() -> void:
@@ -507,7 +808,8 @@ func _build_report_ui() -> void:
 	_title.offset_top = 0
 	_title.offset_bottom = 48
 	layout.add_child(_title)
-	_subtitle = _make_label("DAILY PERFORMANCE REPORT", 12, COLOR_MUTED, true)
+	var subtitle_text := "EXTRA LIFE CONSUMED — HOUSE CREDIT +%s" % _money(int(_report_snapshot.get("continuation_loan", 0))) if bool(_report_snapshot.get("extra_life_used", false)) else "DAILY PERFORMANCE REPORT"
+	_subtitle = _make_label(subtitle_text, 13 if bool(_report_snapshot.get("extra_life_used", false)) else 12, Color("#F0B46B") if bool(_report_snapshot.get("extra_life_used", false)) else COLOR_MUTED, true)
 	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_subtitle.anchor_left = 0
 	_subtitle.anchor_right = 1
