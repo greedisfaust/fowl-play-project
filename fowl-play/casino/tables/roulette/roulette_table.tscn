@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dkt01fer1v5l5" path="res://casino/tables/roulette/roulette_table.gd" id="1_table"]
 [ext_resource type="Script" uid="uid://sq33htuguo2k" path="res://casino/tables/roulette/roulette_visual_builder.gd" id="2_visual"]
-[ext_resource type="Script" uid="uid://dd5c04repreo1" path="res://interaction/interactable.gd" id="3_interactable"]
 [ext_resource type="PackedScene" uid="uid://bdeoylmurx7ov" path="res://casino/terminals/components/terminal_button.tscn" id="4_terminal_button"]
 [ext_resource type="Script" uid="uid://dmvo854545ehc" path="res://casino/terminals/display/betting_terminal_display.gd" id="5_display"]
 [ext_resource type="Resource" path="res://casino/tables/roulette/roulette_terminal_profile.tres" id="6_profile"]
@@ -19,519 +18,32 @@ size = Vector3(2.04, 0.12, 3.5)
 [sub_resource type="BoxShape3D" id="TableLegCollisionShape"]
 size = Vector3(0.18, 0.82, 0.18)
 
-[sub_resource type="StandardMaterial3D" id="Mat_dark"]
-albedo_color = Color(0.045, 0.035, 0.03, 1)
-metallic = 0.38
-roughness = 0.35
+[sub_resource type="StandardMaterial3D" id="Mat_walnut"]
+albedo_color = Color(0.105, 0.043, 0.021, 1)
+metallic = 0.28
+roughness = 0.31
 
 [sub_resource type="BoxMesh" id="SpotMesh"]
-size = Vector3(0.19, 0.025, 0.09011719)
+size = Vector3(0.19, 0.025, 0.045058593)
+
+[sub_resource type="BoxMesh" id="TableTopMesh"]
+size = Vector3(2.04, 0.12, 1.741272)
+
+[sub_resource type="BoxMesh" id="TableLegMesh"]
+size = Vector3(0.18, 0.82, 0.18)
 
 [sub_resource type="StandardMaterial3D" id="Mat_gold"]
 albedo_color = Color(0.72, 0.49, 0.19, 1)
 metallic = 0.82
 roughness = 0.24
 
-[sub_resource type="StandardMaterial3D" id="Mat_walnut"]
-albedo_color = Color(0.105, 0.043, 0.021, 1)
-metallic = 0.28
-roughness = 0.31
-
-[sub_resource type="BoxMesh" id="TableTopMesh"]
-size = Vector3(2.04, 0.12, 3.5)
-
-[sub_resource type="BoxMesh" id="TableLegMesh"]
-size = Vector3(0.18, 0.82, 0.18)
-
 [sub_resource type="BoxMesh" id="TableFootMesh"]
 size = Vector3(0.22, 0.08, 0.22)
 
-[sub_resource type="StandardMaterial3D" id="Mat_felt"]
-albedo_color = Color(0.025, 0.18, 0.09, 1)
-roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="Mat_green"]
-albedo_color = Color(0.035, 0.34, 0.18, 1)
-roughness = 0.38
-
-[sub_resource type="BoxShape3D" id="SpotShape_0"]
-size = Vector3(0.8, 0.1, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="Mat_red"]
-albedo_color = Color(0.55, 0.055, 0.055, 1)
-roughness = 0.38
-
-[sub_resource type="BoxShape3D" id="SpotShape_1"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="Mat_black"]
-albedo_color = Color(0.025, 0.03, 0.035, 1)
-roughness = 0.38
-
-[sub_resource type="BoxShape3D" id="SpotShape_2"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_3"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_4"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_5"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_6"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_7"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_8"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_9"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_10"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_11"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_12"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_13"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_14"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_15"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_16"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_17"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_18"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_19"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_20"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_21"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_22"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_23"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_24"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_25"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_26"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_27"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_28"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_29"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_30"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_31"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_32"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_33"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_34"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_35"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_36"]
-size = Vector3(0.15, 0.1, 0.13)
-
-[sub_resource type="BoxShape3D" id="SpotShape_37"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_38"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_39"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_40"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_41"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_42"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_43"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_44"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_45"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_46"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_47"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_48"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_49"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_50"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_51"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_52"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_53"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_54"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_55"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_56"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_57"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_58"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_59"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_60"]
-size = Vector3(0.08, 0.1, 0.12)
-
-[sub_resource type="BoxShape3D" id="SpotShape_61"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_62"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_63"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_64"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_65"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_66"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_67"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_68"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_69"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_70"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_71"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_72"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_73"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_74"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_75"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_76"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_77"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_78"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_79"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_80"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_81"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_82"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_83"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_84"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_85"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_86"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_87"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_88"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_89"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_90"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_91"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_92"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_93"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_94"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_95"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_96"]
-size = Vector3(0.14, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_97"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_98"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_99"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_100"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_101"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_102"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_103"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_104"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_105"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_106"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_107"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_108"]
-size = Vector3(0.09, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_109"]
-size = Vector3(0.08, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_110"]
-size = Vector3(0.08, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_111"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_112"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_113"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_114"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_115"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_116"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_117"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_118"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_119"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_120"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_121"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_122"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_123"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_124"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_125"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_126"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_127"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_128"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_129"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_130"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_131"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_132"]
-size = Vector3(0.05, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_133"]
-size = Vector3(0.08, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_134"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_135"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_136"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_137"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_138"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_139"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_140"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_141"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_142"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_143"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_144"]
-size = Vector3(0.09, 0.1, 0.08)
-
-[sub_resource type="BoxShape3D" id="SpotShape_145"]
-size = Vector3(0.16, 0.1, 0.16)
-
-[sub_resource type="BoxShape3D" id="SpotShape_146"]
-size = Vector3(0.16, 0.1, 0.16)
-
-[sub_resource type="BoxShape3D" id="SpotShape_147"]
-size = Vector3(0.16, 0.1, 0.16)
-
-[sub_resource type="BoxShape3D" id="SpotShape_148"]
-size = Vector3(0.16, 0.1, 0.16)
-
-[sub_resource type="BoxShape3D" id="SpotShape_149"]
-size = Vector3(0.16, 0.1, 0.16)
-
-[sub_resource type="BoxShape3D" id="SpotShape_150"]
-size = Vector3(0.16, 0.1, 0.16)
-
-[sub_resource type="BoxShape3D" id="SpotShape_151"]
-size = Vector3(0.15, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_152"]
-size = Vector3(0.15, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_153"]
-size = Vector3(0.15, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_154"]
-size = Vector3(0.15, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_155"]
-size = Vector3(0.15, 0.1, 0.15)
-
-[sub_resource type="BoxShape3D" id="SpotShape_156"]
-size = Vector3(0.15, 0.1, 0.15)
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.045, 0.035, 0.03, 1)
+metallic = 0.38
+roughness = 0.35
 
 [sub_resource type="CylinderMesh" id="WheelSupportMesh"]
 top_radius = 0.875
@@ -559,11 +71,23 @@ top_radius = 0.42
 bottom_radius = 0.42
 height = 0.13
 
+[sub_resource type="StandardMaterial3D" id="Mat_green"]
+albedo_color = Color(0.035, 0.34, 0.18, 1)
+roughness = 0.38
+
 [sub_resource type="BoxMesh" id="PocketSurfaceMesh"]
 size = Vector3(0.094, 0.018, 0.11)
 
 [sub_resource type="BoxMesh" id="PocketDividerVisualMesh"]
 size = Vector3(0.012, 0.04, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color(0.55, 0.055, 0.055, 1)
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_black"]
+albedo_color = Color(0.025, 0.03, 0.035, 1)
+roughness = 0.38
 
 [sub_resource type="BoxShape3D" id="PocketFloorShape"]
 size = Vector3(0.094, 0.035, 0.11)
@@ -607,21 +131,6 @@ pixel_size = 0.0024
 
 [sub_resource type="BoxShape3D" id="ProximityShape"]
 size = Vector3(6.5, 3, 6.5)
-[sub_resource type="StandardMaterial3D" id="Mat_RouletteRed"]
-albedo_color = Color(0.48, 0.055, 0.075, 1)
-metallic = 0.16
-roughness = 0.32
-
-[sub_resource type="StandardMaterial3D" id="Mat_RouletteBlack"]
-albedo_color = Color(0.035, 0.043, 0.052, 1)
-metallic = 0.28
-roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="Mat_RouletteGreen"]
-albedo_color = Color(0.035, 0.24, 0.145, 1)
-metallic = 0.18
-roughness = 0.34
-
 
 [node name="RouletteTable" type="Node3D" unique_id=1194489626 node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display", "spin_interactable")]
 script = ExtResource("1_table")
@@ -632,689 +141,236 @@ spin_interactable = NodePath("Visuals/WheelAssembly/SpinControl/TerminalButton/I
 table_id = "roulette_main"
 game_id = "roulette"
 
-[node name="Spot_straight_00" parent="Visuals/BettingLayout" unique_id=165095837 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, -1.443)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_00" parent="." unique_id=165095837 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, -1.443)
 button_id = &"BET_STRAIGHT_0"
 display_text = "0"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_00"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 0
-metadata/roulette_spot_id = "straight_00"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_00/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteGreen")
-
-[node name="Spot_straight_01" parent="Visuals/BettingLayout" unique_id=1119589871 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, -1.22)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_01" parent="." unique_id=1119589871 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, -1.22)
 button_id = &"BET_STRAIGHT_1"
 display_text = "1"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_01"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 1
-metadata/roulette_spot_id = "straight_01"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_01/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_02" parent="Visuals/BettingLayout" unique_id=994719363 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, -1.22)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_02" parent="." unique_id=994719363 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, -1.22)
 button_id = &"BET_STRAIGHT_2"
 display_text = "2"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_02"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 2
-metadata/roulette_spot_id = "straight_02"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_02/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_03" parent="Visuals/BettingLayout" unique_id=1051473268 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, -1.22)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_03" parent="." unique_id=1051473268 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, -1.22)
 button_id = &"BET_STRAIGHT_3"
 display_text = "3"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_03"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 3
-metadata/roulette_spot_id = "straight_03"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_03/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_04" parent="Visuals/BettingLayout" unique_id=1582956023 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, -0.997)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_04" parent="." unique_id=1582956023 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, -0.997)
 button_id = &"BET_STRAIGHT_4"
 display_text = "4"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_04"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 4
-metadata/roulette_spot_id = "straight_04"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_04/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_05" parent="Visuals/BettingLayout" unique_id=298188355 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, -0.997)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_05" parent="." unique_id=298188355 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, -0.997)
 button_id = &"BET_STRAIGHT_5"
 display_text = "5"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_05"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 5
-metadata/roulette_spot_id = "straight_05"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_05/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_06" parent="Visuals/BettingLayout" unique_id=190743826 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, -0.997)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_06" parent="." unique_id=190743826 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, -0.997)
 button_id = &"BET_STRAIGHT_6"
 display_text = "6"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_06"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 6
-metadata/roulette_spot_id = "straight_06"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_06/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_07" parent="Visuals/BettingLayout" unique_id=1099778587 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, -0.774)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_07" parent="." unique_id=1099778587 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, -0.774)
 button_id = &"BET_STRAIGHT_7"
 display_text = "7"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_07"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 7
-metadata/roulette_spot_id = "straight_07"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_07/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_08" parent="Visuals/BettingLayout" unique_id=1155323309 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, -0.774)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_08" parent="." unique_id=1155323309 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, -0.774)
 button_id = &"BET_STRAIGHT_8"
 display_text = "8"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_08"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 8
-metadata/roulette_spot_id = "straight_08"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_08/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_09" parent="Visuals/BettingLayout" unique_id=411893954 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, -0.774)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_09" parent="." unique_id=411893954 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, -0.774)
 button_id = &"BET_STRAIGHT_9"
 display_text = "9"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_09"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 9
-metadata/roulette_spot_id = "straight_09"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_09/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_10" parent="Visuals/BettingLayout" unique_id=250511484 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, -0.551)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_10" parent="." unique_id=250511484 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, -0.551)
 button_id = &"BET_STRAIGHT_10"
 display_text = "10"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_10"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 10
-metadata/roulette_spot_id = "straight_10"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_10/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_11" parent="Visuals/BettingLayout" unique_id=349508015 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, -0.551)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_11" parent="." unique_id=349508015 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, -0.551)
 button_id = &"BET_STRAIGHT_11"
 display_text = "11"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_11"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 11
-metadata/roulette_spot_id = "straight_11"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_11/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_12" parent="Visuals/BettingLayout" unique_id=1348362295 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, -0.551)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_12" parent="." unique_id=1348362295 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, -0.551)
 button_id = &"BET_STRAIGHT_12"
 display_text = "12"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_12"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 12
-metadata/roulette_spot_id = "straight_12"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_12/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_13" parent="Visuals/BettingLayout" unique_id=1301232977 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, -0.328)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_13" parent="." unique_id=1301232977 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, -0.328)
 button_id = &"BET_STRAIGHT_13"
 display_text = "13"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_13"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 13
-metadata/roulette_spot_id = "straight_13"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_13/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_14" parent="Visuals/BettingLayout" unique_id=995790456 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, -0.328)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_14" parent="." unique_id=995790456 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, -0.328)
 button_id = &"BET_STRAIGHT_14"
 display_text = "14"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_14"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 14
-metadata/roulette_spot_id = "straight_14"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_14/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_15" parent="Visuals/BettingLayout" unique_id=1001884668 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, -0.328)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_15" parent="." unique_id=1001884668 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, -0.328)
 button_id = &"BET_STRAIGHT_15"
 display_text = "15"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_15"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 15
-metadata/roulette_spot_id = "straight_15"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_15/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_16" parent="Visuals/BettingLayout" unique_id=734822121 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, -0.105)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_16" parent="." unique_id=734822121 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, -0.105)
 button_id = &"BET_STRAIGHT_16"
 display_text = "16"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_16"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 16
-metadata/roulette_spot_id = "straight_16"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_16/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_17" parent="Visuals/BettingLayout" unique_id=1070708251 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, -0.105)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_17" parent="." unique_id=1070708251 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, -0.105)
 button_id = &"BET_STRAIGHT_17"
 display_text = "17"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_17"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 17
-metadata/roulette_spot_id = "straight_17"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_17/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_18" parent="Visuals/BettingLayout" unique_id=962267798 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, -0.105)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_18" parent="." unique_id=962267798 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, -0.105)
 button_id = &"BET_STRAIGHT_18"
 display_text = "18"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_18"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 18
-metadata/roulette_spot_id = "straight_18"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_18/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_19" parent="Visuals/BettingLayout" unique_id=1174043703 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, 0.118)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_19" parent="." unique_id=1174043703 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, 0.118)
 button_id = &"BET_STRAIGHT_19"
 display_text = "19"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_19"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 19
-metadata/roulette_spot_id = "straight_19"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_19/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_20" parent="Visuals/BettingLayout" unique_id=919245393 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, 0.118)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_20" parent="." unique_id=919245393 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, 0.118)
 button_id = &"BET_STRAIGHT_20"
 display_text = "20"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_20"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 20
-metadata/roulette_spot_id = "straight_20"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_20/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_21" parent="Visuals/BettingLayout" unique_id=1945168551 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, 0.118)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_21" parent="." unique_id=1945168551 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, 0.118)
 button_id = &"BET_STRAIGHT_21"
 display_text = "21"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_21"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 21
-metadata/roulette_spot_id = "straight_21"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_21/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_22" parent="Visuals/BettingLayout" unique_id=1083610872 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, 0.341)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_22" parent="." unique_id=1083610872 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, 0.341)
 button_id = &"BET_STRAIGHT_22"
 display_text = "22"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_22"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 22
-metadata/roulette_spot_id = "straight_22"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_22/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_23" parent="Visuals/BettingLayout" unique_id=488663289 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, 0.341)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_23" parent="." unique_id=488663289 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, 0.341)
 button_id = &"BET_STRAIGHT_23"
 display_text = "23"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_23"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 23
-metadata/roulette_spot_id = "straight_23"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_23/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_24" parent="Visuals/BettingLayout" unique_id=658469460 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, 0.341)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_24" parent="." unique_id=658469460 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, 0.341)
 button_id = &"BET_STRAIGHT_24"
 display_text = "24"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_24"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 24
-metadata/roulette_spot_id = "straight_24"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_24/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_25" parent="Visuals/BettingLayout" unique_id=1648184716 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, 0.564)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_25" parent="." unique_id=1648184716 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, 0.564)
 button_id = &"BET_STRAIGHT_25"
 display_text = "25"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_25"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 25
-metadata/roulette_spot_id = "straight_25"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_25/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_26" parent="Visuals/BettingLayout" unique_id=162725059 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, 0.564)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_26" parent="." unique_id=162725059 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, 0.564)
 button_id = &"BET_STRAIGHT_26"
 display_text = "26"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_26"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 26
-metadata/roulette_spot_id = "straight_26"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_26/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_27" parent="Visuals/BettingLayout" unique_id=1586267934 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, 0.564)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_27" parent="." unique_id=1586267934 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, 0.564)
 button_id = &"BET_STRAIGHT_27"
 display_text = "27"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_27"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 27
-metadata/roulette_spot_id = "straight_27"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_27/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_28" parent="Visuals/BettingLayout" unique_id=834359541 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, 0.787)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_28" parent="." unique_id=834359541 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, 0.787)
 button_id = &"BET_STRAIGHT_28"
 display_text = "28"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_28"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 28
-metadata/roulette_spot_id = "straight_28"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_28/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_29" parent="Visuals/BettingLayout" unique_id=1635184803 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, 0.787)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_29" parent="." unique_id=1635184803 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, 0.787)
 button_id = &"BET_STRAIGHT_29"
 display_text = "29"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_29"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 29
-metadata/roulette_spot_id = "straight_29"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_29/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_30" parent="Visuals/BettingLayout" unique_id=1639425698 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, 0.787)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_30" parent="." unique_id=1639425698 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, 0.787)
 button_id = &"BET_STRAIGHT_30"
 display_text = "30"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_30"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 30
-metadata/roulette_spot_id = "straight_30"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_30/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_31" parent="Visuals/BettingLayout" unique_id=683001046 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, 1.01)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_31" parent="." unique_id=683001046 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, 1.01)
 button_id = &"BET_STRAIGHT_31"
 display_text = "31"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_31"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 31
-metadata/roulette_spot_id = "straight_31"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_31/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_32" parent="Visuals/BettingLayout" unique_id=335475896 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, 1.01)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_32" parent="." unique_id=335475896 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, 1.01)
 button_id = &"BET_STRAIGHT_32"
 display_text = "32"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_32"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 32
-metadata/roulette_spot_id = "straight_32"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_32/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_33" parent="Visuals/BettingLayout" unique_id=1800071956 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, 1.01)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_33" parent="." unique_id=1800071956 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, 1.01)
 button_id = &"BET_STRAIGHT_33"
 display_text = "33"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_33"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 33
-metadata/roulette_spot_id = "straight_33"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_33/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_34" parent="Visuals/BettingLayout" unique_id=991907042 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.03, 1.233)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_34" parent="." unique_id=991907042 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.42, -0.03, 1.233)
 button_id = &"BET_STRAIGHT_34"
 display_text = "34"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_34"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 34
-metadata/roulette_spot_id = "straight_34"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_34/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_straight_35" parent="Visuals/BettingLayout" unique_id=1494247957 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, -0.03, 1.233)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_35" parent="." unique_id=1494247957 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -0.152, -0.03, 1.233)
 button_id = &"BET_STRAIGHT_35"
 display_text = "35"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_35"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 35
-metadata/roulette_spot_id = "straight_35"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_35/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_straight_36" parent="Visuals/BettingLayout" unique_id=887288459 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.116, -0.03, 1.233)
-scale = Vector3(1.28, 1.28, 1.28)
+[node name="Visuals_BettingLayout#Spot_straight_36" parent="." unique_id=887288459 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0.116, -0.03, 1.233)
 button_id = &"BET_STRAIGHT_36"
 display_text = "36"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_straight_36"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "straight"
-metadata/roulette_selection = 36
-metadata/roulette_spot_id = "straight_36"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_straight_36/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_dozen_1" parent="Visuals/BettingLayout" unique_id=1909629816 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, -0.03, -0.845)
-scale = Vector3(1.72, 1.72, 1.72)
+[node name="Visuals_BettingLayout#Spot_dozen_1" parent="." unique_id=1909629816 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.72, 0, 0, 0, 1.72, 0, 0, 0, 1.72, 0.78, -0.03, -0.845)
 button_id = &"BET_DOZEN_1"
 display_text = "1ST 12"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_dozen_1"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "dozen"
-metadata/roulette_selection = 1
-metadata/roulette_spot_id = "dozen_1"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_dozen_1/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteGreen")
-
-[node name="Spot_dozen_2" parent="Visuals/BettingLayout" unique_id=1098514962 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, -0.03, -0.095)
-scale = Vector3(1.72, 1.72, 1.72)
+[node name="Visuals_BettingLayout#Spot_dozen_2" parent="." unique_id=1098514962 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.72, 0, 0, 0, 1.72, 0, 0, 0, 1.72, 0.78, -0.03, -0.095)
 button_id = &"BET_DOZEN_2"
 display_text = "2ND 12"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_dozen_2"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "dozen"
-metadata/roulette_selection = 2
-metadata/roulette_spot_id = "dozen_2"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_dozen_2/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteGreen")
-
-[node name="Spot_dozen_3" parent="Visuals/BettingLayout" unique_id=1481313452 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, -0.03, 0.655)
-scale = Vector3(1.72, 1.72, 1.72)
+[node name="Visuals_BettingLayout#Spot_dozen_3" parent="." unique_id=1481313452 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.72, 0, 0, 0, 1.72, 0, 0, 0, 1.72, 0.78, -0.03, 0.655)
 button_id = &"BET_DOZEN_3"
 display_text = "3RD 12"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_dozen_3"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "dozen"
-metadata/roulette_selection = 3
-metadata/roulette_spot_id = "dozen_3"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_dozen_3/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteGreen")
-
-[node name="Spot_red" parent="Visuals/BettingLayout" unique_id=731272512 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.03, 1.45)
-scale = Vector3(1.36, 1.36, 1.36)
+[node name="Visuals_BettingLayout#Spot_red" parent="." unique_id=731272512 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.36, 0, 0, 0, 1.36, 0, 0, 0, 1.36, -0.6, -0.03, 1.45)
 button_id = &"BET_RED"
 display_text = "RED"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_red"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "red"
-metadata/roulette_spot_id = "red"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_red/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteRed")
-
-[node name="Spot_black" parent="Visuals/BettingLayout" unique_id=1591599084 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, -0.03, 1.45)
-scale = Vector3(1.36, 1.36, 1.36)
+[node name="Visuals_BettingLayout#Spot_black" parent="." unique_id=1591599084 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.36, 0, 0, 0, 1.36, 0, 0, 0, 1.36, -0.36, -0.03, 1.45)
 button_id = &"BET_BLACK"
 display_text = "BLACK"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_black"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "black"
-metadata/roulette_spot_id = "black"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_black/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteBlack")
-
-[node name="Spot_odd" parent="Visuals/BettingLayout" unique_id=377972767 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, -0.03, 1.45)
-scale = Vector3(1.36, 1.36, 1.36)
+[node name="Visuals_BettingLayout#Spot_odd" parent="." unique_id=377972767 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.36, 0, 0, 0, 1.36, 0, 0, 0, 1.36, -0.12, -0.03, 1.45)
 button_id = &"BET_ODD"
 display_text = "ODD"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_odd"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "odd"
-metadata/roulette_spot_id = "odd"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_odd/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteGreen")
-
-[node name="Spot_even" parent="Visuals/BettingLayout" unique_id=1185735055 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.03, 1.45)
-scale = Vector3(1.36, 1.36, 1.36)
+[node name="Visuals_BettingLayout#Spot_even" parent="." unique_id=1185735055 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.36, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.12, -0.03, 1.45)
 button_id = &"BET_EVEN"
 display_text = "EVEN"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_even"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "even"
-metadata/roulette_spot_id = "even"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_even/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteGreen")
-
-[node name="Spot_low" parent="Visuals/BettingLayout" unique_id=1228692777 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, -0.03, 1.45)
-scale = Vector3(1.36, 1.36, 1.36)
+[node name="Visuals_BettingLayout#Spot_low" parent="." unique_id=1228692777 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.36, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.36, -0.03, 1.45)
 button_id = &"BET_LOW"
 display_text = "1-18"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_low"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "low"
-metadata/roulette_spot_id = "low"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_low/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteGreen")
-
-[node name="Spot_high" parent="Visuals/BettingLayout" unique_id=897177491 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.03, 1.45)
-scale = Vector3(1.36, 1.36, 1.36)
+[node name="Visuals_BettingLayout#Spot_high" parent="." unique_id=897177491 instance=ExtResource("4_terminal_button")]
+transform = Transform3D(1.36, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0.6, -0.03, 1.45)
 button_id = &"BET_HIGH"
 display_text = "19-36"
 
-[node name="Interactable" parent="Visuals/BettingLayout/Spot_high"]
-outline_width_multiplier = 0.28
-metadata/roulette_bet_type = "high"
-metadata/roulette_spot_id = "high"
-
-[node name="KeyMesh" parent="Visuals/BettingLayout/Spot_high/Visuals/ButtonKey"]
-material_override = SubResource("Mat_RouletteGreen")
 [node name="Visuals" type="Node3D" parent="." unique_id=820971713]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("2_visual")
@@ -1330,7 +386,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.42)
 shape = SubResource("TableTopCollisionShape")
 
 [node name="TableLegShape_LF" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1254045125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_LB" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=874856088]
@@ -1338,7 +394,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, 1.84)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_RF" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1737081827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableLegShape_RB" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=589744396]
@@ -1346,17 +402,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, 1.84)
 shape = SubResource("TableLegCollisionShape")
 
 [node name="TableBody" type="MeshInstance3D" parent="Visuals" unique_id=1842099856]
-transform = Transform3D(10.52632, 0, 0, 0, 7, 0, 0, 0, 38.88889, 0, 0.82, 0.42)
+transform = Transform3D(10.52632, 0, 0, 0, 7, 0, 0, 0, 38.88889, -3.5527137e-15, 0.82, 1.2961394)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("SpotMesh")
 
 [node name="TableTop" type="MeshInstance3D" parent="Visuals" unique_id=1916261935]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5527137e-15, 1, 1.299364)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableTopMesh")
 
 [node name="TableLeg_LF" type="MeshInstance3D" parent="Visuals" unique_id=1384170915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.41, -1)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableLegMesh")
 
@@ -1376,7 +432,7 @@ material_override = SubResource("Mat_gold")
 mesh = SubResource("TableFootMesh")
 
 [node name="TableLeg_RF" type="MeshInstance3D" parent="Visuals" unique_id=1766873755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.41, -1)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableLegMesh")
 
@@ -1397,11 +453,6 @@ mesh = SubResource("TableFootMesh")
 
 [node name="BettingLayout" type="Node3D" parent="Visuals" unique_id=113356287]
 transform = Transform3D(-0.028991386, -0.21098737, -0.39687598, -0.0051973574, 1.3313857, -0.06288666, 1.0045682, 0.0007992204, -0.011779021, -1.1730837e-08, 1.1275, 0.9483703)
-
-[node name="BoardFelt" type="MeshInstance3D" parent="Visuals/BettingLayout" unique_id=628968066]
-transform = Transform3D(11.0, 0, 0, 0, 1, 0, 0, 0, 37.3, 0.12, -0.055, -0.095)
-material_override = SubResource("Mat_felt")
-mesh = SubResource("SpotMesh")
 
 [node name="WheelAssembly" type="Node3D" parent="Visuals" unique_id=1647483009]
 transform = Transform3D(-0.029915346, 0, -0.63930047, 0, 0.64, 0, 0.63930047, 0, -0.029915346, 2.1418085e-09, 0.9393414, -0.63899887)
@@ -3566,7 +2617,7 @@ shape = SubResource("RotorOuterRailShape")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.155, 0)
 
 [node name="SpinControl" type="Node3D" parent="Visuals/WheelAssembly" unique_id=364077152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.12, 0.55)
+transform = Transform3D(2, -6.880589e-09, -1.321749e-08, 0, 1.7740217, -0.92349714, 1.4901159e-08, 0.92349714, 1.7740217, 1.0222043, 0.120000005, 1.1193975)
 
 [node name="TerminalButton" parent="Visuals/WheelAssembly/SpinControl" unique_id=999704684 instance=ExtResource("4_terminal_button")]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
@@ -3594,10 +2645,10 @@ collision_mask = 16
 shape = SubResource("ProximityShape")
 
 [node name="SlimWorldScreen" parent="." unique_id=1352291275 instance=ExtResource("7_screen")]
-transform = Transform3D(0.8477091, 0, 0.53046143, 0, 1, 0, -0.53046143, 0, 0.8477091, 1.05, 1.58, -0.78)
+transform = Transform3D(0.8477091, 0, 0.53046143, 0, 1, 0, -0.53046143, 0, 0.8477091, -2.1824243, 1.58, -0.78)
 
 [node name="BettingKeypad" parent="." unique_id=575029324 instance=ExtResource("8_keypad")]
-transform = Transform3D(0.69736063, 0.416914, 0.38713133, 0, 0.6124032, -0.65951645, -0.5689357, 0.51102316, 0.47451776, 0.42, 1.1296389, -0.78)
+transform = Transform3D(0.69736063, 0.416914, 0.38713133, 0, 0.6124032, -0.65951645, -0.5689357, 0.51102316, 0.47451776, -1.6170189, 1.1296389, 0.80493057)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." unique_id=858554420 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("5_display")
