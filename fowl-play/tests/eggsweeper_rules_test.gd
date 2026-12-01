@@ -11,6 +11,7 @@ func _run() -> void:
 	rng.seed = 4182026
 	var board: Array[bool] = Rules.generate_board(rng)
 	_check(board.size() == 30, "Board contains exactly 30 tiles")
+	_check(Rules.generate_board(null).is_empty(), "A missing random generator cannot create a partial board")
 	var eggs: int = 0
 	for tile: bool in board:
 		if tile:
@@ -30,6 +31,9 @@ func _run() -> void:
 		previous = multiplier
 	_check(Rules.calculate_gross_return(100, 1) == 240, "First safe pick returns 2.40x gross")
 	_check(Rules.calculate_gross_return(100, 0) == 0, "A bomb returns zero")
+	_check(Rules.multiplier_for_eggs(0) == 0.0 and Rules.multiplier_for_eggs(13) == 0.0, "Invalid egg counts cannot produce a multiplier")
+	_check(Rules.calculate_gross_return(100, 12) == 50000, "The maximum gross return is capped at 500x")
+	_check(Rules.survival_probability(13) == 0.0, "Picking beyond the twelve-egg board is impossible")
 	_check(Rules.calculate_gross_return(0, 5) == 0, "Zero stake cannot produce a payout")
 	_check(not Rules.is_valid_tile(-1) and not Rules.is_valid_tile(30), "Out-of-range tiles are rejected")
 	_check(Rules.is_valid_tile(0) and Rules.is_valid_tile(29), "First and last tile indices are valid")
