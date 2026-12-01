@@ -10,7 +10,8 @@ const COLOR_GOLD := Color(0.91, 0.72, 0.39)
 const COLOR_TEXT := Color(0.91, 0.92, 0.94)
 const COLOR_MUTED := Color(0.53, 0.57, 0.62)
 const COLOR_PANEL := Color(0.035, 0.045, 0.058, 0.97)
-const SKIP_VOTE_DELAY_SECONDS := 6.5
+const SKIP_VOTE_DELAY_SECONDS := 3.0
+const REPORT_DURATION_SECONDS := 15.0
 
 var _wallet: Node
 var _network: Node
@@ -25,6 +26,7 @@ var _subtitle: Label
 var _left_column: VBoxContainer
 var _graph: Control
 var _skip_label: Label
+var _close_started := false
 var _elapsed := 0.0
 var _report_running := false
 var _report_pending := false
@@ -241,6 +243,7 @@ func _start_presentation() -> void:
 	if _report_running:
 		return
 	_report_running = true
+	_close_started = false
 	_elapsed = 0.0
 	_skip_votes.clear()
 	_build_report_ui()
@@ -291,12 +294,14 @@ func _process(delta: float) -> void:
 	if not _report_running:
 		return
 	_elapsed += delta
-	if not multiplayer.is_server():
+	var remaining := maxi(0, ceili(REPORT_DURATION_SECONDS - _elapsed))
+	if is_instance_valid(_skip_label):
+		_skip_label.text = "PRESS [E] / [SPACE] TO VOTE  •  AUTO CONTINUE IN %02d" % remaining
+	if not multiplayer.is_server() or _close_started:
 		return
 	var expected := multiplayer.get_peers().size() + 1
-	if _elapsed >= SKIP_VOTE_DELAY_SECONDS and _skip_votes.size() >= expected:
-		_broadcast_report_close()
-	elif _elapsed >= 13.0:
+	if (_elapsed >= SKIP_VOTE_DELAY_SECONDS and _skip_votes.size() >= expected) or _elapsed >= REPORT_DURATION_SECONDS:
+		_close_started = true
 		_broadcast_report_close()
 
 
@@ -339,6 +344,7 @@ func _rpc_close_report() -> void:
 	var fade := create_tween()
 	fade.tween_property(_root, "modulate:a", 0.0, 0.45)
 	await fade.finished
+	set_process(false)
 	visible = false
 	if is_instance_valid(_root):
 		_root.queue_free()
@@ -431,8 +437,8 @@ func _build_report_ui() -> void:
 	wallet_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_left_column.add_child(wallet_line)
 	_graph = _ReportGraph.new()
-	_graph.position = Vector2(510, 128)
-	_graph.size = Vector2(560, 430)
+	_graph.position = Vector2(530, 155)
+	_graph.size = Vector2(455, 310)
 	_graph.modulate.a = 0.0
 	_graph.set("series", _report_snapshot.get("players", []))
 	layout.add_child(_graph)
