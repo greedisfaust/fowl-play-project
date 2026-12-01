@@ -66,14 +66,20 @@ font_size = 26
 pixel_size = 0.002
 depth = 0.001
 
+[sub_resource type="BoxMesh" id="Mesh_PedestalBase"]
+size = Vector3(3.9, 0.28, 1.25)
+
+[sub_resource type="BoxShape3D" id="Shape_PedestalBase"]
+size = Vector3(3.9, 0.28, 1.25)
+
 [sub_resource type="BoxMesh" id="Mesh_FramePost"]
-size = Vector3(0.18, 3, 0.22)
+size = Vector3(0.24, 4.55, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh_FrameInlay"]
-size = Vector3(0.025, 2.55, 0.025)
+size = Vector3(0.035, 3.85, 0.035)
 
 [sub_resource type="BoxMesh" id="Mesh_FrameRail"]
-size = Vector3(2.92, 0.18, 0.24)
+size = Vector3(3.72, 0.22, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh_Crown"]
 size = Vector3(0.94, 0.28, 0.3)
@@ -232,147 +238,66 @@ game_id = "wheel_of_fortune"
 
 [node name="Visuals" type="Node3D" parent="." unique_id=660288770]
 script = ExtResource("2_visual")
-result_text_path = NodePath("")
+result_text_path = NodePath("WheelAssembly/ResultPlaque/ResultText")
 
 [node name="WheelAssembly" type="Node3D" parent="Visuals" unique_id=2082045604]
 
-[node name="TableBody" type="Node3D" parent="Visuals/WheelAssembly" unique_id=56247139]
-
-[node name="TableTop" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=247640206]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
-material_override = SubResource("Mat_WalnutTop")
-mesh = SubResource("Mesh_TableTop")
-
-[node name="ApronFront" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=1558107993]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 1.18)
+[node name="PedestalBase" type="MeshInstance3D" parent="Visuals/WheelAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.02)
 material_override = SubResource("Mat_Walnut")
-mesh = SubResource("Mesh_ApronLong")
+mesh = SubResource("Mesh_PedestalBase")
 
-[node name="ApronRear" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=1523608319]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, -1.18)
-material_override = SubResource("Mat_Walnut")
-mesh = SubResource("Mesh_ApronLong")
-
-[node name="ApronLeft" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=1530664865]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.13, 0.66, 0)
-material_override = SubResource("Mat_Walnut")
-mesh = SubResource("Mesh_ApronSide")
-
-[node name="ApronRight" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=101933240]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.13, 0.66, 0)
-material_override = SubResource("Mat_Walnut")
-mesh = SubResource("Mesh_ApronSide")
-
-[node name="Leg_FrontLeft" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=2101549385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94, 0.46, 1.02)
-material_override = SubResource("Mat_Walnut")
-mesh = SubResource("Mesh_Leg")
-
-[node name="Leg_FrontRight" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=451149344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 0.46, 1.02)
-material_override = SubResource("Mat_Walnut")
-mesh = SubResource("Mesh_Leg")
-
-[node name="Leg_BackLeft" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=1471960593]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94, 0.46, -1.02)
-material_override = SubResource("Mat_Walnut")
-mesh = SubResource("Mesh_Leg")
-
-[node name="Leg_BackRight" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=987631435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 0.46, -1.02)
-material_override = SubResource("Mat_Walnut")
-mesh = SubResource("Mesh_Leg")
-
-[node name="FootCuff_FrontLeft" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=226903617]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94, 0.08, 1.02)
+[node name="PedestalTopTrim" type="MeshInstance3D" parent="Visuals/WheelAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.02)
 material_override = SubResource("Mat_Brass")
-mesh = SubResource("Mesh_FootCuff")
+mesh = SubResource("Mesh_PedestalBase")
+scale = Vector3(1.015, 0.12, 1.025)
 
-[node name="FootCuff_FrontRight" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=1676406289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 0.08, 1.02)
-material_override = SubResource("Mat_Brass")
-mesh = SubResource("Mesh_FootCuff")
-
-[node name="FootCuff_BackLeft" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=558178976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94, 0.08, -1.02)
-material_override = SubResource("Mat_Brass")
-mesh = SubResource("Mesh_FootCuff")
-
-[node name="FootCuff_BackRight" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=190662840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 0.08, -1.02)
-material_override = SubResource("Mat_Brass")
-mesh = SubResource("Mesh_FootCuff")
-
-[node name="TableCollision" type="StaticBody3D" parent="Visuals/WheelAssembly/TableBody" unique_id=466139161]
+[node name="PedestalCollision" type="StaticBody3D" parent="Visuals/WheelAssembly"]
+collision_layer = 1
 collision_mask = 0
 
-[node name="TopCollision" type="CollisionShape3D" parent="Visuals/WheelAssembly/TableBody/TableCollision" unique_id=891853211]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
-shape = SubResource("Shape_TableTop")
-
-[node name="FrontApronCollision" type="CollisionShape3D" parent="Visuals/WheelAssembly/TableBody/TableCollision" unique_id=706750864]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 1.18)
-shape = SubResource("Shape_ApronLong")
-
-[node name="RearApronCollision" type="CollisionShape3D" parent="Visuals/WheelAssembly/TableBody/TableCollision" unique_id=1493015588]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, -1.18)
-shape = SubResource("Shape_ApronLong")
-
-[node name="LeftApronCollision" type="CollisionShape3D" parent="Visuals/WheelAssembly/TableBody/TableCollision" unique_id=741662721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.13, 0.66, 0)
-shape = SubResource("Shape_ApronSide")
-
-[node name="RightApronCollision" type="CollisionShape3D" parent="Visuals/WheelAssembly/TableBody/TableCollision" unique_id=804756915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.13, 0.66, 0)
-shape = SubResource("Shape_ApronSide")
-
-[node name="BrandPlaque" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=298669401]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 1.258)
-material_override = SubResource("Mat_Brass")
-mesh = SubResource("Mesh_ResultPlaque")
-
-[node name="BrandText" type="MeshInstance3D" parent="Visuals/WheelAssembly/TableBody" unique_id=240357634]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 1.3)
-material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_Brand")
+[node name="BaseCollisionShape" type="CollisionShape3D" parent="Visuals/WheelAssembly/PedestalCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.02)
+shape = SubResource("Shape_PedestalBase")
 
 [node name="FramePost_Left" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=1833735587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.28, 2.43, -0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.68, 2.3, -0.55)
 material_override = SubResource("Mat_Walnut")
 mesh = SubResource("Mesh_FramePost")
 
 [node name="FramePost_Right" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=1971540131]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 2.43, -0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.68, 2.3, -0.55)
 material_override = SubResource("Mat_Walnut")
 mesh = SubResource("Mesh_FramePost")
 
 [node name="FramePostInlay_Left" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=722793213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18, 2.43, -0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 2.3, -0.37)
 material_override = SubResource("Mat_Brass")
 mesh = SubResource("Mesh_FrameInlay")
 
 [node name="FramePostInlay_Right" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=181164989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.18, 2.43, -0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.53, 2.3, -0.37)
 material_override = SubResource("Mat_Brass")
 mesh = SubResource("Mesh_FrameInlay")
 
 [node name="FrameTopRail" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=2008780411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.93, -0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, -0.55)
 material_override = SubResource("Mat_Walnut")
 mesh = SubResource("Mesh_FrameRail")
 
 [node name="FrameBottomRail" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=1218072880]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, -0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.55)
 material_override = SubResource("Mat_Walnut")
 mesh = SubResource("Mesh_FrameRail")
 
 [node name="FrameCrown" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=1599878843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.08, -0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.76, -0.55)
 material_override = SubResource("Mat_Brass")
 mesh = SubResource("Mesh_Crown")
 
 [node name="WheelRotor" type="Node3D" parent="Visuals/WheelAssembly" unique_id=978096016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.68, -0.43)
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0, 2.68, -0.43)
 
 [node name="WheelDisk" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1284013924]
 transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, -0.075)
@@ -652,7 +577,7 @@ material_override = SubResource("Mat_Bulb")
 mesh = SubResource("Mesh_Bulb")
 
 [node name="PointerPivot" type="Node3D" parent="Visuals/WheelAssembly" unique_id=114565217]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.82, -0.27)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.18, -0.27)
 
 [node name="PointerArrow" type="CSGPolygon3D" parent="Visuals/WheelAssembly/PointerPivot" unique_id=970545082]
 polygon = PackedVector2Array(-0.16, 0.17, 0.16, 0.17, 0, -0.07)
@@ -669,6 +594,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.68, 0.28)
 light_color = Color(1, 0.76, 0.36, 1)
 light_energy = 1.1
 omni_range = 3.6
+
+
+[node name="ResultPlaque" type="Node3D" parent="Visuals/WheelAssembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.22)
+
+[node name="PlaqueBacking" type="MeshInstance3D" parent="Visuals/WheelAssembly/ResultPlaque"]
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_ResultPlaque")
+
+[node name="ResultText" type="MeshInstance3D" parent="Visuals/WheelAssembly/ResultPlaque"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.045)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_Brand")
 
 [node name="SpinControl" type="Node3D" parent="Visuals/WheelAssembly" unique_id=970818703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 1.02)
