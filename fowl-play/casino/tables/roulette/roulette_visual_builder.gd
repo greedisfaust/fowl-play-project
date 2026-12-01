@@ -612,15 +612,13 @@ func _update_controlled_ball(_delta: float) -> void:
 		landing_angle += pocket_bounce
 		var pocket_radius: float = Vector2(target_local.x, target_local.z).length()
 		var landing_radius: float = lerpf(0.69, pocket_radius, settle_blend)
-		var landing_height: float = lerpf(0.075, ball_radius, settle_blend)
+		var local_ball_radius: float = ball_radius / maxf(wheel_assembly.global_basis.y.length(), 0.001)
+		var landing_height: float = lerpf(0.075, target_local.y + local_ball_radius, settle_blend)
 		ball.global_position = wheel_assembly.to_global(Vector3(
 			sin(landing_angle) * landing_radius,
 			landing_height,
 			cos(landing_angle) * landing_radius
 		))
-		if progress >= 1.0:
-			var wheel_up: Vector3 = wheel_assembly.global_basis.y.normalized()
-			ball.global_position = target_anchor.global_position + wheel_up * ball_radius
 
 	ball.rotate_object_local(Vector3.UP, _delta * 18.0 * (1.0 - progress * 0.8))
 
