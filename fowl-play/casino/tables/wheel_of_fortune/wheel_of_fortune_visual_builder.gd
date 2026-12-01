@@ -93,8 +93,15 @@ func play_spin(final_angle: float, duration: float = 7.2) -> void:
 	await _spin_tween.finished
 	_play_pointer_settle()
 
+func is_spin_running() -> bool:
+	return _spin_tween != null and _spin_tween.is_running()
+
+func accelerate_spin_for_resolution() -> void:
+	if is_spin_running():
+		_spin_tween.set_speed_scale(18.0)
+
 func wait_for_spin() -> void:
-	if _spin_tween != null and _spin_tween.is_running():
+	if is_spin_running():
 		await _spin_tween.finished
 
 func _play_pointer_settle() -> void:
