@@ -43,6 +43,14 @@ func _run() -> void:
 	var points: Array = host_player.get("points", [])
 	_check(points.size() == 2 and int(points[0]) == 0 and int(points[1]) == 150, "Report graph stores a cumulative series beginning at zero")
 	var events: Array = snapshot.get("events", [])
+	var announcements: Array = snapshot.get("announcements", [])
+	_check(not announcements.is_empty(), "Daily report always has at least one House announcement")
+	var has_ledger := false
+	for announcement_value: Variant in announcements:
+		var announcement: Dictionary = announcement_value
+		if str(announcement.get("tag", "")) == "THE HOUSE'S LEDGER":
+			has_ledger = true
+	_check(has_ledger, "House commentary summarizes settled wagers even without table-specific callouts")
 	var has_best_win := false
 	for event_value: Variant in events:
 		var event: Dictionary = event_value
@@ -60,18 +68,27 @@ func _run() -> void:
 	_check(cleared_total == 0, "Fresh run/day reset clears prior report totals")
 	var run_manager: Node = root.get_node_or_null("RunManager")
 	if is_instance_valid(run_manager):
-		run_manager.set("continuation_used", false)
+		run_manager.set("continuation_used", true)
+		run_manager.set("continuation_loan_amount", 500)
+		run_manager.set("phase", 3)
 		var first_day_ten_failure: Dictionary = report.call("_build_report_snapshot", 10, false, 1000, 2200)
 		var first_failure_text := ""
 		for highlight_value: Variant in first_day_ten_failure.get("highlights", []):
 			first_failure_text += str(highlight_value) + " "
-		_check(first_failure_text.contains("EXTRA LIFE") and first_failure_text.contains("$500"), "First Day 10 failure reports the real 50% House continuation advance")
-		run_manager.set("continuation_used", true)
+		_check(bool(first_day_ten_failure.get("extra_life_used", false)), "First failed day marks the extra life as consumed in the report snapshot")
+		_check(not bool(first_day_ten_failure.get("game_over", true)), "First failed day does not show Game Over while the continuation is active")
+		_check(first_failure_text.contains("EXTRA LIFE") and first_failure_text.contains("$500"), "First Day 10 failure reports the real House continuation advance")
+		run_manager.set("phase", 6)
 		var final_day_ten_failure: Dictionary = report.call("_build_report_snapshot", 10, false, 1000, 2200)
 		var final_failure_text := ""
 		for highlight_value: Variant in final_day_ten_failure.get("highlights", []):
 			final_failure_text += str(highlight_value) + " "
+		_check(bool(final_day_ten_failure.get("game_over", false)), "Second failed day enters the dedicated Game Over state")
 		_check(final_failure_text.contains("CONTRACT FAILED"), "Second Day 10 failure reports the final contract result")
+		run_manager.set("phase", 0)
+		report.call("_on_day_finished", 10, false, 1000, 2200)
+		report.call("_on_day_state_changed", {"day_number": 0})
+		_check(bool(report.get("_report_pending")), "Terminal day reset preserves the pending end-of-day report")
 
 	if _failed:
 		quit(1)
