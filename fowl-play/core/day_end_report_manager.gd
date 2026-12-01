@@ -307,7 +307,7 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 	var extra_life_used_now := not success and continuation_used and run_phase == 3
 	var game_over := not success and run_phase == 6
 	if day_number == 10 and success:
-		highlights.append("DEBT SETTLED. CONTRACT FULFILLED. THE HOUSE HAS NOTHING LEFT TO SAY.")
+		highlights.append("DEBT SETTLED. CONTRACT NULLIFIED. THE HOUSE HAS NO FURTHER CLAIM.")
 	elif extra_life_used_now:
 		highlights.append("EXTRA LIFE CONSUMED. THE HOUSE EXTENDS %s — 50%% OF YOUR OPENING WALLET. THIS IS YOUR LAST CHANCE." % _money(continuation_loan))
 		if day_number == 10:
@@ -1009,7 +1009,7 @@ func _build_report_ui() -> void:
 		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		notice.custom_minimum_size.y = 44
 		_left_column.add_child(notice)
-	var verdict_text := "CONTRACT FULFILLED" if bool(_report_snapshot.get("success", false)) and int(_report_snapshot.get("day", 0)) == 10 else "QUOTA CLEARED" if bool(_report_snapshot.get("success", false)) else "GAME OVER" if bool(_report_snapshot.get("game_over", false)) else "QUOTA MISSED"
+	var verdict_text := "CONTRACT NULLIFIED" if bool(_report_snapshot.get("success", false)) and int(_report_snapshot.get("day", 0)) == 10 else "QUOTA CLEARED" if bool(_report_snapshot.get("success", false)) else "GAME OVER" if bool(_report_snapshot.get("game_over", false)) else "QUOTA MISSED"
 	var verdict_color := COLOR_GOLD if bool(_report_snapshot.get("success", false)) else Color("#FF6268")
 	var verdict := _make_label("RESULT: %s" % verdict_text, 16, verdict_color, true)
 	verdict.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
