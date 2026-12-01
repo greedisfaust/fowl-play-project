@@ -10,7 +10,7 @@ const COLOR_GOLD := Color(0.91, 0.72, 0.39)
 const COLOR_TEXT := Color(0.91, 0.92, 0.94)
 const COLOR_MUTED := Color(0.53, 0.57, 0.62)
 const COLOR_PANEL := Color(0.035, 0.045, 0.058, 0.97)
-const SKIP_VOTE_DELAY_SECONDS := 4.5
+const SKIP_VOTE_DELAY_SECONDS := 6.5
 
 var _wallet: Node
 var _network: Node
