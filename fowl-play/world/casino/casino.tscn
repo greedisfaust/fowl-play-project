@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://sd1d0ywaupf1"]
+[gd_scene format=4 uid="uid://sd1d0ywaupf1"]
 
 [ext_resource type="PackedScene" uid="uid://cyebu5h2uxu7" path="res://world/elevator/elevator.tscn" id="1_78rjl"]
 [ext_resource type="Script" uid="uid://dcrgkr656nigb" path="res://world/casino/casino_perimeter_builder.gd" id="1_g23vi"]
@@ -1518,7 +1518,7 @@ metallic = 0.1
 roughness = 0.38
 
 [sub_resource type="BoxMesh" id="BoxMesh_5btsb"]
-size = Vector3(12.742137, 0.675, 0.35)
+size = Vector3(13.764148, 0.675, 0.35)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6npaf"]
 size = Vector3(12.742137, 0.018, 0.365)
@@ -1563,7 +1563,7 @@ size = Vector3(23.6, 0.035, 0.335)
 size = Vector3(23.6, 0.09, 0.12)
 
 [sub_resource type="BoxMesh" id="BoxMesh_vqamj"]
-size = Vector3(23.6, 0.675, 0.35)
+size = Vector3(24.74912, 0.675, 0.35)
 
 [sub_resource type="BoxMesh" id="BoxMesh_obrb4"]
 size = Vector3(23.6, 0.018, 0.365)
@@ -1601,302 +1601,448 @@ size = Vector3(0.075, 3.26, 0.12)
 [sub_resource type="BoxMesh" id="BoxMesh_3jgfa"]
 size = Vector3(0.075, 3.26, 0.12)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06bfj"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yyfnm"]
 albedo_color = Color(0.035, 0.041, 0.049, 1)
 metallic = 0.08
 roughness = 0.48
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h14gq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vu7m7"]
 albedo_color = Color(0.36, 0.22, 0.105, 1)
 metallic = 0.72
 roughness = 0.27
 
-[sub_resource type="BoxMesh" id="BoxMesh_3mehx"]
-size = Vector3(14.142136, 0.035, 0.055)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwn2a"]
+cull_mode = 2
+albedo_color = Color(0.035, 0.041, 0.049, 1)
+metallic = 0.08
+roughness = 0.48
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jei0"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_ykpfq"]
+_surfaces = [{
+"aabb": AABB(10.955, 4.18, -28.785002, 1e-05, 1.145, 27.240002),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 252,
+"vertex_data": PackedByteArray("rkcvQY/ChUCvR+bBrkcvQWZmqkCvR+bBrkcvQWZmqkBpF+HBrkcvQY/ChUCvR+bBrkcvQWZmqkBpF+HBrkcvQY/ChUBpF+HBrkcvQY/ChUBpF+HBrkcvQWZmqkBpF+HBrkcvQWZmqkAi59vBrkcvQY/ChUBpF+HBrkcvQWZmqkAi59vBrkcvQY/ChUAi59vBrkcvQY/ChUAi59vBrkcvQWZmqkAi59vBrkcvQWZmqkDcttbBrkcvQY/ChUAi59vBrkcvQWZmqkDcttbBrkcvQY/ChUDcttbBrkcvQY/ChUDcttbBrkcvQWZmqkDcttbBrkcvQWZmqkCWhtHBrkcvQY/ChUDcttbBrkcvQWZmqkCWhtHBrkcvQY/ChUCWhtHBrkcvQY/ChUCWhtHBrkcvQWZmqkCWhtHBrkcvQWZmqkBQVszBrkcvQY/ChUCWhtHBrkcvQWZmqkBQVszBrkcvQY/ChUBQVszBrkcvQY/ChUBQVszBrkcvQWZmqkBQVszBrkcvQWZmqkAKJsfBrkcvQY/ChUBQVszBrkcvQWZmqkAKJsfBrkcvQY/ChUAKJsfBrkcvQY/ChUAKJsfBrkcvQWZmqkAKJsfBrkcvQWZmqkDD9cHBrkcvQY/ChUAKJsfBrkcvQWZmqkDD9cHBrkcvQY/ChUDD9cHBrkcvQY/ChUDD9cHBrkcvQWZmqkDD9cHBrkcvQWZmqkB9xbzBrkcvQY/ChUDD9cHBrkcvQWZmqkB9xbzBrkcvQY/ChUB9xbzBrkcvQY/ChUB9xbzBrkcvQWZmqkB9xbzBrkcvQWZmqkA3lbfBrkcvQY/ChUB9xbzBrkcvQWZmqkA3lbfBrkcvQY/ChUA3lbfBrkcvQY/ChUA3lbfBrkcvQWZmqkA3lbfBrkcvQWZmqkDwZLLBrkcvQY/ChUA3lbfBrkcvQWZmqkDwZLLBrkcvQY/ChUDwZLLBrkcvQY/ChUDwZLLBrkcvQWZmqkDwZLLBrkcvQWZmqkCqNK3BrkcvQY/ChUDwZLLBrkcvQWZmqkCqNK3BrkcvQY/ChUCqNK3BrkcvQY/ChUCqNK3BrkcvQWZmqkCqNK3BrkcvQWZmqkBkBKjBrkcvQY/ChUCqNK3BrkcvQWZmqkBkBKjBrkcvQY/ChUBkBKjBrkcvQY/ChUBkBKjBrkcvQWZmqkBkBKjBrkcvQWZmqkAe1KLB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rkcvQY/ChUAkNpnArkcvQWZmqkAIdYTArkcvQY/ChUAIdYTArkcvQY/ChUAIdYTArkcvQWZmqkAIdYTArkcvQWZmqkDgZ1/ArkcvQY/ChUAIdYTArkcvQWZmqkDgZ1/ArkcvQY/ChUDgZ1/ArkcvQY/ChUDgZ1/ArkcvQWZmqkDgZ1/ArkcvQWZmqkCo5TXArkcvQY/ChUDgZ1/ArkcvQWZmqkCo5TXArkcvQY/ChUCo5TXArkcvQY/ChUCo5TXArkcvQWZmqkCo5TXArkcvQWZmqkCAYwzArkcvQY/ChUCo5TXArkcvQWZmqkCAYwzArkcvQY/ChUCAYwzArkcvQY/ChUCAYwzArkcvQWZmqkCAYwzArkcvQWZmqkCQwsW/rkcvQY/ChUCAYwzArkcvQWZmqkCQwsW/rkcvQY/ChUCQwsW/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_feb43"]
+_surfaces = [{
+"aabb": AABB(-24.120003, 4.18, -1.7099999, 35.24, 4.5444303, 1e-05),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 330,
+"vertex_data": PackedByteArray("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uFSnwY/ChUBH4dq/uFSnwesT6EBH4dq/7nSswXjY4UBH4dq/uFSnwY/ChUBH4dq/7nSswXjY4UBH4dq/7nSswY/ChUBH4dq/7nSswY/ChUBH4dq/7nSswXjY4UBH4dq/IpWxwSl92kBH4dq/7nSswY/ChUBH4dq/IpWxwSl92kBH4dq/IpWxwY/ChUBH4dq/IpWxwY/ChUBH4dq/IpWxwSl92kBH4dq/WLW2wUNg0UBH4dq/IpWxwY/ChUBH4dq/WLW2wUNg0UBH4dq/WLW2wY/ChUBH4dq/WLW2wY/ChUBH4dq/WLW2wUNg0UBH4dq/jtW7wVm+xEBH4dq/WLW2wY/ChUBH4dq/jtW7wVm+xEBH4dq/jtW7wY/ChUBH4dq/jtW7wY/ChUBH4dq/jtW7wVm+xEBH4dq/xPXAwWZmqkBH4dq/jtW7wY/ChUBH4dq/xPXAwWZmqkBH4dq/xPXAwY/ChUBH4dq///////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ff5vl"]
+_surfaces = [{
+"aabb": AABB(-23.955, 4.18, -18.785002, 1e-05, 1.145, 17.240002),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 162,
+"vertex_data": PackedByteArray("16O/wY/ChUCPwsW/16O/wWZmqkCPwsW/16O/wWZmqkDEvgvA16O/wY/ChUCPwsW/16O/wWZmqkDEvgvA16O/wY/ChUDEvgvA16O/wY/ChUDEvgvA16O/wWZmqkDEvgvA16O/wWZmqkBCnDTA16O/wY/ChUDEvgvA16O/wWZmqkBCnDTA16O/wY/ChUBCnDTA16O/wY/ChUBCnDTA16O/wWZmqkBCnDTA16O/wWZmqkC+eV3A16O/wY/ChUBCnDTA16O/wWZmqkC+eV3A16O/wY/ChUC+eV3A16O/wY/ChUC+eV3A16O/wWZmqkC+eV3A16O/wWZmqkCeK4PA16O/wY/ChUC+eV3A16O/wWZmqkCeK4PA16O/wY/ChUCeK4PA16O/wY/ChUCeK4PA16O/wWZmqkCeK4PA16O/wWZmqkBcmpfA16O/wY/ChUCeK4PA16O/wWZmqkBcmpfA16O/wY/ChUBcmpfA16O/wY/ChUBcmpfA16O/wWZmqkBcmpfA16O/wWZmqkAbCazA16O/wY/ChUBcmpfA16O/wWZmqkAbCazA16O/wY/ChUAbCazA16O/wY/ChUAbCazA16O/wWZmqkAbCazA16O/wWZmqkDZd8DA16O/wY/ChUAbCazA16O/wWZmqkDZd8DA16O/wY/ChUDZd8DA16O/wY/ChUDZd8DA16O/wWZmqkDZd8DA16O/wWZmqkCY5tTA16O/wY/ChUDZd8DA16O/wWZmqkCY5tTA16O/wY/ChUCY5tTA16O/wY/ChUCY5tTA16O/wWZmqkCY5tTA16O/wWZmqkBXVenA16O/wY/ChUCY5tTA16O/wWZmqkBXVenA16O/wY/ChUBXVenA16O/wY/ChUBXVenA16O/wWZmqkBXVenA16O/wWZmqkAVxP3A16O/wY/ChUBXVenA16O/wWZmqkAVxP3A16O/wY/ChUAVxP3A16O/wY/ChUAVxP3A16O/wWZmqkAVxP3A16O/wWZmqkBqGQnB16O/wY/ChUAVxP3A16O/wWZmqkBqGQnB16O/wY/ChUBqGQnB16O/wY/ChUBqGQnB16O/wWZmqkBqGQnB16O/wWZmqkDJUBPB16O/wY/ChUBqGQnB16O/wWZmqkDJUBPB16O/wY/ChUDJUBPB16O/wY/ChUDJUBPB16O/wWZmqkDJUBPB16O/wWZmqkApiB3B16O/wY/ChUDJUBPB16O/wWZmqkApiB3B16O/wY/ChUApiB3B16O/wY/ChUApiB3B16O/wWZmqkApiB3B16O/wWZmqkCHvyfB16O/wY/ChUApiB3B16O/wWZmqkCHvyfB16O/wY/ChUCHvyfB16O/wY/ChUCHvyfB16O/wWZmqkCHvyfB16O/wWZmqkDn9jHB16O/wY/ChUCHvyfB16O/wWZmqkDn9jHB16O/wY/ChUDn9jHB16O/wY/ChUDn9jHB16O/wWZmqkDn9jHB16O/wWZmqkBGLjzB16O/wY/ChUDn9jHB16O/wWZmqkBGLjzB16O/wY/ChUBGLjzB16O/wY/ChUBGLjzB16O/wWZmqkBGLjzB16O/wWZmqkClZUbB16O/wY/ChUBGLjzB16O/wWZmqkClZUbB16O/wY/ChUClZUbB16O/wY/ChUClZUbB16O/wWZmqkClZUbB16O/wWZmqkAFnVDB16O/wY/ChUClZUbB16O/wWZmqkAFnVDB16O/wY/ChUAFnVDB16O/wY/ChUAFnVDB16O/wWZmqkAFnVDB16O/wWZmqkBk1FrB16O/wY/ChUAFnVDB16O/wWZmqkBk1FrB16O/wY/ChUBk1FrB16O/wY/ChUBk1FrB16O/wWZmqkBk1FrB16O/wWZmqkDDC2XB16O/wY/ChUBk1FrB16O/wWZmqkDDC2XB16O/wY/ChUDDC2XB16O/wY/ChUDDC2XB16O/wWZmqkDDC2XB16O/wWZmqkAjQ2/B16O/wY/ChUDDC2XB16O/wWZmqkAjQ2/B16O/wY/ChUAjQ2/B16O/wY/ChUAjQ2/B16O/wWZmqkAjQ2/B16O/wWZmqkCCennB16O/wY/ChUAjQ2/B16O/wWZmqkCCennB16O/wY/ChUCCennB16O/wY/ChUCCennB16O/wWZmqkCCennB16O/wWZmqkDw2IHB16O/wY/ChUCCennB16O/wWZmqkDw2IHB16O/wY/ChUDw2IHB16O/wY/ChUDw2IHB16O/wWZmqkDw2IHB16O/wWZmqkCg9IbB16O/wY/ChUDw2IHB16O/wWZmqkCg9IbB16O/wY/ChUCg9IbB16O/wY/ChUCg9IbB16O/wWZmqkCg9IbB16O/wWZmqkBPEIzB16O/wY/ChUCg9IbB16O/wWZmqkBPEIzB16O/wY/ChUBPEIzB16O/wY/ChUBPEIzB16O/wWZmqkBPEIzB16O/wWZmqkAALJHB16O/wY/ChUBPEIzB16O/wWZmqkAALJHB16O/wY/ChUAALJHB16O/wY/ChUAALJHB16O/wWZmqkAALJHB16O/wWZmqkCvR5bB16O/wY/ChUAALJHB16O/wWZmqkCvR5bB16O/wY/ChUCvR5bB////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5oagg"]
+_surfaces = [{
+"aabb": AABB(-24.053032, 4, -28.718033, 10.169704, 4.4046926, 10.169704),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 138,
+"vertex_data": PackedByteArray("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/7//f1VVqqr/v/9/VFWqqv+//39UVamq/7//f1VVqqr/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39VVaqq/7//f1VVqqr/v/9/VFWpqv+//39VVaqq/7//f1VVqqr/v/9/VVWqqv+//39VVaqq/7//f1VVqqr/v/9/VVWqqv+//39UVamq/7//f1VVqqr/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39VVamq/7//f1RVqar/v/9/VVWpqv+//39VVamq/7//f1VVqar/v/9/VVWpqv+//39VVamq/7//f1VVqar/v/9/VVWpqv+//39VVamq/7//f1VVqar/v/9/VVWpqv+//39VVaqq/7//f1VVqar/v/9/VVWqqv+//39UVaqq/7//f1RVqqr/v/9/VVWqqv+//39VVaqq/7//f1RVqqr/v/9/VVWqqv+//39VVamq/7//f1VVqar/v/9/VVWqqv+//39VVamq/7//f1VVqar/v/9/VVWpqv+//39VVamq/7//f1VVqar/v/9/VVWpqv+//39VVaqq/7//f1VVqar/v/9/VVWqqv+//39VVaqq/7//f1VVqqr/v/9/VVWqqv+//39UVaqq/7//f1VVqqr/v/9/VFWqqv+//39UVaqq/7//f1RVqqr/v/9/VFWqqv+//39VVaqq/7//f1RVqqr/v/9/VVWqqv+//39VVaqq/7//f1VVqqr/v/9/VVWqqv+//39UVamq/7//f1VVqqr/v/9/VFWpqv+//39UVamq/7//f1RVqar/v/9/VFWpqv+//39VVamq/7//f1RVqar/v/9/VVWpqv+//39VVamq/7//f1VVqar/v/9/VVWpqv+//39UVamq/7//f1VVqar/v/9/VFWpqv+//39UVamq")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_s3ud5"]
+_surfaces = [{
+"aabb": AABB(-14.12, 4, -28.62, 25.24, 4.724881, 1e-05),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 234,
+"vertex_data": PackedByteArray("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0zUdQQAAgEDD9eTBrZAnQWDnxEDD9eTBrZAnQQAAgEDD9eTBrZAnQQAAgEDD9eTBrZAnQWDnxEDD9eTBhesxQWZmqkDD9eTBrZAnQQAAgEDD9eTBhesxQWZmqkDD9eTBhesxQQAAgEDD9eTB/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA")
+}]
+
+[sub_resource type="BoxMesh" id="BoxMesh_dcn78"]
+size = Vector3(27, 0.035, 0.055)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u088m"]
 albedo_color = Color(1, 0.48, 0.19, 1)
 roughness = 0.3
 emission_enabled = true
 emission = Color(1, 0.48, 0.19, 1)
 emission_energy_multiplier = 1.6
 
-[sub_resource type="BoxMesh" id="BoxMesh_l54f5"]
-size = Vector3(14.142136, 0.018, 0.035)
-
-[sub_resource type="BoxMesh" id="BoxMesh_hamf4"]
-size = Vector3(25, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ddf0n"]
-size = Vector3(25, 0.018, 0.035)
-
-[sub_resource type="BoxMesh" id="BoxMesh_pplup"]
-size = Vector3(27, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_1j7r5"]
+[sub_resource type="BoxMesh" id="BoxMesh_e0wfw"]
 size = Vector3(27, 0.018, 0.035)
 
-[sub_resource type="BoxMesh" id="BoxMesh_1c5fn"]
+[sub_resource type="BoxMesh" id="BoxMesh_k1poi"]
+size = Vector3(27, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fthr4"]
+size = Vector3(27, 0.018, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26e1p"]
 size = Vector3(35, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fpi6g"]
+[sub_resource type="BoxMesh" id="BoxMesh_381rv"]
 size = Vector3(35, 0.018, 0.035)
 
-[sub_resource type="BoxMesh" id="BoxMesh_e7e77"]
-size = Vector3(17, 0.035, 0.055)
+[sub_resource type="BoxMesh" id="BoxMesh_ra3gj"]
+size = Vector3(35, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ux33k"]
-size = Vector3(17.000002, 0.018, 0.035)
+[sub_resource type="BoxMesh" id="BoxMesh_rxse7"]
+size = Vector3(35, 0.018, 0.035)
 
-[sub_resource type="BoxMesh" id="BoxMesh_13gpo"]
+[sub_resource type="BoxMesh" id="BoxMesh_axc48"]
 size = Vector3(10, 0.045, 0.045)
 
-[sub_resource type="BoxMesh" id="BoxMesh_u5gal"]
+[sub_resource type="BoxMesh" id="BoxMesh_7o564"]
 size = Vector3(9.759999, 0.018, 0.022)
 
-[sub_resource type="BoxMesh" id="BoxMesh_m3psi"]
+[sub_resource type="BoxMesh" id="BoxMesh_h12u5"]
 size = Vector3(7.5, 0.045, 0.045)
 
-[sub_resource type="BoxMesh" id="BoxMesh_rw7vf"]
+[sub_resource type="BoxMesh" id="BoxMesh_cobfw"]
 size = Vector3(7.26, 0.018, 0.022)
 
-[sub_resource type="BoxMesh" id="BoxMesh_v6ba0"]
+[sub_resource type="BoxMesh" id="BoxMesh_h0srb"]
 size = Vector3(10, 0.045, 0.045)
 
-[sub_resource type="BoxMesh" id="BoxMesh_nupw2"]
+[sub_resource type="BoxMesh" id="BoxMesh_hqbtc"]
 size = Vector3(9.759999, 0.018, 0.022)
 
-[sub_resource type="BoxMesh" id="BoxMesh_f8u3h"]
+[sub_resource type="BoxMesh" id="BoxMesh_grfgj"]
 size = Vector3(7.5, 0.045, 0.045)
 
-[sub_resource type="BoxMesh" id="BoxMesh_3dq3w"]
+[sub_resource type="BoxMesh" id="BoxMesh_u1mw2"]
 size = Vector3(7.26, 0.018, 0.022)
 
-[sub_resource type="BoxMesh" id="BoxMesh_kqdar"]
+[sub_resource type="BoxMesh" id="BoxMesh_6ofct"]
 size = Vector3(10, 0.045, 0.045)
 
-[sub_resource type="BoxMesh" id="BoxMesh_imkj5"]
+[sub_resource type="BoxMesh" id="BoxMesh_3txqq"]
 size = Vector3(9.759999, 0.018, 0.022)
 
-[sub_resource type="BoxMesh" id="BoxMesh_dqort"]
+[sub_resource type="BoxMesh" id="BoxMesh_eiw3g"]
 size = Vector3(7.5, 0.045, 0.045)
 
-[sub_resource type="BoxMesh" id="BoxMesh_46xbc"]
+[sub_resource type="BoxMesh" id="BoxMesh_ji7dp"]
 size = Vector3(7.26, 0.018, 0.022)
 
-[sub_resource type="BoxMesh" id="BoxMesh_say55"]
+[sub_resource type="BoxMesh" id="BoxMesh_flrxe"]
 size = Vector3(6.9, 0.065, 0.075)
 
-[sub_resource type="BoxMesh" id="BoxMesh_xo4kp"]
+[sub_resource type="BoxMesh" id="BoxMesh_1v4y7"]
 size = Vector3(6.7275, 0.018, 0.028)
 
-[sub_resource type="BoxMesh" id="BoxMesh_8rn8i"]
+[sub_resource type="BoxMesh" id="BoxMesh_3rig8"]
 size = Vector3(13.5, 0.065, 0.075)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bqvrp"]
+[sub_resource type="BoxMesh" id="BoxMesh_ccp6x"]
 size = Vector3(13.162499, 0.018, 0.028)
 
-[sub_resource type="BoxMesh" id="BoxMesh_nvrtr"]
+[sub_resource type="BoxMesh" id="BoxMesh_1ogfe"]
 size = Vector3(6.9, 0.065, 0.075)
 
-[sub_resource type="BoxMesh" id="BoxMesh_l4boh"]
+[sub_resource type="BoxMesh" id="BoxMesh_ctaay"]
 size = Vector3(6.7275, 0.018, 0.028)
 
-[sub_resource type="BoxMesh" id="BoxMesh_hf4r3"]
+[sub_resource type="BoxMesh" id="BoxMesh_v4k75"]
 size = Vector3(13.5, 0.065, 0.075)
 
-[sub_resource type="BoxMesh" id="BoxMesh_plhu5"]
+[sub_resource type="BoxMesh" id="BoxMesh_5ips5"]
 size = Vector3(13.162499, 0.018, 0.028)
 
-[sub_resource type="BoxMesh" id="BoxMesh_534fs"]
+[sub_resource type="BoxMesh" id="BoxMesh_aurcy"]
 size = Vector3(6.4, 0.045, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cdvpy"]
+[sub_resource type="BoxMesh" id="BoxMesh_4g2st"]
 size = Vector3(6.4, 0.045, 0.055)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q6xa7"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_butu6"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0f0vw"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f4stc"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_028lf"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bd4s1"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o28qh"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hdmeo"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x66bc"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tkxgc"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j6gs2"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qoq32"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oepmg"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sfkhm"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_aueay"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_28u3q"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qdia6"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgpsa"]
 albedo_color = Color(0.48, 0.3, 0.13, 1)
 metallic = 0.82
 roughness = 0.2
 
-[sub_resource type="TorusMesh" id="TorusMesh_2om2f"]
+[sub_resource type="TorusMesh" id="TorusMesh_jwtvt"]
 inner_radius = 3.3
 outer_radius = 3.42
 ring_segments = 12
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ufdo5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kfghp"]
 albedo_color = Color(1, 0.72, 0.43, 1)
 roughness = 0.3
 emission_enabled = true
 emission = Color(1, 0.72, 0.43, 1)
 emission_energy_multiplier = 3.0
 
-[sub_resource type="TorusMesh" id="TorusMesh_bg4fa"]
+[sub_resource type="TorusMesh" id="TorusMesh_w0am4"]
 inner_radius = 3.22
 outer_radius = 3.27
 ring_segments = 12
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8orl"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6esj1"]
 albedo_color = Color(0.075, 0.045, 0.022, 1)
 metallic = 0.78
 roughness = 0.25
 
-[sub_resource type="TorusMesh" id="TorusMesh_o6rkg"]
+[sub_resource type="TorusMesh" id="TorusMesh_dqwi6"]
 inner_radius = 2.53
 outer_radius = 2.62
 ring_segments = 12
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3nydv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mibvy"]
 albedo_color = Color(1, 0.88, 0.68, 1)
 roughness = 0.3
 emission_enabled = true
 emission = Color(1, 0.88, 0.68, 1)
 emission_energy_multiplier = 2.1
 
-[sub_resource type="TorusMesh" id="TorusMesh_cfe3k"]
+[sub_resource type="TorusMesh" id="TorusMesh_dcacb"]
 inner_radius = 2.46
 outer_radius = 2.51
 ring_segments = 12
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_vt4vu"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_jl6vj"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_sfdju"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_o81xq"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_q644a"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_3m2r6"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_svkrl"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_e6uwr"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_ooehf"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_pb1xm"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_0ckdp"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_as0a3"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_8xwkt"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_khsnp"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_gbff8"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_j3x7y"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_k7eqe"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_gq5dq"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_3x6g7"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_ev2o4"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_wl7i8"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_8qdxm"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_ya7e2"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_kgp6l"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_onvkd"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_5h87d"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_oxfqx"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_6aaps"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_33cqs"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_xwtph"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_qpxxc"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_hbndk"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_78j5e"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_a6y8p"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_dd700"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_w6m8s"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_3pp0q"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_pc086"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_nwkfv"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_jxauf"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_udrct"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_tj8sn"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_mq1kf"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_bhhtk"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_4p27w"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_hq4ou"]
 top_radius = 0.205
 bottom_radius = 0.205
 height = 0.055
 radial_segments = 24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_vogsr"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_liv0s"]
 top_radius = 0.145
 bottom_radius = 0.145
 height = 0.025
@@ -11291,199 +11437,199 @@ size = Vector3(2.392, 0.014, 0.152)
 [sub_resource type="BoxMesh" id="BoxMesh_41x0c"]
 size = Vector3(2.292, 0.014, 0.152)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yyfnm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8t880"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
 albedo_color = Color(0.2, 0.72, 0.78, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_vu7m7"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8kkm"]
 size = Vector2(3.2, 2.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwn2a"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47n7t"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ykpfq"]
+[sub_resource type="BoxMesh" id="BoxMesh_yprls"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_5oagg"]
+[sub_resource type="BoxMesh" id="BoxMesh_75u1c"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_dcn78"]
+[sub_resource type="BoxMesh" id="BoxMesh_r5un5"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_e0wfw"]
+[sub_resource type="BoxMesh" id="BoxMesh_gt103"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="TorusMesh" id="TorusMesh_qpxrx"]
+[sub_resource type="TorusMesh" id="TorusMesh_5btsb"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_una2j"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6npaf"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
 albedo_color = Color(0.2, 0.72, 0.78, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_t6k6m"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_la3u8"]
 size = Vector2(3.2, 2.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2g8n0"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u66ut"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
-[sub_resource type="BoxMesh" id="BoxMesh_k1poi"]
+[sub_resource type="BoxMesh" id="BoxMesh_06bfj"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fthr4"]
+[sub_resource type="BoxMesh" id="BoxMesh_h14gq"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_26e1p"]
+[sub_resource type="BoxMesh" id="BoxMesh_3mehx"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_381rv"]
+[sub_resource type="BoxMesh" id="BoxMesh_7jei0"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="TorusMesh" id="TorusMesh_drj2f"]
+[sub_resource type="TorusMesh" id="TorusMesh_l54f5"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3jm1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hamf4"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
 albedo_color = Color(0.2, 0.72, 0.78, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_r6e37"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_ddf0n"]
 size = Vector2(3.2, 2.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5s2re"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pplup"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ra3gj"]
+[sub_resource type="BoxMesh" id="BoxMesh_1j7r5"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_rxse7"]
+[sub_resource type="BoxMesh" id="BoxMesh_1c5fn"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_axc48"]
+[sub_resource type="BoxMesh" id="BoxMesh_fpi6g"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7o564"]
+[sub_resource type="BoxMesh" id="BoxMesh_e7e77"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="TorusMesh" id="TorusMesh_lcscp"]
+[sub_resource type="TorusMesh" id="TorusMesh_ux33k"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dshx8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13gpo"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
 albedo_color = Color(0.2, 0.72, 0.78, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_p2kpk"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_u5gal"]
 size = Vector2(3.2, 2.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h12u5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m3psi"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cobfw"]
+[sub_resource type="BoxMesh" id="BoxMesh_rw7vf"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_h0srb"]
+[sub_resource type="BoxMesh" id="BoxMesh_v6ba0"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_hqbtc"]
+[sub_resource type="BoxMesh" id="BoxMesh_nupw2"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_grfgj"]
+[sub_resource type="BoxMesh" id="BoxMesh_f8u3h"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="TorusMesh" id="TorusMesh_lxxeu"]
+[sub_resource type="TorusMesh" id="TorusMesh_3dq3w"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gkomo"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kqdar"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
 albedo_color = Color(0.2, 0.72, 0.78, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_fytyt"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_imkj5"]
 size = Vector2(3.2, 2.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u1mw2"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqort"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
-[sub_resource type="BoxMesh" id="BoxMesh_6ofct"]
+[sub_resource type="BoxMesh" id="BoxMesh_46xbc"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_3txqq"]
+[sub_resource type="BoxMesh" id="BoxMesh_say55"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_eiw3g"]
+[sub_resource type="BoxMesh" id="BoxMesh_xo4kp"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ji7dp"]
+[sub_resource type="BoxMesh" id="BoxMesh_8rn8i"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="TorusMesh" id="TorusMesh_33m6g"]
+[sub_resource type="TorusMesh" id="TorusMesh_bqvrp"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flrxe"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvrtr"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
 albedo_color = Color(0.2, 0.72, 0.78, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_1v4y7"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_l4boh"]
 size = Vector2(3.2, 2.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fktug"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hf4r3"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
-[sub_resource type="BoxMesh" id="BoxMesh_3rig8"]
+[sub_resource type="BoxMesh" id="BoxMesh_plhu5"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ccp6x"]
+[sub_resource type="BoxMesh" id="BoxMesh_534fs"]
 size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="BoxMesh" id="BoxMesh_1ogfe"]
+[sub_resource type="BoxMesh" id="BoxMesh_cdvpy"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ctaay"]
+[sub_resource type="BoxMesh" id="BoxMesh_566mv"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="TorusMesh" id="TorusMesh_v4k75"]
+[sub_resource type="TorusMesh" id="TorusMesh_0x318"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
@@ -14030,7 +14176,7 @@ material_override = SubResource("StandardMaterial3D_r5un5")
 mesh = SubResource("BoxMesh_bpl8w")
 
 [node name="Segment_00_Charcoal_Architectural_Header" type="MeshInstance3D" parent="Architecture/WindowFrames/_GeneratedPanoramicFacade" unique_id=1947322770]
-transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, -19, 4.1375, -23.665)
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, -19.038837, 4.1375, -23.626163)
 material_override = SubResource("StandardMaterial3D_gt103")
 mesh = SubResource("BoxMesh_5btsb")
 
@@ -14095,7 +14241,7 @@ material_override = SubResource("StandardMaterial3D_r5un5")
 mesh = SubResource("BoxMesh_oq5ug")
 
 [node name="Segment_01_Charcoal_Architectural_Header" type="MeshInstance3D" parent="Architecture/WindowFrames/_GeneratedPanoramicFacade" unique_id=46616254]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 4.1375, -28.665)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3783684, 4.1375, -28.665)
 material_override = SubResource("StandardMaterial3D_gt103")
 mesh = SubResource("BoxMesh_vqamj")
 
@@ -14162,355 +14308,549 @@ mesh = SubResource("BoxMesh_3jgfa")
 [node name="Ceiling" type="Node3D" parent="Architecture" unique_id=1438802725]
 script = ExtResource("4_o148f")
 
-[node name="_GeneratedCeiling" type="Node3D" parent="Architecture/Ceiling" unique_id=936259929]
+[node name="_GeneratedCeiling" type="Node3D" parent="Architecture/Ceiling" unique_id=1782436649]
 
-[node name="Ceiling_SculptedFootprint" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=150443977]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 4.2, 0)
-polygon = PackedVector2Array(-24, -18.665, -14, -28.665, 11, -28.665, 11, -1.665, -24, -1.665)
-depth = 0.18
-material = SubResource("StandardMaterial3D_06bfj")
+[node name="Ceiling_MuseumCapsuleVault" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1587228466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -1.6887026)
+polygon = PackedVector2Array(-17.5, 5.48, -17.415733, 5.813258, -17.163742, 6.143307, -16.746456, 6.466968, -16.167892, 6.7811236, -15.433622, 7.082749, -14.550718, 7.368939, -13.527683, 7.636937, -12.374369, 7.884163, -11.101883, 8.108235, -9.722479, 8.306996, -8.249443, 8.478532, -6.69696, 8.62119, -5.079982, 8.733597, -3.4140806, 8.81467, -1.7153, 8.863628, -1.0715306e-15, 8.88, 1.7153, 8.863628, 3.4140806, 8.81467, 5.079982, 8.733597, 6.69696, 8.62119, 8.249443, 8.478532, 9.722479, 8.306996, 11.101883, 8.108235, 12.374369, 7.884163, 13.527683, 7.636937, 14.550718, 7.368939, 15.433622, 7.082749, 16.167892, 6.7811236, 16.746456, 6.466968, 17.163742, 6.143307, 17.415733, 5.813258, 17.5, 5.48, 17.5, 5.3, 17.415733, 5.6332583, 17.163742, 5.963307, 16.746456, 6.2869678, 16.167892, 6.601124, 15.433622, 6.902749, 14.550718, 7.1889386, 13.527683, 7.4569373, 12.374369, 7.704163, 11.101883, 7.9282355, 9.722479, 8.126997, 8.249443, 8.2985325, 6.69696, 8.441191, 5.079982, 8.553597, 3.4140806, 8.63467, 1.7153, 8.683628, -1.0715306e-15, 8.7, -1.7153, 8.683628, -3.4140806, 8.63467, -5.079982, 8.553597, -6.69696, 8.441191, -8.249443, 8.2985325, -9.722479, 8.126997, -11.101883, 7.9282355, -12.374369, 7.704163, -13.527683, 7.4569373, -14.550718, 7.1889386, -15.433622, 6.902749, -16.167892, 6.601124, -16.746456, 6.2869678, -17.163742, 5.963307, -17.415733, 5.6332583, -17.5, 5.3)
+depth = 27.0
+material = SubResource("StandardMaterial3D_yyfnm")
 
-[node name="Perimeter_Bronze_Cove_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1110214922]
-transform = Transform3D(0.70710677, 0, 0.7071068, 0, 1, 0, -0.70710677, 0, 0.7071068, -18.469742, 3.985, -23.343712)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_3mehx")
+[node name="Vault_Bronze_Rib_00" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=524765617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -25.775)
+polygon = PackedVector2Array(-17.5, 5.325, -17.415733, 5.6582584, -17.163742, 5.988307, -16.746456, 6.311968, -16.167892, 6.626124, -15.433622, 6.9277487, -14.550718, 7.2139387, -13.527683, 7.481937, -12.374369, 7.729163, -11.101883, 7.9532356, -9.722479, 8.151997, -8.249443, 8.323532, -6.69696, 8.46619, -5.079982, 8.578597, -3.4140806, 8.65967, -1.7153, 8.708628, -1.0715306e-15, 8.725, 1.7153, 8.708628, 3.4140806, 8.65967, 5.079982, 8.578597, 6.69696, 8.46619, 8.249443, 8.323532, 9.722479, 8.151997, 11.101883, 7.9532356, 12.374369, 7.729163, 13.527683, 7.481937, 14.550718, 7.2139387, 15.433622, 6.9277487, 16.167892, 6.626124, 16.746456, 6.311968, 17.163742, 5.988307, 17.415733, 5.6582584, 17.5, 5.325, 17.5, 5.08, 17.415733, 5.413258, 17.163742, 5.743307, 16.746456, 6.066968, 16.167892, 6.3811235, 15.433622, 6.682749, 14.550718, 6.968939, 13.527683, 7.236937, 12.374369, 7.4841633, 11.101883, 7.7082357, 9.722479, 7.9069967, 8.249443, 8.078532, 6.69696, 8.22119, 5.079982, 8.333597, 3.4140806, 8.41467, 1.7153, 8.463628, -1.0715306e-15, 8.48, -1.7153, 8.463628, -3.4140806, 8.41467, -5.079982, 8.333597, -6.69696, 8.22119, -8.249443, 8.078532, -9.722479, 7.9069967, -11.101883, 7.7082357, -12.374369, 7.4841633, -13.527683, 7.236937, -14.550718, 6.968939, -15.433622, 6.682749, -16.167892, 6.3811235, -16.746456, 6.066968, -17.163742, 5.743307, -17.415733, 5.413258, -17.5, 5.08)
+depth = 0.22
+material = SubResource("StandardMaterial3D_vu7m7")
 
-[node name="Perimeter_Warm_Cove_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2092725052]
-transform = Transform3D(0.70710677, 0, 0.7071068, 0, 1, 0, -0.70710677, 0, 0.7071068, -18.367111, 3.97, -23.281528)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_l54f5")
+[node name="Vault_Bronze_Rib_01" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=59492731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -22.775)
+polygon = PackedVector2Array(-17.5, 5.325, -17.415733, 5.6582584, -17.163742, 5.988307, -16.746456, 6.311968, -16.167892, 6.626124, -15.433622, 6.9277487, -14.550718, 7.2139387, -13.527683, 7.481937, -12.374369, 7.729163, -11.101883, 7.9532356, -9.722479, 8.151997, -8.249443, 8.323532, -6.69696, 8.46619, -5.079982, 8.578597, -3.4140806, 8.65967, -1.7153, 8.708628, -1.0715306e-15, 8.725, 1.7153, 8.708628, 3.4140806, 8.65967, 5.079982, 8.578597, 6.69696, 8.46619, 8.249443, 8.323532, 9.722479, 8.151997, 11.101883, 7.9532356, 12.374369, 7.729163, 13.527683, 7.481937, 14.550718, 7.2139387, 15.433622, 6.9277487, 16.167892, 6.626124, 16.746456, 6.311968, 17.163742, 5.988307, 17.415733, 5.6582584, 17.5, 5.325, 17.5, 5.08, 17.415733, 5.413258, 17.163742, 5.743307, 16.746456, 6.066968, 16.167892, 6.3811235, 15.433622, 6.682749, 14.550718, 6.968939, 13.527683, 7.236937, 12.374369, 7.4841633, 11.101883, 7.7082357, 9.722479, 7.9069967, 8.249443, 8.078532, 6.69696, 8.22119, 5.079982, 8.333597, 3.4140806, 8.41467, 1.7153, 8.463628, -1.0715306e-15, 8.48, -1.7153, 8.463628, -3.4140806, 8.41467, -5.079982, 8.333597, -6.69696, 8.22119, -8.249443, 8.078532, -9.722479, 7.9069967, -11.101883, 7.7082357, -12.374369, 7.4841633, -13.527683, 7.236937, -14.550718, 6.968939, -15.433622, 6.682749, -16.167892, 6.3811235, -16.746456, 6.066968, -17.163742, 5.743307, -17.415733, 5.413258, -17.5, 5.08)
+depth = 0.22
+material = SubResource("StandardMaterial3D_vu7m7")
 
-[node name="Perimeter_Bronze_Cove_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=311907015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8017883, 3.985, -28.123407)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_hamf4")
+[node name="Vault_Bronze_Rib_02" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1883730808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -19.775)
+polygon = PackedVector2Array(-17.5, 5.325, -17.415733, 5.6582584, -17.163742, 5.988307, -16.746456, 6.311968, -16.167892, 6.626124, -15.433622, 6.9277487, -14.550718, 7.2139387, -13.527683, 7.481937, -12.374369, 7.729163, -11.101883, 7.9532356, -9.722479, 8.151997, -8.249443, 8.323532, -6.69696, 8.46619, -5.079982, 8.578597, -3.4140806, 8.65967, -1.7153, 8.708628, -1.0715306e-15, 8.725, 1.7153, 8.708628, 3.4140806, 8.65967, 5.079982, 8.578597, 6.69696, 8.46619, 8.249443, 8.323532, 9.722479, 8.151997, 11.101883, 7.9532356, 12.374369, 7.729163, 13.527683, 7.481937, 14.550718, 7.2139387, 15.433622, 6.9277487, 16.167892, 6.626124, 16.746456, 6.311968, 17.163742, 5.988307, 17.415733, 5.6582584, 17.5, 5.325, 17.5, 5.08, 17.415733, 5.413258, 17.163742, 5.743307, 16.746456, 6.066968, 16.167892, 6.3811235, 15.433622, 6.682749, 14.550718, 6.968939, 13.527683, 7.236937, 12.374369, 7.4841633, 11.101883, 7.7082357, 9.722479, 7.9069967, 8.249443, 8.078532, 6.69696, 8.22119, 5.079982, 8.333597, 3.4140806, 8.41467, 1.7153, 8.463628, -1.0715306e-15, 8.48, -1.7153, 8.463628, -3.4140806, 8.41467, -5.079982, 8.333597, -6.69696, 8.22119, -8.249443, 8.078532, -9.722479, 7.9069967, -11.101883, 7.7082357, -12.374369, 7.4841633, -13.527683, 7.236937, -14.550718, 6.968939, -15.433622, 6.682749, -16.167892, 6.3811235, -16.746456, 6.066968, -17.163742, 5.743307, -17.415733, 5.413258, -17.5, 5.08)
+depth = 0.22
+material = SubResource("StandardMaterial3D_vu7m7")
 
-[node name="Perimeter_Warm_Cove_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1916881414]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.860199, 3.97, -28.018583)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_ddf0n")
+[node name="Vault_Bronze_Rib_03" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=437156992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -16.775)
+polygon = PackedVector2Array(-17.5, 5.325, -17.415733, 5.6582584, -17.163742, 5.988307, -16.746456, 6.311968, -16.167892, 6.626124, -15.433622, 6.9277487, -14.550718, 7.2139387, -13.527683, 7.481937, -12.374369, 7.729163, -11.101883, 7.9532356, -9.722479, 8.151997, -8.249443, 8.323532, -6.69696, 8.46619, -5.079982, 8.578597, -3.4140806, 8.65967, -1.7153, 8.708628, -1.0715306e-15, 8.725, 1.7153, 8.708628, 3.4140806, 8.65967, 5.079982, 8.578597, 6.69696, 8.46619, 8.249443, 8.323532, 9.722479, 8.151997, 11.101883, 7.9532356, 12.374369, 7.729163, 13.527683, 7.481937, 14.550718, 7.2139387, 15.433622, 6.9277487, 16.167892, 6.626124, 16.746456, 6.311968, 17.163742, 5.988307, 17.415733, 5.6582584, 17.5, 5.325, 17.5, 5.08, 17.415733, 5.413258, 17.163742, 5.743307, 16.746456, 6.066968, 16.167892, 6.3811235, 15.433622, 6.682749, 14.550718, 6.968939, 13.527683, 7.236937, 12.374369, 7.4841633, 11.101883, 7.7082357, 9.722479, 7.9069967, 8.249443, 8.078532, 6.69696, 8.22119, 5.079982, 8.333597, 3.4140806, 8.41467, 1.7153, 8.463628, -1.0715306e-15, 8.48, -1.7153, 8.463628, -3.4140806, 8.41467, -5.079982, 8.333597, -6.69696, 8.22119, -8.249443, 8.078532, -9.722479, 7.9069967, -11.101883, 7.7082357, -12.374369, 7.4841633, -13.527683, 7.236937, -14.550718, 6.968939, -15.433622, 6.682749, -16.167892, 6.3811235, -16.746456, 6.066968, -17.163742, 5.743307, -17.415733, 5.413258, -17.5, 5.08)
+depth = 0.22
+material = SubResource("StandardMaterial3D_vu7m7")
 
-[node name="Perimeter_Bronze_Cove_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=461497660]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.382872, 3.985, -15.224602)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_pplup")
+[node name="Vault_Bronze_Rib_04" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1594527281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -13.775)
+polygon = PackedVector2Array(-17.5, 5.325, -17.415733, 5.6582584, -17.163742, 5.988307, -16.746456, 6.311968, -16.167892, 6.626124, -15.433622, 6.9277487, -14.550718, 7.2139387, -13.527683, 7.481937, -12.374369, 7.729163, -11.101883, 7.9532356, -9.722479, 8.151997, -8.249443, 8.323532, -6.69696, 8.46619, -5.079982, 8.578597, -3.4140806, 8.65967, -1.7153, 8.708628, -1.0715306e-15, 8.725, 1.7153, 8.708628, 3.4140806, 8.65967, 5.079982, 8.578597, 6.69696, 8.46619, 8.249443, 8.323532, 9.722479, 8.151997, 11.101883, 7.9532356, 12.374369, 7.729163, 13.527683, 7.481937, 14.550718, 7.2139387, 15.433622, 6.9277487, 16.167892, 6.626124, 16.746456, 6.311968, 17.163742, 5.988307, 17.415733, 5.6582584, 17.5, 5.325, 17.5, 5.08, 17.415733, 5.413258, 17.163742, 5.743307, 16.746456, 6.066968, 16.167892, 6.3811235, 15.433622, 6.682749, 14.550718, 6.968939, 13.527683, 7.236937, 12.374369, 7.4841633, 11.101883, 7.7082357, 9.722479, 7.9069967, 8.249443, 8.078532, 6.69696, 8.22119, 5.079982, 8.333597, 3.4140806, 8.41467, 1.7153, 8.463628, -1.0715306e-15, 8.48, -1.7153, 8.463628, -3.4140806, 8.41467, -5.079982, 8.333597, -6.69696, 8.22119, -8.249443, 8.078532, -9.722479, 7.9069967, -11.101883, 7.7082357, -12.374369, 7.4841633, -13.527683, 7.236937, -14.550718, 6.968939, -15.433622, 6.682749, -16.167892, 6.3811235, -16.746456, 6.066968, -17.163742, 5.743307, -17.415733, 5.413258, -17.5, 5.08)
+depth = 0.22
+material = SubResource("StandardMaterial3D_vu7m7")
 
-[node name="Perimeter_Warm_Cove_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=944756736]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.263427, 3.97, -15.236137)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_1j7r5")
+[node name="Vault_Bronze_Rib_05" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1997562371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -10.775)
+polygon = PackedVector2Array(-17.5, 5.325, -17.415733, 5.6582584, -17.163742, 5.988307, -16.746456, 6.311968, -16.167892, 6.626124, -15.433622, 6.9277487, -14.550718, 7.2139387, -13.527683, 7.481937, -12.374369, 7.729163, -11.101883, 7.9532356, -9.722479, 8.151997, -8.249443, 8.323532, -6.69696, 8.46619, -5.079982, 8.578597, -3.4140806, 8.65967, -1.7153, 8.708628, -1.0715306e-15, 8.725, 1.7153, 8.708628, 3.4140806, 8.65967, 5.079982, 8.578597, 6.69696, 8.46619, 8.249443, 8.323532, 9.722479, 8.151997, 11.101883, 7.9532356, 12.374369, 7.729163, 13.527683, 7.481937, 14.550718, 7.2139387, 15.433622, 6.9277487, 16.167892, 6.626124, 16.746456, 6.311968, 17.163742, 5.988307, 17.415733, 5.6582584, 17.5, 5.325, 17.5, 5.08, 17.415733, 5.413258, 17.163742, 5.743307, 16.746456, 6.066968, 16.167892, 6.3811235, 15.433622, 6.682749, 14.550718, 6.968939, 13.527683, 7.236937, 12.374369, 7.4841633, 11.101883, 7.7082357, 9.722479, 7.9069967, 8.249443, 8.078532, 6.69696, 8.22119, 5.079982, 8.333597, 3.4140806, 8.41467, 1.7153, 8.463628, -1.0715306e-15, 8.48, -1.7153, 8.463628, -3.4140806, 8.41467, -5.079982, 8.333597, -6.69696, 8.22119, -8.249443, 8.078532, -9.722479, 7.9069967, -11.101883, 7.7082357, -12.374369, 7.4841633, -13.527683, 7.236937, -14.550718, 6.968939, -15.433622, 6.682749, -16.167892, 6.3811235, -16.746456, 6.066968, -17.163742, 5.743307, -17.415733, 5.413258, -17.5, 5.08)
+depth = 0.22
+material = SubResource("StandardMaterial3D_vu7m7")
 
-[node name="Perimeter_Bronze_Cove_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1428148924]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.5603576, 3.985, -2.282055)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_1c5fn")
+[node name="Vault_Bronze_Rib_06" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1526274877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -7.775)
+polygon = PackedVector2Array(-17.5, 5.325, -17.415733, 5.6582584, -17.163742, 5.988307, -16.746456, 6.311968, -16.167892, 6.626124, -15.433622, 6.9277487, -14.550718, 7.2139387, -13.527683, 7.481937, -12.374369, 7.729163, -11.101883, 7.9532356, -9.722479, 8.151997, -8.249443, 8.323532, -6.69696, 8.46619, -5.079982, 8.578597, -3.4140806, 8.65967, -1.7153, 8.708628, -1.0715306e-15, 8.725, 1.7153, 8.708628, 3.4140806, 8.65967, 5.079982, 8.578597, 6.69696, 8.46619, 8.249443, 8.323532, 9.722479, 8.151997, 11.101883, 7.9532356, 12.374369, 7.729163, 13.527683, 7.481937, 14.550718, 7.2139387, 15.433622, 6.9277487, 16.167892, 6.626124, 16.746456, 6.311968, 17.163742, 5.988307, 17.415733, 5.6582584, 17.5, 5.325, 17.5, 5.08, 17.415733, 5.413258, 17.163742, 5.743307, 16.746456, 6.066968, 16.167892, 6.3811235, 15.433622, 6.682749, 14.550718, 6.968939, 13.527683, 7.236937, 12.374369, 7.4841633, 11.101883, 7.7082357, 9.722479, 7.9069967, 8.249443, 8.078532, 6.69696, 8.22119, 5.079982, 8.333597, 3.4140806, 8.41467, 1.7153, 8.463628, -1.0715306e-15, 8.48, -1.7153, 8.463628, -3.4140806, 8.41467, -5.079982, 8.333597, -6.69696, 8.22119, -8.249443, 8.078532, -9.722479, 7.9069967, -11.101883, 7.7082357, -12.374369, 7.4841633, -13.527683, 7.236937, -14.550718, 6.968939, -15.433622, 6.682749, -16.167892, 6.3811235, -16.746456, 6.066968, -17.163742, 5.743307, -17.415733, 5.413258, -17.5, 5.08)
+depth = 0.22
+material = SubResource("StandardMaterial3D_vu7m7")
 
-[node name="Perimeter_Warm_Cove_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=299045756]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.57204, 3.97, -2.401485)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_fpi6g")
+[node name="Vault_Bronze_Rib_07" type="CSGPolygon3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=834464381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -4.775)
+polygon = PackedVector2Array(-17.5, 5.325, -17.415733, 5.6582584, -17.163742, 5.988307, -16.746456, 6.311968, -16.167892, 6.626124, -15.433622, 6.9277487, -14.550718, 7.2139387, -13.527683, 7.481937, -12.374369, 7.729163, -11.101883, 7.9532356, -9.722479, 8.151997, -8.249443, 8.323532, -6.69696, 8.46619, -5.079982, 8.578597, -3.4140806, 8.65967, -1.7153, 8.708628, -1.0715306e-15, 8.725, 1.7153, 8.708628, 3.4140806, 8.65967, 5.079982, 8.578597, 6.69696, 8.46619, 8.249443, 8.323532, 9.722479, 8.151997, 11.101883, 7.9532356, 12.374369, 7.729163, 13.527683, 7.481937, 14.550718, 7.2139387, 15.433622, 6.9277487, 16.167892, 6.626124, 16.746456, 6.311968, 17.163742, 5.988307, 17.415733, 5.6582584, 17.5, 5.325, 17.5, 5.08, 17.415733, 5.413258, 17.163742, 5.743307, 16.746456, 6.066968, 16.167892, 6.3811235, 15.433622, 6.682749, 14.550718, 6.968939, 13.527683, 7.236937, 12.374369, 7.4841633, 11.101883, 7.7082357, 9.722479, 7.9069967, 8.249443, 8.078532, 6.69696, 8.22119, 5.079982, 8.333597, 3.4140806, 8.41467, 1.7153, 8.463628, -1.0715306e-15, 8.48, -1.7153, 8.463628, -3.4140806, 8.41467, -5.079982, 8.333597, -6.69696, 8.22119, -8.249443, 8.078532, -9.722479, 7.9069967, -11.101883, 7.7082357, -12.374369, 7.4841633, -13.527683, 7.236937, -14.550718, 6.968939, -15.433622, 6.682749, -16.167892, 6.3811235, -16.746456, 6.066968, -17.163742, 5.743307, -17.415733, 5.413258, -17.5, 5.08)
+depth = 0.22
+material = SubResource("StandardMaterial3D_vu7m7")
 
-[node name="Perimeter_Bronze_Cove_04" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1477769880]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.429844, 3.985, -10.408564)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_e7e77")
+[node name="Vault_Perimeter_Closure_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=971473493]
+material_override = SubResource("StandardMaterial3D_uwn2a")
+mesh = SubResource("ArrayMesh_ykpfq")
 
-[node name="Perimeter_Warm_Cove_04" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=517097760]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23.319492, 3.97, -10.455705)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_ux33k")
+[node name="Vault_Perimeter_Closure_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1764372534]
+material_override = SubResource("StandardMaterial3D_uwn2a")
+mesh = SubResource("ArrayMesh_feb43")
 
-[node name="Gaming_Rail_0_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1004474597]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -15, 3.985, -19)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_13gpo")
+[node name="Vault_Perimeter_Closure_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1618439757]
+material_override = SubResource("StandardMaterial3D_uwn2a")
+mesh = SubResource("ArrayMesh_ff5vl")
 
-[node name="Gaming_Rail_Light_0_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1227141258]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14.925, 3.97, -19)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_u5gal")
+[node name="Vault_Perimeter_Closure_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=205269566]
+material_override = SubResource("StandardMaterial3D_uwn2a")
+mesh = SubResource("ArrayMesh_5oagg")
 
-[node name="Gaming_Rail_0_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1594940238]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -15, 3.985, -8.75)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_m3psi")
+[node name="Vault_Perimeter_Closure_04" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=570053964]
+material_override = SubResource("StandardMaterial3D_uwn2a")
+mesh = SubResource("ArrayMesh_s3ud5")
 
-[node name="Gaming_Rail_Light_0_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1238242678]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14.925, 3.97, -8.75)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_rw7vf")
+[node name="Vault_Perimeter_Bronze_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=709816078]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24, 5.22, -15.165001)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_dcn78")
 
-[node name="Gaming_Rail_1_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1910410187]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.5, 3.985, -19)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_v6ba0")
+[node name="Vault_Perimeter_Warm_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1619069]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -24, 5.165, -15.165001)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_e0wfw")
 
-[node name="Gaming_Rail_Light_1_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1864339953]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.425, 3.97, -19)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_nupw2")
+[node name="Vault_Perimeter_Bronze_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1514408464]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11, 5.22, -15.165001)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_k1poi")
 
-[node name="Gaming_Rail_1_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=595232600]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.5, 3.985, -8.75)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_f8u3h")
+[node name="Vault_Perimeter_Warm_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1471918118]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11, 5.165, -15.165001)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_fthr4")
 
-[node name="Gaming_Rail_Light_1_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=226434052]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.425, 3.97, -8.75)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_3dq3w")
+[node name="Vault_Perimeter_Bronze_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=985174596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 5.22, -28.665)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_26e1p")
 
-[node name="Gaming_Rail_2_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1706855437]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 3.985, -19)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_kqdar")
+[node name="Vault_Perimeter_Warm_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1820210985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 5.165, -28.665)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_381rv")
 
-[node name="Gaming_Rail_Light_2_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=968908021]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.075, 3.97, -19)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_imkj5")
+[node name="Vault_Perimeter_Bronze_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1218991286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 5.22, -1.665)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_ra3gj")
 
-[node name="Gaming_Rail_2_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=462121948]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 3.985, -8.75)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_dqort")
+[node name="Vault_Perimeter_Warm_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2078253152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 5.165, -1.665)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_rxse7")
 
-[node name="Gaming_Rail_Light_2_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1768895058]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.075, 3.97, -8.75)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_46xbc")
+[node name="Gaming_Rail_0_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2075242227]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -15, 8.057, -19)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_axc48")
 
-[node name="Bar_Sculpted_Frame_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2100599698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 3.98, -22)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_say55")
+[node name="Gaming_Rail_Light_0_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=775747191]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14.925, 8.042, -19)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_7o564")
 
-[node name="Bar_Warm_Frame_Light_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1046008263]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0499997, 3.935, -22)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_xo4kp")
+[node name="Gaming_Rail_0_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=679925720]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -15, 8.057, -8.75)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_h12u5")
 
-[node name="Bar_Sculpted_Frame_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=779414201]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 3.98, -15.25)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_8rn8i")
+[node name="Gaming_Rail_Light_0_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1348181452]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14.925, 8.042, -8.75)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_cobfw")
 
-[node name="Bar_Warm_Frame_Light_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=923770278]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 3.935, -15.25)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_bqvrp")
+[node name="Gaming_Rail_1_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=864594773]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.5, 8.4794445, -19)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_h0srb")
 
-[node name="Bar_Sculpted_Frame_2" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2098282476]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.05, 3.98, -8.5)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_nvrtr")
+[node name="Gaming_Rail_Light_1_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1984472414]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.425, 8.464444, -19)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_hqbtc")
 
-[node name="Bar_Warm_Frame_Light_2" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1117491480]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.0499997, 3.935, -8.5)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_l4boh")
+[node name="Gaming_Rail_1_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1648555019]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.5, 8.4794445, -8.75)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_grfgj")
 
-[node name="Bar_Sculpted_Frame_3" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2063468935]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.6, 3.98, -15.25)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_hf4r3")
+[node name="Gaming_Rail_Light_1_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1516571682]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.425, 8.464444, -8.75)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_u1mw2")
 
-[node name="Bar_Warm_Frame_Light_3" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=588993692]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.6, 3.935, -15.25)
-material_override = SubResource("StandardMaterial3D_7jei0")
-mesh = SubResource("BoxMesh_plhu5")
+[node name="Gaming_Rail_2_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=528053482]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 8.241769, -19)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_6ofct")
 
-[node name="Bar_Crossbeam_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1411781391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 3.98, -17.5)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_534fs")
+[node name="Gaming_Rail_Light_2_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1236733713]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.075, 8.226769, -19)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_3txqq")
 
-[node name="Bar_Crossbeam_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1926115515]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 3.98, -13)
-material_override = SubResource("StandardMaterial3D_h14gq")
-mesh = SubResource("BoxMesh_cdvpy")
+[node name="Gaming_Rail_2_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=582622103]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 8.241769, -8.75)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_eiw3g")
 
-[node name="GrandCasinoRing_OuterBronze" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=280872918]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -17)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("TorusMesh_2om2f")
+[node name="Gaming_Rail_Light_2_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1856698318]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.075, 8.226769, -8.75)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_ji7dp")
 
-[node name="GrandCasinoRing_OuterLight" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=335631612]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.965, -17)
-material_override = SubResource("StandardMaterial3D_ufdo5")
-mesh = SubResource("TorusMesh_bg4fa")
+[node name="Bar_Sculpted_Frame_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1679656893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 6.4372377, -22)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_flrxe")
 
-[node name="GrandCasinoRing_InnerBronze" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2102682301]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.975, -17)
-material_override = SubResource("StandardMaterial3D_k8orl")
-mesh = SubResource("TorusMesh_o6rkg")
+[node name="Bar_Warm_Frame_Light_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2089193903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0499997, 6.3922377, -22)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_1v4y7")
 
-[node name="GrandCasinoRing_InnerLight" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1098144162]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.945, -17)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("TorusMesh_cfe3k")
+[node name="Bar_Sculpted_Frame_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=139269069]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 6.4372377, -15.25)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_3rig8")
 
-[node name="GrandCasinoRing_MedallionBronze_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=452216017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.05, 3.895, -17)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_vt4vu")
+[node name="Bar_Warm_Frame_Light_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1557205552]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 6.3922377, -15.25)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_ccp6x")
 
-[node name="GrandCasinoRing_MedallionLens_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=431747748]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.05, 3.855, -17)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_sfdju")
+[node name="Bar_Sculpted_Frame_2" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=913880173]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.05, 6.4372377, -8.5)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_1ogfe")
 
-[node name="GrandCasinoRing_Downlight_00" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=261061462]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -5.05, 3.76, -17)
+[node name="Bar_Warm_Frame_Light_2" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=525305793]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.0499997, 6.3922377, -8.5)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_ctaay")
+
+[node name="Bar_Sculpted_Frame_3" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1489935539]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.6, 6.4372377, -15.25)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_v4k75")
+
+[node name="Bar_Warm_Frame_Light_3" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1389000503]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.6, 6.3922377, -15.25)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("BoxMesh_5ips5")
+
+[node name="Bar_Crossbeam_0" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=711885543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 6.4372377, -17.5)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_aurcy")
+
+[node name="Bar_Crossbeam_1" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1723687821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 6.4372377, -13)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("BoxMesh_4g2st")
+
+[node name="Downlight_0_0_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=494601676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 7.965405, -22)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("CylinderMesh_butu6")
+
+[node name="Downlight_0_0_Lens" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=652519513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 7.941405, -22)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("CylinderMesh_0f0vw")
+
+[node name="Downlight_0_0_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=719663653]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -16, 7.805405, -22)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.65
+spot_range = 8.0
+spot_angle = 58.0
+
+[node name="Downlight_0_1_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=759045249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.497487, -22)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("CylinderMesh_f4stc")
+
+[node name="Downlight_0_1_Lens" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1143145493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.473487, -22)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("CylinderMesh_028lf")
+
+[node name="Downlight_0_1_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=481848117]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -8, 8.337487, -22)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.65
+spot_range = 8.0
+spot_angle = 58.0
+
+[node name="Downlight_0_2_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=873712215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.266769, -22)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("CylinderMesh_bd4s1")
+
+[node name="Downlight_0_2_Lens" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=295691628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.242769, -22)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("CylinderMesh_o28qh")
+
+[node name="Downlight_0_2_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=984933799]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.10677, -22)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.65
+spot_range = 8.0
+spot_angle = 58.0
+
+[node name="Downlight_0_3_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=262921124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 7.4895043, -22)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("CylinderMesh_hdmeo")
+
+[node name="Downlight_0_3_Lens" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=98828160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 7.465504, -22)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("CylinderMesh_x66bc")
+
+[node name="Downlight_0_3_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=970522931]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6, 7.3295045, -22)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.65
+spot_range = 8.0
+spot_angle = 58.0
+
+[node name="Downlight_1_0_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1867355821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 7.965405, -12)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("CylinderMesh_tkxgc")
+
+[node name="Downlight_1_0_Lens" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=715763842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 7.941405, -12)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("CylinderMesh_j6gs2")
+
+[node name="Downlight_1_0_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=481106755]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -16, 7.805405, -12)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.65
+spot_range = 8.0
+spot_angle = 58.0
+
+[node name="Downlight_1_1_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1100720881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.497487, -12)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("CylinderMesh_qoq32")
+
+[node name="Downlight_1_1_Lens" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=12329177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.473487, -12)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("CylinderMesh_oepmg")
+
+[node name="Downlight_1_1_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1105823866]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -8, 8.337487, -12)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.65
+spot_range = 8.0
+spot_angle = 58.0
+
+[node name="Downlight_1_2_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2004809683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.266769, -12)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("CylinderMesh_sfkhm")
+
+[node name="Downlight_1_2_Lens" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2144196452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.242769, -12)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("CylinderMesh_aueay")
+
+[node name="Downlight_1_2_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=536519295]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.10677, -12)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.65
+spot_range = 8.0
+spot_angle = 58.0
+
+[node name="Downlight_1_3_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=563870748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 7.4895043, -12)
+material_override = SubResource("StandardMaterial3D_vu7m7")
+mesh = SubResource("CylinderMesh_28u3q")
+
+[node name="Downlight_1_3_Lens" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1749441517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 7.465504, -12)
+material_override = SubResource("StandardMaterial3D_u088m")
+mesh = SubResource("CylinderMesh_qdia6")
+
+[node name="Downlight_1_3_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1854655341]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6, 7.3295045, -12)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.65
+spot_range = 8.0
+spot_angle = 58.0
+
+[node name="GrandCasinoRing_OuterBronze" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=239035988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.5, -17)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("TorusMesh_jwtvt")
+
+[node name="GrandCasinoRing_OuterLight" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1123731728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.465, -17)
+material_override = SubResource("StandardMaterial3D_kfghp")
+mesh = SubResource("TorusMesh_w0am4")
+
+[node name="GrandCasinoRing_InnerBronze" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=393194587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.475, -17)
+material_override = SubResource("StandardMaterial3D_6esj1")
+mesh = SubResource("TorusMesh_dqwi6")
+
+[node name="GrandCasinoRing_InnerLight" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1268213842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.445, -17)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("TorusMesh_dcacb")
+
+[node name="GrandCasinoRing_MedallionBronze_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1698374744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.05, 8.395, -17)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_jl6vj")
+
+[node name="GrandCasinoRing_MedallionLens_00" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1768984537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.05, 8.3550005, -17)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_o81xq")
+
+[node name="GrandCasinoRing_Downlight_00" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=24059183]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -5.05, 8.26, -17)
 light_color = Color(1, 0.78, 0.56, 1)
 light_energy = 1.05
 spot_range = 8.5
 spot_angle = 48.0
 
-[node name="GrandCasinoRing_MedallionBronze_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=345651530]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.445225, 3.895, -15.525)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_q644a")
+[node name="GrandCasinoRing_MedallionBronze_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=489410863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.445225, 8.395, -15.525)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_3m2r6")
 
-[node name="GrandCasinoRing_MedallionLens_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1431691218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.445225, 3.855, -15.525)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_svkrl")
+[node name="GrandCasinoRing_MedallionLens_01" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=576567653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.445225, 8.3550005, -15.525)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_e6uwr")
 
-[node name="GrandCasinoRing_MedallionBronze_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=445243241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, 3.895, -14.445225)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_ooehf")
+[node name="GrandCasinoRing_MedallionBronze_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2120251638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, 8.395, -14.445225)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_pb1xm")
 
-[node name="GrandCasinoRing_MedallionLens_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1369990752]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, 3.855, -14.445225)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_0ckdp")
+[node name="GrandCasinoRing_MedallionLens_02" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=965527900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, 8.3550005, -14.445225)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_as0a3")
 
-[node name="GrandCasinoRing_Downlight_02" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1561812421]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.525, 3.76, -14.445225)
+[node name="GrandCasinoRing_Downlight_02" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=540606596]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.525, 8.26, -14.445225)
 light_color = Color(1, 0.78, 0.56, 1)
 light_energy = 1.05
 spot_range = 8.5
 spot_angle = 48.0
 
-[node name="GrandCasinoRing_MedallionBronze_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=549517516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.895, -14.05)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_8xwkt")
+[node name="GrandCasinoRing_MedallionBronze_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1176420875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.395, -14.05)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_khsnp")
 
-[node name="GrandCasinoRing_MedallionLens_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1462105566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.855, -14.05)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_gbff8")
+[node name="GrandCasinoRing_MedallionLens_03" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1948796987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.3550005, -14.05)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_j3x7y")
 
-[node name="GrandCasinoRing_MedallionBronze_04" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1758083172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.475, 3.895, -14.445225)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_k7eqe")
+[node name="GrandCasinoRing_MedallionBronze_04" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=738274521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.475, 8.395, -14.445225)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_gq5dq")
 
-[node name="GrandCasinoRing_MedallionLens_04" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1214930086]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.475, 3.855, -14.445225)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_3x6g7")
+[node name="GrandCasinoRing_MedallionLens_04" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1072069582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.475, 8.3550005, -14.445225)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_ev2o4")
 
-[node name="GrandCasinoRing_Downlight_04" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=982799191]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -9.475, 3.76, -14.445225)
+[node name="GrandCasinoRing_Downlight_04" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1740374033]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -9.475, 8.26, -14.445225)
 light_color = Color(1, 0.78, 0.56, 1)
 light_energy = 1.05
 spot_range = 8.5
 spot_angle = 48.0
 
-[node name="GrandCasinoRing_MedallionBronze_05" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=100173442]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.554775, 3.895, -15.525)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_wl7i8")
+[node name="GrandCasinoRing_MedallionBronze_05" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=554793004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.554775, 8.395, -15.525)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_8qdxm")
 
-[node name="GrandCasinoRing_MedallionLens_05" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1407533310]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.554775, 3.855, -15.525)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_ya7e2")
+[node name="GrandCasinoRing_MedallionLens_05" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=551219453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.554775, 8.3550005, -15.525)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_kgp6l")
 
-[node name="GrandCasinoRing_MedallionBronze_06" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=440001758]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.95, 3.895, -17)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_onvkd")
+[node name="GrandCasinoRing_MedallionBronze_06" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1885713273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.95, 8.395, -17)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_5h87d")
 
-[node name="GrandCasinoRing_MedallionLens_06" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1412547740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.95, 3.855, -17)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_oxfqx")
+[node name="GrandCasinoRing_MedallionLens_06" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1121338826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.95, 8.3550005, -17)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_6aaps")
 
-[node name="GrandCasinoRing_Downlight_06" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2130117043]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -10.95, 3.76, -17)
+[node name="GrandCasinoRing_Downlight_06" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1061996231]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -10.95, 8.26, -17)
 light_color = Color(1, 0.78, 0.56, 1)
 light_energy = 1.05
 spot_range = 8.5
 spot_angle = 48.0
 
-[node name="GrandCasinoRing_MedallionBronze_07" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=758862884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.554775, 3.895, -18.475)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_33cqs")
+[node name="GrandCasinoRing_MedallionBronze_07" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1573101056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.554775, 8.395, -18.475)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_xwtph")
 
-[node name="GrandCasinoRing_MedallionLens_07" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=719838561]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.554775, 3.855, -18.475)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_qpxxc")
+[node name="GrandCasinoRing_MedallionLens_07" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=187605944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.554775, 8.3550005, -18.475)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_hbndk")
 
-[node name="GrandCasinoRing_MedallionBronze_08" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=284042107]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.475, 3.895, -19.554775)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_78j5e")
+[node name="GrandCasinoRing_MedallionBronze_08" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1449840805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.475, 8.395, -19.554775)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_a6y8p")
 
-[node name="GrandCasinoRing_MedallionLens_08" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1102127878]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.475, 3.855, -19.554775)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_dd700")
+[node name="GrandCasinoRing_MedallionLens_08" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=433758055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.475, 8.3550005, -19.554775)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_w6m8s")
 
-[node name="GrandCasinoRing_Downlight_08" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=136795840]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -9.475, 3.76, -19.554775)
+[node name="GrandCasinoRing_Downlight_08" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1327015385]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -9.475, 8.26, -19.554775)
 light_color = Color(1, 0.78, 0.56, 1)
 light_energy = 1.05
 spot_range = 8.5
 spot_angle = 48.0
 
-[node name="GrandCasinoRing_MedallionBronze_09" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1998883494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.895, -19.95)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_3pp0q")
+[node name="GrandCasinoRing_MedallionBronze_09" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=577208429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.395, -19.95)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_pc086")
 
-[node name="GrandCasinoRing_MedallionLens_09" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=687555671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.855, -19.95)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_nwkfv")
+[node name="GrandCasinoRing_MedallionLens_09" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=194823185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 8.3550005, -19.95)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_jxauf")
 
-[node name="GrandCasinoRing_MedallionBronze_10" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=559802167]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, 3.895, -19.554775)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_udrct")
+[node name="GrandCasinoRing_MedallionBronze_10" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=502450923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, 8.395, -19.554775)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_tj8sn")
 
-[node name="GrandCasinoRing_MedallionLens_10" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=50313837]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, 3.855, -19.554775)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_mq1kf")
+[node name="GrandCasinoRing_MedallionLens_10" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=131448817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, 8.3550005, -19.554775)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_bhhtk")
 
-[node name="GrandCasinoRing_Downlight_10" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1217838135]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.525, 3.76, -19.554775)
+[node name="GrandCasinoRing_Downlight_10" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1836924671]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.525, 8.26, -19.554775)
 light_color = Color(1, 0.78, 0.56, 1)
 light_energy = 1.05
 spot_range = 8.5
 spot_angle = 48.0
 
-[node name="GrandCasinoRing_MedallionBronze_11" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=131416469]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.445225, 3.895, -18.475)
-material_override = SubResource("StandardMaterial3D_q6xa7")
-mesh = SubResource("CylinderMesh_4p27w")
+[node name="GrandCasinoRing_MedallionBronze_11" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1227620763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.445225, 8.395, -18.475)
+material_override = SubResource("StandardMaterial3D_lgpsa")
+mesh = SubResource("CylinderMesh_hq4ou")
 
-[node name="GrandCasinoRing_MedallionLens_11" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1587224356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.445225, 3.855, -18.475)
-material_override = SubResource("StandardMaterial3D_3nydv")
-mesh = SubResource("CylinderMesh_vogsr")
+[node name="GrandCasinoRing_MedallionLens_11" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=899492577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.445225, 8.3550005, -18.475)
+material_override = SubResource("StandardMaterial3D_mibvy")
+mesh = SubResource("CylinderMesh_liv0s")
 
 [node name="Lighting" type="Node3D" parent="Architecture" unique_id=311844406]
 script = ExtResource("6_367ry")
@@ -24963,222 +25303,222 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_01"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01" unique_id=56885307]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01" unique_id=815852265]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=615581339]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=22809270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_yyfnm")
-mesh = SubResource("PlaneMesh_vu7m7")
+material_override = SubResource("StandardMaterial3D_8t880")
+mesh = SubResource("PlaneMesh_w8kkm")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1900202903]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1047970624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_uwn2a")
-mesh = SubResource("BoxMesh_ykpfq")
+material_override = SubResource("StandardMaterial3D_47n7t")
+mesh = SubResource("BoxMesh_yprls")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1792928512]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=377708510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_uwn2a")
-mesh = SubResource("BoxMesh_5oagg")
+material_override = SubResource("StandardMaterial3D_47n7t")
+mesh = SubResource("BoxMesh_75u1c")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=277945079]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1110954248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_uwn2a")
-mesh = SubResource("BoxMesh_dcn78")
+material_override = SubResource("StandardMaterial3D_47n7t")
+mesh = SubResource("BoxMesh_r5un5")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=163247372]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1994963985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_uwn2a")
-mesh = SubResource("BoxMesh_e0wfw")
+material_override = SubResource("StandardMaterial3D_47n7t")
+mesh = SubResource("BoxMesh_gt103")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=206921058]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=320708098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_uwn2a")
-mesh = SubResource("TorusMesh_qpxrx")
+material_override = SubResource("StandardMaterial3D_47n7t")
+mesh = SubResource("TorusMesh_5btsb")
 
 [node name="TableSlot_02" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=194278063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
 script = ExtResource("9_r5tfs")
 slot_id = "table_02"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02" unique_id=1806255904]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02" unique_id=1408321064]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1597931141]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1566184060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_una2j")
-mesh = SubResource("PlaneMesh_t6k6m")
+material_override = SubResource("StandardMaterial3D_6npaf")
+mesh = SubResource("PlaneMesh_la3u8")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=545029729]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=221131634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_2g8n0")
-mesh = SubResource("BoxMesh_k1poi")
+material_override = SubResource("StandardMaterial3D_u66ut")
+mesh = SubResource("BoxMesh_06bfj")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1513256074]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1966416711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_2g8n0")
-mesh = SubResource("BoxMesh_fthr4")
+material_override = SubResource("StandardMaterial3D_u66ut")
+mesh = SubResource("BoxMesh_h14gq")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=416928440]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=460671804]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_2g8n0")
-mesh = SubResource("BoxMesh_26e1p")
+material_override = SubResource("StandardMaterial3D_u66ut")
+mesh = SubResource("BoxMesh_3mehx")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1910599254]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=742703213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_2g8n0")
-mesh = SubResource("BoxMesh_381rv")
+material_override = SubResource("StandardMaterial3D_u66ut")
+mesh = SubResource("BoxMesh_7jei0")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1404658659]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1784890367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_2g8n0")
-mesh = SubResource("TorusMesh_drj2f")
+material_override = SubResource("StandardMaterial3D_u66ut")
+mesh = SubResource("TorusMesh_l54f5")
 
 [node name="TableSlot_03" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=86204490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, 8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_03"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03" unique_id=1235971401]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03" unique_id=392234679]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=527919937]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=93485608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_s3jm1")
-mesh = SubResource("PlaneMesh_r6e37")
+material_override = SubResource("StandardMaterial3D_hamf4")
+mesh = SubResource("PlaneMesh_ddf0n")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=538553144]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=99598832]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_5s2re")
-mesh = SubResource("BoxMesh_ra3gj")
+material_override = SubResource("StandardMaterial3D_pplup")
+mesh = SubResource("BoxMesh_1j7r5")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=224301397]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=155519246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_5s2re")
-mesh = SubResource("BoxMesh_rxse7")
+material_override = SubResource("StandardMaterial3D_pplup")
+mesh = SubResource("BoxMesh_1c5fn")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1368446402]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=911928633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_5s2re")
-mesh = SubResource("BoxMesh_axc48")
+material_override = SubResource("StandardMaterial3D_pplup")
+mesh = SubResource("BoxMesh_fpi6g")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1366475441]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1786579010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_5s2re")
-mesh = SubResource("BoxMesh_7o564")
+material_override = SubResource("StandardMaterial3D_pplup")
+mesh = SubResource("BoxMesh_e7e77")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1362861104]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=2097165253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_5s2re")
-mesh = SubResource("TorusMesh_lcscp")
+material_override = SubResource("StandardMaterial3D_pplup")
+mesh = SubResource("TorusMesh_ux33k")
 
 [node name="TableSlot_04" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=1481430920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, 0)
 script = ExtResource("9_r5tfs")
 slot_id = "table_04"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04" unique_id=108159651]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04" unique_id=1365425433]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=2000076991]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=2128563033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_dshx8")
-mesh = SubResource("PlaneMesh_p2kpk")
+material_override = SubResource("StandardMaterial3D_13gpo")
+mesh = SubResource("PlaneMesh_u5gal")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1892109901]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=699544118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_h12u5")
-mesh = SubResource("BoxMesh_cobfw")
+material_override = SubResource("StandardMaterial3D_m3psi")
+mesh = SubResource("BoxMesh_rw7vf")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=769369497]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1269658100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_h12u5")
-mesh = SubResource("BoxMesh_h0srb")
+material_override = SubResource("StandardMaterial3D_m3psi")
+mesh = SubResource("BoxMesh_v6ba0")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=313781889]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=526839902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_h12u5")
-mesh = SubResource("BoxMesh_hqbtc")
+material_override = SubResource("StandardMaterial3D_m3psi")
+mesh = SubResource("BoxMesh_nupw2")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=776395266]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1742195796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_h12u5")
-mesh = SubResource("BoxMesh_grfgj")
+material_override = SubResource("StandardMaterial3D_m3psi")
+mesh = SubResource("BoxMesh_f8u3h")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1825043929]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1259218396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_h12u5")
-mesh = SubResource("TorusMesh_lxxeu")
+material_override = SubResource("StandardMaterial3D_m3psi")
+mesh = SubResource("TorusMesh_3dq3w")
 
 [node name="TableSlot_05" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=1588481136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, -8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_05"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05" unique_id=2057618940]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05" unique_id=1894038845]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=731397842]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=121666592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_gkomo")
-mesh = SubResource("PlaneMesh_fytyt")
+material_override = SubResource("StandardMaterial3D_kqdar")
+mesh = SubResource("PlaneMesh_imkj5")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1626658417]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=109901010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_u1mw2")
-mesh = SubResource("BoxMesh_6ofct")
+material_override = SubResource("StandardMaterial3D_dqort")
+mesh = SubResource("BoxMesh_46xbc")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1868522700]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1634613982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_u1mw2")
-mesh = SubResource("BoxMesh_3txqq")
+material_override = SubResource("StandardMaterial3D_dqort")
+mesh = SubResource("BoxMesh_say55")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=141354270]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=121757215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_u1mw2")
-mesh = SubResource("BoxMesh_eiw3g")
+material_override = SubResource("StandardMaterial3D_dqort")
+mesh = SubResource("BoxMesh_xo4kp")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=110602061]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=504512025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_u1mw2")
-mesh = SubResource("BoxMesh_ji7dp")
+material_override = SubResource("StandardMaterial3D_dqort")
+mesh = SubResource("BoxMesh_8rn8i")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1471961891]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=2117695565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_u1mw2")
-mesh = SubResource("TorusMesh_33m6g")
+material_override = SubResource("StandardMaterial3D_dqort")
+mesh = SubResource("TorusMesh_bqvrp")
 
 [node name="TableSlot_06" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=2027547547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -9)
 script = ExtResource("9_r5tfs")
 slot_id = "table_06"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06" unique_id=763377486]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06" unique_id=426645565]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1038571544]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1367642974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_flrxe")
-mesh = SubResource("PlaneMesh_1v4y7")
+material_override = SubResource("StandardMaterial3D_nvrtr")
+mesh = SubResource("PlaneMesh_l4boh")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=436856934]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=99918634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_fktug")
-mesh = SubResource("BoxMesh_3rig8")
+material_override = SubResource("StandardMaterial3D_hf4r3")
+mesh = SubResource("BoxMesh_plhu5")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1101186135]
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=828810997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_fktug")
-mesh = SubResource("BoxMesh_ccp6x")
+material_override = SubResource("StandardMaterial3D_hf4r3")
+mesh = SubResource("BoxMesh_534fs")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1842574083]
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1103141194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_fktug")
-mesh = SubResource("BoxMesh_1ogfe")
+material_override = SubResource("StandardMaterial3D_hf4r3")
+mesh = SubResource("BoxMesh_cdvpy")
 
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=706838622]
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=679877830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_fktug")
-mesh = SubResource("BoxMesh_ctaay")
+material_override = SubResource("StandardMaterial3D_hf4r3")
+mesh = SubResource("BoxMesh_566mv")
 
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1063463791]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=941001682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_fktug")
-mesh = SubResource("TorusMesh_v4k75")
+material_override = SubResource("StandardMaterial3D_hf4r3")
+mesh = SubResource("TorusMesh_0x318")
 
 [node name="SpawnedTables" type="Node3D" parent="Architecture/TableSpawners" unique_id=495716833]
 

@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="BettingTerminalProfile" format=3]
+[gd_resource type="Resource" script_class="BettingTerminalProfile" format=3 uid="uid://b65rc65yxao6c"]
 
-[ext_resource type="Script" path="res://casino/terminals/resources/betting_terminal_profile.gd" id="1"]
+[ext_resource type="Script" uid="uid://wf882bhl4vvh" path="res://casino/terminals/resources/betting_terminal_profile.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
