@@ -541,6 +541,7 @@ func _broadcast_report_close() -> void:
 		rpc("_rpc_close_report")
 
 
+@rpc("authority", "call_local", "reliable")
 func _rpc_close_report() -> void:
 	if not _report_running:
 		return
