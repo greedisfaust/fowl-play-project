@@ -146,23 +146,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 depth = 0.001
 
-[sub_resource type="TextMesh" id="Text_QuarterX"]
-text = "0.25X"
-font = ExtResource("8_font")
-font_size = 24
-pixel_size = 0.00135
-horizontal_alignment = 1
-vertical_alignment = 1
-depth = 0.001
 
-[sub_resource type="TextMesh" id="Text_ThreeQuarterX"]
-text = "0.75X"
-font = ExtResource("8_font")
-font_size = 24
-pixel_size = 0.00135
-horizontal_alignment = 1
-vertical_alignment = 1
-depth = 0.001
+
+
 
 [sub_resource type="TextMesh" id="Text_20X"]
 text = "20X"
@@ -584,13 +570,13 @@ material = SubResource("Mat_Segment_ThreeQuarter")
 rotation = Vector3(0, 0, 0.3926991)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Even")
+material = SubResource("Mat_Segment_Quarter")
 
 [node name="Segment_03" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 0.5890486)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Half")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_04" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 0.7853982)
@@ -602,19 +588,19 @@ material = SubResource("Mat_Segment_Even")
 rotation = Vector3(0, 0, 0.9817477)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Quarter")
+material = SubResource("Mat_Segment_Half")
 
 [node name="Segment_06" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 1.1780972)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Even")
+material = SubResource("Mat_Segment_Quarter")
 
 [node name="Segment_07" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 1.3744468)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_ThreeQuarter")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_08" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 1.5707963)
@@ -626,7 +612,7 @@ material = SubResource("Mat_Segment_Violet")
 rotation = Vector3(0, 0, 1.7671459)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Half")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_10" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 1.9634954)
@@ -638,7 +624,7 @@ material = SubResource("Mat_Segment_Even")
 rotation = Vector3(0, 0, 2.1598449)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_ThreeQuarter")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_12" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 2.3561945)
@@ -650,19 +636,19 @@ material = SubResource("Mat_Segment_Violet")
 rotation = Vector3(0, 0, 2.552544)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Quarter")
+material = SubResource("Mat_Segment_Half")
 
 [node name="Segment_14" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 2.7488936)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Even")
+material = SubResource("Mat_Segment_Quarter")
 
 [node name="Segment_15" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 2.9452431)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_ThreeQuarter")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_16" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 3.1415927)
@@ -674,7 +660,7 @@ material = SubResource("Mat_Segment_Even")
 rotation = Vector3(0, 0, 3.3379422)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Half")
+material = SubResource("Mat_Segment_ThreeQuarter")
 
 [node name="Segment_18" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 3.5342917)
@@ -686,7 +672,7 @@ material = SubResource("Mat_Segment_Even")
 rotation = Vector3(0, 0, 3.7306413)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_ThreeQuarter")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_20" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 3.9269908)
@@ -698,19 +684,19 @@ material = SubResource("Mat_Segment_Violet")
 rotation = Vector3(0, 0, 4.1233404)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Quarter")
+material = SubResource("Mat_Segment_Half")
 
 [node name="Segment_22" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 4.3196899)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Even")
+material = SubResource("Mat_Segment_Quarter")
 
 [node name="Segment_23" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 4.5160394)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_Half")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_24" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 4.712389)
@@ -722,7 +708,7 @@ material = SubResource("Mat_Segment_Violet")
 rotation = Vector3(0, 0, 4.9087385)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_ThreeQuarter")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_26" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 5.1050881)
@@ -734,7 +720,7 @@ material = SubResource("Mat_Segment_Even")
 rotation = Vector3(0, 0, 5.3014376)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_ThreeQuarter")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Segment_28" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor"]
 rotation = Vector3(0, 0, 5.4977871)
@@ -758,7 +744,7 @@ material = SubResource("Mat_Segment_Jackpot")
 rotation = Vector3(0, 0, 6.0868358)
 polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.997640, 0.045799, 0.998951, 0.022905, 0.999738, 0.000000, 1.000000, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.997640, -0.091502, 0.995805)
 depth = 0.085
-material = SubResource("Mat_Segment_ThreeQuarter")
+material = SubResource("Mat_Segment_Loss")
 
 [node name="Bulb_00" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=618582953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.115, 0.035)
