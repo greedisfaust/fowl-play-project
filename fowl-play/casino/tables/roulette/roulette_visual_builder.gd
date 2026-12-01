@@ -102,7 +102,6 @@ func bind_scene() -> bool:
 	if not _validate_complete_betting_layout():
 		return false
 	_bind_pocket_anchors(pocket_root)
-	_expose_authored_pocket_ring()
 	# The authored wheel remains the source model. The only visual correction is
 	# shrinking its oversized center disc so it no longer occludes the pockets.
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
@@ -117,21 +116,6 @@ func bind_scene() -> bool:
 	_bound = true
 	return true
 
-
-
-func _expose_authored_pocket_ring() -> void:
-	# The authored RotorVisualDisc was 0.73m in radius, while its numbered
-	# pockets sit at 0.66m. The disc therefore covered the entire pocket ring.
-	# Keep the authored node and mesh type, but correct that one obstructive
-	# dimension so the 37 authored pockets/dividers are visible in-game.
-	var disc := wheel_rotor.get_node_or_null("RotorVisualDisc") as MeshInstance3D
-	if not is_instance_valid(disc) or not (disc.mesh is CylinderMesh):
-		push_error("Roulette authored WheelRotor requires its RotorVisualDisc CylinderMesh.")
-		return
-	var disc_mesh := (disc.mesh as CylinderMesh).duplicate() as CylinderMesh
-	disc_mesh.top_radius = 0.54
-	disc_mesh.bottom_radius = 0.54
-	disc.mesh = disc_mesh
 
 
 func _configure_terminal_bet_buttons(root: Node3D) -> void:
