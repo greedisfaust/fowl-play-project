@@ -178,6 +178,20 @@ static func expected_bet_placement_keys() -> Array[String]:
 	return expected
 
 
+
+## Physical board deliberately exposes only straight numbers, dozens and outside bets.
+## The complete rules engine still supports the full standard European betting catalogue.
+static func expected_table_bet_placement_keys() -> Array[String]:
+	var expected: Array[String] = []
+	for pocket_number: int in range(POCKET_COUNT):
+		expected.append(bet_placement_key(&"straight", pocket_number))
+	for dozen_number: int in range(1, 4):
+		expected.append(bet_placement_key(&"dozen", dozen_number))
+	for outside_type: StringName in [&"red", &"black", &"odd", &"even", &"low", &"high"]:
+		expected.append(bet_placement_key(outside_type))
+	return expected
+
+
 ## Maximum stake whose winning gross return fits in the signed 64-bit wallet.
 static func maximum_safe_stake(bet_type: StringName) -> int:
 	if not BET_GROSS_MULTIPLIERS.has(bet_type):
