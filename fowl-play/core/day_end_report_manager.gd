@@ -610,6 +610,7 @@ func _rpc_start_game_over() -> void:
 	if _game_over_running:
 		return
 	_game_over_running = true
+	visible = true
 	_game_over_votes.clear()
 	_game_over_result = 0
 	_build_game_over_ui()
@@ -773,6 +774,7 @@ func _rpc_finish_game_over(choice: int) -> void:
 		await fade.finished
 		_game_over_root.queue_free()
 	_game_over_root = null
+	visible = false
 	game_over_completed.emit()
 
 
