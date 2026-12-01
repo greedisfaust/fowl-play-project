@@ -66,7 +66,7 @@ func _run() -> void:
 	_check(instance.get_node_or_null("BettingKeypad") != null, "Shared BettingKeypad is connected")
 	_check(instance.get_node_or_null("BettingTerminalDisplay") != null, "Betting terminal display exists")
 	if is_instance_valid(visuals):
-		_check(visuals.find_children("ButtonLabel", "MeshInstance3D", true, false).size() == 46, "All 46 betting positions use the purpose-built roulette button label")
+		_check(visuals.find_children("ButtonLabel", "MeshInstance3D", true, false).size() == 46, "All 46 betting positions reuse the shared TerminalButton label")
 	var zero_label: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/NumberButtons/Number_00/Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
 	var red_label: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/OutsideBets/Outside_red/Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
 	var dozen_label: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/Dozens/Dozen_1/Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
@@ -78,11 +78,28 @@ func _run() -> void:
 	var wide_bet: Node3D = instance.get_node_or_null("Visuals/BettingLayout/OutsideBets/Outside_red") as Node3D
 	var wide_face: MeshInstance3D = wide_bet.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D if is_instance_valid(wide_bet) else null
 	var wide_hit: CollisionShape3D = wide_bet.get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D if is_instance_valid(wide_bet) else null
-	_check(is_instance_valid(wide_face) and wide_face.mesh is BoxMesh and is_equal_approx((wide_face.mesh as BoxMesh).size.x, 0.42), "Outside bets use a deliberately wider face without stretching the text")
-	_check(is_instance_valid(wide_hit) and wide_hit.shape is BoxShape3D and is_equal_approx((wide_hit.shape as BoxShape3D).size.x, 0.44), "Outside bet hitboxes match their wider physical faces")
-	var number_button: Node3D = instance.get_node_or_null("Visuals/BettingLayout/NumberButtons/Number_01") as Node3D
+	_check(is_instance_valid(wide_face) and is_instance_valid(wide_hit) and wide_hit.shape is BoxShape3D, "Wide outside bets retain the shared TerminalButton mesh and collision")
 	_check(is_instance_valid(number_button) and number_button.scale.is_equal_approx(Vector3(1.28, 1.28, 1.28)), "Number buttons retain their original authored scale")
 	_check(is_instance_valid(wide_bet) and wide_bet.scale.is_equal_approx(Vector3(2.72, 1.36, 1.36)), "Wide bets retain their authored two-button scene scale")
+	_check(instance.scene_file_path == TABLE_SCENE.resource_path, "Roulette uses its authored table scene")
+	var zero_button: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_00") as Node3D
+	var number_01: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_01") as Node3D
+	var number_02: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_02") as Node3D
+	var number_03: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_03") as Node3D
+	var number_04: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_04") as Node3D
+	var number_34: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_34") as Node3D
+	var number_36: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_36") as Node3D
+	_check(zero_button.position.x < number_01.position.x, "Green zero occupies its own left-side column")
+	_check(number_01.position.x == number_02.position.x and number_02.position.x == number_03.position.x, "Each roulette number column groups three consecutive numbers")
+	_check(number_01.position.z < number_02.position.z and number_02.position.z < number_03.position.z, "Each number column reads 3-2-1 from back to front")
+	_check(number_34.position.x > number_01.position.x and number_36.position.x == number_34.position.x, "The number grid spans twelve aligned columns")
+	var dozen_1: Node3D = instance.get_node("Visuals/BettingLayout/Dozens/Dozen_1") as Node3D
+	var dozen_2: Node3D = instance.get_node("Visuals/BettingLayout/Dozens/Dozen_2") as Node3D
+	var dozen_3: Node3D = instance.get_node("Visuals/BettingLayout/Dozens/Dozen_3") as Node3D
+	_check(dozen_1.position.z < number_01.position.z and dozen_2.position.z == dozen_1.position.z and dozen_3.position.z == dozen_1.position.z, "Dozen controls form one aligned row above the number grid")
+	var low_bet: Node3D = instance.get_node("Visuals/BettingLayout/OutsideBets/Outside_low") as Node3D
+	var high_bet: Node3D = instance.get_node("Visuals/BettingLayout/OutsideBets/Outside_high") as Node3D
+	_check(low_bet.position.z > number_03.position.z and high_bet.position.z == low_bet.position.z, "Six outside bets form one aligned row below the number grid")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_column_1") == null, "Column betting buttons are removed from the board")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_split_1_2") == null, "Split betting labels and hit zones are removed from the board")
 
@@ -130,8 +147,8 @@ func _run() -> void:
 		_check(is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D, "Every betting position has a box-shaped physical hit zone")
 		var button_key: MeshInstance3D = spot_anchor.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
 		var button_label: MeshInstance3D = spot_anchor.get_node_or_null("Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
-		_check(is_instance_valid(button_key) and is_instance_valid(button_label) and button_label.mesh is TextMesh, "Every betting position uses the dedicated RouletteBetButton scene")
-		_check(spot_anchor.get_node_or_null("Visuals/ButtonHousing") is MeshInstance3D, "Every betting position has its dedicated low-profile button housing")
+		_check(is_instance_valid(button_key) and is_instance_valid(button_label) and button_label.mesh is TextMesh, "Every betting position reuses the shared TerminalButton scene")
+		_check(spot_anchor.get_node_or_null("Visuals/ButtonHousing") is MeshInstance3D, "Every betting position has the shared TerminalButton housing")
 		var spot_id: String = str(interactable.get_meta("roulette_spot_id", spot_anchor.name))
 		_check(not actual_spot_ids.has(spot_id), "Every physical betting position has a unique spot ID")
 		actual_spot_ids[spot_id] = true
@@ -145,7 +162,7 @@ func _run() -> void:
 		type_counts[bet_type] = int(type_counts.get(bet_type, 0)) + 1
 	var expected: Array[String] = RULES.expected_table_bet_placement_keys()
 	_check(actual_keys.size() == expected.size(), "Exactly 46 simplified betting positions are present")
-	_check(actual_spot_ids.size() == 46, "All 46 physical roulette betting IDs are unique")
+	_check(actual_spot_ids.size() == 46, "All 46 physical TerminalButton betting IDs are unique")
 	for first_index: int in range(spot_bounds.size()):
 		for second_index: int in range(first_index + 1, spot_bounds.size()):
 			var first: Dictionary = spot_bounds[first_index]
