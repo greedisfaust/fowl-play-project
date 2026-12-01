@@ -313,7 +313,7 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 		if day_number == 10:
 			highlights.append("THE HOUSE IS FORCING ONE FINAL DAY 10 REPLAY. DO NOT WASTE IT.")
 	elif game_over:
-		highlights.append("CONTRACT FAILED. THE HOUSE ALREADY GAVE YOU A CHANCE. NO FURTHER CREDIT. CONTRACT TERMINATED.")
+		highlights.append("DEBT UNPAID. THE HOUSE HAS EXHAUSTED YOUR ONE-TIME EXTENSION. YOUR CONTRACT REMAINS IN FORCE.")
 	elif not success and not continuation_used:
 		var starting_wallet := int(_day_manager.get("starting_wallet")) if is_instance_valid(_day_manager) else 0
 		var house_advance := ceili(float(starting_wallet) * 0.5)
@@ -1004,7 +1004,7 @@ func _build_report_ui() -> void:
 		card.add_child(card_text)
 		_left_column.add_child(card)
 	for item: String in _report_snapshot.get("highlights", []):
-		var notice_color := COLOR_GOLD if item.contains("THE HOUSE IS EXTENDING") else Color("#FF6268") if item.contains("CONTRACT TERMINATED") else COLOR_TEXT
+		var notice_color := COLOR_GOLD if item.contains("THE HOUSE IS EXTENDING") else Color("#FF6268") if item.contains("DEBT UNPAID") else COLOR_TEXT
 		var notice := _make_label(item, 12, notice_color, true)
 		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		notice.custom_minimum_size.y = 44
