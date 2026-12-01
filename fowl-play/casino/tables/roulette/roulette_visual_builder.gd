@@ -98,6 +98,7 @@ func bind_scene() -> bool:
 		push_error("Roulette needs valid betting spots and exactly 37 numbered pocket anchors.")
 		return false
 	_create_chip_batch()
+	_create_betting_board_surface(spots_root)
 	_create_premium_table_trim()
 	_create_ball()
 	spin_interactable.prompt_text = "START ROULETTE"
@@ -355,6 +356,61 @@ func _create_chip_batch() -> void:
 	_chip_center_instance = _make_chip_instance("RouletteChips_Center", _chip_center_mesh)
 
 
+func _create_betting_board_surface(spots_root: Node3D) -> void:
+	# A single emerald felt surface sits beneath the real TerminalButton controls.
+	# Its bounds are fitted to the authored button positions, not guessed from
+	# the wheel or keypad dimensions.
+	var felt_material := StandardMaterial3D.new()
+	felt_material.albedo_color = Color("#07513b")
+	felt_material.metallic = 0.025
+	felt_material.roughness = 0.88
+
+	var felt_mesh := BoxMesh.new()
+	felt_mesh.size = Vector3(2.96, 0.04, 1.62)
+	var felt := MeshInstance3D.new()
+	felt.name = "BoardFelt"
+	felt.mesh = felt_mesh
+	felt.material_override = felt_material
+	felt.position = Vector3(-0.05, -0.065, -0.07)
+	spots_root.add_child(felt)
+
+	# Fine, low-contrast inlaid guides keep the three betting bands legible
+	# without competing with the physical button faces or chip colors.
+	var guide_material := StandardMaterial3D.new()
+	guide_material.albedo_color = Color("#6d9b7d")
+	guide_material.metallic = 0.12
+	guide_material.roughness = 0.72
+
+	var horizontal_guide := BoxMesh.new()
+	horizontal_guide.size = Vector3(2.62, 0.0025, 0.005)
+	for guide_index: int in range(2):
+		var guide := MeshInstance3D.new()
+		guide.name = "NumberRowGuide_%d" % guide_index
+		guide.mesh = horizontal_guide
+		guide.material_override = guide_material
+		guide.position = Vector3(-0.05, -0.043, -0.145 + float(guide_index) * 0.21)
+		spots_root.add_child(guide)
+
+	var column_guide := BoxMesh.new()
+	column_guide.size = Vector3(0.003, 0.0025, 0.61)
+	for column_index: int in range(11):
+		var guide := MeshInstance3D.new()
+		guide.name = "NumberColumnGuide_%02d" % column_index
+		guide.mesh = column_guide
+		guide.material_override = guide_material
+		guide.position = Vector3(-1.025 + float(column_index) * 0.205, -0.043, -0.04)
+		spots_root.add_child(guide)
+
+	var band_guide := BoxMesh.new()
+	band_guide.size = Vector3(2.72, 0.0025, 0.006)
+	for guide_index: int in range(2):
+		var guide := MeshInstance3D.new()
+		guide.name = "BettingBandDivider_%d" % guide_index
+		guide.mesh = band_guide
+		guide.material_override = guide_material
+		guide.position = Vector3(-0.05, -0.0425, -0.425 + float(guide_index) * 0.755)
+		spots_root.add_child(guide)
+
 func _create_premium_table_trim() -> void:
 	# A continuous walnut-and-brass furniture silhouette ties the wheel and
 	# betting layout into one purpose-built roulette table.
@@ -377,10 +433,10 @@ func _create_premium_table_trim() -> void:
 	if not is_instance_valid(board_layout):
 		return
 	board_layout.add_child(board_root)
-	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.022, 3.36), Vector3(-0.92, -0.043, -0.095), brass)
-	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.022, 3.36), Vector3(1.16, -0.043, -0.095), brass)
-	_add_trim_box(board_root, "BoardRail_Front", Vector3(2.10, 0.022, 0.026), Vector3(0.12, -0.043, -1.775), brass)
-	_add_trim_box(board_root, "BoardRail_Back", Vector3(2.10, 0.022, 0.026), Vector3(0.12, -0.043, 1.585), brass)
+	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.018, 1.62), Vector3(-1.55, -0.038, -0.07), brass)
+	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.018, 1.62), Vector3(1.45, -0.038, -0.07), brass)
+	_add_trim_box(board_root, "BoardRail_Front", Vector3(2.96, 0.018, 0.026), Vector3(-0.05, -0.038, -0.88), brass)
+	_add_trim_box(board_root, "BoardRail_Back", Vector3(2.96, 0.018, 0.026), Vector3(-0.05, -0.038, 0.74), brass)
 
 
 func _add_trim_box(parent_node: Node3D, node_name: String, dimensions: Vector3, position: Vector3, material: Material) -> void:
