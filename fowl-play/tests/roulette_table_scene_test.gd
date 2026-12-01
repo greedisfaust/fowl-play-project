@@ -242,7 +242,7 @@ func _run() -> void:
 		_check(is_instance_valid(live_outer_track) and live_outer_track.find_children("ApronDeflectorCollision_*", "CollisionShape3D", false, false).size() == 8, "Eight deflectors have matching physical collision")
 		var classic_rotor: Node3D = wheel_rotor.get_node_or_null("ClassicNumberedWheelhead") as Node3D
 		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedCup_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 individual colored pocket compartments")
-		var wheelhead_backing: MeshInstance3D = classic_rotor.get_node_or_null("NumberedWheelhead/NumberedWheelheadBacking") as MeshInstance3D if is_instance_valid(classic_rotor) else null
+		var wheelhead_backing: MeshInstance3D = classic_rotor.get_node_or_null("NumberedWheelheadBacking") as MeshInstance3D if is_instance_valid(classic_rotor) else null
 		var backing_cylinder: CylinderMesh = wheelhead_backing.mesh as CylinderMesh if is_instance_valid(wheelhead_backing) else null
 		_check(is_instance_valid(backing_cylinder) and backing_cylinder.top_radius < 0.585, "Central wooden backing does not cover the 37 numbered pockets")
 		_check(is_instance_valid(classic_rotor) and classic_rotor.find_children("NumberedFret_*", "MeshInstance3D", false, false).size() == 37, "Rotor has 37 visible metal pocket separators")
