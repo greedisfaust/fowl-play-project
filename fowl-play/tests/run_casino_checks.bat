@@ -21,6 +21,10 @@ echo Importing Fowl Play project...
 "%GODOT%" --headless --editor --path "%PROJECT%" --import
 if errorlevel 1 goto failed
 echo.
+echo Running shared terminal text checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/m3_screen_text_test.gd
+if errorlevel 1 goto failed
+echo.
 echo Running shared wallet checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/casino_wallet_test.gd
 if errorlevel 1 goto failed
