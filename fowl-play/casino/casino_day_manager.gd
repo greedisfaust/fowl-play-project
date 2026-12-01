@@ -225,7 +225,9 @@ func _evaluate_quota(current_balance: int) -> void:
 	# exception: the team may return early and resolve the failed day instead
 	# of being trapped until the five-minute deadline.
 	quota_reached = quota_is_currently_met
-	_set_departure_allowed(quota_reached or _is_wallet_bankrupt(current_balance))
+	var departure_should_be_allowed: bool = quota_reached or _is_wallet_bankrupt(current_balance)
+	if is_instance_valid(_run_manager) and bool(_run_manager.get("casino_departure_allowed")) != departure_should_be_allowed:
+		_set_departure_allowed(departure_should_be_allowed)
 	if not quota_changed:
 		return
 	if quota_reached:

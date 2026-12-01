@@ -199,7 +199,8 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 	elif not success and not continuation_used:
 		var starting_wallet := int(_day_manager.get("starting_wallet")) if is_instance_valid(_day_manager) else 0
 		var house_advance := ceili(float(starting_wallet) * 0.5)
-		highlights.append("THE HOUSE IS EXTENDING YOUR CREDIT. +%s TOMORROW — 50%% OF TODAY'S OPENING WALLET. DON'T FAIL THEM AGAIN." % _money(house_advance))
+		var continuation_destination := "A DAY 10 REPLAY" if day_number == 10 else "TOMORROW"
+		highlights.append("THE HOUSE IS EXTENDING YOUR CREDIT. +%s FOR %s — 50%% OF TODAY'S OPENING WALLET. DON'T FAIL THEM AGAIN." % [_money(house_advance), continuation_destination])
 	elif game_over:
 		highlights.append("THE HOUSE ALREADY GAVE YOU A CHANCE. NO FURTHER CREDIT. CONTRACT TERMINATED.")
 	return {"day": day_number, "success": success, "game_over": game_over, "wallet": final_wallet, "quota": quota, "players": players, "events": featured_events, "highlights": highlights}
