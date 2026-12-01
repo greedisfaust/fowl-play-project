@@ -20,6 +20,7 @@ const KeypadControllerScript = preload("res://casino/terminals/components/bettin
 var _network: Node
 var _rng := RandomNumberGenerator.new()
 var _selected_wagers: Dictionary = {}
+var _last_selected_peer_id: int = 0
 var _spinning: bool = false
 var _spin_serial: int = 0
 var _last_settled_serial: int = -1
@@ -93,6 +94,7 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 		return _reject(peer_id, "Choose a wager within the current wallet and quota limits.")
 	_prepare_new_wager_presentation()
 	_selected_wagers[peer_id] = amount
+	_last_selected_peer_id = peer_id
 	if multiplayer.multiplayer_peer != null:
 		_rpc_sync_selected_wager.rpc(peer_id, amount)
 	else:
@@ -104,6 +106,7 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 func _rpc_sync_selected_wager(peer_id: int, amount: int) -> void:
 	_prepare_new_wager_presentation()
 	_selected_wagers[peer_id] = amount
+	_last_selected_peer_id = peer_id
 	_update_terminal_status()
 
 func _prepare_new_wager_presentation() -> void:
@@ -133,6 +136,8 @@ func get_selected_wager(peer_id: int = 0) -> int:
 	return int(_selected_wagers.get(peer_id, 0))
 
 func get_shared_selected_wager() -> int:
+	if _selected_wagers.has(_last_selected_peer_id):
+		return int(_selected_wagers[_last_selected_peer_id])
 	if _selected_wagers.is_empty():
 		return 0
 	var peer_ids: Array = _selected_wagers.keys()
@@ -325,6 +330,7 @@ func _rpc_clear_selection() -> void:
 func _clear_selection_local() -> void:
 	_spinning = false
 	_selected_wagers.clear()
+	_last_selected_peer_id = 0
 	if is_instance_valid(visuals):
 		visuals.cancel_spin()
 		visuals.clear_result()
@@ -334,6 +340,7 @@ func exit_proximity(peer_id: int) -> Dictionary:
 	var result: Dictionary = super.exit_proximity(peer_id)
 	if bool(result.get("ok", false)):
 		_selected_wagers.erase(peer_id)
+		_refresh_last_selected_peer()
 		if multiplayer.multiplayer_peer != null:
 			_rpc_remove_selected_wager.rpc(peer_id)
 		_update_terminal_status()
@@ -342,7 +349,17 @@ func exit_proximity(peer_id: int) -> Dictionary:
 @rpc("authority", "call_remote", "reliable")
 func _rpc_remove_selected_wager(peer_id: int) -> void:
 	_selected_wagers.erase(peer_id)
+	_refresh_last_selected_peer()
 	_update_terminal_status()
+
+func _refresh_last_selected_peer() -> void:
+	if _selected_wagers.has(_last_selected_peer_id):
+		return
+	_last_selected_peer_id = 0
+	if not _selected_wagers.is_empty():
+		var peer_ids: Array = _selected_wagers.keys()
+		peer_ids.sort()
+		_last_selected_peer_id = int(peer_ids[0])
 
 func _on_auto_resolution_requested(_table_id: String, _round_id: String, _reason: String) -> void:
 	# The in-flight spin is allowed to finish its already-authoritative animation
