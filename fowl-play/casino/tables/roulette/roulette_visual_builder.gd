@@ -319,17 +319,122 @@ func _reinforce_ball_containment() -> void:
 
 
 func _refine_wheel_track_visuals() -> void:
-	# Remove the generated upright ring that obscures the wheel in first-person.
-	# Keep the authored collision rails untouched; no replacement mesh is added.
+	# Keep the collision track lean, but give the player a clearly readable
+	# physical roulette wheel: timber housing, recessed ball race, brass rails,
+	# rotating pocket bed, and a central spindle. These are visual-only meshes;
+	# the authored collision and host-authoritative ball simulation stay intact.
 	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
-	if not is_instance_valid(outer_track):
-		return
-	for child: Node in outer_track.get_children():
-		if child is MeshInstance3D and str(child.name).begins_with("TrackRailVisual_"):
-			(child as MeshInstance3D).visible = false
+	if is_instance_valid(outer_track):
+		for child: Node in outer_track.get_children():
+			if child is MeshInstance3D and str(child.name).begins_with("TrackRailVisual_"):
+				(child as MeshInstance3D).visible = false
 	var generated_rim: Node = get_node_or_null("WheelAssembly/RouletteTrackRim")
 	if is_instance_valid(generated_rim):
 		generated_rim.queue_free()
+	_build_wheel_presentation()
+
+
+func _build_wheel_presentation() -> void:
+	var assembly: Node3D = get_node_or_null("WheelAssembly") as Node3D
+	if not is_instance_valid(assembly) or not is_instance_valid(wheel_rotor):
+		return
+	if assembly.get_node_or_null("RouletteWheelHousing") != null:
+		return
+
+	var housing := Node3D.new()
+	housing.name = "RouletteWheelHousing"
+	assembly.add_child(housing)
+	var center: Vector3 = wheel_rotor.position
+	var track_radius: float = 0.82
+	var track_y: float = 0.12
+	if is_instance_valid(ball_spawn):
+		var spawn_local: Vector3 = assembly.to_local(ball_spawn.global_position)
+		track_radius = Vector2(spawn_local.x - center.x, spawn_local.z - center.z).length()
+		track_y = spawn_local.y - ball_radius * 0.65
+	track_radius = maxf(track_radius, 0.76)
+
+	var wood := _wheel_material(Color("#24130d"), 0.32, 0.3)
+	var dark_metal := _wheel_material(Color("#17191c"), 0.78, 0.24)
+	var brass := _wheel_material(Color("#c69a4c"), 0.78, 0.22)
+	var pale_brass := _wheel_material(Color("#f0d28a"), 0.72, 0.2)
+	var felt := _wheel_material(Color("#102d25"), 0.08, 0.76)
+
+	# Solid, low-profile base makes the wheel read as a machine rather than a
+	# floating ball track. It stays below the ball race and does not add collision.
+	var base := CylinderMesh.new()
+	base.top_radius = track_radius + 0.105
+	base.bottom_radius = track_radius + 0.13
+	base.height = 0.15
+	base.radial_segments = 64
+	_add_wheel_mesh(housing, "WheelTimberBase", base, wood, center + Vector3(0.0, track_y - 0.12, 0.0))
+
+	var lower_trim := _make_wheel_torus(track_radius + 0.105, 0.018, 64)
+	_add_wheel_mesh(housing, "WheelLowerBrassTrim", lower_trim, brass, center + Vector3(0.0, track_y - 0.035, 0.0))
+
+	# The broad dark race is the visible stage for the ball. The two narrow
+	# brass rails frame it without the tall upright ring that previously blocked
+	# the view of the numbered rotor.
+	var race := _make_wheel_torus(track_radius, 0.062, 96)
+	_add_wheel_mesh(housing, "RouletteBallTrackBed", race, dark_metal, center + Vector3(0.0, track_y, 0.0))
+	var inner_rail := _make_wheel_torus(track_radius - 0.067, 0.012, 96)
+	_add_wheel_mesh(housing, "RouletteBallTrackInnerRail", inner_rail, pale_brass, center + Vector3(0.0, track_y + 0.014, 0.0))
+	var outer_rail := _make_wheel_torus(track_radius + 0.067, 0.014, 96)
+	_add_wheel_mesh(housing, "RouletteBallTrackOuterRail", outer_rail, brass, center + Vector3(0.0, track_y + 0.012, 0.0))
+	var inner_felt := _make_wheel_torus(track_radius - 0.115, 0.018, 96)
+	_add_wheel_mesh(housing, "RouletteTrackInnerFelt", inner_felt, felt, center + Vector3(0.0, track_y - 0.012, 0.0))
+
+	# All moving wheel details are children of the existing AnimatableBody3D,
+	# so the visible pocket disc and spindle rotate with the real physics rotor.
+	var rotor_disc := CylinderMesh.new()
+	rotor_disc.top_radius = 0.705
+	rotor_disc.bottom_radius = 0.705
+	rotor_disc.height = 0.045
+	rotor_disc.radial_segments = 96
+	_add_wheel_mesh(wheel_rotor, "RouletteRotorDisc", rotor_disc, wood, Vector3(0.0, -0.035, 0.0))
+	var rotor_edge := _make_wheel_torus(0.705, 0.014, 96)
+	_add_wheel_mesh(wheel_rotor, "RouletteRotorBrassEdge", rotor_edge, brass, Vector3(0.0, 0.002, 0.0))
+	var inner_band := _make_wheel_torus(0.57, 0.009, 96)
+	_add_wheel_mesh(wheel_rotor, "RouletteRotorInnerBand", inner_band, pale_brass, Vector3(0.0, 0.025, 0.0))
+
+	var spindle := CylinderMesh.new()
+	spindle.top_radius = 0.105
+	spindle.bottom_radius = 0.13
+	spindle.height = 0.12
+	spindle.radial_segments = 48
+	_add_wheel_mesh(wheel_rotor, "RouletteWheelSpindle", spindle, brass, Vector3(0.0, 0.085, 0.0))
+	var spindle_cap := SphereMesh.new()
+	spindle_cap.radius = 0.082
+	spindle_cap.height = 0.055
+	spindle_cap.radial_segments = 32
+	spindle_cap.rings = 16
+	_add_wheel_mesh(wheel_rotor, "RouletteSpindleCap", spindle_cap, pale_brass, Vector3(0.0, 0.155, 0.0))
+
+
+func _make_wheel_torus(major_radius: float, tube_radius: float, segments: int) -> TorusMesh:
+	var mesh := TorusMesh.new()
+	mesh.inner_radius = maxf(0.01, major_radius - tube_radius)
+	mesh.outer_radius = major_radius + tube_radius
+	mesh.rings = segments
+	mesh.ring_segments = 10
+	return mesh
+
+
+func _wheel_material(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = metallic
+	material.roughness = roughness
+	return material
+
+
+func _add_wheel_mesh(parent_node: Node3D, mesh_name: String, mesh: Mesh, material: Material, mesh_position: Vector3) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.name = mesh_name
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position = mesh_position
+	parent_node.add_child(instance)
+	return instance
 
 
 func get_ball_tracking_number() -> int:
