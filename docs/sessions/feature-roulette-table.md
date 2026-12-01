@@ -3,22 +3,19 @@
 Branch: `feature/roulette-table`
 Base: `feature/wheel-of-fortune-table` at `25440b141fde1553745bea5af93020917abdaffc`
 Goal: Add a full European Roulette table with independent player bets, a shared locked round, and a host-authoritative physics-driven wheel.
-Status: IN PROGRESS
+Status: IN PROGRESS — implementation and automated verification are complete; visual playtesting and statistical calibration remain.
 Last updated: 2026-12-01
 Base docs: `CLAUDE.md`, `docs/PROJECT_OVERVIEW.md`, `docs/PROJECT_STATE.md`, `docs/CASINO_FOUNDATION_DESIGN.md`, `docs/CASINO_BASE_TABLE.md`, `docs/CASINO_PERYA.md`
 
 ## Current state
-- [DONE / UNTESTED] User approved European Roulette (single zero, pockets 0–36), full standard inside/outside bets, and an actual host-authoritative physics spin.
-- [DONE / UNTESTED] `roulette_rules.gd` implements pocket colors, all standard bet coverage, validation, gross-return payout multipliers, and locked-wager payout mapping.
-- [DONE / UNTESTED] `roulette_table.gd` implements selection-only keypad chip values, multiple separate wallet wagers per player, host-validated physical bet spot IDs, shared round locking, any-nearby-player start, settlement, proximity refunds, failed-physics refunds, and synchronous day-end void refunds.
-- [DONE / UNTESTED] `roulette_visual_builder.gd` binds the editor-authored wheel and betting positions, batches player-colored chips in MultiMesh, creates one physical ball, randomizes launch conditions, runs the rotor, interpolates host snapshots on clients, and resolves only against the 37 physical pocket anchors.
-- [DONE / UNTESTED] `roulette_terminal_profile.tres` added.
-- [DONE / UNTESTED] `roulette_rules_test.gd` and `roulette_table_test.gd` added to `run_casino_checks.bat`.
-- [DONE] `docs/CASINO_ROULETTE.md` documents exact scene hierarchy, metadata contracts, European pocket order, payout rules, physics, and remaining scene work.
-- [DONE] Roulette diagnostics added: spin state/timers, last number, 37-pocket result histogram, and `casino_roulette` log category.
-- [NOT DONE] The editor-authored `roulette_table.tscn`, physical wheel, collision assembly, 37 pocket anchors, and complete betting layout do not exist yet.
-- [NOT DONE] CasinoManager registration and development-test fallback are intentionally deferred until the scene exists and passes a scene smoke test.
-- No Godot executable is available to this assistant. All Roulette code remains UNTESTED; no parser, headless, physics, or multiplayer test has been run.
+- [DONE] European rules, full inside/outside bet coverage, gross-return payout math, validation, and wallet settlement.
+- [DONE] Host-authoritative table controller with separate wagers per player, shared round locking, proximity validation, departure refunds, and day-end void refunds.
+- [DONE] Editor-authored `roulette_table.tscn` with 37 numbered pockets, the complete 157-position betting layout, six deflectors, outer containment rails, pocket dividers, shared terminal/keypad, result plaque, and collision.
+- [DONE] CasinoManager registration as the seventh catalog entry; daily selection remains six tables from the seven-game catalog.
+- [DONE] Batched player-colored chips, host-only physical ball/rotor simulation, client transform interpolation, and reliable final-result replication.
+- [VERIFIED IN GODOT 4.7.2 CI] Full casino regression suite, scene contract, three seeded physics spins, and a two-process ENet host/client replication test.
+- [NOT YET PLAYTESTED LOCALLY] Rendered eye-level presentation, player interaction feel, and large-sample statistical distribution/fairness.
+- Current branch: `feature/roulette-table`; keep changes on this branch until the user reviews and merges it.
 
 ## Done (this branch)
 - European rules and settlement math — `fowl-play/casino/tables/roulette/roulette_rules.gd`.
@@ -31,16 +28,17 @@ Base docs: `CLAUDE.md`, `docs/PROJECT_OVERVIEW.md`, `docs/PROJECT_STATE.md`, `do
 - Debug category and watches — `docs/DEBUG.md`.
 
 ## In progress
-- [BLOCKED ON EDITOR-AUTHORED SCENE] Build `roulette_table.tscn` to the exact binding contract in `docs/CASINO_ROULETTE.md`. Static geometry, collisions, wheel appearance, betting-board layout, and transforms remain editor-authored by the user.
-- After the scene exists: add a Roulette scene smoke test; register Roulette in CasinoManager's catalog and development fallback; verify the six-table daily selection still behaves correctly.
-- Then run the full casino checks and host/client playtests. Tune physical ball distribution from a large result histogram before calling the wheel fair.
+- Inspect the wheel in the user's actual Godot viewport and casino lighting; adjust presentation only where the rendered result warrants it.
+- Run a larger host-side result histogram and review pocket frequency, rotor/ball behavior, and any collision bias. Do not claim statistical fairness from the three seeded regression spins.
+- Expand the two-process test to cover multiple clients placing independent wagers on the same round, plus disconnect and day-end cleanup over a real ENet session.
+- Verify daily six-of-seven table selection and test the table in a normal casino day.
 
 ## Exact next step
-The only missing implementation dependency is the editor-authored physical Roulette scene. Build it in Godot following `docs/CASINO_ROULETTE.md`. Once the scene exists, continue with its scene smoke test, CasinoManager registration, and fallback integration. Do not ask the user to repeat the confirmed gameplay decisions.
+Pull `feature/roulette-table`, open the project in Godot 4.7.2, and inspect the assembled Roulette table in the actual casino scene. Then run an extended host-side spin sample before making any fairness claims. Do not ask the user to repeat the confirmed European/full-bets/physics decisions.
 
 ## Waiting on the user
-- The user needs to assemble the editor-authored physical wheel and betting layout; all required node names, metadata, and physics setup are documented in `docs/CASINO_ROULETTE.md`.
-- The user explicitly said not to stop for an intermediate test run; proceed with all source/doc work possible before handing back the scene assembly dependency. Tests remain unrun and must be run before declaring the feature verified.
+- No editor scene assembly is required; the complete Roulette scene and CasinoManager registration are already in the branch.
+- The user can review the rendered table when ready. Automated Godot and ENet checks have already passed in GitHub Actions.
 
 ## Decisions made
 | # | Decision | Why | Alternatives rejected |
@@ -53,22 +51,23 @@ The only missing implementation dependency is the editor-authored physical Roule
 | 6 | Use gross-return multipliers (stake included) | Matches CasinoWallet settlement contract | Net-only payout values |
 
 ## Open questions
-- Physical table dimensions, exact board orientation, and terminal/keypad placement — decide during editor-authored scene task; do not invent transforms.
-- Wheel dimensions, rotor speed profile, ball mass/radius, deflector geometry, pocket geometry, and spin timeout — tune after the user authors the physical assembly.
-- Client visual replication strategy — host snapshots + client interpolation are implemented; validate in host/client playtest.
+- Does the assembled wheel read clearly from the player's actual camera height under casino lighting?
+- Do larger spin samples show meaningful pocket-frequency bias that needs physical tuning?
+- Does a multi-client live round preserve independent wagers, disconnect refunds, and day-end void behavior?
 
 ## Known bugs and gotchas
-- All Roulette scripts and tests are UNTESTED in Godot; the editor scene does not exist yet.
+- Physical outcome distribution is not yet statistically calibrated; the three-spin CI check is a stability regression, not a fairness proof.
+- The automated ENet test currently covers one host bettor and one client observer. Multiple independent human bettors and day-end cleanup over ENet still need broader validation.
 - The rules API uses `bet_type` and `selection` in each wallet wager payload. Keep this contract stable when implementing the table controller.
 - Split selections are arrays of two numbers; trio selections are arrays of three numbers. Outside bets and first-four do not need a selection.
 - European zero combinations included: 0–1, 0–2, 0–3 splits; 0–1–2 and 0–2–3 trios; 0–1–2–3 first-four.
 - No American-only five-number bet is supported.
 
 ## How to verify
-- Run: `fowl-play/tests/run_casino_checks.bat` after the scene is assembled.
-- Expect: existing casino checks pass, then Roulette rules and table lifecycle checks pass.
-- Add a scene smoke test before catalog registration; then host/client playtest ball replication, refunds, settlement, and the result histogram.
-- No Godot runtime verification has been performed by the assistant.
+- GitHub Actions Godot 4.7.2: `Godot Headless Checks` and `Godot Casino Checks` passed on `fe9a4d6`.
+- The casino runner includes rules, wallet lifecycle, scene contract, and three seeded physical spins with per-frame containment checks.
+- The casino workflow launches separate host/client Godot processes over ENet and verifies live snapshots plus reliable final-result replication.
+- Remaining manual work: rendered in-game review, larger fairness histogram, and multiple human bettors over ENet.
 
 ## Contracts to not break
 - Host owns the shared wallet and wager transactions.
@@ -101,7 +100,7 @@ The only missing implementation dependency is the editor-authored physical Roule
 - Authored all 157 unique standard betting positions with individually sized collision hit zones and canonical roulette metadata.
 - Registered `roulette` as the seventh catalog entry; the daily roster still selects six of the available seven games. Added Roulette to the table spawner's development selection enum.
 - Updated CasinoManager roster checks and added `roulette_table_scene_test.gd` to the casino runner.
-- Scene, parser, physics, and multiplayer tests remain unexecuted because this environment has no Godot runtime. The first in-engine pass must verify the scene imports and calibrate the physical ball's pocket capture behavior.
+- The scene, parser/import, physics, and one-client ENet replication tests were subsequently run in Godot 4.7.2 CI and passed. The physical outcome histogram and rendered in-game review remain open.
 
 
 ## Final scene refinement
@@ -110,4 +109,14 @@ The only missing implementation dependency is the editor-authored physical Roule
 - The full scene is compacted to approximately 2.04 m × 2.4 m so it fits the existing casino table-slot footprint. The felt layout has all 157 unique betting zones, 75 visible number/bet labels, and non-overlapping collision hit zones.
 - The table frame, top, and four legs have collision. The shared terminal button, SlimWorldScreen, and BettingKeypad are connected in the authored scene.
 - Added headless scene-contract checks for wheel order, track/pocket geometry, all bet positions, non-overlapping hit zones, visible labels, and terminal references. A Godot 4.7.2 GitHub Actions workflow now runs the casino regression batch when triggered by a branch push/PR.
-- These checks and real multiplayer physics calibration have not yet been executed in this environment because no Godot runtime or multiplayer clients are available here.
+- Those checks were subsequently executed in Godot 4.7.2 CI. The wheel now passes three seeded physical spins and a two-process ENet host/client replication test; statistical fairness and local rendered presentation remain open.
+
+
+### Session 3 — 2026-12-01 — Physical containment and multiplayer verification
+- Corrected the ball's physical escape path: reduced outer-track friction and bounce, raised the outer containment rails and inner core, lowered the pocket entry lips, and reduced the ball radius so it can pass between the 37 separators at the wheel's 0.64 scale.
+- Tuned the launch profile and residual damping. The current defaults are a 0.022 m world-space ball radius, 5.2 m/s launch speed, 0.18 m/s lift, 6.4 rad/s rotor speed, 0.12 linear damping, and 0.65 angular damping.
+- Added a per-physics-frame containment assertion and a three-seed physical regression. All three spins reached physical pocket anchors and settled their wagers.
+- Added client replication-handler checks for host snapshots and final transforms.
+- Added `roulette_multiplayer_test.gd` and a CI step that launches separate Godot host/client processes over ENet. The host simulated the spin and settled the wager; the client received changing snapshots and the reliable final result without running its own physics.
+- Verified: both Godot Headless Checks and Godot Casino Checks passed on commit `fe9a4d6`.
+- Remaining: inspect the table in the user's rendered casino scene, run a large result histogram, and expand the ENet test to multiple independent bettors and day-end/disconnect cases.
