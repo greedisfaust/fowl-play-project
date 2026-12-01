@@ -76,6 +76,14 @@ echo Running Perya physical dice checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/perya_physics_test.gd
 if errorlevel 1 goto failed
 echo.
+echo Running Wheel of Fortune rules checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/wheel_of_fortune_rules_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running Wheel of Fortune table scene checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/wheel_of_fortune_table_test.gd
+if errorlevel 1 goto failed
+echo.
 echo ALL CASINO CHECKS PASSED
 pause
 exit /b 0
