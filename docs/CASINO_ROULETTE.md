@@ -65,11 +65,11 @@ The hierarchy above is a required binding contract. Decorative mesh names are yo
 
 The visual builder adds a lightweight presentation assembly around the authored physics:
 
-- A low-profile dark timber housing and brass lower trim make the wheel read as a complete casino machine.
-- A recessed dark-metal ball-race bed and two slim brass guide rails visibly frame the ball's path. The old tall upright ring remains removed so it cannot obscure the numbered rotor from first-person view.
+- A low-profile dark timber housing, outer bowl wall, brass cap and lower trim make the wheel read as a complete casino machine.
+- The 37 authored outer track rails are visible again. A continuous annular ball-race floor is backed by 72 overlapping collision shoes, and a low inner curb uses 72 collision segments so the ball cannot fall through seams or slide inward before the deflectors send it toward the pockets.
 - A dark rotor disc, brass perimeter edge, inner accent band, and central spindle/cap are children of WheelRotor and rotate with the authoritative physics body.
-- The existing 37 numbered pocket surfaces and labels remain the visible pocket ring; no duplicate number ring, extra monitor, or decorative side structures are introduced.
-- All new geometry is visual-only. The existing 37 track-floor colliders, rails, deflectors, 37 pocket floors/lips/dividers, ball rigid body, settlement logic, and multiplayer snapshots remain the source of physical behavior.
+- All 37 numbered pockets receive wedge-shaped red/black/green cup floors, raised brass dividers, and inner/outer brass lips. Existing pocket numbers and collision dividers remain authoritative.
+- The added meshes and collision shapes are local to the roulette wheel. Existing betting buttons, result calculation, settlement logic, and multiplayer snapshots remain unchanged.
 
 ### Wheel and physics requirements
 
