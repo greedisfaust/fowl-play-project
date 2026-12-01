@@ -365,12 +365,12 @@ func _create_betting_board_surface(spots_root: Node3D) -> void:
 	felt_material.roughness = 0.88
 
 	var felt_mesh := BoxMesh.new()
-	felt_mesh.size = Vector3(1.86, 0.04, 2.72)
+	felt_mesh.size = Vector3(1.86, 0.04, 3.0)
 	var felt := MeshInstance3D.new()
 	felt.name = "BoardFelt"
 	felt.mesh = felt_mesh
 	felt.material_override = felt_material
-	felt.position = Vector3(0.0, -0.065, 0.3065)
+	felt.position = Vector3(0.0, -0.065, 0.195)
 	spots_root.add_child(felt)
 
 	var guide_material := StandardMaterial3D.new()
@@ -432,10 +432,10 @@ func _create_premium_table_trim() -> void:
 	if not is_instance_valid(board_layout):
 		return
 	board_layout.add_child(board_root)
-	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.018, 2.72), Vector3(-0.93, -0.038, 0.3065), brass)
-	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.018, 2.72), Vector3(0.93, -0.038, 0.3065), brass)
-	_add_trim_box(board_root, "BoardRail_Front", Vector3(1.86, 0.018, 0.026), Vector3(0.0, -0.038, -1.0535), brass)
-	_add_trim_box(board_root, "BoardRail_Back", Vector3(1.86, 0.018, 0.026), Vector3(0.0, -0.038, 1.6665), brass)
+	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.018, 3.0), Vector3(-0.93, -0.038, 0.195), brass)
+	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.018, 3.0), Vector3(0.93, -0.038, 0.195), brass)
+	_add_trim_box(board_root, "BoardRail_Front", Vector3(1.86, 0.018, 0.026), Vector3(0.0, -0.038, -1.305), brass)
+	_add_trim_box(board_root, "BoardRail_Back", Vector3(1.86, 0.018, 0.026), Vector3(0.0, -0.038, 1.695), brass)
 
 
 func _add_trim_box(parent_node: Node3D, node_name: String, dimensions: Vector3, position: Vector3, material: Material) -> void:
