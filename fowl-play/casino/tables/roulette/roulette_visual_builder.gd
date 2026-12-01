@@ -370,10 +370,10 @@ func _rebuild_chip_batch() -> void:
 		var peer_slot: int = int(record.get("peer_slot", posmod(peer_id - 1, 4)))
 		var peer_offset: Vector3 = Vector3.ZERO
 		match posmod(peer_slot, 4):
-			0: peer_offset = Vector3(-0.022, 0.0, -0.022)
-			1: peer_offset = Vector3(0.022, 0.0, -0.022)
-			2: peer_offset = Vector3(-0.022, 0.0, 0.022)
-			3: peer_offset = Vector3(0.022, 0.0, 0.022)
+			0: peer_offset = Vector3(-0.018, 0.0, -0.018)
+			1: peer_offset = Vector3(0.018, 0.0, -0.018)
+			2: peer_offset = Vector3(-0.018, 0.0, 0.018)
+			3: peer_offset = Vector3(0.018, 0.0, 0.018)
 		var stack_height: float = minf(float(stack_index), 8.0) * 0.01
 		var chip_transform: Transform3D = anchor.global_transform
 		chip_transform.basis = anchor.global_basis.orthonormalized()
