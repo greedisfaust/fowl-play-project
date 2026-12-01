@@ -141,9 +141,15 @@ These are gross returns, including the original stake, not net-profit multiplier
 
 ## Verification
 
-The following checks are included in fowl-play/tests/run_casino_checks.bat:
+The following checks are included in fowl-play/tests/run_casino_checks.bat and the Godot headless workflow:
 
-- roulette_table_scene_test.gd: scene instantiation, all 37 pocket anchors, all 157 unique betting positions, and terminal/keypad/spin references.
+- casino_manager_test (seven-game production roster, including Roulette, six daily selections)
+- roulette_rules_test (European bet coverage and payout limits)
+- roulette_table_test (independent wagers, spin-state replication handlers, departure refunds, day-end void)
+- roulette_table_scene_test (all 37 pockets, 157 unique betting positions, collision zones, terminal/keypad/spin control)
+- roulette_physics_test (a live headless rigid-body spin against the authored wheel geometry)
+
+The automated headless physics test verifies that the ball physically resolves into a numbered pocket before the configured timeout. A separate two-window host/client playtest is still required to verify real network interaction and visual interpolation..gd: scene instantiation, all 37 pocket anchors, all 157 unique betting positions, and terminal/keypad/spin references.
 - roulette_rules_test.gd — pocket colors, full bet coverage, validation, payouts, and malformed-settlement rejection.
 - roulette_table_test.gd — multiple wagers from one player, multiple bettors in one round, a non-bettor starting the round, independent settlement, pre-start departure refunds, and synchronous day-end void refunds.
 
