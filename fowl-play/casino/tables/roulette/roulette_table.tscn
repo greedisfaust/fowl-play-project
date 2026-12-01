@@ -146,7 +146,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 script = ExtResource("2_visual")
 
 [node name="BettingLayout" type="Node3D" parent="Visuals" unique_id=113356287]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0.94837)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, 0.94837)
 
 [node name="Dozens" type="Node3D" parent="Visuals/BettingLayout"]
 
@@ -391,7 +391,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.42)
 shape = SubResource("TableBodyCollisionShape")
 
 [node name="TableTopShape" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1247997684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.299364)
 shape = SubResource("TableTopCollisionShape")
 
 [node name="TableLegShape_LF" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1254045125]
