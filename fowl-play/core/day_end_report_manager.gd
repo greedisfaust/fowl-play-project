@@ -86,8 +86,8 @@ func _connect_existing_table_sources() -> void:
 		_try_connect_table_source(table)
 
 
-func _on_scene_node_added(node: Node) -> void:
-	call_deferred("_try_connect_table_source", node)
+func _on_scene_node_added(_node: Node) -> void:
+	call_deferred("_connect_existing_table_sources")
 
 
 func _try_connect_table_source(node: Node) -> void:
