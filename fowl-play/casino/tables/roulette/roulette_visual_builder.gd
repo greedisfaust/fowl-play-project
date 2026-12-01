@@ -1,5 +1,4 @@
-## Binds the editor-authored Roulette wheel and betting layout.
-## Static geometry/collision belongs to the scene; this script creates only live chips and the physical ball.
+## Binds the authored Roulette table and builds its numbered wheel, bowl collision, chips, and physical ball.
 extends Node3D
 class_name RouletteVisualBuilder
 
@@ -367,8 +366,8 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 	_add_roulette_mesh(bowl, "BowlOuterTimberLip", outer_wood, timber, Vector3(0.0, 0.035, 0.0))
 	var brass_outer := _make_torus(0.985, 0.012, 128)
 	_add_roulette_mesh(bowl, "BowlOuterBrassInlay", brass_outer, brass, Vector3(0.0, 0.072, 0.0))
-	# A continuous, visibly recessed track surface under the ball. The authored
-	# floor collision remains in place; this mesh only closes visual seams.
+	# A continuous sloped track surface under the ball. Its collision ramp is
+	# built from overlapping radial supports immediately below.
 	# The outer ball race is also sloped inward. This gives the ball a
 	# continuous gravity-driven route from the rim toward the apron.
 	var track_surface := _make_sloped_annulus(0.755, 0.965, 144, 0.078, 0.115)
