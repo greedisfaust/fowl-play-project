@@ -198,8 +198,8 @@ func _create_ball() -> void:
 	ball.name = "RouletteBall_Runtime"
 	ball.mass = ball_mass
 	ball.gravity_scale = 1.0
-	ball.linear_damp = 0.08
-	ball.angular_damp = 0.12
+	ball.linear_damp = 0.12
+	ball.angular_damp = 0.65
 	ball.physics_material_override = _ball_physics_material
 	ball.collision_layer = 1
 	ball.collision_mask = 1
