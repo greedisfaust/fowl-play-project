@@ -155,6 +155,29 @@ func _style_betting_button(button: Node, bet_type: StringName, selection: Varian
 	# Preserve the shared TerminalButton geometry, label proportions and collision.
 	var key_mesh := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
 	var housing := button.get_node_or_null("Visuals/ButtonHousing") as MeshInstance3D
+	var is_wide_bet: bool = bet_type == &"dozen" or bet_type in [&"red", &"black", &"odd", &"even", &"low", &"high"]
+	if is_wide_bet:
+		# Widen the terminal's physical housing/key, but never stretch its lettering.
+		for visual_path: NodePath in [
+			^"Visuals/ButtonHousing",
+			^"Visuals/ButtonKey/KeyMesh",
+			^"Visuals/Bezel_Front", ^"Visuals/Bezel_Back",
+			^"Visuals/Bezel_Left", ^"Visuals/Bezel_Right",
+			^"Visuals/Glow_Front", ^"Visuals/Glow_Back",
+			^"Visuals/Glow_Left", ^"Visuals/Glow_Right"
+		]:
+			var visual_part := button.get_node_or_null(visual_path) as MeshInstance3D
+			if is_instance_valid(visual_part):
+				visual_part.scale.x = 2.0
+		for side_path: NodePath in [^"Visuals/Bezel_Left", ^"Visuals/Bezel_Right", ^"Visuals/Glow_Left", ^"Visuals/Glow_Right"]:
+			var side_part := button.get_node_or_null(side_path) as MeshInstance3D
+			if is_instance_valid(side_part):
+				side_part.position.x *= 2.0
+		var hit_shape := button.get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
+		if is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D:
+			var wide_shape: BoxShape3D = (hit_shape.shape as BoxShape3D).duplicate() as BoxShape3D
+			wide_shape.size.x *= 2.0
+			hit_shape.shape = wide_shape
 	var face_color := Color("#173c35")
 	if bet_type == &"straight":
 		match Rules.pocket_color(int(selection)):
