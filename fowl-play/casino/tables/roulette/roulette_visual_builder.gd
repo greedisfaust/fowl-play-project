@@ -17,9 +17,9 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export_group("Ball Physics")
 @export_range(0.01, 0.15, 0.001) var ball_radius: float = 0.035
 @export_range(0.01, 0.3, 0.005) var ball_mass: float = 0.045
-@export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 6.5
-@export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.35
-@export_range(0.5, 20.0, 0.1) var initial_rotor_speed: float = 7.2
+@export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 5.2
+@export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.18
+@export_range(0.5, 20.0, 0.1) var initial_rotor_speed: float = 6.4
 @export_range(0.1, 3.0, 0.05) var rotor_deceleration: float = 0.62
 @export_range(0.02, 0.15, 0.005) var pocket_capture_distance: float = 0.055
 @export_range(0.0, 0.2, 0.01) var ball_speed_variation: float = 0.08
