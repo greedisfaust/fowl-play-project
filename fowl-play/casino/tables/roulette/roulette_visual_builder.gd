@@ -365,7 +365,7 @@ func _create_betting_board_surface(spots_root: Node3D) -> void:
 	felt_material.roughness = 0.88
 
 	var felt_mesh := BoxMesh.new()
-	felt_mesh.size = Vector3(1.85, 0.04, 3.05)
+	felt_mesh.size = Vector3(1.85, 0.04, 3.12)
 	var felt := MeshInstance3D.new()
 	felt.name = "BoardFelt"
 	felt.mesh = felt_mesh
@@ -380,7 +380,7 @@ func _create_betting_board_surface(spots_root: Node3D) -> void:
 
 	# Two row guides separate the 3 horizontal number rows.
 	var row_guide_mesh := BoxMesh.new()
-	row_guide_mesh.size = Vector3(0.005, 0.0025, 2.62)
+	row_guide_mesh.size = Vector3(0.005, 0.0025, 2.66)
 	for guide_index: int in range(2):
 		var guide := MeshInstance3D.new()
 		guide.name = "NumberRowGuide_%d" % guide_index
@@ -391,7 +391,7 @@ func _create_betting_board_surface(spots_root: Node3D) -> void:
 
 	# Eleven fine separators mark the twelve number columns along local Z.
 	var column_guide_mesh := BoxMesh.new()
-	column_guide_mesh.size = Vector3(0.61, 0.0025, 0.003)
+	column_guide_mesh.size = Vector3(0.76, 0.0025, 0.003)
 	for column_index: int in range(11):
 		var guide := MeshInstance3D.new()
 		guide.name = "NumberColumnGuide_%02d" % column_index
@@ -434,10 +434,10 @@ func _create_premium_table_trim() -> void:
 	if not is_instance_valid(board_layout):
 		return
 	board_layout.add_child(board_root)
-	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.018, 3.05), Vector3(-0.955, -0.038, 0.0), brass)
+	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.018, 3.12), Vector3(-0.955, -0.038, 0.0), brass)
 	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.018, 3.05), Vector3(0.895, -0.038, 0.0), brass)
-	_add_trim_box(board_root, "BoardRail_Front", Vector3(1.85, 0.018, 0.026), Vector3(-0.03, -0.038, -1.525), brass)
-	_add_trim_box(board_root, "BoardRail_Back", Vector3(1.85, 0.018, 0.026), Vector3(-0.03, -0.038, 1.525), brass)
+	_add_trim_box(board_root, "BoardRail_Front", Vector3(1.85, 0.018, 0.026), Vector3(-0.03, -0.038, -1.56), brass)
+	_add_trim_box(board_root, "BoardRail_Back", Vector3(1.85, 0.018, 0.026), Vector3(-0.03, -0.038, 1.56), brass)
 
 
 func _add_trim_box(parent_node: Node3D, node_name: String, dimensions: Vector3, position: Vector3, material: Material) -> void:
