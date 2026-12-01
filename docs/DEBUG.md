@@ -75,6 +75,7 @@ Automated checks cover Enter/Run signal wiring, category toggles, feedback with 
 | `net_host` | none | no | no | Starts hosting from offline/disconnected state. Removes the offline player before spawning the host. |
 | `net_join` | optional IP | no | no | Joins an IP; defaults to 127.0.0.1. Example: `net_join 192.168.1.20`. |
 | `identity_status` | none | no | no | Lists the current authoritative/replicated player identity records. |
+| `run_set_day` | day 1-10 | yes | yes | Resets the shared wallet to $1,000 and starts a clean development run at the selected day in the Apartment. Use `run_set_day 10` to test the final-day ending. |
 | `identity_set` | nickname, optional palette index 0-9 | no | no | Requests a nickname and color for the local peer; the host sanitizes the nickname, suffixes duplicates, and falls forward to the next free color. |
 | `net_disconnect` | none | no | no | Disconnects this instance and clears its players. On the host, ends the session for clients. Use net_host/net_join afterward. |
 | `interact_use_<name>` | none | no | no | Submits the local player's focused interaction to the host. Remote-player commands reject locally. Submission is not acceptance; see interact logs. |
