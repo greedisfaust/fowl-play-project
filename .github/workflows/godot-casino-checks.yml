@@ -68,6 +68,7 @@ jobs:
                   print(completed.stderr, end="", flush=True)
               if completed.returncode != 0:
                   raise SystemExit(f"{script} failed with exit code {completed.returncode}; see {log_path}")
+          PY
 
       - name: Upload casino test logs
         if: always()
@@ -76,4 +77,3 @@ jobs:
           name: godot-casino-check-logs
           path: casino-check-logs/
           if-no-files-found: warn
-          PY
