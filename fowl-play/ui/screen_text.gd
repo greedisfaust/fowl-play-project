@@ -249,7 +249,7 @@ func _append_styled_line(value: String, color: Color, bold: bool) -> void:
 	var style_close: String = "[/b]" if bold else ""
 	append_text("[color=#%s]%s%s%s[/color]\n" % [color_hex, style_open, escaped, style_close])
 
-func _escape_bbcode(value: String) -> String:
+static func _escape_bbcode(value: String) -> String:
 	return value.replace("[", "[lb]").replace("]", "[rb]")
 
 func _apply_appearance() -> void:
