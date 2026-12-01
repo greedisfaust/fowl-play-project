@@ -3069,11 +3069,11 @@ collision_mask = 16
 shape = SubResource("ProximityShape")
 
 [node name="SlimWorldScreen" parent="." instance=ExtResource("7_screen")]
-position = Vector3(-0.75, 1.62, 0.20)
+transform = Transform3D(0.9854166, 0, 0.17015928, 0, 1, 0, -0.17015928, 0, 0.9854166, -0.75, 1.70, 0.20)
 rotation = Vector3(0, 0.10, 0)
 
 [node name="BettingKeypad" parent="." instance=ExtResource("8_keypad")]
-position = Vector3(-0.75, 1.18, 0.70)
+transform = Transform3D(0.5963655, 0.61577845, 0.2741622, 0, 0.3660629, -0.8221909, -0.6740534, 0.54480696, 0.2425637, -0.75, 1.45, 0.70)
 rotation = Vector3(-0.85, 0.0, 0.0)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." node_paths=PackedStringArray("table", "screen_text")]
