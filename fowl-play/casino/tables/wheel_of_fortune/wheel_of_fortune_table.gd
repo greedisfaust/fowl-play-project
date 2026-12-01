@@ -315,7 +315,7 @@ func _settle_spin(serial: int, result_index: int) -> void:
 	var multiplier: float = Rules.get_multiplier(result_index)
 	var net_total: int = total_return - total_stake
 	var outcome: StringName = &"success" if net_total > 0 else (&"warning" if net_total == 0 else &"failure")
-	var title: String = "JACKPOT!" if multiplier >= 20.0 else ("ROUND WIN" if net_total > 0 else ("BREAK EVEN" if net_total == 0 else "ROUND LOSS"))
+	var title: String = "JACKPOT!" if multiplier >= 5.0 else ("ROUND WIN" if net_total > 0 else ("BREAK EVEN" if net_total == 0 else "ROUND LOSS"))
 	var detail: String = "LANDED ON %s  /  %d PLAYER(S)" % [Rules.format_multiplier(multiplier), player_totals.size()]
 	var amount_text: String = "RETURN  " + _format_money(total_return)
 	_show_spin_result(result_index, title, detail, multiplier, amount_text, outcome)

@@ -8,32 +8,30 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
-	_check(Rules.SEGMENT_COUNT == 32, "wheel has thirty-two equal-probability segments")
+	_check(Rules.SEGMENT_COUNT == 16, "wheel has sixteen equal-probability segments")
 	_check(Rules.MULTIPLIERS.size() == Rules.SEGMENT_COUNT, "every segment has one multiplier")
 	var distribution: Dictionary = {}
 	for multiplier: float in Rules.MULTIPLIERS:
 		distribution[multiplier] = int(distribution.get(multiplier, 0)) + 1
-	_check(int(distribution.get(0.0, 0)) == 12 and int(distribution.get(0.25, 0)) == 7 and int(distribution.get(0.5, 0)) == 7, "loss, quarter-return and half-return frequencies match the wheel")
-	_check(int(distribution.get(0.75, 0)) == 1 and int(distribution.get(1.0, 0)) == 3 and int(distribution.get(2.0, 0)) == 1, "0.75x, 1x and 2x prize frequencies match the wheel")
-	_check(int(distribution.get(20.0, 0)) == 1, "one ultra-rare 20x jackpot occupies a single segment")
+	_check(int(distribution.get(0.0, 0)) == 6 and int(distribution.get(0.5, 0)) == 3 and int(distribution.get(1.0, 0)) == 4, "common multiplier frequencies match the designed wheel")
+	_check(int(distribution.get(2.0, 0)) == 1 and int(distribution.get(3.0, 0)) == 1 and int(distribution.get(5.0, 0)) == 1, "2x, 3x and 5x prizes each occupy one rare segment")
 	_check(is_equal_approx(Rules.theoretical_return_rate(), 0.96875), "published segment distribution has a 96.875% gross return rate")
 	_check(is_equal_approx(Rules.theoretical_house_edge(), 0.03125), "published segment distribution has a 3.125% house edge")
 	_check(Rules.calculate_gross_return(100, 0.0) == 0, "0x loses the full stake")
 	_check(Rules.calculate_gross_return(101, 0.5) == 50, "0.5x returns half the stake, rounded down")
 	_check(Rules.calculate_gross_return(100, 1.0) == 100, "1x returns the original stake")
-	_check(Rules.calculate_gross_return(100, 20.0) == 2000, "20x jackpot returns twenty times the stake")
-	_check(Rules.format_multiplier(0.25) == "0.25X" and Rules.format_multiplier(0.75) == "0.75X", "quarter multipliers retain their exact decimal labels")
+	_check(Rules.calculate_gross_return(100, 5.0) == 500, "5x returns five times the stake")
 	_check(Rules.calculate_gross_return(0, 5.0) == 0, "zero stake cannot produce a payout")
-	_check(not Rules.is_valid_segment(-1) and not Rules.is_valid_segment(32), "out-of-range wheel segments are rejected")
-	_check(Rules.format_multiplier(0.5) == "0.5X" and Rules.format_multiplier(20.0) == "20X", "multiplier labels are formatted consistently")
+	_check(not Rules.is_valid_segment(-1) and not Rules.is_valid_segment(16), "out-of-range wheel segments are rejected")
+	_check(Rules.format_multiplier(0.5) == "0.5X" and Rules.format_multiplier(5.0) == "5X", "multiplier labels are formatted consistently")
 
 	var wagers: Array[Dictionary] = [
 		{"wager_id": "locked_a", "stake": 100, "status": "locked"},
 		{"wager_id": "locked_b", "stake": 250, "status": "locked"},
 		{"wager_id": "reserved_c", "stake": 500, "status": "reserved"},
 	]
-	var payouts: Dictionary = Rules.calculate_round_payouts(wagers, 30)
-	_check(payouts.size() == 2 and int(payouts.get("locked_a", -1)) == 2000 and int(payouts.get("locked_b", -1)) == 5000, "one authoritative 20x jackpot pays every locked wager")
+	var payouts: Dictionary = Rules.calculate_round_payouts(wagers, 15)
+	_check(payouts.size() == 2 and int(payouts.get("locked_a", -1)) == 500 and int(payouts.get("locked_b", -1)) == 1250, "one authoritative 5x result pays every locked wager")
 	_check(not payouts.has("reserved_c"), "unlocked wagers are never included in settlement")
 	_check(Rules.calculate_round_payouts(wagers, 16).is_empty(), "invalid result indices cannot settle wagers")
 
@@ -51,7 +49,7 @@ func _run() -> void:
 		push_error("WHEEL OF FORTUNE RULES FAIL")
 		quit(1)
 		return
-	print("WHEEL OF FORTUNE RULES PASS: 32 segments, 96.875% RTP, payouts, and pointer alignment")
+	print("WHEEL OF FORTUNE RULES PASS: 16 segments, 96.875% RTP, payouts, and pointer alignment")
 	quit(0)
 
 func _check(condition: bool, description: String) -> void:

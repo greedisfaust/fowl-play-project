@@ -20,7 +20,6 @@ var _pointer_pivot: Node3D
 var _result_text: MeshInstance3D
 var _wheel_glow: OmniLight3D
 var _label_nodes: Array[Node3D] = []
-var _label_base_rotations: Array[float] = []
 var _spin_tween: Tween
 var _pointer_tween: Tween
 var _spin_was_cancelled: bool = false
@@ -34,11 +33,9 @@ func _process(_delta: float) -> void:
 	# labels travel with their wedges but counter-rotate to stay upright.
 	if not is_instance_valid(wheel_rotor):
 		return
-	for index: int in range(_label_nodes.size()):
-		var label: Node3D = _label_nodes[index]
+	for label: Node3D in _label_nodes:
 		if is_instance_valid(label):
-			var base_rotation: float = _label_base_rotations[index] if index < _label_base_rotations.size() else 0.0
-			label.rotation.z = base_rotation - wheel_rotor.rotation.z
+			label.rotation.z = -wheel_rotor.rotation.z
 
 func bind_scene() -> void:
 	_bind_authored_scene()
@@ -62,14 +59,10 @@ func _bind_authored_scene() -> void:
 		push_error("Wheel of Fortune SPIN button is missing its Interactable.")
 		return
 	var labels_root := wheel_rotor.get_node_or_null("WheelLabels") as Node3D
-	_label_nodes.clear()
-	_label_base_rotations.clear()
 	if is_instance_valid(labels_root):
 		for child: Node in labels_root.get_children():
 			if child is Node3D and str(child.name).begins_with("Label_"):
-				var label := child as Node3D
-				_label_nodes.append(label)
-				_label_base_rotations.append(label.rotation.z)
+				_label_nodes.append(child as Node3D)
 	if _label_nodes.size() != Rules.SEGMENT_COUNT:
 		push_warning("Wheel of Fortune expected %d authored multiplier labels; found %d." % [Rules.SEGMENT_COUNT, _label_nodes.size()])
 	spin_interactable.prompt_text = "SPIN THE WHEEL"
@@ -156,10 +149,10 @@ func show_result(segment_index: int) -> void:
 		var source_mesh := _result_text.mesh as TextMesh
 		if is_instance_valid(source_mesh):
 			var unique_mesh := source_mesh.duplicate() as TextMesh
-			unique_mesh.text = "JACKPOT  /  20X" if multiplier >= 20.0 else "LANDED  /  " + Rules.format_multiplier(multiplier)
+			unique_mesh.text = "JACKPOT  /  5X" if multiplier >= 5.0 else "LANDED  /  " + Rules.format_multiplier(multiplier)
 			_result_text.mesh = unique_mesh
 	if is_instance_valid(_wheel_glow):
-		if multiplier >= 20.0:
+		if multiplier >= 5.0:
 			_wheel_glow.light_color = Color("#ffd45c")
 			_wheel_glow.light_energy = 2.8
 		elif multiplier >= 2.0:

@@ -137,20 +137,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 depth = 0.001
 
-[sub_resource type="TextMesh" id="Text_3X"]
-text = "3X"
-font = ExtResource("8_font")
-font_size = 44
-pixel_size = 0.0018
-depth = 0.001
-
-[sub_resource type="TextMesh" id="Text_5X"]
-text = "5X"
-font = ExtResource("8_font")
-font_size = 44
-pixel_size = 0.0018
-depth = 0.001
-
 [sub_resource type="CylinderMesh" id="Mesh_WheelHub"]
 top_radius = 0.235
 bottom_radius = 0.235
@@ -209,14 +195,6 @@ roughness = 0.27
 emission_enabled = true
 emission = Color(0.004, 0.075, 0.07, 1)
 emission_energy_multiplier = 0.58
-
-[sub_resource type="StandardMaterial3D" id="Mat_Segment_Blue"]
-albedo_color = Color(0.055, 0.23, 0.55, 1)
-metallic = 0.4
-roughness = 0.28
-emission_enabled = true
-emission = Color(0.008, 0.04, 0.18, 1)
-emission_energy_multiplier = 0.65
 
 [sub_resource type="StandardMaterial3D" id="Mat_Segment_Violet"]
 albedo_color = Color(0.32, 0.12, 0.52, 1)
