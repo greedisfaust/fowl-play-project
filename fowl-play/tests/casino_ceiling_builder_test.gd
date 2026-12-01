@@ -32,6 +32,17 @@ func _run() -> void:
 		if str(child.name).begins_with("Vault_Bronze_Rib_") and child is CSGPolygon3D:
 			rib_count += 1
 	_check(rib_count == builder.vault_rib_count, "bronze vault ribs match the configured count")
+
+	builder._build_perimeter_closure(generated, root)
+	var closure_count: int = 0
+	for child: Node in generated.get_children():
+		if str(child.name).begins_with("Vault_Perimeter_Closure_") and child is MeshInstance3D:
+			var closure_mesh: Mesh = (child as MeshInstance3D).mesh
+			_check(closure_mesh != null and closure_mesh.get_surface_count() == 1, "each perimeter return has a closed visual surface")
+			closure_count += 1
+	_check(closure_count == 5, "vault has continuous closure panels across three solid walls and both panoramic facade edges")
+	_check(is_equal_approx(builder.solid_wall_top, 4.2), "solid wall closure begins at the authored perimeter wall height")
+	_check(is_equal_approx(builder.facade_header_top, 4.02), "facade closure meets the existing charcoal window header")
 	_check(builder.vault_spring_height > 4.76, "vault spring line clears the wheel's authored frame height")
 
 	builder.queue_free()

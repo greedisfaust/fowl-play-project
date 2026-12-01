@@ -219,13 +219,24 @@ func refresh_display() -> void:
 	var displayed_amount: int = _pending_wager_amount if _pending_wager_amount > 0 else shared_wager
 	var valid: bool = _is_pending_wager_valid(minimum_value, maximum_value, available_balance, displayed_amount)
 	var amount_color: Color = profile.valid_color if valid else profile.invalid_color
-	var amount_font_size: int = roundi(float(screen_text.terminal_font_size) * 1.45)
+	var pending_amount_text: String = _format_compact_money(displayed_amount)
+	var amount_font_size: int = _pending_amount_font_size(pending_amount_text, screen_text.terminal_font_size)
 	var columns_markup: String = _build_columns_table(left_rows, right_rows, row_count, left_width, right_width, amount_color, amount_font_size, valid)
 	screen_text.append_text(columns_markup)
 
 	screen_text.body_color = profile.body_color
 	screen_text.fit_font_size_to_columns(total_width)
 	display_refreshed.emit()
+
+static func _pending_amount_font_size(amount_text: String, base_font_size: int) -> int:
+	# The entered wager is a readout, not a headline. Keep ordinary amounts at
+	# the terminal's normal type size and scale only unusually long values down.
+	var scale: float = 1.0
+	if amount_text.length() >= 8:
+		scale = 0.78
+	elif amount_text.length() >= 6:
+		scale = 0.88
+	return maxi(12, roundi(float(base_font_size) * scale))
 
 func _build_columns_table(left_rows: Array[String], right_rows: Array[String], row_count: int, left_width: int, right_width: int, amount_color: Color, amount_font_size: int, valid: bool) -> String:
 	var left_ratio: int = maxi(left_width, 1)

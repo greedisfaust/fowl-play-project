@@ -25,6 +25,10 @@ echo Running shared terminal text checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/m3_screen_text_test.gd
 if errorlevel 1 goto failed
 echo.
+echo Running betting terminal display checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/betting_terminal_display_test.gd
+if errorlevel 1 goto failed
+echo.
 echo Running shared wallet checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/casino_wallet_test.gd
 if errorlevel 1 goto failed

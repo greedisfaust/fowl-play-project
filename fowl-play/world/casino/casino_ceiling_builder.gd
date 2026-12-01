@@ -20,6 +20,21 @@ class_name CasinoCeilingBuilder
 @export_range(0.05, 0.4, 0.01) var ceiling_thickness: float = 0.18
 @export var ceiling_color: Color = Color(0.035, 0.041, 0.049, 1.0)
 
+@export_group("Perimeter Closure")
+@export_range(3.5, 5.0, 0.01) var solid_wall_top: float = 4.2
+@export_range(3.5, 5.0, 0.01) var facade_header_top: float = 4.02
+@export_range(0.04, 0.25, 0.01) var closure_corner_overlap: float = 0.12
+
+const CASINO_PERIMETER_PATH: Array[Vector2] = [
+	Vector2(11.0, -28.665),
+	Vector2(11.0, -1.665),
+	Vector2(-24.0, -1.665),
+	Vector2(-24.0, -18.665),
+	Vector2(-14.0, -28.665),
+	Vector2(11.0, -28.665)
+]
+const WINDOW_FACADE_FIRST_SEGMENT: int = 3
+
 @export_group("Perimeter Cove")
 @export var generate_perimeter_cove: bool = true
 @export_range(0.015, 0.08, 0.005) var cove_light_width: float = 0.035
@@ -82,6 +97,7 @@ func _rebuild_geometry() -> void:
 
 	_build_vault_shell(generated_root, ceiling_material, scene_root)
 	_build_vault_ribs(generated_root, bronze_material, scene_root)
+	_build_perimeter_closure(generated_root, scene_root)
 
 	if generate_perimeter_cove:
 		_build_perimeter_cove(generated_root, bronze_material, light_material, scene_root)
@@ -170,6 +186,77 @@ func _build_vault_shell(parent: Node3D, material: Material, scene_root: Node) ->
 	vault.transform = Transform3D(Basis.IDENTITY, Vector3(vault_center_x, 0.0, vault_start_z))
 	parent.add_child(vault)
 	vault.owner = scene_root
+
+func _build_perimeter_closure(parent: Node3D, scene_root: Node) -> void:
+	# Close the full height between the existing wall/window headers and the
+	# underside of the vault. The panel top follows the same ellipse as the
+	# shell, so the solid-wall returns and panoramic transom meet without gaps.
+	var closure_material: StandardMaterial3D = _make_material(ceiling_color, 0.08, 0.48)
+	closure_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for segment_index: int in range(CASINO_PERIMETER_PATH.size() - 1):
+		var bottom_y: float = facade_header_top if segment_index >= WINDOW_FACADE_FIRST_SEGMENT else solid_wall_top
+		_build_curved_closure_panel(
+			parent,
+			CASINO_PERIMETER_PATH[segment_index],
+			CASINO_PERIMETER_PATH[segment_index + 1],
+			bottom_y,
+			segment_index,
+			closure_material,
+			scene_root
+		)
+
+func _build_curved_closure_panel(
+	parent: Node3D,
+	start_2d: Vector2,
+	end_2d: Vector2,
+	bottom_y: float,
+	segment_index: int,
+	material: Material,
+	scene_root: Node
+) -> void:
+	var start: Vector3 = Vector3(start_2d.x, 0.0, start_2d.y)
+	var end: Vector3 = Vector3(end_2d.x, 0.0, end_2d.y)
+	var edge: Vector3 = end - start
+	var edge_length: float = edge.length()
+	if edge_length <= 0.1:
+		return
+
+	var tangent: Vector3 = edge / edge_length
+	var inward: Vector3 = tangent.cross(Vector3.UP).normalized()
+	var panel_offset: Vector3 = inward * 0.045
+	# A small extension at both ends makes adjacent panels overlap at every
+	# corner, including the angled panoramic-glass corner.
+	var extended_start: Vector3 = start - tangent * closure_corner_overlap
+	var extended_end: Vector3 = end + tangent * closure_corner_overlap
+	var extended_length: float = extended_start.distance_to(extended_end)
+	var sample_count: int = maxi(8, ceili(extended_length / 0.65))
+	var surface: SurfaceTool = SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	for sample_index: int in range(sample_count):
+		var t0: float = float(sample_index) / float(sample_count)
+		var t1: float = float(sample_index + 1) / float(sample_count)
+		var point0: Vector3 = extended_start.lerp(extended_end, t0)
+		var point1: Vector3 = extended_start.lerp(extended_end, t1)
+		var bottom0: Vector3 = point0 + Vector3.UP * (bottom_y - 0.02) + panel_offset
+		var bottom1: Vector3 = point1 + Vector3.UP * (bottom_y - 0.02) + panel_offset
+		var top0: Vector3 = point0 + Vector3.UP * (_vault_height_at_x(point0.x) + 0.025) + panel_offset
+		var top1: Vector3 = point1 + Vector3.UP * (_vault_height_at_x(point1.x) + 0.025) + panel_offset
+
+		surface.add_vertex(bottom0)
+		surface.add_vertex(top0)
+		surface.add_vertex(top1)
+		surface.add_vertex(bottom0)
+		surface.add_vertex(top1)
+		surface.add_vertex(bottom1)
+
+	surface.generate_normals()
+	var panel: MeshInstance3D = MeshInstance3D.new()
+	panel.name = "Vault_Perimeter_Closure_%02d" % segment_index
+	panel.mesh = surface.commit()
+	panel.material_override = material
+	parent.add_child(panel)
+	panel.owner = scene_root
 
 func _build_vault_ribs(parent: Node3D, material: Material, scene_root: Node) -> void:
 	# Eight low-poly bronze ribs add a museum-gallery rhythm without a
