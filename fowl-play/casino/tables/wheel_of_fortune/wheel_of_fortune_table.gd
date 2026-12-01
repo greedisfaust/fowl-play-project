@@ -22,6 +22,7 @@ var _rng := RandomNumberGenerator.new()
 var _selected_wagers: Dictionary = {}
 var _last_selected_peer_id: int = 0
 var _spinning: bool = false
+var _active_result_index: int = -1
 var _spin_serial: int = 0
 var _last_settled_serial: int = -1
 var _last_announced_serial: int = -1
@@ -224,6 +225,7 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 		visuals.wheel_rotor.rotation.z = start_angle
 	var final_angle: float = Rules.calculate_final_angle(start_angle, result_index, full_turns)
 	_spin_serial += 1
+	_active_result_index = result_index
 	_spinning = true
 	_update_terminal_status()
 	var serial: int = _spin_serial
@@ -322,6 +324,7 @@ func _settle_spin(serial: int, result_index: int) -> void:
 		report_global_announcement("WHEEL OF FORTUNE  /  LANDED ON %s" % Rules.format_multiplier(multiplier), "WHEEL OF FORTUNE", 2 if multiplier >= 3.0 else 1)
 
 	_spinning = false
+	_active_result_index = -1
 	_selected_wagers.clear()
 	_last_selected_peer_id = 0
 	_update_terminal_status()
@@ -338,6 +341,7 @@ func _rpc_show_spin_result(segment_index: int, title: String, detail: String, mu
 		await visuals.wait_for_spin()
 	_show_spin_result(segment_index, title, detail, multiplier, amount_text, outcome)
 	_spinning = false
+	_active_result_index = -1
 	_selected_wagers.clear()
 	_last_selected_peer_id = 0
 	_update_terminal_status()
@@ -353,6 +357,7 @@ func _rpc_clear_selection() -> void:
 
 func _clear_selection_local() -> void:
 	_spinning = false
+	_active_result_index = -1
 	_selected_wagers.clear()
 	_last_selected_peer_id = 0
 	if is_instance_valid(visuals):
@@ -389,9 +394,14 @@ func _refresh_last_selected_peer() -> void:
 		_last_selected_peer_id = int(peer_ids[0])
 
 func _on_auto_resolution_requested(_table_id: String, _round_id: String, _reason: String) -> void:
-	# The in-flight spin is allowed to finish its already-authoritative animation
-	# and settle normally. Never invent a replacement result at day-end.
-	pass
+	# Keep the result chosen at spin start. Day-end only accelerates the existing
+	# animation; it never rerolls or changes the authoritative segment.
+	if not _spinning or not Rules.is_valid_segment(_active_result_index):
+		return
+	if is_instance_valid(visuals) and visuals.is_spin_running():
+		visuals.accelerate_spin_for_resolution()
+	else:
+		call_deferred("_settle_spin", _spin_serial, _active_result_index)
 
 func _on_spin_interacted(actor: Node, action: StringName) -> void:
 	if action != &"use" or not is_instance_valid(actor):
