@@ -265,8 +265,6 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 		featured_events.append(_events[event_index].duplicate(true))
 	var announcements := _build_house_announcements(_events)
 	var highlights: Array[String] = []
-	if featured_events.is_empty():
-		highlights.append("NO SETTLED WAGERS. A FINANCIALLY RESPONSIBLE BUNCH.")
 	var quota_delta := final_wallet - quota
 	var margin_text := "AHEAD BY %s" % _money(quota_delta) if quota_delta >= 0 else "SHORT BY %s" % _money(absi(quota_delta))
 	highlights.append("QUOTA %s — FINAL WALLET %s / TARGET %s (%s)" % ["REACHED" if success else "MISSED", _money(final_wallet), _money(quota), margin_text])
@@ -387,8 +385,8 @@ func _build_house_announcements(featured_events: Array[Dictionary]) -> Array[Dic
 			"priority": 3,
 		})
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("priority", 0)) > int(b.get("priority", 0)))
-	if result.size() > 4:
-		result.resize(4)
+	if result.size() > 3:
+		result.resize(3)
 	if result.is_empty():
 		result.append({
 			"tag": "THE HOUSE HAS BEEN WATCHING",
@@ -455,7 +453,7 @@ func _start_presentation() -> void:
 	left_tween.tween_property(_left_column, "offset_left", 42.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	left_tween.tween_property(_left_column, "offset_right", 492.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	left_tween.tween_property(_left_column, "offset_top", 145.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_bottom", 480.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_bottom", 520.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	await left_tween.finished
 	if not _report_running:
 		return
@@ -861,13 +859,13 @@ func _build_report_ui() -> void:
 	_left_column.offset_right = 310.0
 	_left_column.offset_bottom = 560.0
 	_left_column.modulate.a = 0.0
-	_left_column.add_theme_constant_override("separation", 18)
+	_left_column.add_theme_constant_override("separation", 8)
 	layout.add_child(_left_column)
 	for announcement_value: Variant in _report_snapshot.get("announcements", []):
 		var announcement: Dictionary = announcement_value
 		var accent := Color.from_string(str(announcement.get("color", "D6B36A")), COLOR_GOLD)
 		var card := PanelContainer.new()
-		card.custom_minimum_size = Vector2(0, 64)
+		card.custom_minimum_size = Vector2(0, 52)
 		var card_style := StyleBoxFlat.new()
 		card_style.bg_color = Color(0.055, 0.068, 0.083, 0.94)
 		card_style.border_color = accent.darkened(0.18)
@@ -885,9 +883,9 @@ func _build_report_ui() -> void:
 		card_text.bbcode_enabled = true
 		card_text.fit_content = true
 		card_text.scroll_active = false
-		card_text.custom_minimum_size.y = 48
-		card_text.add_theme_font_size_override("normal_font_size", 12)
-		card_text.add_theme_font_size_override("bold_font_size", 12)
+		card_text.custom_minimum_size.y = 36
+		card_text.add_theme_font_size_override("normal_font_size", 11)
+		card_text.add_theme_font_size_override("bold_font_size", 11)
 		card_text.text = "[color=#%s][b]%s[/b][/color]\n[color=#E1E5EA]%s[/color]" % [accent.to_html(false), str(announcement.get("tag", "THE HOUSE")), str(announcement.get("text", ""))]
 		card.add_child(card_text)
 		_left_column.add_child(card)
