@@ -31,8 +31,14 @@ func _run() -> void:
 	_check(confirm_button != null and confirm_button.has_signal("button_activated"), "Physical keypad CONFIRM button exists and emits its action")
 	_check(confirm_button != null and confirm_button.is_connected("button_activated", confirm_callback), "Physical keypad CONFIRM is connected to the wager controller")
 	_check(visuals.tile_buttons.size() == Rules.TILE_COUNT, "All thirty tiles use the shared TerminalButton scene")
+	for tile_index: int in range(Rules.TILE_COUNT):
+		var expected_name: String = "TileButton%02d" % (tile_index + 1)
+		_check(visuals.tile_buttons[tile_index] != null and visuals.tile_buttons[tile_index].name == expected_name, "Tile index %d maps to %s" % [tile_index, expected_name])
+		var tile_collision: CollisionShape3D = visuals.tile_buttons[tile_index].get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
+		var tile_shape: BoxShape3D = tile_collision.shape as BoxShape3D if tile_collision != null else null
+		_check(tile_shape != null and tile_shape.size.is_equal_approx(Vector3(0.16, 0.06, 0.115)), "%s has a non-overlapping interaction hitbox" % expected_name)
 	_check(visuals.tile_key_meshes.size() == Rules.TILE_COUNT, "Every tile exposes its reusable key mesh for result styling")
-	_check(not table.has_method("_trigger_owner_blast"), "Bomb failure does not invoke the multiplayer ragdoll path")
+	_check(table.has_method("_trigger_bomb_reaction"), "Bomb failure has a host-authoritative player ragdoll reaction")
 	var hidden_faces_blank: bool = true
 	for tile_button: Node in visuals.tile_buttons:
 		if str(tile_button.get("display_text")) != "":
@@ -55,11 +61,13 @@ func _run() -> void:
 	table.call("_show_payout_terminal", 2.5, 2500)
 	_check(bool(terminal_display.get("_presentation_override_active")), "Golden egg result activates persistent terminal presentation")
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("2.50X"), "Golden egg terminal shows the multiplier")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("[font_size=108]"), "Golden egg multiplier uses 108px result typography")
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("$2,500"), "Golden egg terminal shows the cash-out amount")
 	terminal_display.call("refresh_display")
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("2.50X"), "Normal terminal refresh preserves the golden payout")
 	table.call("_show_failure_terminal", "TEST", 1000)
 	_check(str(terminal_display.get("_presentation_override_markup")).contains("GREED WILL CONSUME YOU"), "Failure terminal uses the single-line failure indication")
+	_check(str(terminal_display.get("_presentation_override_markup")).contains("[font_size=84]"), "Failure terminal uses large result typography")
 	table.call("_restore_terminal_identity")
 	_check(not bool(terminal_display.get("_presentation_override_active")), "Restoring the betting terminal clears the result presentation")
 
