@@ -27,18 +27,19 @@ func _run() -> void:
 	_check(is_instance_valid(rotor), "physical wheel has a dedicated rotating pivot")
 	_check(is_instance_valid(rotor.get_node_or_null("WheelDisk")), "wheel has a real disk mesh")
 	_check(is_instance_valid(rotor.get_node_or_null("WheelRim")), "wheel has a brass outer rim")
+	_check(is_instance_valid(rotor.get_node_or_null("WheelInnerTrack")) and is_instance_valid(rotor.get_node_or_null("WheelOuterTrack")), "wheel face has layered concentric brass detailing")
 	_check(is_instance_valid(rotor.get_node_or_null("WheelHub")), "wheel has a central brass hub")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/PointerPivot/PointerArrow")), "fixed pointer is physically authored above the wheel")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/WheelGlow")), "wheel has a dedicated result light")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/ResultPlaque/ResultText")), "fixed result plaque is present")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/ResultPlaque/PlaqueBacking")), "result plaque is integrated into the lower wheel frame")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/SpinControl/TerminalButton")), "SPIN reuses the shared TerminalButton scene")
-	_check(is_instance_valid(labels) and labels.get_child_count() == 16, "all sixteen multiplier labels are authored in the wheel scene")
+	_check(is_instance_valid(labels) and labels.get_child_count() == 32, "all thirty-two multiplier labels are authored in the wheel scene")
 	var segment_count := 0
 	for child: Node in rotor.get_children():
 		if str(child.name).begins_with("Segment_") and child is CSGPolygon3D:
 			segment_count += 1
-	_check(segment_count == 16, "all sixteen colored wedge segments are authored in the scene")
+	_check(segment_count == 32, "all thirty-two colored wedge segments are authored in the scene")
 
 	_check(is_instance_valid(table.proximity_area) and table.proximity_area.collision_mask == 16, "proximity sensor detects healthy player bodies")
 	_check(is_instance_valid(table.spin_interactable), "SPIN control has a bound Interactable")
@@ -55,9 +56,9 @@ func _run() -> void:
 	var selected_rows: Array[Dictionary] = table.get_round_wagers()
 	_check(selected_rows.size() == 2 and int(selected_rows[0].get("stake", 0)) > 0, "confirmed wagers are visible on the terminal before funds are reserved")
 	table.set("_selected_wagers", {})
-	table.visuals.show_result(15)
+	table.visuals.show_result(30)
 	var result_text := table.get_node("Visuals/WheelAssembly/ResultPlaque/ResultText") as MeshInstance3D
-	_check((result_text.mesh as TextMesh).text == "JACKPOT  /  5X", "the top multiplier receives a distinct jackpot reveal")
+	_check((result_text.mesh as TextMesh).text == "JACKPOT  /  20X", "the single 20x multiplier receives a distinct jackpot reveal")
 	table.visuals.clear_result()
 	_check((result_text.mesh as TextMesh).text == "READY TO SPIN", "wheel returns to its ready presentation for the next round")
 	_check(table.get_wager_limits().get("minimum", 0) >= 0, "table exposes the shared live wager limits")
