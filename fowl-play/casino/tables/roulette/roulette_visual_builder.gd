@@ -103,7 +103,8 @@ func bind_scene() -> bool:
 		return false
 	_bind_pocket_anchors(pocket_root)
 	_reinforce_ball_containment()
-	_refine_wheel_track_visuals()
+	# Never modify WheelAssembly geometry. This script only binds and animates
+	# the authored wheel scene; all authored meshes and collisions remain untouched.
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
 		push_error("Roulette needs valid betting spots and exactly 37 numbered pocket anchors.")
 		return false
@@ -317,37 +318,6 @@ func _reinforce_ball_containment() -> void:
 				rail.shape = rail_shape
 				rail.position.y = 0.26
 
-
-func _refine_wheel_track_visuals() -> void:
-	# WheelAssembly is the authored, approved roulette model. Keep its meshes,
-	# numbered pocket surfaces, labels, rotor hub and collision nodes intact.
-	# Earlier generated replacements deleted this model and caused the runtime
-	# empty-bowl mismatch. The visual builder now binds/animates this assembly;
-	# it does not generate or replace the wheel geometry.
-	var assembly: Node3D = get_node_or_null("WheelAssembly") as Node3D
-	var rotor: Node3D = get_node_or_null("WheelAssembly/WheelRotor") as Node3D
-	if not is_instance_valid(assembly) or not is_instance_valid(rotor):
-		push_error("Roulette requires the authored WheelAssembly/WheelRotor.")
-		return
-	for generated_name: String in ["ClassicRouletteBowl", "ClassicNumberedWheelhead"]:
-		var generated: Node = assembly.get_node_or_null(generated_name)
-		if not is_instance_valid(generated):
-			generated = rotor.get_node_or_null(generated_name)
-		if is_instance_valid(generated):
-			generated.get_parent().remove_child(generated)
-			generated.queue_free()
-	for child: Node in rotor.get_children():
-		if child is MeshInstance3D:
-			(child as MeshInstance3D).visible = true
-		elif child is CollisionShape3D:
-			(child as CollisionShape3D).disabled = false
-	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
-	if is_instance_valid(outer_track):
-		for child: Node in outer_track.get_children():
-			if child is MeshInstance3D:
-				(child as MeshInstance3D).visible = true
-			elif child is CollisionShape3D:
-				(child as CollisionShape3D).disabled = false
 
 func get_ball_tracking_number() -> int:
 	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or pocket_anchors.size() != Rules.POCKET_COUNT:
