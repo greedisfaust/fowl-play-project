@@ -182,7 +182,7 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 	var serial: int = _spin_serial
 	if multiplayer.multiplayer_peer != null:
 		_rpc_begin_spin.rpc(serial, result_index, final_angle, spin_duration)
-	_begin_spin_local(serial, result_index, final_angle, spin_duration)
+	_begin_spin_local(serial, result_index, final_angle, spin_duration, false)
 	call_deferred("_animate_and_settle", serial, result_index, final_angle, spin_duration)
 	return _success({"spinning": true, "serial": serial, "participant_count": accepted_count})
 
@@ -190,14 +190,16 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 func _rpc_begin_spin(serial: int, result_index: int, final_angle: float, duration: float) -> void:
 	if serial <= _spin_serial or not Rules.is_valid_segment(result_index):
 		return
-	_begin_spin_local(serial, result_index, final_angle, duration)
+	_begin_spin_local(serial, result_index, final_angle, duration, true)
 
-func _begin_spin_local(serial: int, _result_index: int, _final_angle: float, _duration: float) -> void:
+func _begin_spin_local(serial: int, _result_index: int, final_angle: float, duration: float, play_local_animation: bool = true) -> void:
 	if serial < _spin_serial:
 		return
 	_spin_serial = serial
 	_spinning = true
 	_update_terminal_status()
+	if play_local_animation and is_instance_valid(visuals):
+		visuals.play_spin(final_angle, duration)
 
 func _animate_and_settle(serial: int, result_index: int, final_angle: float, duration: float) -> void:
 	if serial != _spin_serial or not _spinning:
