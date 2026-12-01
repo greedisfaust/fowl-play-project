@@ -24,6 +24,7 @@ var _round_over: bool = false
 var _network: Node
 var _terminal_original_title: String = ""
 var _terminal_original_accent_color: Color = Color.WHITE
+var _terminal_original_invalid_color: Color = Color.WHITE
 
 func _ready() -> void:
 	super._ready()
@@ -36,6 +37,7 @@ func _ready() -> void:
 			terminal_display.call("set_profile", terminal_profile)
 			_terminal_original_title = terminal_profile.game_title
 			_terminal_original_accent_color = terminal_profile.accent_color
+			_terminal_original_invalid_color = terminal_profile.invalid_color
 	if is_instance_valid(proximity_area):
 		proximity_area.body_entered.connect(_on_proximity_entered)
 		proximity_area.body_exited.connect(_on_proximity_exited)
@@ -416,6 +418,7 @@ func _restore_terminal_identity() -> void:
 		return
 	profile.game_title = _terminal_original_title
 	profile.accent_color = _terminal_original_accent_color
+	profile.invalid_color = _terminal_original_invalid_color
 	terminal_display.call("refresh_display")
 
 func _show_failure_terminal(owner_label: String, lost_amount: int) -> void:
