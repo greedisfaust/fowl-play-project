@@ -23,6 +23,7 @@ var _selected_wagers: Dictionary = {}
 var _last_selected_peer_id: int = 0
 var _spinning: bool = false
 var _active_result_index: int = -1
+var _active_final_angle: float = 0.0
 var _spin_serial: int = 0
 var _last_settled_serial: int = -1
 var _last_announced_serial: int = -1
@@ -224,6 +225,7 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 		start_angle = fposmod(visuals.wheel_rotor.rotation.z, TAU)
 		visuals.wheel_rotor.rotation.z = start_angle
 	var final_angle: float = Rules.calculate_final_angle(start_angle, result_index, full_turns)
+	_active_final_angle = final_angle
 	_spin_serial += 1
 	_active_result_index = result_index
 	_spinning = true
@@ -325,6 +327,7 @@ func _settle_spin(serial: int, result_index: int) -> void:
 
 	_spinning = false
 	_active_result_index = -1
+	_active_final_angle = 0.0
 	_selected_wagers.clear()
 	_last_selected_peer_id = 0
 	_update_terminal_status()
@@ -394,14 +397,20 @@ func _refresh_last_selected_peer() -> void:
 		_last_selected_peer_id = int(peer_ids[0])
 
 func _on_auto_resolution_requested(_table_id: String, _round_id: String, _reason: String) -> void:
-	# Keep the result chosen at spin start. Day-end only accelerates the existing
-	# animation; it never rerolls or changes the authoritative segment.
+	# Keep the result chosen at spin start. Day-end finishes that exact segment
+	# immediately so the casino wallet snapshot includes the settlement.
 	if not _spinning or not Rules.is_valid_segment(_active_result_index):
 		return
-	if is_instance_valid(visuals) and visuals.is_spin_running():
-		visuals.accelerate_spin_for_resolution()
-	else:
-		call_deferred("_settle_spin", _spin_serial, _active_result_index)
+	if multiplayer.multiplayer_peer != null:
+		_rpc_finish_spin_immediately.rpc(_active_final_angle)
+	if is_instance_valid(visuals):
+		visuals.finish_spin_immediately(_active_final_angle)
+	_settle_spin(_spin_serial, _active_result_index)
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_finish_spin_immediately(final_angle: float) -> void:
+	if is_instance_valid(visuals):
+		visuals.finish_spin_immediately(final_angle)
 
 func _on_spin_interacted(actor: Node, action: StringName) -> void:
 	if action != &"use" or not is_instance_valid(actor):
