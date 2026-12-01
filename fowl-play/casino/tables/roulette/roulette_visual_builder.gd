@@ -408,7 +408,8 @@ func _create_betting_board_surface(spots_root: Node3D) -> void:
 		guide.name = "BettingBandDivider_%d" % guide_index
 		guide.mesh = band_guide_mesh
 		guide.material_override = guide_material
-		guide.position = Vector3([0.79, -0.21][guide_index], -0.0425, 0.0)
+		var divider_x: float = 0.79 if guide_index == 0 else -0.21
+		guide.position = Vector3(divider_x, -0.0425, 0.0)
 		spots_root.add_child(guide)
 
 
