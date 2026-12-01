@@ -96,6 +96,8 @@ func _run() -> void:
 			var ring: Node3D = machine.get_node_or_null("Visuals/Cabinet/Reels/Reel_%d" % reel_index) as Node3D
 			_check(is_instance_valid(ring) and ring.get_child_count() >= 12, "Each cylindrical reel carries a full wrapped ring of symbol faces")
 		var wager_screen: WorldScreen = machine.get_node_or_null("Visuals/Cabinet/WagerWorldScreen") as WorldScreen
+		var result_display: Node = machine.get_node_or_null("WagerDisplayAdapter")
+		_check(is_instance_valid(result_display) and result_display.has_method("show_game_result"), "Cluckpot terminal supports shared win, jackpot, and failure results")
 		_check(is_instance_valid(wager_screen), "Every cabinet has its own head-mounted WorldScreen")
 		if is_instance_valid(wager_screen):
 			_check(wager_screen.display_size.x >= 1.5 and wager_screen.display_size.y >= 0.55, "Wager WorldScreen is enlarged to replace the old jackpot medallion")
