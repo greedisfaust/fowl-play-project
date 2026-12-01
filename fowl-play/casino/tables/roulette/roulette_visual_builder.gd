@@ -37,6 +37,7 @@ var _chip_records: Array[Dictionary] = []
 var _chip_base_instance: MultiMeshInstance3D
 var _chip_rim_instance: MultiMeshInstance3D
 var _chip_center_instance: MultiMeshInstance3D
+var _bet_panel_frame_instance: MultiMeshInstance3D
 var _chip_base_mesh: CylinderMesh
 var _chip_rim_mesh: TorusMesh
 var _chip_center_mesh: CylinderMesh
@@ -97,6 +98,7 @@ func bind_scene() -> bool:
 		push_error("Roulette needs valid betting spots and exactly 37 numbered pocket anchors.")
 		return false
 	_create_chip_batch()
+	_create_betting_panel_frames()
 	_create_ball()
 	spin_interactable.prompt_text = "START ROULETTE"
 	set_spin_ready(false, false)
@@ -240,23 +242,80 @@ func _create_ball() -> void:
 
 func _create_chip_batch() -> void:
 	_chip_base_mesh = CylinderMesh.new()
-	_chip_base_mesh.top_radius = 0.014
-	_chip_base_mesh.bottom_radius = 0.014
+	_chip_base_mesh.top_radius = 0.017
+	_chip_base_mesh.bottom_radius = 0.017
 	_chip_base_mesh.height = 0.008
 	_chip_base_mesh.radial_segments = 24
 	_chip_rim_mesh = TorusMesh.new()
-	_chip_rim_mesh.inner_radius = 0.011
-	_chip_rim_mesh.outer_radius = 0.015
+	_chip_rim_mesh.inner_radius = 0.014
+	_chip_rim_mesh.outer_radius = 0.0185
 	_chip_rim_mesh.rings = 6
 	_chip_rim_mesh.ring_segments = 24
 	_chip_center_mesh = CylinderMesh.new()
-	_chip_center_mesh.top_radius = 0.008
-	_chip_center_mesh.bottom_radius = 0.008
+	_chip_center_mesh.top_radius = 0.0095
+	_chip_center_mesh.bottom_radius = 0.0095
 	_chip_center_mesh.height = 0.003
 	_chip_center_mesh.radial_segments = 20
 	_chip_base_instance = _make_chip_instance("RouletteChips_Base", _chip_base_mesh)
 	_chip_rim_instance = _make_chip_instance("RouletteChips_Rim", _chip_rim_mesh)
 	_chip_center_instance = _make_chip_instance("RouletteChips_Center", _chip_center_mesh)
+
+
+func _create_betting_panel_frames() -> void:
+	# One batched bronze underlay gives every chip target a clean, readable edge
+	# without adding 157 separate scene nodes or changing any bet anchor.
+	var frame_mesh := BoxMesh.new()
+	frame_mesh.size = Vector3(1.0, 0.014, 1.0)
+	var frame_material := StandardMaterial3D.new()
+	frame_material.albedo_color = Color("#8f6a37")
+	frame_material.metallic = 0.62
+	frame_material.roughness = 0.34
+
+	_bet_panel_frame_instance = MultiMeshInstance3D.new()
+	_bet_panel_frame_instance.name = "RouletteBetPanelFrames"
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = frame_mesh
+	multimesh.instance_count = bet_spots.size()
+	_bet_panel_frame_instance.multimesh = multimesh
+	_bet_panel_frame_instance.material_override = frame_material
+	add_child(_bet_panel_frame_instance)
+
+	var inverse_root: Transform3D = global_transform.affine_inverse()
+	var frame_index: int = 0
+	for spot: Dictionary in bet_spots:
+		var anchor: Node3D = spot.get("anchor") as Node3D
+		if not is_instance_valid(anchor):
+			continue
+		var hit_body: StaticBody3D = anchor.get_node_or_null("InteractionBody") as StaticBody3D
+		var hit_shape: CollisionShape3D = hit_body.get_node_or_null("CollisionShape3D") as CollisionShape3D if is_instance_valid(hit_body) else null
+		var box: BoxShape3D = hit_shape.shape as BoxShape3D if is_instance_valid(hit_shape) else null
+		if not is_instance_valid(box):
+			continue
+
+		var panel_size: Vector2 = Vector2(box.size.x, box.size.z)
+		var panel_visual: MeshInstance3D = anchor.get_node_or_null("Visual") as MeshInstance3D
+		if is_instance_valid(panel_visual) and is_instance_valid(panel_visual.mesh):
+			var visual_size: Vector3 = panel_visual.mesh.get_aabb().size
+			panel_size.x = maxf(panel_size.x, visual_size.x * absf(panel_visual.scale.x))
+			panel_size.y = maxf(panel_size.y, visual_size.z * absf(panel_visual.scale.z))
+		# A restrained 12 mm local reveal leaves a visible border around each felt tile.
+		panel_size += Vector2(0.024, 0.024)
+
+		var world_basis: Basis = anchor.global_basis
+		var frame_basis: Basis = world_basis.orthonormalized()
+		frame_basis = frame_basis.scaled_local(Vector3(
+			panel_size.x * world_basis.x.length(),
+			1.0,
+			panel_size.y * world_basis.z.length()
+		))
+		var normal: Vector3 = world_basis.y.normalized()
+		var frame_origin: Vector3 = anchor.global_position - normal * 0.018
+		var local_transform: Transform3D = inverse_root * Transform3D(frame_basis, frame_origin)
+		multimesh.set_instance_transform(frame_index, local_transform)
+		frame_index += 1
+
+	multimesh.instance_count = frame_index
 
 
 func _make_chip_instance(instance_name: String, mesh: Mesh) -> MultiMeshInstance3D:
@@ -311,10 +370,10 @@ func _rebuild_chip_batch() -> void:
 		var peer_slot: int = int(record.get("peer_slot", posmod(peer_id - 1, 4)))
 		var peer_offset: Vector3 = Vector3.ZERO
 		match posmod(peer_slot, 4):
-			0: peer_offset = Vector3(-0.016, 0.0, -0.016)
-			1: peer_offset = Vector3(0.016, 0.0, -0.016)
-			2: peer_offset = Vector3(-0.016, 0.0, 0.016)
-			3: peer_offset = Vector3(0.016, 0.0, 0.016)
+			0: peer_offset = Vector3(-0.022, 0.0, -0.022)
+			1: peer_offset = Vector3(0.022, 0.0, -0.022)
+			2: peer_offset = Vector3(-0.022, 0.0, 0.022)
+			3: peer_offset = Vector3(0.022, 0.0, 0.022)
 		var stack_height: float = minf(float(stack_index), 8.0) * 0.01
 		var chip_transform: Transform3D = anchor.global_transform
 		chip_transform.basis = anchor.global_basis.orthonormalized()
