@@ -228,12 +228,9 @@ func _create_ball() -> void:
 	sphere_shape.radius = ball_radius
 	collision.shape = sphere_shape
 	ball.add_child(collision)
-	# Keep the RigidBody3D outside the uniformly scaled wheel assembly.
+	# Keep the RigidBody3D under Visuals, outside the uniformly scaled wheel assembly.
 	# Godot physics bodies should not inherit the wheel's 0.64 transform scale.
-	var actor_parent: Node = get_parent()
-	if not is_instance_valid(actor_parent):
-		actor_parent = get_tree().current_scene
-	actor_parent.add_child(ball)
+	add_child(ball)
 	var spawn_transform: Transform3D = ball_spawn.global_transform
 	spawn_transform.basis = spawn_transform.basis.orthonormalized()
 	ball.global_transform = spawn_transform
