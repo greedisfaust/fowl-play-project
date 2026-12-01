@@ -47,7 +47,7 @@ size = Vector3(0.18, 0.82, 0.18)
 size = Vector3(0.22, 0.08, 0.22)
 
 [sub_resource type="StandardMaterial3D" id="Mat_felt"]
-albedo_color = Color(0.025, 0.12, 0.095, 1)
+albedo_color = Color(0.025, 0.18, 0.09, 1)
 roughness = 0.9
 
 [sub_resource type="StandardMaterial3D" id="Mat_green"]
@@ -6818,10 +6818,10 @@ collision_mask = 16
 shape = SubResource("ProximityShape")
 
 [node name="SlimWorldScreen" parent="." unique_id=1352291275 instance=ExtResource("7_screen")]
-transform = Transform3D(0.8477091, 0, 0.53046143, 0, 1, 0, -0.53046143, 0, 0.8477091, -2.2334025, 1.7, -0.1823191)
+transform = Transform3D(0.8477091, 0, 0.53046143, 0, 1, 0, -0.53046143, 0, 0.8477091, 1.05, 1.58, -0.78)
 
 [node name="BettingKeypad" parent="." unique_id=575029324 instance=ExtResource("8_keypad")]
-transform = Transform3D(0.69736063, 0.416914, 0.38713133, 0, 0.6124032, -0.65951645, -0.5689357, 0.51102316, 0.47451776, -1.5886683, 1.1296389, 0.7)
+transform = Transform3D(0.69736063, 0.416914, 0.38713133, 0, 0.6124032, -0.65951645, -0.5689357, 0.51102316, 0.47451776, 0.42, 1.1296389, -0.78)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." unique_id=858554420 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("5_display")
