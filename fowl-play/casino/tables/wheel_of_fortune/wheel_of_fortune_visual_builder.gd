@@ -127,12 +127,15 @@ func show_result(segment_index: int) -> void:
 		elif multiplier >= 2.0:
 			_wheel_glow.light_color = Color("#70d8ff")
 			_wheel_glow.light_energy = 2.0
-		elif multiplier <= 0.0:
-			_wheel_glow.light_color = Color("#f05a62")
-			_wheel_glow.light_energy = 1.0
-		else:
+		elif multiplier > 1.0:
 			_wheel_glow.light_color = Color("#72e0a4")
-			_wheel_glow.light_energy = 1.5
+			_wheel_glow.light_energy = 1.7
+		elif multiplier < 1.0:
+			_wheel_glow.light_color = Color("#f05a62")
+			_wheel_glow.light_energy = 1.1
+		else:
+			_wheel_glow.light_color = Color("#f6c85f")
+			_wheel_glow.light_energy = 1.35
 
 func clear_result() -> void:
 	if is_instance_valid(_result_text):
