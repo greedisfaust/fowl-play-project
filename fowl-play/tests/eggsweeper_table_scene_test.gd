@@ -68,7 +68,9 @@ func _run() -> void:
 	_check(visuals.control_interactables.has(&"CASH_OUT"), "Shared cash-out control exists")
 	_check(table.get("table_id") == "eggsweeper_main", "Scene has a stable casino table ID")
 	_check(table.get("game_id") == "eggsweeper", "Scene registers the Eggsweeper game ID")
-	_check(table.get("max_participants") == 1, "Eggsweeper is restricted to one participant")
+	_check(table.get("max_participants") == 4, "Eggsweeper supports a four-player shared table")
+	_check(not table.get_script().source_code.contains("Only the wager owner can reveal tiles"), "Nearby players are not blocked from revealing the shared board")
+	_check(not table.get_script().source_code.contains("Only the wager owner can cash out"), "Nearby players can trigger cash-out for the wager owner")
 	table.queue_free()
 	if _failed:
 		quit(1)
