@@ -480,7 +480,7 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 		aggregate_return += int(player_result.get("gross_return", 0))
 	var aggregate_net: int = aggregate_return - aggregate_stake
 	var result_outcome: StringName = &"success" if aggregate_net > 0 else (&"warning" if aggregate_net == 0 else &"failure")
-	var result_title: String = "PERYA ROUND WIN" if aggregate_net > 0 else ("BREAK EVEN" if aggregate_net == 0 else "PERYA ROUND LOSS")
+	var result_title: String = "ROUND WIN" if aggregate_net > 0 else ("BREAK EVEN" if aggregate_net == 0 else "ROUND LOSS")
 	var result_detail: String = "%s  /  NET %s%s" % [
 		_last_result_line,
 		"+" if aggregate_net > 0 else ("-" if aggregate_net < 0 else ""),
