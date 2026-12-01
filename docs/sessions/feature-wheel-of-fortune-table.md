@@ -72,3 +72,12 @@ User: Fetch origin and Pull origin on feature/wheel-of-fortune-table. Open fowl-
 
 ## Resume prompt
 > Read CLAUDE.md, docs/PROJECT_OVERVIEW.md, docs/PROJECT_STATE.md, docs/sessions/_ACTIVE.md and this session. Verify the branch and code. Continue with the editor rebuild and runtime verification; do not change approved odds, wheel scale, result screen, or device transforms.
+
+
+## Six-table spawner and daily facing update
+- [IMPLEMENTED — pending Godot verification] CasinoManager now treats six registered games as a complete playable catalog and selects all six for the current six-game roster.
+- [IMPLEMENTED — expandable] Catalog capacity remains twelve, so Roulette, Blackjack, and Poker can be added later without changing the six-table daily selection count.
+- [IMPLEMENTED — pending Godot verification] Table spawner applies a deterministic 0/90/180/270-degree local-Y facing offset based on casino day and stable slot ID. Each peer computes the same orientation locally.
+- The spawn marker remains the source for table position, base orientation, and scale. The spawner does not edit the authored casino scene or marker transforms.
+- Tests updated for the six-game manager catalog, future catalog expansion, six-table spawning, and deterministic rotation.
+- Assistant static-reviewed the source only; Godot headless checks and in-editor/host-client verification remain for the user.

@@ -31,7 +31,7 @@ Each Marker3D exposes:
 - `footprint_size`: preview width/depth in metres. Default is 3.2 x 2.4.
 - `show_indicator`: toggles the editor footprint.
 
-Create six enabled slots to match CasinoManager's six-game daily selection. Keep the IDs unique. The spawner sorts enabled slots by `slot_id`, then assigns the selected games in CasinoManager's selection order. This makes the mapping deterministic across peers.
+Create six enabled slots to match the six-game daily selection. The production catalog is ready with the six current games; additional games can be registered later, and the manager will still select six from the expanded catalog. Keep the IDs unique. The spawner sorts enabled slots by `slot_id`, then assigns the selected games in CasinoManager's selection order. This makes the mapping deterministic across peers.
 
 The footprint is centered on the Marker3D origin. Rotate the Marker3D to control the future table's facing direction. Move the Marker3D to position the footprint. Set its Y coordinate to the actual floor level at that location (gaming floor or bar floor). The indicator is editor-only and hidden in game.
 
@@ -41,7 +41,7 @@ You do not assign a game ID or table scene to a spawn point. Those are read from
 
 When the Casino scene loads, the spawner connects to `CasinoManager.daily_selection_changed` and checks the current selection. If the catalog or daily selection is not ready yet, it waits for the signal.
 
-Once six game definitions are available, it requires the same number of enabled slots, then instantiates each definition's `table_scene` at its assigned slot. Instances are parented under SpawnedTables and receive the marker's global transform.
+Once at least six game definitions are registered, CasinoManager selects exactly six and the spawner requires the same number of enabled slots, then instantiates each definition's `table_scene` at its assigned slot. Instances are parented under SpawnedTables and inherit the marker's global position, rotation, and scale. A deterministic per-day facing offset then rotates each table by 0, 90, 180, or 270 degrees around its own local Y axis. The offset is derived from the day number and stable slot ID, so every peer produces the same orientation without changing the marker or its authored transform.
 
 The spawner generates a day-scoped table ID and sets `casino_table_id` and `casino_game_id` metadata on every spawned root. If the instantiated root is a `BaseTable`, it also assigns its `table_id` and `game_id` before adding it to the scene tree.
 
@@ -64,15 +64,15 @@ The footprint is only a planning indicator; it does not create collision or rese
 
 ### Automated
 
-Run `tests/run_casino_table_spawner_checks.bat`. It checks daily game definitions, enabled and disabled slots, Node3D scene instantiation, marker transform placement, metadata, slot-count validation, and duplicate prevention.
+Run `tests/run_casino_table_spawner_checks.bat`. It checks daily game definitions, enabled and disabled slots, Node3D scene instantiation, marker position/scale preservation, deterministic day-based facing, six-table spawning, metadata, slot-count validation, and duplicate prevention.
 
 ### Two-instance multiplayer checklist
 
-Once the game catalog has all twelve definitions:
+With the current six-game catalog (and again when future games are added):
 
 1. Start a host and join a client.
 2. Enter the Casino on both instances.
-3. Confirm each instance displays six tables at the six configured slots, with matching positions and facing.
+3. Confirm each instance displays all six selected tables at the six configured slots, with matching positions, scale, and day-based facing.
 4. Confirm the game assigned to each slot is the same on host and client.
 5. Confirm no duplicate table appears after leaving and re-entering the Casino.
 6. Have the host interact with a table and confirm existing BaseTable host-authoritative behavior remains intact.

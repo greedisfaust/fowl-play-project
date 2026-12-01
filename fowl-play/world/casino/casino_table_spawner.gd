@@ -1,7 +1,7 @@
 extends Node3D
 class_name CasinoTableSpawner
 
-## Places the six game scenes selected by CasinoManager into the six configured table slots.
+## Places the six daily game scenes selected by CasinoManager into the six configured table slots.
 ## Every peer instantiates the same static world objects locally when the Casino scene loads.
 ## BaseTable remains responsible for host-authoritative gameplay.
 
@@ -63,8 +63,7 @@ func spawn_tables() -> Dictionary:
 	var definitions: Array[CasinoGameDefinition] = _casino_manager.call("get_selected_game_definitions")
 	var day_number: int = _get_active_casino_day_number()
 
-	# The daily draw is intentionally disabled until all twelve games are registered.
-	# In development mode, bypass that empty-selection gate and spawn the chosen test game.
+	# A partial catalog is supported during development; use the single-table fallback only before six games exist.
 	if allow_single_chicken_cross_test_table and not bool(_casino_manager.call("is_catalog_complete")):
 		# The spawner only exists in the Casino world, so standalone scene testing can
 		# safely use Day 1 when no RunManager session has been started.
@@ -107,7 +106,7 @@ func _report_spawn_failure(result: Dictionary) -> Dictionary:
 
 
 ## Development-only fallback: place the selected registered test game in the
-## first enabled physical slot while the twelve-game production roster is incomplete.
+## first enabled physical slot while fewer than six production games are registered.
 func spawn_single_test_table(day_number: int, definition: CasinoGameDefinition) -> Dictionary:
 	if day_number < 1 or not is_instance_valid(definition):
 		return _failure("A valid day and test game definition are required.")
@@ -158,6 +157,7 @@ func spawn_single_test_table(day_number: int, definition: CasinoGameDefinition) 
 		base_table.game_id = game_id
 	spawned_tables.add_child(table_node)
 	table_node.global_transform = slot.global_transform
+	_apply_daily_facing_rotation(table_node, slot, day_number)
 	_spawned_slot_ids[table_id] = table_node
 	_spawned_day_number = day_number
 	_log_test_fallback(day_number, slot.slot_id, game_id)
@@ -250,6 +250,7 @@ func spawn_tables_for_definitions(day_number: int, definitions: Array[CasinoGame
 			base_table.game_id = game_id
 		spawned_tables.add_child(table_node)
 		table_node.global_transform = slot.global_transform
+		_apply_daily_facing_rotation(table_node, slot, day_number)
 		_spawned_slot_ids[table_id] = table_node
 		spawned_count += 1
 
@@ -262,9 +263,26 @@ func spawn_tables_for_definitions(day_number: int, definitions: Array[CasinoGame
 		"total_spawned": _spawned_slot_ids.size(),
 	}
 
+
+## Stable per-day facing variation. Each physical slot gets a deterministic 0/90/180/270-degree
+## local-Y offset. The marker's authored position, scale, and base facing remain the source.
+static func get_daily_rotation_quadrant(day_number: int, slot_id: String) -> int:
+	var hash_value: int = posmod(day_number * 104729 + 7919, 2147483647)
+	for character_index: int in range(slot_id.length()):
+		hash_value = int((hash_value * 31 + slot_id.unicode_at(character_index)) % 2147483647)
+	return posmod(hash_value, 4)
+
+
+func _apply_daily_facing_rotation(table_node: Node3D, slot: CasinoTableSpawnPoint, day_number: int) -> void:
+	var quadrant: int = get_daily_rotation_quadrant(day_number, slot.slot_id)
+	var rotation_degrees: float = float(quadrant * 90)
+	table_node.rotate_y(deg_to_rad(rotation_degrees))
+	table_node.set_meta("casino_daily_rotation_quadrant", quadrant)
+
+
 func _log_test_fallback(day_number: int, slot_id: String, game_id: String) -> void:
 	if is_instance_valid(_debug_hub):
-		_debug_hub.call("warn", &"casino_games", "Development fallback spawned %s in slot '%s' for Day %d; remaining table slots are intentionally empty until the game roster is complete." % [game_id, slot_id, day_number])
+		_debug_hub.call("warn", &"casino_games", "Development fallback spawned %s in slot '%s' for Day %d; remaining table slots are intentionally empty while the six-game roster is incomplete." % [game_id, slot_id, day_number])
 
 
 func get_spawned_table_count() -> int:
