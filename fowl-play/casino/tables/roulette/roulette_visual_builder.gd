@@ -377,23 +377,27 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 	_add_roulette_mesh(bowl, "BallTrackOuterBrassRim", track_outer, brass, Vector3(0.0, 0.085, 0.0))
 	# The apron slopes inward from the ball track to the numbered rotor. It is
 	# deliberately broad and green so the eight diamonds are easy to read.
-	var apron := _make_annulus(0.735, 0.825, 128)
-	_add_roulette_mesh(bowl, "SlopedRouletteApron", apron, green_felt, Vector3(0.0, 0.022, 0.0))
+	# The apron is a real inward slope, not a flat decorative ring. Its outer
+	# edge meets the ball race and its inner edge drops the ball into the rotor.
+	var apron := _make_sloped_annulus(0.735, 0.825, 128, 0.022, 0.078)
+	_add_roulette_mesh(bowl, "SlopedRouletteApron", apron, green_felt, Vector3.ZERO)
 	var apron_inner := _make_torus(0.735, 0.012, 128)
-	_add_roulette_mesh(bowl, "ApronInnerBrassEdge", apron_inner, brass, Vector3(0.0, 0.035, 0.0))
+	_add_roulette_mesh(bowl, "ApronInnerBrassEdge", apron_inner, brass, Vector3(0.0, 0.022, 0.0))
 	var apron_outer := _make_torus(0.825, 0.012, 128)
-	_add_roulette_mesh(bowl, "ApronOuterBrassEdge", apron_outer, brass, Vector3(0.0, 0.045, 0.0))
-	# A shallow physical apron catches the ball after it leaves the outer run.
-	# The ring is outside the numbered cups, leaving the pocket mouths exposed.
+	_add_roulette_mesh(bowl, "ApronOuterBrassEdge", apron_outer, brass, Vector3(0.0, 0.078, 0.0))
+	# Seventy-two overlapping radial collision tiles form one continuous ramp.
+	# Each tile is tilted so gravity carries the ball inward instead of trapping
+	# it on a level ring at the outside of the wheel.
+	var ramp_angle: float = -atan2(0.078 - 0.022, 0.825 - 0.735)
 	for index: int in range(72):
 		var angle: float = float(index) / 72.0 * TAU
 		var apron_tile := CollisionShape3D.new()
 		apron_tile.name = "ApronSupport_%02d" % index
 		var apron_shape := BoxShape3D.new()
-		apron_shape.size = Vector3(0.075, 0.035, 0.09)
+		apron_shape.size = Vector3(0.078, 0.014, 0.102)
 		apron_tile.shape = apron_shape
-		apron_tile.position = Vector3(sin(angle) * 0.78, 0.025, cos(angle) * 0.78)
-		apron_tile.rotation.y = angle
+		var ramp_basis: Basis = Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, ramp_angle)
+		apron_tile.transform = Transform3D(ramp_basis, Vector3(sin(angle) * 0.78, 0.05, cos(angle) * 0.78))
 		outer_track.add_child(apron_tile)
 	# Eight classic metal diamonds/canoes, evenly spaced around the stator.
 	for index: int in range(8):
@@ -467,6 +471,17 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 		cup.mesh = _make_pocket_prism(0.585, 0.735, angle, TAU / float(Rules.POCKET_COUNT) * 0.46, 0.018)
 		cup.material_override = material
 		wheelhead.add_child(cup)
+		# Each numbered compartment gets a real floor on the rotating body.
+		# The ball can pass between the frets, settle on this floor, and be
+		# resolved against this exact pocket's existing numbered anchor.
+		var pocket_floor := CollisionShape3D.new()
+		pocket_floor.name = "NumberedPocketFloor_%02d" % number
+		var pocket_floor_shape := BoxShape3D.new()
+		pocket_floor_shape.size = Vector3(0.094, 0.014, 0.15)
+		pocket_floor.shape = pocket_floor_shape
+		pocket_floor.position = Vector3(sin(angle) * 0.66, 0.005, cos(angle) * 0.66)
+		pocket_floor.rotation.y = angle
+		rotor.add_child(pocket_floor)
 		# Brass fret: a narrow raised radial separator at every pocket boundary.
 		var fret := MeshInstance3D.new()
 		fret.name = "NumberedFret_%02d" % number
@@ -593,6 +608,39 @@ func _make_annulus(inner_radius: float, outer_radius: float, segments: int) -> A
 			Vector3(sin(b) * outer_radius, 0.0, cos(b) * outer_radius)
 		]))
 		normals.append_array(PackedVector3Array([Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP]))
+		indices.append_array(PackedInt32Array([base, base + 1, base + 2, base + 1, base + 3, base + 2]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_INDEX] = indices
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+## Build the green apron with a radial height change so it visually matches its
+## collision ramp: the outer edge is higher than the inner pocket edge.
+func _make_sloped_annulus(inner_radius: float, outer_radius: float, segments: int, inner_y: float, outer_y: float) -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	var slope: float = (outer_y - inner_y) / maxf(outer_radius - inner_radius, 0.001)
+	for index: int in range(segments):
+		var a: float = float(index) / float(segments) * TAU
+		var b: float = float(index + 1) / float(segments) * TAU
+		var base: int = vertices.size()
+		vertices.append_array(PackedVector3Array([
+			Vector3(sin(a) * inner_radius, inner_y, cos(a) * inner_radius),
+			Vector3(sin(a) * outer_radius, outer_y, cos(a) * outer_radius),
+			Vector3(sin(b) * inner_radius, inner_y, cos(b) * inner_radius),
+			Vector3(sin(b) * outer_radius, outer_y, cos(b) * outer_radius)
+		]))
+		normals.append_array(PackedVector3Array([
+			Vector3(-sin(a) * slope, 1.0, -cos(a) * slope).normalized(),
+			Vector3(-sin(a) * slope, 1.0, -cos(a) * slope).normalized(),
+			Vector3(-sin(b) * slope, 1.0, -cos(b) * slope).normalized(),
+			Vector3(-sin(b) * slope, 1.0, -cos(b) * slope).normalized()
+		]))
 		indices.append_array(PackedInt32Array([base, base + 1, base + 2, base + 1, base + 3, base + 2]))
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
