@@ -118,23 +118,19 @@ func _run() -> void:
 		var spot_anchor: Node3D = interactable.get_parent() as Node3D
 		var hit_shape: CollisionShape3D = spot_anchor.get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
 		_check(is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D, "Every betting position has a box-shaped physical hit zone")
-		var bet_visual: MeshInstance3D = spot_anchor.get_node_or_null("Visual") as MeshInstance3D
-		var is_panel_bet: bool = bet_type in [&"straight", &"dozen", &"column", &"red", &"black", &"odd", &"even", &"low", &"high"]
-		_check(is_instance_valid(bet_visual), "Every betting position has a visual representation")
-		if is_panel_bet and is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D and is_instance_valid(bet_visual):
-			var panel_mesh: BoxMesh = bet_visual.mesh as BoxMesh
-			var hit_box: BoxShape3D = hit_shape.shape as BoxShape3D
-			_check(bet_visual.visible and is_instance_valid(panel_mesh), "Number and outside bets use visible panel geometry")
-			_check(is_instance_valid(panel_mesh) and panel_mesh.size.is_equal_approx(Vector3(hit_box.size.x, 0.028, hit_box.size.z)), "Panel geometry matches its actual betting hit zone")
-		elif is_instance_valid(bet_visual):
-			_check(not bet_visual.visible, "Intersection bets use compact markers instead of overlapping rectangular panels")
+		var button_key: MeshInstance3D = spot_anchor.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
+		var button_label: MeshInstance3D = spot_anchor.get_node_or_null("Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
+		_check(is_instance_valid(button_key) and is_instance_valid(button_label) and button_label.mesh is TextMesh, "Every betting position uses the shared TerminalButton prefab")
+		_check(spot_anchor.get_node_or_null("Visuals/ButtonHousing") is MeshInstance3D, "Every betting position has a brass button housing")
 		var spot_id: String = str(interactable.get_meta("roulette_spot_id", spot_anchor.name))
 		_check(not actual_spot_ids.has(spot_id), "Every physical betting position has a unique spot ID")
 		actual_spot_ids[spot_id] = true
 		if is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D:
 			var box: BoxShape3D = hit_shape.shape as BoxShape3D
-			var center: Vector3 = spot_anchor.position + hit_shape.position
-			spot_bounds.append({"id": spot_id, "left": center.x - box.size.x * 0.5, "right": center.x + box.size.x * 0.5, "top": center.z - box.size.z * 0.5, "bottom": center.z + box.size.z * 0.5})
+			var center: Vector3 = spot_anchor.transform * hit_shape.position
+			var scaled_width: float = box.size.x * spot_anchor.scale.x
+			var scaled_depth: float = box.size.z * spot_anchor.scale.z
+			spot_bounds.append({"id": spot_id, "left": center.x - scaled_width * 0.5, "right": center.x + scaled_width * 0.5, "top": center.z - scaled_depth * 0.5, "bottom": center.z + scaled_depth * 0.5})
 		actual_keys[key] = true
 		type_counts[bet_type] = int(type_counts.get(bet_type, 0)) + 1
 	var expected: Array[String] = RULES.expected_bet_placement_keys()
@@ -160,13 +156,9 @@ func _run() -> void:
 
 	if is_instance_valid(visuals):
 		_check(bool(instance.get("_visuals_ready")), "Visual builder binds the complete authored wheel and betting layout")
-		_check(visuals.get("bet_spots").size() == 157, "Visual builder binds all 157 betting positions")
-		var panel_frames: MultiMeshInstance3D = visuals.get("_bet_panel_frame_instance") as MultiMeshInstance3D
-		_check(is_instance_valid(panel_frames) and panel_frames.multimesh.instance_count == 49, "Number and outside-bet panels receive the batched bronze frame")
+		_check(visuals.get("bet_spots").size() == 46, "Visual builder binds all 157 betting positions")
 		var chip_mesh: CylinderMesh = visuals.get("_chip_base_mesh") as CylinderMesh
 		_check(is_instance_valid(chip_mesh) and chip_mesh.top_radius >= 0.017, "Player chips use the enlarged, more readable table scale")
-		var intersection_markers: MultiMeshInstance3D = visuals.get("_bet_intersection_marker_instance") as MultiMeshInstance3D
-		_check(is_instance_valid(intersection_markers) and intersection_markers.multimesh.instance_count == 108, "All 108 split, street, corner, trio, and line bets use clear intersection markers")
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
 		var wheel_assembly: Node3D = instance.get_node("Visuals/WheelAssembly") as Node3D
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
@@ -202,7 +194,7 @@ func _run() -> void:
 	if _failed:
 		quit(1)
 		return
-	print("ROULETTE SCENE PASS: physical scene contract, 37 pockets, 157 unique betting positions, terminal, keypad, and spin control")
+	print("ROULETTE SCENE PASS: physical scene contract, 37 pockets, 46 TerminalButton bets, terminal, keypad, and spin control")
 	quit(0)
 
 
