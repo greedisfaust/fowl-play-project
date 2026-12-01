@@ -362,6 +362,7 @@ func _rpc_clear_selection() -> void:
 func _clear_selection_local() -> void:
 	_spinning = false
 	_active_result_index = -1
+	_active_final_angle = 0.0
 	_selected_wagers.clear()
 	_last_selected_peer_id = 0
 	if is_instance_valid(visuals):
