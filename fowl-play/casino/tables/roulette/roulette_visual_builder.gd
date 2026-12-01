@@ -15,7 +15,7 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export var wheel_glow_path: NodePath = ^"WheelAssembly/WheelGlow"
 
 @export_group("Ball Physics")
-@export_range(0.01, 0.15, 0.001) var ball_radius: float = 0.022
+@export_range(0.01, 0.15, 0.001) var ball_radius: float = 0.026
 @export_range(0.01, 0.3, 0.005) var ball_mass: float = 0.045
 @export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 5.2
 @export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.18
@@ -94,6 +94,7 @@ func bind_scene() -> bool:
 	if not _validate_complete_betting_layout():
 		return false
 	_bind_pocket_anchors(pocket_root)
+	_refine_wheel_track_visuals()
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
 		push_error("Roulette needs valid betting spots and exactly 37 numbered pocket anchors.")
 		return false
@@ -285,6 +286,61 @@ func _bind_pocket_anchors(root: Node3D) -> void:
 		pocket_anchors.append(by_number[number])
 
 
+func _refine_wheel_track_visuals() -> void:
+	# The old segmented upright rail meshes read as a cage of loose wires.
+	# Keep every collision rail for containment, but replace only the visuals
+	# with one continuous brass rim around the physical ball track.
+	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
+	var wheel_assembly: Node3D = get_node_or_null("WheelAssembly") as Node3D
+	if not is_instance_valid(outer_track) or not is_instance_valid(wheel_assembly):
+		return
+	for child: Node in outer_track.get_children():
+		if child is MeshInstance3D and str(child.name).begins_with("TrackRailVisual_"):
+			(child as MeshInstance3D).visible = false
+	if is_instance_valid(wheel_assembly.get_node_or_null("RouletteTrackRim")):
+		return
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color("#c18a42")
+	brass.metallic = 0.82
+	brass.roughness = 0.22
+	brass.emission_enabled = true
+	brass.emission = Color("#9b6327")
+	brass.emission_energy_multiplier = 0.12
+	var rim_mesh := TorusMesh.new()
+	rim_mesh.inner_radius = 0.895
+	rim_mesh.outer_radius = 0.925
+	rim_mesh.rings = 16
+	rim_mesh.ring_segments = 96
+	var rim := MeshInstance3D.new()
+	rim.name = "RouletteTrackRim"
+	rim.mesh = rim_mesh
+	rim.material_override = brass
+	rim.position = Vector3(0.0, 0.16, 0.0)
+	rim.rotation.x = PI * 0.5
+	wheel_assembly.add_child(rim)
+
+
+func get_ball_tracking_number() -> int:
+	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or pocket_anchors.size() != Rules.POCKET_COUNT:
+		return -1
+	var ball_local: Vector3 = wheel_rotor.to_local(ball.global_position)
+	var ball_angle: float = atan2(ball_local.x, ball_local.z)
+	var closest_number: int = -1
+	var closest_angle: float = INF
+	for number: int in range(pocket_anchors.size()):
+		var anchor_local: Vector3 = wheel_rotor.to_local(pocket_anchors[number].global_position)
+		var pocket_angle: float = atan2(anchor_local.x, anchor_local.z)
+		var angle_delta: float = absf(wrapf(ball_angle - pocket_angle, -PI, PI))
+		if angle_delta < closest_angle:
+			closest_angle = angle_delta
+			closest_number = number
+	return closest_number
+
+
+func is_spin_active() -> bool:
+	return is_instance_valid(ball) and ball.visible and not ball.freeze and absf(rotor_angular_speed) > 0.1
+
+
 func _create_ball() -> void:
 	if is_instance_valid(ball):
 		ball.queue_free()
@@ -316,7 +372,7 @@ func _create_ball() -> void:
 	ball_material.roughness = 0.19
 	ball_material.emission_enabled = true
 	ball_material.emission = Color("#fff1d2")
-	ball_material.emission_energy_multiplier = 0.35
+	ball_material.emission_energy_multiplier = 0.8
 	ball_mesh.material_override = ball_material
 	ball.add_child(ball_mesh)
 	var collision := CollisionShape3D.new()
@@ -337,19 +393,19 @@ func _create_ball() -> void:
 
 func _create_chip_batch() -> void:
 	_chip_base_mesh = CylinderMesh.new()
-	_chip_base_mesh.top_radius = 0.017
-	_chip_base_mesh.bottom_radius = 0.017
-	_chip_base_mesh.height = 0.008
+	_chip_base_mesh.top_radius = 0.026
+	_chip_base_mesh.bottom_radius = 0.026
+	_chip_base_mesh.height = 0.012
 	_chip_base_mesh.radial_segments = 24
 	_chip_rim_mesh = TorusMesh.new()
-	_chip_rim_mesh.inner_radius = 0.014
-	_chip_rim_mesh.outer_radius = 0.0185
+	_chip_rim_mesh.inner_radius = 0.022
+	_chip_rim_mesh.outer_radius = 0.028
 	_chip_rim_mesh.rings = 6
 	_chip_rim_mesh.ring_segments = 24
 	_chip_center_mesh = CylinderMesh.new()
-	_chip_center_mesh.top_radius = 0.0095
-	_chip_center_mesh.bottom_radius = 0.0095
-	_chip_center_mesh.height = 0.003
+	_chip_center_mesh.top_radius = 0.015
+	_chip_center_mesh.bottom_radius = 0.015
+	_chip_center_mesh.height = 0.004
 	_chip_center_mesh.radial_segments = 20
 	_chip_base_instance = _make_chip_instance("RouletteChips_Base", _chip_base_mesh)
 	_chip_rim_instance = _make_chip_instance("RouletteChips_Rim", _chip_rim_mesh)
@@ -501,21 +557,21 @@ func _rebuild_chip_batch() -> void:
 		var peer_slot: int = int(record.get("peer_slot", posmod(peer_id - 1, 4)))
 		var peer_offset: Vector3 = Vector3.ZERO
 		match posmod(peer_slot, 4):
-			0: peer_offset = Vector3(-0.018, 0.0, -0.018)
-			1: peer_offset = Vector3(0.018, 0.0, -0.018)
-			2: peer_offset = Vector3(-0.018, 0.0, 0.018)
-			3: peer_offset = Vector3(0.018, 0.0, 0.018)
-		var stack_height: float = minf(float(stack_index), 8.0) * 0.01
+			0: peer_offset = Vector3(-0.027, 0.0, -0.027)
+			1: peer_offset = Vector3(0.027, 0.0, -0.027)
+			2: peer_offset = Vector3(-0.027, 0.0, 0.027)
+			3: peer_offset = Vector3(0.027, 0.0, 0.027)
+		var stack_height: float = minf(float(stack_index), 8.0) * 0.014
 		var chip_transform: Transform3D = anchor.global_transform
 		chip_transform.basis = anchor.global_basis.orthonormalized()
 		chip_transform.origin += anchor.global_basis.x.normalized() * peer_offset.x
 		chip_transform.origin += anchor.global_basis.z.normalized() * peer_offset.z
-		chip_transform.origin += anchor.global_basis.y.normalized() * (0.006 + stack_height)
+		chip_transform.origin += anchor.global_basis.y.normalized() * (0.008 + stack_height)
 		transforms.append(global_transform.affine_inverse() * chip_transform)
 		colors.append(player_color)
 	_set_multimesh_data(_chip_base_instance, transforms, colors, 0.0)
-	_set_multimesh_data(_chip_rim_instance, transforms, colors, 0.011)
-	_set_multimesh_data(_chip_center_instance, transforms, colors, 0.012)
+	_set_multimesh_data(_chip_rim_instance, transforms, colors, 0.014)
+	_set_multimesh_data(_chip_center_instance, transforms, colors, 0.016)
 
 
 func _set_multimesh_data(instance: MultiMeshInstance3D, transforms: Array[Transform3D], colors: Array[Color], normal_offset: float) -> void:
