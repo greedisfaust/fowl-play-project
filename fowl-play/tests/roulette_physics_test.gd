@@ -34,6 +34,19 @@ func _run() -> void:
 			break
 		await physics_frame
 	var result_number: int = int(table.get("_last_result_number"))
+	var visuals: Node = table.get("visuals")
+	var ball: RigidBody3D = visuals.get("ball")
+	var rotor: Node3D = visuals.get("wheel_rotor")
+	var ball_local: Vector3 = rotor.to_local(ball.global_position)
+	var nearest_distance: float = INF
+	var nearest_number: int = -1
+	for pocket_index: int in range(visuals.get("pocket_anchors").size()):
+		var anchor: Node3D = visuals.get("pocket_anchors")[pocket_index]
+		var distance: float = ball_local.distance_to(rotor.to_local(anchor.global_position))
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest_number = pocket_index
+	print("ROULETTE PHYSICS TRACE: ball_local=%s nearest=%d distance=%.4f velocity=%s angular=%s contacts=%d rotor_speed=%.4f" % [str(ball_local), nearest_number, nearest_distance, str(ball.linear_velocity), str(ball.angular_velocity), ball.get_contact_count(), float(visuals.get("rotor_angular_speed"))])
 	_check(RULES.is_valid_number(result_number), "Physical ball settles into one of the 37 European pockets")
 	_check(not bool(table.get("_spinning")), "Physical spin resolves before the configured timeout")
 	var histogram: Array = table.get("_result_histogram")
