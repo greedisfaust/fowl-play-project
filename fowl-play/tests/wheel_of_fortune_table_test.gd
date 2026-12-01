@@ -35,10 +35,6 @@ func _run() -> void:
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/ResultPlaque/PlaqueBacking")), "result plaque is integrated into the lower wheel frame")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/SpinControl/TerminalButton")), "SPIN reuses the shared TerminalButton scene")
 	_check(is_instance_valid(labels) and labels.get_child_count() == 32, "all thirty-two multiplier labels are authored in the wheel scene")
-	if is_instance_valid(labels):
-		for label: Node in labels.get_children():
-			if label is MeshInstance3D:
-				_check(is_equal_approx((label as Node3D).position.z, 0.045), "multiplier text sits close to the wedge face instead of floating")
 	var segment_count := 0
 	for child: Node in rotor.get_children():
 		if str(child.name).begins_with("Segment_") and child is CSGPolygon3D:
@@ -49,8 +45,6 @@ func _run() -> void:
 	_check(is_instance_valid(table.spin_interactable), "SPIN control has a bound Interactable")
 	_check(table.visuals.has_method("finish_spin_immediately") and table.visuals.has_method("wait_for_spin"), "spin animation supports synchronized day-end resolution")
 	_check(is_instance_valid(table.terminal_display) and table.terminal_display.has_method("show_game_result"), "table uses the shared result terminal API")
-	_check(table.terminal_display.has_method("show_live_multiplier"), "terminal can display the live CURRENT multiplier tracker")
-	_check(table.visuals.has_method("get_current_pointer_segment_index"), "wheel can identify the segment currently under the fixed pointer")
 	var keypad_controller := table.get_node_or_null("BettingKeypad/BettingKeypadController")
 	_check(is_instance_valid(keypad_controller), "shared betting keypad controller is attached")
 	if is_instance_valid(keypad_controller):

@@ -123,8 +123,8 @@ func show_live_multiplier(multiplier: float) -> void:
 	elif multiplier == 0.0:
 		color_hex = "f05a62"
 	var label: String = "JACKPOT 20X" if multiplier >= 20.0 else _format_live_multiplier(multiplier)
-	var markup: String = "[center][color=#%s][font_size=30][b]CURRENT[/b][/font_size][/color][/center]\n" % color_hex
-	markup += "[center][color=#%s][font_size=64][b]%s[/b][/font_size][/color][/center]" % [color_hex, label]
+	var markup: String = "[center][color=#%s][font_size=72][b]CURRENT[/b][/font_size][/color][/center]\n" % color_hex
+	markup += "[center][color=#%s][font_size=220][b]%s[/b][/font_size][/color][/center]" % [color_hex, label]
 	set_presentation_override(markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
 
 func _format_live_multiplier(multiplier: float) -> String:
