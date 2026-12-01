@@ -152,6 +152,25 @@ func _collect_terminal_buttons(parent_node: Node, output: Array[Node]) -> void:
 
 
 func _style_betting_button(button: Node, bet_type: StringName, selection: Variant) -> void:
+	# Roulette uses a dedicated low-profile betting key, never the oversized keypad cap.
+	var key_width: float = 0.205
+	if bet_type == &"dozen" or bet_type in [&"red", &"black", &"odd", &"even", &"low", &"high"]:
+		key_width = 0.42
+	var key_mesh := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
+	if is_instance_valid(key_mesh) and key_mesh.mesh is BoxMesh:
+		var face_mesh: BoxMesh = (key_mesh.mesh as BoxMesh).duplicate() as BoxMesh
+		face_mesh.size = Vector3(key_width, 0.018, 0.155)
+		key_mesh.mesh = face_mesh
+	var housing := button.get_node_or_null("Visuals/ButtonHousing") as MeshInstance3D
+	if is_instance_valid(housing) and housing.mesh is BoxMesh:
+		var housing_mesh: BoxMesh = (housing.mesh as BoxMesh).duplicate() as BoxMesh
+		housing_mesh.size = Vector3(key_width + 0.02, 0.035, 0.175)
+		housing.mesh = housing_mesh
+	var collision := button.get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
+	if is_instance_valid(collision) and collision.shape is BoxShape3D:
+		var hit_shape: BoxShape3D = (collision.shape as BoxShape3D).duplicate() as BoxShape3D
+		hit_shape.size = Vector3(key_width + 0.02, 0.095, 0.175)
+		collision.shape = hit_shape
 	var face_color := Color("#173c35")
 	if bet_type == &"straight":
 		match Rules.pocket_color(int(selection)):
@@ -186,7 +205,6 @@ func _style_betting_button(button: Node, bet_type: StringName, selection: Varian
 		label_material.emission = Color("#f4d89a")
 		label_material.emission_energy_multiplier = 0.45
 		label.material_override = label_material
-	var housing := button.get_node_or_null("Visuals/ButtonHousing") as MeshInstance3D
 	if is_instance_valid(housing):
 		var housing_material := StandardMaterial3D.new()
 		housing_material.albedo_color = Color("#17191d")
