@@ -68,6 +68,8 @@ func _run() -> void:
 	var interactables: Array[Node] = []
 	_collect_interactables(instance, interactables)
 	var actual_keys: Dictionary = {}
+	var actual_spot_ids: Dictionary = {}
+	var spot_bounds: Array[Dictionary] = []
 	var type_counts: Dictionary = {}
 	for interactable: Node in interactables:
 		if not interactable.has_meta("roulette_bet_type"):
@@ -77,12 +79,28 @@ func _run() -> void:
 		var key: String = RULES.bet_placement_key(bet_type, selection)
 		_check(RULES.is_valid_bet(bet_type, selection), "Every authored betting position is a valid roulette bet")
 		_check(not actual_keys.has(key), "Betting positions do not duplicate a standard coverage")
-		var spot_anchor: Node = interactable.get_parent()
-		_check(is_instance_valid(spot_anchor.get_node_or_null("InteractionBody/CollisionShape3D")), "Every betting position has a physical hit zone")
+		var spot_anchor: Node3D = interactable.get_parent() as Node3D
+		var hit_shape: CollisionShape3D = spot_anchor.get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
+		_check(is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D, "Every betting position has a box-shaped physical hit zone")
+		var spot_id: String = str(interactable.get_meta("roulette_spot_id", spot_anchor.name))
+		_check(not actual_spot_ids.has(spot_id), "Every physical betting position has a unique spot ID")
+		actual_spot_ids[spot_id] = true
+		if is_instance_valid(hit_shape) and hit_shape.shape is BoxShape3D:
+			var box: BoxShape3D = hit_shape.shape as BoxShape3D
+			var center: Vector3 = spot_anchor.position + hit_shape.position
+			spot_bounds.append({"id": spot_id, "left": center.x - box.size.x * 0.5, "right": center.x + box.size.x * 0.5, "top": center.z - box.size.z * 0.5, "bottom": center.z + box.size.z * 0.5})
 		actual_keys[key] = true
 		type_counts[bet_type] = int(type_counts.get(bet_type, 0)) + 1
 	var expected: Array[String] = RULES.expected_bet_placement_keys()
 	_check(actual_keys.size() == expected.size(), "All 157 betting positions are present")
+	_check(actual_spot_ids.size() == 157, "All 157 physical betting spot IDs are unique")
+	for first_index: int in range(spot_bounds.size()):
+		for second_index: int in range(first_index + 1, spot_bounds.size()):
+			var first: Dictionary = spot_bounds[first_index]
+			var second: Dictionary = spot_bounds[second_index]
+			var overlap_x: float = minf(float(first.get("right", 0.0)), float(second.get("right", 0.0))) - maxf(float(first.get("left", 0.0)), float(second.get("left", 0.0)))
+			var overlap_z: float = minf(float(first.get("bottom", 0.0)), float(second.get("bottom", 0.0))) - maxf(float(first.get("top", 0.0)), float(second.get("top", 0.0)))
+			_check(overlap_x <= 0.001 or overlap_z <= 0.001, "Betting hit zones do not overlap: %s / %s" % [str(first.get("id", "")), str(second.get("id", ""))])
 	for expected_key: String in expected:
 		_check(actual_keys.has(expected_key), "Authored betting layout includes " + expected_key)
 	_check(int(type_counts.get(&"straight", 0)) == 37, "37 straight-up positions exist")
