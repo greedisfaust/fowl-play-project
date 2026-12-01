@@ -29,7 +29,7 @@ func _run() -> void:
 	_check(is_instance_valid(outer_track) and outer_track.get_child_count() == 37, "Outer track has a continuous 37-segment rail")
 	if is_instance_valid(wheel_rotor):
 		_check(bool(wheel_rotor.get("sync_to_physics")), "Rotor collision moves on physics ticks")
-		_check(wheel_rotor.get_node_count() >= 37, "Wheel rotor contains its rotating pocket assembly")
+		_check(wheel_rotor.get_child_count() >= 37, "Wheel rotor contains its rotating pocket assembly")
 		_check(wheel_rotor.find_children("InnerGuard_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket inner guards exist")
 		_check(wheel_rotor.find_children("PocketDivider_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket separators exist")
 		_check(wheel_rotor.find_children("PocketSurface_*", "MeshInstance3D", false, false).size() == 37, "All 37 colored pocket surfaces exist")
