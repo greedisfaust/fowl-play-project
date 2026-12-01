@@ -57,6 +57,7 @@ func _run() -> void:
 	var zero_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_straight_00/Label") as Label3D
 	var red_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_red/Label") as Label3D
 	_check(is_instance_valid(zero_label) and zero_label.text == "0", "Zero pocket is visibly labelled")
+	_check(is_instance_valid(zero_label) and zero_label.pixel_size >= 0.0012, "Betting labels use the improved readable size")
 	_check(is_instance_valid(red_label) and red_label.text == "RED", "Outside bets are visibly labelled")
 
 	var pocket_root: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/PocketAnchors")
