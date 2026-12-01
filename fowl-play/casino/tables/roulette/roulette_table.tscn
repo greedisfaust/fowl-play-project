@@ -1,4 +1,4 @@
-[gd_scene load_steps=198 format=3]
+[gd_scene load_steps=201 format=3]
 
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_table.gd" id="1_table"]
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_visual_builder.gd" id="2_visual"]
@@ -44,6 +44,15 @@ size = Vector3(0.18, 0.82, 0.18)
 
 [sub_resource type="BoxMesh" id="TableFootMesh"]
 size = Vector3(0.22, 0.08, 0.22)
+
+[sub_resource type="BoxShape3D" id="TableBodyCollisionShape"]
+size = Vector3(2.66, 0.175, 5.605)
+
+[sub_resource type="BoxShape3D" id="TableTopCollisionShape"]
+size = Vector3(2.72, 0.12, 5.65)
+
+[sub_resource type="BoxShape3D" id="TableLegCollisionShape"]
+size = Vector3(0.18, 0.82, 0.18)
 
 [sub_resource type="CylinderMesh" id="WheelBaseMesh"]
 top_radius = 0.94
@@ -611,6 +620,35 @@ spin_interactable = NodePath("Visuals/WheelAssembly/SpinControl/TerminalButton/I
 [node name="Visuals" type="Node3D" parent="."]
 position = Vector3(0, 0, -0.565)
 script = ExtResource("2_visual")
+
+
+[node name="TableCollision" type="StaticBody3D" parent="Visuals"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="TableBodyShape" type="CollisionShape3D" parent="Visuals/TableCollision"]
+position = Vector3(0, 0.82, 0.565)
+shape = SubResource("TableBodyCollisionShape")
+
+[node name="TableTopShape" type="CollisionShape3D" parent="Visuals/TableCollision"]
+position = Vector3(0, 1.0, 0.565)
+shape = SubResource("TableTopCollisionShape")
+
+[node name="TableLegShape_LF" type="CollisionShape3D" parent="Visuals/TableCollision"]
+position = Vector3(-1.150, 0.41, -1.865)
+shape = SubResource("TableLegCollisionShape")
+
+[node name="TableLegShape_LB" type="CollisionShape3D" parent="Visuals/TableCollision"]
+position = Vector3(-1.150, 0.41, 2.995)
+shape = SubResource("TableLegCollisionShape")
+
+[node name="TableLegShape_RF" type="CollisionShape3D" parent="Visuals/TableCollision"]
+position = Vector3(1.150, 0.41, -1.865)
+shape = SubResource("TableLegCollisionShape")
+
+[node name="TableLegShape_RB" type="CollisionShape3D" parent="Visuals/TableCollision"]
+position = Vector3(1.150, 0.41, 2.995)
+shape = SubResource("TableLegCollisionShape")
 
 [node name="TableBody" type="MeshInstance3D" parent="Visuals"]
 position = Vector3(0, 0.82, 0.565)
