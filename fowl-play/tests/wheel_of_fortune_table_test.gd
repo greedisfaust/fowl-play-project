@@ -1,4 +1,4 @@
-## Scene smoke test for the authored Wheel of Fortune table and shared controls.
+## Scene smoke test for the freestanding Wheel of Fortune attraction and shared controls.
 extends SceneTree
 
 const WheelScene = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_table.tscn")
@@ -19,7 +19,11 @@ func _run() -> void:
 	var assembly := table.get_node_or_null("Visuals/WheelAssembly") as Node3D
 	var rotor := table.get_node_or_null("Visuals/WheelAssembly/WheelRotor") as Node3D
 	var labels := table.get_node_or_null("Visuals/WheelAssembly/WheelRotor/WheelLabels") as Node3D
-	_check(is_instance_valid(assembly), "authored furniture and wheel assembly exist")
+	_check(is_instance_valid(assembly), "freestanding wheel assembly exists")
+	_check(not is_instance_valid(assembly.get_node_or_null("TableBody")), "old gambling table body has been removed")
+	_check(is_instance_valid(assembly.get_node_or_null("PedestalBase")) and is_instance_valid(assembly.get_node_or_null("PedestalCollision/BaseCollisionShape")), "wheel stands on a grounded, collidable pedestal")
+	_check(rotor.scale.x >= 1.25 and rotor.scale.y >= 1.25, "wheel diameter is enlarged beyond the original design")
+	_check(is_instance_valid(assembly.get_node_or_null("FramePost_Left")) and is_instance_valid(assembly.get_node_or_null("FramePost_Right")), "wheel is carried by a pair of freestanding structural supports")
 	_check(is_instance_valid(rotor), "physical wheel has a dedicated rotating pivot")
 	_check(is_instance_valid(rotor.get_node_or_null("WheelDisk")), "wheel has a real disk mesh")
 	_check(is_instance_valid(rotor.get_node_or_null("WheelRim")), "wheel has a brass outer rim")
@@ -27,7 +31,7 @@ func _run() -> void:
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/PointerPivot/PointerArrow")), "fixed pointer is physically authored above the wheel")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/WheelGlow")), "wheel has a dedicated result light")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/ResultPlaque/ResultText")), "fixed result plaque is present")
-	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/TableBody/TableCollision")), "table collision is part of the authored furniture")
+	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/ResultPlaque/PlaqueBacking")), "result plaque is integrated into the lower wheel frame")
 	_check(is_instance_valid(table.get_node_or_null("Visuals/WheelAssembly/SpinControl/TerminalButton")), "SPIN reuses the shared TerminalButton scene")
 	_check(is_instance_valid(labels) and labels.get_child_count() == 16, "all sixteen multiplier labels are authored in the wheel scene")
 	var segment_count := 0
