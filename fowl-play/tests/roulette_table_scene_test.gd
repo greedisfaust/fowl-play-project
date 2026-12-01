@@ -25,6 +25,7 @@ func _run() -> void:
 	if is_instance_valid(visuals):
 		var roulette_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
 		_check(is_instance_valid(roulette_ball) and roulette_ball.get_parent() == visuals, "Physics ball is parented outside the scaled wheel assembly")
+		_check(is_instance_valid(roulette_ball) and roulette_ball.visible, "Physical roulette ball is visible before the first spin")
 		if is_instance_valid(roulette_ball):
 			_check(is_equal_approx(roulette_ball.global_basis.x.length(), 1.0) and is_equal_approx(roulette_ball.global_basis.y.length(), 1.0) and is_equal_approx(roulette_ball.global_basis.z.length(), 1.0), "Physics ball uses an unscaled world-space basis")
 	_check(instance.get_node_or_null("ProximityArea") is Area3D, "Table proximity Area3D exists")
@@ -58,6 +59,8 @@ func _run() -> void:
 	_check(is_instance_valid(outer_track), "Outer track node exists")
 	if is_instance_valid(outer_track):
 		_check(outer_track.find_children("OuterRail_*", "CollisionShape3D", false, false).size() == 37, "Outer track has 37 continuous rail segments")
+		var outer_rail: CollisionShape3D = outer_track.get_node_or_null("OuterRail_00") as CollisionShape3D
+		_check(is_instance_valid(outer_rail) and outer_rail.shape is BoxShape3D and is_equal_approx((outer_rail.shape as BoxShape3D).size.y, 0.60) and is_equal_approx(outer_rail.position.y, 0.30), "Outer rail collider is tall enough to contain a deflector bounce")
 		_check(outer_track.find_children("TrackFloor_*", "CollisionShape3D", false, false).size() == 37, "Outer track has 37 overlapping floor segments")
 		_check(outer_track.find_children("TrackDeflector_*", "CollisionShape3D", false, false).size() == 6, "Six physical deflectors scatter the ball toward the wheel pockets")
 	if is_instance_valid(wheel_rotor):
@@ -65,6 +68,7 @@ func _run() -> void:
 		_check(wheel_rotor.get_child_count() >= 37, "Wheel rotor contains its rotating pocket assembly")
 		var inner_core: CollisionShape3D = wheel_rotor.get_node_or_null("InnerCore") as CollisionShape3D
 		_check(is_instance_valid(inner_core) and inner_core.shape is CylinderShape3D, "Single rotating inner core confines the ball to the pocket ring")
+		_check(is_instance_valid(inner_core) and inner_core.shape is CylinderShape3D and is_equal_approx((inner_core.shape as CylinderShape3D).height, 0.60) and is_equal_approx(inner_core.position.y, 0.30), "Inner core collider contains deflector-launched ball trajectories")
 		_check(wheel_rotor.find_children("PocketFloor_*", "CollisionShape3D", false, false).size() == 37, "All 37 recessed pocket floors exist")
 		_check(wheel_rotor.find_children("PocketLip_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket entry lips exist")
 		_check(wheel_rotor.find_children("PocketDivider_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket separators exist")
