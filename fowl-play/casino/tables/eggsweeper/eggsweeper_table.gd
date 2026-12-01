@@ -349,56 +349,36 @@ func _settle_success(reason: String) -> void:
 	report_global_announcement("%s CASHED OUT  —  %s" % [_owner_name.to_upper(), _money(payout)], "EGGSWEEPER", 2)
 	_clear_round_data_deferred()
 
-func _settle_loss(bomb_actor_peer_id: int = 0) -> void:
+func _settle_loss(_bomb_actor_peer_id: int = 0) -> void:
 	if _round_over or not _is_authority():
 		return
 	_round_over = true
 	var owner: int = _owner_peer_id
 	var owner_label: String = _owner_name
+	var lost_amount: int = _stake
 	var result: Dictionary = settle_round({_wager_id: 0})
 	if not bool(result.get("ok", false)):
+		_round_over = false
 		push_error("Eggsweeper loss settlement failed: " + str(result.get("reason", "")))
 		return
-	_show_failure_terminal(owner_label, _stake)
-	if bomb_actor_peer_id > 0:
-		_trigger_owner_blast(bomb_actor_peer_id)
+
+	# Keep bomb failure purely local to the table presentation. Starting a
+	# player ragdoll from this result callback was destabilizing the shared
+	# multiplayer session, so the bomb burst remains the failure feedback.
+	_show_failure_terminal(owner_label, lost_amount)
 	if multiplayer.multiplayer_peer != null:
 		_rpc_round_finished.rpc("BOMB HIT", 0, false)
-	report_player_feedback(owner, "GREED CONSUMES YOU  /  RUN FAILED  /  %s LOST" % _money(_stake), &"error")
-	if bomb_actor_peer_id > 0 and bomb_actor_peer_id != owner:
-		report_player_feedback(bomb_actor_peer_id, "YOU HIT THE BOMB  /  BOOM!", &"error")
-	report_global_announcement("%s FAILED EGGSWEEPER — HIT A BOMB — %s LOST" % [owner_label.to_upper(), _money(_stake)], "EGGSWEEPER", 2)
+	report_player_feedback(owner, "GREED WILL CONSUME YOU  /  RUN FAILED  /  %s LOST" % _money(lost_amount), &"error")
+	report_global_announcement("%s FAILED EGGSWEEPER — HIT A BOMB — %s LOST" % [owner_label.to_upper(), _money(lost_amount)], "EGGSWEEPER", 2)
 	_clear_round_data_deferred()
 
 @rpc("authority", "call_remote", "reliable")
-func _rpc_round_finished(reason: String, payout: int, won: bool) -> void:
+func _rpc_round_finished(_reason: String, _payout: int, won: bool) -> void:
 	_round_over = true
 	if not won:
 		_show_failure_terminal(_owner_name, _stake)
-		_trigger_owner_blast(_owner_peer_id)
 	else:
-		_update_readout("%s  /  %s" % [reason, _money(payout)], _multiplier, "ROUND COMPLETE")
-
-func _trigger_owner_blast(peer_id: int) -> void:
-	if not _is_authority() or peer_id <= 0:
-		return
-	var players: Array[Node] = get_tree().root.find_children("*", "CharacterBody3D", true, false)
-	for candidate: Node in players:
-		if int(candidate.get("input_peer_id")) != peer_id:
-			continue
-		# Use Network's established ragdoll-start path so the limp epoch and
-		# initial pose are replicated before applying the blast impulse.
-		if not is_instance_valid(_network) or not _network.has_method("start_ragdoll_spike"):
-			push_error("Eggsweeper could not access the authoritative ragdoll start path.")
-			return
-		if not bool(_network.call("start_ragdoll_spike", peer_id)):
-			return
-		var rig: Node = candidate.get_node_or_null("Rig")
-		if is_instance_valid(rig) and rig.has_method("apply_combat_impulse"):
-			var direction: Vector3 = candidate.global_position - global_position
-			direction.y = 0.25
-			rig.call("apply_combat_impulse", direction.normalized(), candidate.global_position, 24.0, 0.22)
-		return
+		_update_readout("ROUND COMPLETE", _multiplier, "PAID TO  " + _owner_name)
 
 func _on_auto_resolution_requested(_table_id: String, _round_id: String, reason: String) -> void:
 	if state == TableState.RUNNING:
@@ -439,9 +419,10 @@ func _show_failure_terminal(_owner_label: String, _lost_amount: int) -> void:
 	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
 	if not is_instance_valid(screen_text):
 		return
-	var font_size: int = clampi(roundi(float(screen_text.get_effective_font_size()) * 1.5), 28, 80)
+	var font_size: int = clampi(roundi(float(screen_text.get_effective_font_size()) * 1.35), 26, 64)
 	var markup: String = "[center][color=#ff6570][font_size=%d][b]GREED WILL CONSUME YOU[/b][/font_size][/color][/center]" % font_size
 	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
+	_flash_terminal(Color("#e34b55"))
 
 func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
 	if not is_instance_valid(terminal_display) or not terminal_display.has_method("set_presentation_override"):
@@ -451,20 +432,34 @@ func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
 		return
 
 	var base_size: int = screen_text.get_effective_font_size()
-	var multiplier_size: int = clampi(roundi(float(base_size) * 1.75), 28, 220)
-	var cashout_size: int = clampi(roundi(float(base_size) * 1.35), 24, 180)
+	var multiplier_size: int = clampi(roundi(float(base_size) * 1.65), 28, 96)
+	var cashout_size: int = clampi(roundi(float(base_size) * 1.25), 24, 72)
 	var gold_hex: String = Color("#ffd36a").to_html(false)
 	var markup: String = "[center][color=#%s][font_size=%d][b]%.2fX[/b][/font_size][/color][/center]\n" % [gold_hex, multiplier_size, multiplier]
 	markup += "\n[center][color=#fff1cf][font_size=%d][b]%s[/b][/font_size][/color][/center]" % [cashout_size, _money(cashout_value)]
 	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
+	_flash_terminal(Color("#e0ad3d"))
 
-	# Brief warm flash, then return to the terminal's normal white modulation.
+func _flash_terminal(flash_color: Color) -> void:
+	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
+	if not is_instance_valid(screen_text):
+		return
 	if _terminal_flash_tween != null and _terminal_flash_tween.is_running():
 		_terminal_flash_tween.kill()
-	screen_text.modulate = Color.WHITE
-	_terminal_flash_tween = screen_text.create_tween()
-	_terminal_flash_tween.tween_property(screen_text, "modulate", Color(1.8, 1.45, 0.65, 1.0), 0.09)
-	_terminal_flash_tween.tween_property(screen_text, "modulate", Color.WHITE, 0.38)
+
+	var background: ColorRect = screen_text.get_parent().get_node_or_null("Background") as ColorRect
+	if is_instance_valid(background):
+		var base_color: Color = screen_text.background_color
+		var peak_color: Color = base_color.lerp(flash_color, 0.82)
+		background.color = base_color
+		_terminal_flash_tween = background.create_tween()
+		_terminal_flash_tween.tween_property(background, "color", peak_color, 0.12)
+		_terminal_flash_tween.tween_property(background, "color", base_color, 0.55)
+	else:
+		screen_text.modulate = Color.WHITE
+		_terminal_flash_tween = screen_text.create_tween()
+		_terminal_flash_tween.tween_property(screen_text, "modulate", Color(1.6, 1.3, 0.65, 1.0), 0.12)
+		_terminal_flash_tween.tween_property(screen_text, "modulate", Color.WHITE, 0.55)
 
 func _update_readout(status: String, multiplier: float, owner_text: String) -> void:
 	if is_instance_valid(visuals):
