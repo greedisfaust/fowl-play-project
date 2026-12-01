@@ -11750,6 +11750,12 @@ density = 0.018
 albedo = Color(0.24, 0.27, 0.32, 1)
 height_falloff = 0.16
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_CasinoGlass_00"]
+size = Vector3(12.667137, 3.26, 0.035)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_CasinoGlass_01"]
+size = Vector3(23.525, 3.26, 0.035)
+
 [node name="Casino" type="Node3D" unique_id=1271131405]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=759816929]
@@ -14230,6 +14236,18 @@ mesh = SubResource("BoxMesh_c42ei")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.08, -28.665)
 material_override = SubResource("StandardMaterial3D_75u1c")
 mesh = SubResource("BoxMesh_cvamu")
+
+[node name="Segment_00_Glass_Collision" type="StaticBody3D" parent="Architecture/WindowFrames/_GeneratedPanoramicFacade" unique_id=2147295280]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, -19, 2.08, -23.665)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/WindowFrames/_GeneratedPanoramicFacade/Segment_00_Glass_Collision" unique_id=2147295281]
+shape = SubResource("BoxShape3D_CasinoGlass_00")
+
+[node name="Segment_01_Glass_Collision" type="StaticBody3D" parent="Architecture/WindowFrames/_GeneratedPanoramicFacade" unique_id=2147295282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.08, -28.665)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/WindowFrames/_GeneratedPanoramicFacade/Segment_01_Glass_Collision" unique_id=2147295283]
+shape = SubResource("BoxShape3D_CasinoGlass_01")
 
 [node name="Segment_01_SillBronzeAccent" type="MeshInstance3D" parent="Architecture/WindowFrames/_GeneratedPanoramicFacade" unique_id=314759835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.475, -28.665)
