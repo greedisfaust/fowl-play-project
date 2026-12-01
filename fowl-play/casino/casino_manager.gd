@@ -10,6 +10,7 @@ const EGG_PLINKO_SCENE: PackedScene = preload("res://casino/tables/egg_plinko/eg
 const CLUCKPOT_SCENE: PackedScene = preload("res://casino/tables/cluckpot/cluckpot_arcade.tscn")
 const PERYA_SCENE: PackedScene = preload("res://casino/tables/perya/perya_table.tscn")
 const EGGSWEEPER_SCENE: PackedScene = preload("res://casino/tables/eggsweeper/eggsweeper_table.tscn")
+const WHEEL_OF_FORTUNE_SCENE: PackedScene = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_table.tscn")
 
 signal game_catalog_changed(registered_count: int, required_count: int)
 signal daily_selection_changed(day_number: int, game_ids: Array)
@@ -94,6 +95,14 @@ func _register_builtin_games() -> void:
 	var eggsweeper_result: Dictionary = register_game(eggsweeper)
 	if not bool(eggsweeper_result.get("ok", false)):
 		_log("Could not register Eggsweeper: %s" % str(eggsweeper_result.get("reason", "")))
+
+	var wheel_of_fortune: CasinoGameDefinition = CasinoGameDefinition.new()
+	wheel_of_fortune.game_id = &"wheel_of_fortune"
+	wheel_of_fortune.display_name = "Wheel of Fortune"
+	wheel_of_fortune.table_scene = WHEEL_OF_FORTUNE_SCENE
+	var wheel_result: Dictionary = register_game(wheel_of_fortune)
+	if not bool(wheel_result.get("ok", false)):
+		_log("Could not register Wheel of Fortune: %s" % str(wheel_result.get("reason", "")))
 
 
 ## Registration is local static catalog setup, so every peer registers the same definitions.
