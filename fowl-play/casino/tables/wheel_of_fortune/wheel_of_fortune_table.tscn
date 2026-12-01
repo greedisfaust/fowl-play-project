@@ -388,7 +388,7 @@ mesh = SubResource("Text_2X")
 position = Vector3(-0.4277891, 0.6402316, 0.115)
 rotation = Vector3(0, 0, -0.5890486)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_HalfX")
+mesh = SubResource("Text_0X")
 
 [node name="Label_04" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(-0.5444722, 0.5444722, 0.115)
@@ -400,7 +400,7 @@ mesh = SubResource("Text_1_5X")
 position = Vector3(-0.6402316, 0.4277891, 0.115)
 rotation = Vector3(0, 0, -0.9817477)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_QuarterX")
+mesh = SubResource("Text_HalfX")
 
 [node name="Label_06" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(-0.7113872, 0.2946662, 0.115)
@@ -412,7 +412,7 @@ mesh = SubResource("Text_2X")
 position = Vector3(-0.7552047, 0.1502195, 0.115)
 rotation = Vector3(0, 0, -1.3744468)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_0_8X")
+mesh = SubResource("Text_0X")
 
 [node name="Label_08" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(-0.77, 0, 0.115)
@@ -424,7 +424,7 @@ mesh = SubResource("Text_3X")
 position = Vector3(-0.7552047, -0.1502195, 0.115)
 rotation = Vector3(0, 0, 1.3744468)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_HalfX")
+mesh = SubResource("Text_0X")
 
 [node name="Label_10" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(-0.7113872, -0.2946662, 0.115)
@@ -436,7 +436,7 @@ mesh = SubResource("Text_1_5X")
 position = Vector3(-0.6402316, -0.4277891, 0.115)
 rotation = Vector3(0, 0, 0.9817477)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_0_8X")
+mesh = SubResource("Text_0X")
 
 [node name="Label_12" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(-0.5444722, -0.5444722, 0.115)
@@ -448,7 +448,7 @@ mesh = SubResource("Text_5X")
 position = Vector3(-0.4277891, -0.6402316, 0.115)
 rotation = Vector3(0, 0, 0.5890486)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_QuarterX")
+mesh = SubResource("Text_HalfX")
 
 [node name="Label_14" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(-0.2946662, -0.7113872, 0.115)
@@ -460,7 +460,7 @@ mesh = SubResource("Text_2X")
 position = Vector3(-0.1502195, -0.7552047, 0.115)
 rotation = Vector3(0, 0, 0.1963495)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_0_8X")
+mesh = SubResource("Text_0X")
 
 [node name="Label_16" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(0, -0.77, 0.115)
@@ -472,7 +472,7 @@ mesh = SubResource("Text_1X")
 position = Vector3(0.1502195, -0.7552047, 0.115)
 rotation = Vector3(0, 0, -0.1963495)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_HalfX")
+mesh = SubResource("Text_0_8X")
 
 [node name="Label_18" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(0.2946662, -0.7113872, 0.115)
@@ -484,7 +484,7 @@ mesh = SubResource("Text_1_5X")
 position = Vector3(0.4277891, -0.6402316, 0.115)
 rotation = Vector3(0, 0, -0.5890486)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_0_8X")
+mesh = SubResource("Text_0X")
 
 [node name="Label_20" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(0.5444722, -0.5444722, 0.115)
@@ -496,7 +496,7 @@ mesh = SubResource("Text_3X")
 position = Vector3(0.6402316, -0.4277891, 0.115)
 rotation = Vector3(0, 0, -0.9817477)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_QuarterX")
+mesh = SubResource("Text_HalfX")
 
 [node name="Label_22" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(0.7113872, -0.2946662, 0.115)
@@ -508,7 +508,7 @@ mesh = SubResource("Text_2X")
 position = Vector3(0.7552047, -0.1502195, 0.115)
 rotation = Vector3(0, 0, -1.3744468)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_HalfX")
+mesh = SubResource("Text_0X")
 
 [node name="Label_24" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(0.77, 0, 0.115)
@@ -520,7 +520,7 @@ mesh = SubResource("Text_5X")
 position = Vector3(0.7552047, 0.1502195, 0.115)
 rotation = Vector3(0, 0, -4.9087385)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_0_8X")
+mesh = SubResource("Text_0X")
 
 [node name="Label_26" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(0.7113872, 0.2946662, 0.115)
@@ -532,7 +532,7 @@ mesh = SubResource("Text_1_5X")
 position = Vector3(0.6402316, 0.4277891, 0.115)
 rotation = Vector3(0, 0, -5.3014376)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_0_8X")
+mesh = SubResource("Text_0X")
 
 [node name="Label_28" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels"]
 position = Vector3(0.5444722, 0.5444722, 0.115)
@@ -556,7 +556,7 @@ mesh = SubResource("Text_20X")
 position = Vector3(0.1502195, 0.7552047, 0.115)
 rotation = Vector3(0, 0, -6.0868358)
 material_override = SubResource("Mat_Label")
-mesh = SubResource("Text_0_8X")
+mesh = SubResource("Text_0X")
 
 [node name="WheelHub" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1763792838]
 transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.12)
