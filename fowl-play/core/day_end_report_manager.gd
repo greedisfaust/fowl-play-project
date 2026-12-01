@@ -22,6 +22,7 @@ const GAME_OVER_EXIT := 2
 var _wallet: Node
 var _network: Node
 var _day_manager: Node
+var _run_manager: Node
 var _day_number := 0
 var _player_totals: Dictionary = {}
 var _player_series: Dictionary = {}
@@ -58,6 +59,9 @@ func _ready() -> void:
 	_wallet = get_node_or_null("/root/CasinoWallet")
 	_network = get_node_or_null("/root/Network")
 	_day_manager = get_node_or_null("/root/CasinoDayManager")
+	_run_manager = get_node_or_null("/root/RunManager")
+	if is_instance_valid(_run_manager) and _run_manager.has_signal("run_state_changed"):
+		_run_manager.run_state_changed.connect(_on_run_state_changed)
 	if is_instance_valid(_day_manager) and _day_manager.has_signal("day_state_changed"):
 		_day_manager.day_state_changed.connect(_on_day_state_changed)
 	if is_instance_valid(_day_manager) and _day_manager.has_signal("day_finished"):
@@ -71,6 +75,11 @@ func _ready() -> void:
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	call_deferred("_connect_existing_table_sources")
 	visible = false
+
+
+func _on_run_state_changed(snapshot: Dictionary) -> void:
+	if bool(snapshot.get("run_active", false)) and int(snapshot.get("current_day", 0)) == 1 and int(snapshot.get("phase", -1)) == 1 and not bool(snapshot.get("continuation_used", false)):
+		_house_commentary_history.clear()
 
 
 func _on_day_state_changed(snapshot: Dictionary) -> void:
@@ -413,8 +422,8 @@ func _build_house_announcements(all_events: Array[Dictionary]) -> Array[Dictiona
 	var streak_peers: Array = player_streaks.keys()
 	streak_peers.sort()
 	for peer_value: Variant in streak_peers:
-		var peer_id := int(peer_value)
-		var streak: Dictionary = player_streaks[peer_id]
+		var streak_peer_id := int(peer_value)
+		var streak: Dictionary = player_streaks[streak_peer_id]
 		var count := int(streak.get("best_count", 0))
 		if count < 3:
 			continue
@@ -422,34 +431,34 @@ func _build_house_announcements(all_events: Array[Dictionary]) -> Array[Dictiona
 		result.append({
 			"tag": "UNUSUALLY HOT HAND" if winning_streak else "THE HOUSE SEES A PATTERN",
 			"text": "%s %s %d rounds in a row%s. %s." % [
-				_player_name(peer_id),
+				_player_name(streak_peer_id),
 				"won" if winning_streak else "lost",
 				count,
 				" at %s" % str(streak.get("best_table", "THE TABLE")),
 				"The House is beginning to take this personally" if winning_streak else "Perhaps try a different strategy",
 			],
-			"color": _player_color(peer_id).to_html(false) if winning_streak else "FF7777",
+			"color": _player_color(streak_peer_id).to_html(false) if winning_streak else "FF7777",
 			"priority": 4,
 		})
 
 	var combat_peers: Array = _combat_stats.keys()
 	combat_peers.sort()
 	for peer_value: Variant in combat_peers:
-		var peer_id := int(peer_value)
-		var stats: Dictionary = _combat_stats[peer_id]
+		var combat_peer_id := int(peer_value)
+		var stats: Dictionary = _combat_stats[combat_peer_id]
 		var dealt := int(stats.get("dealt", 0))
 		var received := int(stats.get("received", 0))
 		if dealt > 0:
 			result.append({
 				"tag": "PUBLIC MENACE",
-				"text": "%s put %d player(s) on the floor. The House recommends keeping those hands in sight." % [_player_name(peer_id), dealt],
-				"color": _player_color(peer_id).to_html(false),
+				"text": "%s put %d player(s) on the floor. The House recommends keeping those hands in sight." % [_player_name(combat_peer_id), dealt],
+				"color": _player_color(combat_peer_id).to_html(false),
 				"priority": 3,
 			})
 		if received > 0:
 			result.append({
 				"tag": "GRAVITY'S FAVORITE",
-				"text": "%s took %d knockdown(s). The floor sends its regards." % [_player_name(peer_id), received],
+				"text": "%s took %d knockdown(s). The floor sends its regards." % [_player_name(combat_peer_id), received],
 				"color": "FF7777",
 				"priority": 3,
 			})
