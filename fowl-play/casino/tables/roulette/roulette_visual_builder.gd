@@ -989,11 +989,16 @@ func _update_controlled_ball(_delta: float) -> void:
 	var revolutions: float = 7.0 * progress - 2.2 * progress * progress
 	var angle: float = _ball_spin_start_angle + TAU * revolutions * _ball_spin_direction
 	var radius: float = lerpf(_ball_spin_start_radius, 0.655, smoothstep(0.48, 1.0, progress))
-	var height: float = lerpf(0.12, 0.035, smoothstep(0.55, 1.0, progress))
+	# The ball is outside the wheel's uniformly 0.64-scaled assembly, so
+	# convert its world-space radius into wheel-local units. Its center must sit
+	# one full radius ABOVE every running surface or it visibly clips through.
+	var wheel_scale: float = maxf(wheel_rotor.global_basis.y.length(), 0.001)
+	var local_ball_radius: float = ball_radius / wheel_scale
+	var height: float = lerpf(0.155, 0.062, smoothstep(0.55, 1.0, progress))
 	if progress >= 1.0 and _ball_target_number >= 0 and _ball_target_number < pocket_anchors.size():
 		var target_anchor: Node3D = pocket_anchors[_ball_target_number]
 		var target_local: Vector3 = wheel_rotor.to_local(target_anchor.global_position)
-		ball.global_position = wheel_rotor.to_global(Vector3(target_local.x, target_local.y + ball_radius * 0.64, target_local.z))
+		ball.global_position = wheel_rotor.to_global(Vector3(target_local.x, target_local.y + local_ball_radius, target_local.z))
 		return
 	ball.global_position = wheel_rotor.to_global(Vector3(sin(angle) * radius, height, cos(angle) * radius))
 	ball.rotate_object_local(Vector3.UP, delta * 18.0 * (1.0 - progress * 0.8))
