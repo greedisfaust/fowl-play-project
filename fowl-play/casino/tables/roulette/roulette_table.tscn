@@ -728,7 +728,7 @@ metadata/roulette_spot_id = "straight_00"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_00" unique_id=2087418601]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "0"
 font = ExtResource("9_font")
@@ -757,7 +757,7 @@ metadata/roulette_spot_id = "straight_01"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_01" unique_id=231281522]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "1"
 font = ExtResource("9_font")
@@ -786,7 +786,7 @@ metadata/roulette_spot_id = "straight_02"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_02" unique_id=1408255552]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "2"
 font = ExtResource("9_font")
@@ -815,7 +815,7 @@ metadata/roulette_spot_id = "straight_03"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_03" unique_id=979988631]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "3"
 font = ExtResource("9_font")
@@ -844,7 +844,7 @@ metadata/roulette_spot_id = "straight_04"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_04" unique_id=1779782416]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "4"
 font = ExtResource("9_font")
@@ -873,7 +873,7 @@ metadata/roulette_spot_id = "straight_05"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_05" unique_id=1535437410]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "5"
 font = ExtResource("9_font")
@@ -902,7 +902,7 @@ metadata/roulette_spot_id = "straight_06"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_06" unique_id=78712287]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "6"
 font = ExtResource("9_font")
@@ -931,7 +931,7 @@ metadata/roulette_spot_id = "straight_07"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_07" unique_id=2141114360]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "7"
 font = ExtResource("9_font")
@@ -960,7 +960,7 @@ metadata/roulette_spot_id = "straight_08"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_08" unique_id=2006481717]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "8"
 font = ExtResource("9_font")
@@ -989,7 +989,7 @@ metadata/roulette_spot_id = "straight_09"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_09" unique_id=1535126041]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "9"
 font = ExtResource("9_font")
@@ -1018,7 +1018,7 @@ metadata/roulette_spot_id = "straight_10"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_10" unique_id=1489225009]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "10"
 font = ExtResource("9_font")
@@ -1047,7 +1047,7 @@ metadata/roulette_spot_id = "straight_11"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_11" unique_id=216229067]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "11"
 font = ExtResource("9_font")
@@ -1076,7 +1076,7 @@ metadata/roulette_spot_id = "straight_12"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_12" unique_id=1319369975]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "12"
 font = ExtResource("9_font")
@@ -1105,7 +1105,7 @@ metadata/roulette_spot_id = "straight_13"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_13" unique_id=1589555418]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "13"
 font = ExtResource("9_font")
@@ -1134,7 +1134,7 @@ metadata/roulette_spot_id = "straight_14"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_14" unique_id=1145325233]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "14"
 font = ExtResource("9_font")
@@ -1163,7 +1163,7 @@ metadata/roulette_spot_id = "straight_15"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_15" unique_id=2021112599]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "15"
 font = ExtResource("9_font")
@@ -1192,7 +1192,7 @@ metadata/roulette_spot_id = "straight_16"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_16" unique_id=1019152360]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "16"
 font = ExtResource("9_font")
@@ -1221,7 +1221,7 @@ metadata/roulette_spot_id = "straight_17"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_17" unique_id=2049613449]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "17"
 font = ExtResource("9_font")
@@ -1250,7 +1250,7 @@ metadata/roulette_spot_id = "straight_18"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_18" unique_id=1455963335]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "18"
 font = ExtResource("9_font")
@@ -1279,7 +1279,7 @@ metadata/roulette_spot_id = "straight_19"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_19" unique_id=1334423952]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "19"
 font = ExtResource("9_font")
@@ -1308,7 +1308,7 @@ metadata/roulette_spot_id = "straight_20"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_20" unique_id=2112347208]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "20"
 font = ExtResource("9_font")
@@ -1337,7 +1337,7 @@ metadata/roulette_spot_id = "straight_21"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_21" unique_id=1655920387]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "21"
 font = ExtResource("9_font")
@@ -1366,7 +1366,7 @@ metadata/roulette_spot_id = "straight_22"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_22" unique_id=1846729174]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "22"
 font = ExtResource("9_font")
@@ -1395,7 +1395,7 @@ metadata/roulette_spot_id = "straight_23"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_23" unique_id=1268269635]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "23"
 font = ExtResource("9_font")
@@ -1424,7 +1424,7 @@ metadata/roulette_spot_id = "straight_24"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_24" unique_id=1293660616]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "24"
 font = ExtResource("9_font")
@@ -1453,7 +1453,7 @@ metadata/roulette_spot_id = "straight_25"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_25" unique_id=158849846]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "25"
 font = ExtResource("9_font")
@@ -1482,7 +1482,7 @@ metadata/roulette_spot_id = "straight_26"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_26" unique_id=475899005]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "26"
 font = ExtResource("9_font")
@@ -1511,7 +1511,7 @@ metadata/roulette_spot_id = "straight_27"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_27" unique_id=1956153574]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "27"
 font = ExtResource("9_font")
@@ -1540,7 +1540,7 @@ metadata/roulette_spot_id = "straight_28"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_28" unique_id=565669844]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "28"
 font = ExtResource("9_font")
@@ -1569,7 +1569,7 @@ metadata/roulette_spot_id = "straight_29"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_29" unique_id=387191791]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "29"
 font = ExtResource("9_font")
@@ -1598,7 +1598,7 @@ metadata/roulette_spot_id = "straight_30"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_30" unique_id=1985388447]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "30"
 font = ExtResource("9_font")
@@ -1627,7 +1627,7 @@ metadata/roulette_spot_id = "straight_31"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_31" unique_id=1071546809]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "31"
 font = ExtResource("9_font")
@@ -1656,7 +1656,7 @@ metadata/roulette_spot_id = "straight_32"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_32" unique_id=1173455078]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "32"
 font = ExtResource("9_font")
@@ -1685,7 +1685,7 @@ metadata/roulette_spot_id = "straight_33"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_33" unique_id=2085131967]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "33"
 font = ExtResource("9_font")
@@ -1714,7 +1714,7 @@ metadata/roulette_spot_id = "straight_34"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_34" unique_id=320776125]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "34"
 font = ExtResource("9_font")
@@ -1743,7 +1743,7 @@ metadata/roulette_spot_id = "straight_35"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_35" unique_id=1009440197]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "35"
 font = ExtResource("9_font")
@@ -1772,7 +1772,7 @@ metadata/roulette_spot_id = "straight_36"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_straight_36" unique_id=2042464055]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "36"
 font = ExtResource("9_font")
@@ -3061,7 +3061,7 @@ metadata/roulette_spot_id = "street_1"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_1" unique_id=503547307]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "1-2-3"
 font = ExtResource("9_font")
@@ -3091,7 +3091,7 @@ metadata/roulette_spot_id = "street_4"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_4" unique_id=322469555]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "4-5-6"
 font = ExtResource("9_font")
@@ -3121,7 +3121,7 @@ metadata/roulette_spot_id = "street_7"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_7" unique_id=648328004]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "7-8-9"
 font = ExtResource("9_font")
@@ -3151,7 +3151,7 @@ metadata/roulette_spot_id = "street_10"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_10" unique_id=1161497854]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "10-11-12"
 font = ExtResource("9_font")
@@ -3181,7 +3181,7 @@ metadata/roulette_spot_id = "street_13"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_13" unique_id=257273473]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "13-14-15"
 font = ExtResource("9_font")
@@ -3211,7 +3211,7 @@ metadata/roulette_spot_id = "street_16"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_16" unique_id=1170770028]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "16-17-18"
 font = ExtResource("9_font")
@@ -3241,7 +3241,7 @@ metadata/roulette_spot_id = "street_19"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_19" unique_id=1527876315]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "19-20-21"
 font = ExtResource("9_font")
@@ -3271,7 +3271,7 @@ metadata/roulette_spot_id = "street_22"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_22" unique_id=1735955328]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "22-23-24"
 font = ExtResource("9_font")
@@ -3301,7 +3301,7 @@ metadata/roulette_spot_id = "street_25"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_25" unique_id=1551472261]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "25-26-27"
 font = ExtResource("9_font")
@@ -3331,7 +3331,7 @@ metadata/roulette_spot_id = "street_28"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_28" unique_id=1106103452]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "28-29-30"
 font = ExtResource("9_font")
@@ -3361,7 +3361,7 @@ metadata/roulette_spot_id = "street_31"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_31" unique_id=380428957]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "31-32-33"
 font = ExtResource("9_font")
@@ -3391,7 +3391,7 @@ metadata/roulette_spot_id = "street_34"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_street_34" unique_id=125287879]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "34-35-36"
 font = ExtResource("9_font")
@@ -3421,7 +3421,7 @@ metadata/roulette_spot_id = "trio_0_1_2"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_trio_0_1_2" unique_id=1633434778]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "0-1-2"
 font = ExtResource("9_font")
@@ -3451,7 +3451,7 @@ metadata/roulette_spot_id = "trio_0_2_3"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_trio_0_2_3" unique_id=1265769625]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "0-2-3"
 font = ExtResource("9_font")
@@ -3942,7 +3942,7 @@ metadata/roulette_spot_id = "first_four_0_1_2_3"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_first_four_0_1_2_3" unique_id=718349974]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "0-1-2-3"
 font = ExtResource("9_font")
@@ -3972,7 +3972,7 @@ metadata/roulette_spot_id = "six_line_1"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_1" unique_id=695575757]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "1-6"
 font = ExtResource("9_font")
@@ -4002,7 +4002,7 @@ metadata/roulette_spot_id = "six_line_4"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_4" unique_id=465186540]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "4-9"
 font = ExtResource("9_font")
@@ -4032,7 +4032,7 @@ metadata/roulette_spot_id = "six_line_7"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_7" unique_id=284957820]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "7-12"
 font = ExtResource("9_font")
@@ -4062,7 +4062,7 @@ metadata/roulette_spot_id = "six_line_10"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_10" unique_id=44888116]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "10-15"
 font = ExtResource("9_font")
@@ -4092,7 +4092,7 @@ metadata/roulette_spot_id = "six_line_13"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_13" unique_id=282205731]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "13-18"
 font = ExtResource("9_font")
@@ -4122,7 +4122,7 @@ metadata/roulette_spot_id = "six_line_16"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_16" unique_id=233592491]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "16-21"
 font = ExtResource("9_font")
@@ -4152,7 +4152,7 @@ metadata/roulette_spot_id = "six_line_19"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_19" unique_id=1825854456]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "19-24"
 font = ExtResource("9_font")
@@ -4182,7 +4182,7 @@ metadata/roulette_spot_id = "six_line_22"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_22" unique_id=1824134768]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "22-27"
 font = ExtResource("9_font")
@@ -4212,7 +4212,7 @@ metadata/roulette_spot_id = "six_line_25"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_25" unique_id=1860971064]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "25-30"
 font = ExtResource("9_font")
@@ -4242,7 +4242,7 @@ metadata/roulette_spot_id = "six_line_28"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_28" unique_id=1341556844]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "28-33"
 font = ExtResource("9_font")
@@ -4272,7 +4272,7 @@ metadata/roulette_spot_id = "six_line_31"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_six_line_31" unique_id=1259359297]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, -0.012, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "31-36"
 font = ExtResource("9_font")
@@ -4301,7 +4301,7 @@ metadata/roulette_spot_id = "dozen_1"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_1" unique_id=2001785370]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "1ST 12"
 font = ExtResource("9_font")
@@ -4330,7 +4330,7 @@ metadata/roulette_spot_id = "column_1"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_1" unique_id=1352953930]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "COL 1"
 font = ExtResource("9_font")
@@ -4359,7 +4359,7 @@ metadata/roulette_spot_id = "dozen_2"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_2" unique_id=1321604386]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "2ND 12"
 font = ExtResource("9_font")
@@ -4388,7 +4388,7 @@ metadata/roulette_spot_id = "column_2"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_2" unique_id=1061211889]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "COL 2"
 font = ExtResource("9_font")
@@ -4417,7 +4417,7 @@ metadata/roulette_spot_id = "dozen_3"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_dozen_3" unique_id=711223221]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "3RD 12"
 font = ExtResource("9_font")
@@ -4446,7 +4446,7 @@ metadata/roulette_spot_id = "column_3"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_column_3" unique_id=2145256892]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "COL 3"
 font = ExtResource("9_font")
@@ -4475,7 +4475,7 @@ metadata/roulette_spot_id = "red"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_red" unique_id=1215847144]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "RED"
 font = ExtResource("9_font")
@@ -4504,7 +4504,7 @@ metadata/roulette_spot_id = "black"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_black" unique_id=544765257]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "BLACK"
 font = ExtResource("9_font")
@@ -4533,7 +4533,7 @@ metadata/roulette_spot_id = "odd"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_odd" unique_id=2041045198]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "ODD"
 font = ExtResource("9_font")
@@ -4562,7 +4562,7 @@ metadata/roulette_spot_id = "even"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_even" unique_id=213296245]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "EVEN"
 font = ExtResource("9_font")
@@ -4591,7 +4591,7 @@ metadata/roulette_spot_id = "low"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_low" unique_id=1130654561]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "1-18"
 font = ExtResource("9_font")
@@ -4620,7 +4620,7 @@ metadata/roulette_spot_id = "high"
 
 [node name="Label" type="Label3D" parent="Visuals/BettingLayout/Spot_high" unique_id=150948952]
 transform = Transform3D(1.33333, 0, 0, 0, 1.0463872e-06, 1, 0, -3.33333, 3.1391647e-07, 0, 0.016, 0)
-pixel_size = 0.0012
+pixel_size = 0.0015
 outline_modulate = Color(0, 0, 0, 0.9)
 text = "19-36"
 font = ExtResource("9_font")
