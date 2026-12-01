@@ -471,7 +471,11 @@ func _on_network_roster_changed() -> void:
 		return
 	var roster: Array = roster_value
 	if not roster.has(_owner_peer_id):
-		_resolve_owner_departure("DISCONNECTED")
+		# Keep BaseTable's proximity roster accurate as well as settling the stake.
+		if _inside_proximity.has(_owner_peer_id):
+			exit_proximity(_owner_peer_id)
+		else:
+			_resolve_owner_departure("DISCONNECTED")
 
 func _resolve_owner_departure(reason: String) -> void:
 	if not _is_authority() or _round_over or state != TableState.RUNNING:
