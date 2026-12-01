@@ -43,6 +43,7 @@ var _report_data_is_ready := false
 var _skip_votes: Dictionary = {}
 var _report_snapshot: Dictionary = {}
 var _pending_day_result: Dictionary = {}
+var _report_received_for_transition := false
 var _game_over_running := false
 var _game_over_votes: Dictionary = {}
 var _game_over_root: Control
@@ -82,6 +83,7 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_table_announcements.clear()
 		_skip_votes.clear()
 		_report_data_is_ready = false
+		_report_received_for_transition = false
 		_pending_day_result.clear()
 	elif incoming_day != _day_number:
 		_day_number = incoming_day
@@ -92,6 +94,7 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_skip_votes.clear()
 		_report_pending = false
 		_report_data_is_ready = false
+		_report_received_for_transition = false
 		_pending_day_result.clear()
 		_initialize_player_series()
 		call_deferred("_connect_existing_table_sources")
@@ -103,6 +106,7 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_events.clear()
 		_table_announcements.clear()
 		_skip_votes.clear()
+		_report_received_for_transition = false
 		_initialize_player_series()
 		call_deferred("_connect_existing_table_sources")
 
@@ -407,6 +411,7 @@ func _extract_event_amount(event_text: String) -> int:
 func _rpc_start_report(snapshot: Dictionary) -> void:
 	_report_snapshot = snapshot.duplicate(true)
 	_report_pending = false
+	_report_received_for_transition = true
 	_start_presentation()
 	report_started.emit()
 
@@ -586,7 +591,7 @@ func present_for_transition() -> void:
 				_rpc_start_report(_report_snapshot)
 			else:
 				rpc("_rpc_start_report", _report_snapshot)
-	elif not _report_running:
+	elif not _report_running and not _report_received_for_transition:
 		await report_started
 	if _report_running:
 		await report_completed
@@ -614,6 +619,7 @@ func _rpc_start_game_over() -> void:
 	_game_over_votes.clear()
 	_game_over_result = 0
 	_build_game_over_ui()
+	_update_game_over_status()
 	game_over_started.emit()
 
 
@@ -751,10 +757,19 @@ func _try_resolve_game_over_votes() -> void:
 
 
 func _update_game_over_status() -> void:
-	if not is_instance_valid(_game_over_status):
+	if not multiplayer.is_server():
 		return
 	var expected := multiplayer.get_peers().size() + 1
-	_game_over_status.text = "VOTES RECEIVED: %d / %d  —  WAITING FOR THE WHOLE CREW" % [_game_over_votes.size(), expected]
+	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		_rpc_set_game_over_vote_status(_game_over_votes.size(), expected)
+	else:
+		rpc("_rpc_set_game_over_vote_status", _game_over_votes.size(), expected)
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_set_game_over_vote_status(votes_received: int, votes_required: int) -> void:
+	if is_instance_valid(_game_over_status):
+		_game_over_status.text = "VOTES RECEIVED: %d / %d  —  WAITING FOR THE WHOLE CREW" % [votes_received, votes_required]
 
 
 func _set_game_over_buttons_disabled(disabled: bool) -> void:
