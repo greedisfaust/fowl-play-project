@@ -25,6 +25,7 @@ var _network: Node
 var _terminal_original_title: String = ""
 var _terminal_original_accent_color: Color = Color.WHITE
 var _terminal_original_invalid_color: Color = Color.WHITE
+var _terminal_flash_tween: Tween
 
 func _ready() -> void:
 	super._ready()
@@ -301,6 +302,8 @@ func _apply_tile_result(tile_index: int, golden: bool, found: int, multiplier: f
 	if is_instance_valid(visuals):
 		visuals.set_tile_revealed(tile_index, golden)
 	_update_readout(status, multiplier, "%s  /  %s" % [_owner_name, _money(_stake)])
+	if golden:
+		_show_payout_terminal(multiplier, Rules.calculate_gross_return(_stake, found))
 	if multiplayer.multiplayer_peer != null:
 		_rpc_tile_result.rpc(tile_index, golden, found, multiplier, status, _owner_name, _stake)
 
@@ -316,6 +319,8 @@ func _rpc_tile_result(tile_index: int, golden: bool, found: int, multiplier: flo
 	if is_instance_valid(visuals):
 		visuals.set_tile_revealed(tile_index, golden)
 	_update_readout(status, multiplier, "%s  /  %s" % [_owner_name, _money(_stake)])
+	if golden:
+		_show_payout_terminal(multiplier, Rules.calculate_gross_return(_stake, found))
 
 func _cash_out(peer_id: int) -> Dictionary:
 	_refresh_peer_proximity(peer_id)
@@ -419,11 +424,21 @@ func _restore_terminal_identity() -> void:
 	profile.game_title = _terminal_original_title
 	profile.accent_color = _terminal_original_accent_color
 	profile.invalid_color = _terminal_original_invalid_color
+	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
+	if is_instance_valid(screen_text):
+		screen_text.modulate = Color.WHITE
+		screen_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		screen_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	terminal_display.call("refresh_display")
 
 func _show_failure_terminal(owner_label: String, lost_amount: int) -> void:
 	if not is_instance_valid(terminal_display):
 		return
+	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
+	if is_instance_valid(screen_text):
+		screen_text.modulate = Color.WHITE
+		screen_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		screen_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
 	if profile == null:
 		return
@@ -432,6 +447,34 @@ func _show_failure_terminal(owner_label: String, lost_amount: int) -> void:
 	profile.accent_color = Color("#e34b55")
 	profile.invalid_color = Color("#ff4d5a")
 	terminal_display.call("refresh_display")
+
+func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
+	if not is_instance_valid(terminal_display):
+		return
+	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
+	if not is_instance_valid(screen_text):
+		return
+
+	# The active-round terminal becomes a deliberately minimal, centered payout readout.
+	screen_text.clear_screen()
+	screen_text.scroll_active = false
+	screen_text.scroll_following = false
+	screen_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	screen_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var base_size: int = screen_text.get_effective_font_size()
+	var multiplier_size: int = clampi(roundi(float(base_size) * 1.75), 28, 220)
+	var cashout_size: int = clampi(roundi(float(base_size) * 1.35), 24, 180)
+	var gold_hex: String = Color("#ffd36a").to_html(false)
+	screen_text.append_text("[center][color=#%s][font_size=%d][b]%.2fX[/b][/font_size][/color][/center]\n" % [gold_hex, multiplier_size, multiplier])
+	screen_text.append_text("\n[center][color=#fff1cf][font_size=%d][b]%s[/b][/font_size][/color][/center]" % [cashout_size, _money(cashout_value)])
+
+	# Brief warm flash, then return to the terminal's normal white modulation.
+	if _terminal_flash_tween != null and _terminal_flash_tween.is_running():
+		_terminal_flash_tween.kill()
+	screen_text.modulate = Color.WHITE
+	_terminal_flash_tween = screen_text.create_tween()
+	_terminal_flash_tween.tween_property(screen_text, "modulate", Color(1.8, 1.45, 0.65, 1.0), 0.09)
+	_terminal_flash_tween.tween_property(screen_text, "modulate", Color.WHITE, 0.38)
 
 func _update_readout(status: String, multiplier: float, owner_text: String) -> void:
 	if is_instance_valid(visuals):
