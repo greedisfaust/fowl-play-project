@@ -46,6 +46,7 @@ jobs:
           set -euo pipefail
           for test_script in \
             casino_wallet_test.gd \
+            casino_manager_test.gd \
             base_table_test.gd \
             chicken_cross_rules_test.gd \
             betting_keypad_test.gd \
