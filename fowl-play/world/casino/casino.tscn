@@ -24955,7 +24955,6 @@ mesh = SubResource("BoxMesh_41x0c")
 [node name="TableSpawners" type="Node3D" parent="Architecture" unique_id=1063708686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.445, -15.5)
 script = ExtResource("8_rix1d")
-development_test_game_id = "eggsweeper"
 
 [node name="SpawnPoints" type="Node3D" parent="Architecture/TableSpawners" unique_id=919833849]
 
