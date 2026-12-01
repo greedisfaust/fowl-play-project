@@ -341,10 +341,13 @@ func _clear_selection_local() -> void:
 func exit_proximity(peer_id: int) -> Dictionary:
 	var result: Dictionary = super.exit_proximity(peer_id)
 	if bool(result.get("ok", false)):
-		_selected_wagers.erase(peer_id)
-		_refresh_last_selected_peer()
-		if multiplayer.multiplayer_peer != null:
-			_rpc_remove_selected_wager.rpc(peer_id)
+		# Once the spin is locked, a player who walks away remains in the round
+		# and must still receive their authoritative payout.
+		if state == TableState.IDLE:
+			_selected_wagers.erase(peer_id)
+			_refresh_last_selected_peer()
+			if multiplayer.multiplayer_peer != null:
+				_rpc_remove_selected_wager.rpc(peer_id)
 		_update_terminal_status()
 	return result
 
@@ -366,6 +369,7 @@ func _refresh_last_selected_peer() -> void:
 func _on_auto_resolution_requested(_table_id: String, _round_id: String, _reason: String) -> void:
 	# The in-flight spin is allowed to finish its already-authoritative animation
 	# and settle normally. Never invent a replacement result at day-end.
+	pass
 
 func _on_spin_interacted(actor: Node, action: StringName) -> void:
 	if action != &"use" or not is_instance_valid(actor):
