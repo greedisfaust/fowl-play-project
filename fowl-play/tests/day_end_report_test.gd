@@ -58,6 +58,15 @@ func _run() -> void:
 			has_best_win = true
 	_check(has_best_win, "House commentary preserves the winning player's identity and net result")
 
+	report.set("_report_snapshot", snapshot)
+	report.call("_build_report_ui")
+	var bulletin: VBoxContainer = report.get("_left_column") as VBoxContainer
+	var graph_control: Control = report.get("_graph") as Control
+	var bulletin_heading: Label = bulletin.get_child(0) as Label if is_instance_valid(bulletin) and bulletin.get_child_count() > 0 else null
+	_check(is_instance_valid(bulletin) and is_equal_approx(bulletin.anchor_left, 0.0) and bulletin.offset_left < 0.0, "House bulletin has a fixed left-side entrance position")
+	_check(is_instance_valid(bulletin_heading) and bulletin_heading.text.begins_with("HOUSE BULLETIN"), "Daily report visibly labels the announcement column")
+	_check(is_instance_valid(graph_control) and is_equal_approx(graph_control.modulate.a, 0.0), "Line graph stays hidden until the House bulletin reveal completes")
+
 	var streak_events: Array[Dictionary] = [
 		{"peer_id": 1, "name": "HOST", "color": "FFFFFF", "table": "EGG PLINKO", "net": 20},
 		{"peer_id": 1, "name": "HOST", "color": "FFFFFF", "table": "CLUCKPOT", "net": 30},
