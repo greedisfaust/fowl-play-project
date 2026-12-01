@@ -140,7 +140,7 @@ size = Vector3(0.012, 0.04, 0.13)
 size = Vector3(0.018, 0.075, 0.13)
 
 [sub_resource type="BoxShape3D" id="RotorOuterRailShape"]
-size = Vector3(0.12, 0.15, 0.035)
+size = Vector3(0.18, 0.15, 0.04)
 
 [sub_resource type="BoxShape3D" id="SpotShape_0"]
 size = Vector3(0.80000, 0.10, 0.13000)
