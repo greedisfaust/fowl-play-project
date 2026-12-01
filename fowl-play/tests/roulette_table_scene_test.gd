@@ -18,9 +18,9 @@ func _run() -> void:
 	if not is_instance_valid(instance):
 		quit(1)
 		return
-	_check(instance is TABLE, "Roulette scene root uses RouletteTable")
+	_check(instance.get_script() == TABLE, "Roulette scene root uses RouletteTable")
 	var visuals: Node = instance.get_node_or_null("Visuals")
-	_check(is_instance_valid(visuals) and visuals is BUILDER, "Visuals uses RouletteVisualBuilder")
+	_check(is_instance_valid(visuals) and visuals.get_script() == BUILDER, "Visuals uses RouletteVisualBuilder")
 	_check(instance.get_node_or_null("ProximityArea") is Area3D, "Table proximity Area3D exists")
 	_check(instance.get_node_or_null("SlimWorldScreen") != null, "Shared SlimWorldScreen is connected")
 	_check(instance.get_node_or_null("BettingKeypad") != null, "Shared BettingKeypad is connected")
@@ -71,8 +71,8 @@ func _run() -> void:
 		_check(spin_button.get("interactable") == spin_button.get_node_or_null("Interactable"), "Spin button is connected to its Interactable")
 	var display: Node = instance.get_node_or_null("BettingTerminalDisplay")
 	if is_instance_valid(display):
-		_check(display.get("table") == NodePath(".."), "Terminal display references the table root")
-		_check(display.get("screen_text") == NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText"), "Terminal display references the screen text")
+		_check(display.get("table") == instance, "Terminal display references the table root")
+		_check(display.get("screen_text") == instance.get_node_or_null("SlimWorldScreen/WorldScreen/SubViewport/ScreenText"), "Terminal display references the screen text")
 
 	instance.free()
 	if _failed:
