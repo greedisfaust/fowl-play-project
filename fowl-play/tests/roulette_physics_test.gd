@@ -5,6 +5,8 @@ const TABLE_SCENE: PackedScene = preload("res://casino/tables/roulette/roulette_
 const RULES = preload("res://casino/tables/roulette/roulette_rules.gd")
 
 var _failed: bool = false
+var _containment_escape_detected: bool = false
+var _containment_escape_trace: String = ""
 
 
 func _initialize() -> void:
@@ -33,10 +35,14 @@ func _run() -> void:
 		if not bool(table.get("_spinning")):
 			break
 		await physics_frame
+		var trace_ball: RigidBody3D = table.get("visuals").get("ball")
+		var trace_rotor: Node3D = table.get("visuals").get("wheel_rotor")
+		var trace_local: Vector3 = trace_rotor.to_local(trace_ball.global_position)
+		var trace_radius: float = Vector2(trace_local.x, trace_local.z).length()
+		if not _containment_escape_detected and (trace_radius < 0.54 or trace_radius > 0.98 or trace_local.y < -0.02 or trace_local.y > 0.45):
+			_containment_escape_detected = true
+			_containment_escape_trace = "r=%.3f y=%.3f" % [trace_radius, trace_local.y]
 		if frame_index % (Engine.physics_ticks_per_second * 2) == 0:
-			var trace_ball: RigidBody3D = table.get("visuals").get("ball")
-			var trace_rotor: Node3D = table.get("visuals").get("wheel_rotor")
-			var trace_local: Vector3 = trace_rotor.to_local(trace_ball.global_position)
 			print("ROULETTE PHYSICS SAMPLE: t=%.1f local=%s speed=%.3f contacts=%d" % [float(frame_index) / float(Engine.physics_ticks_per_second), str(trace_local), trace_ball.linear_velocity.length(), trace_ball.get_contact_count()])
 	var result_number: int = int(table.get("_last_result_number"))
 	var visuals: Node = table.get("visuals")
@@ -52,6 +58,7 @@ func _run() -> void:
 			nearest_distance = distance
 			nearest_number = pocket_index
 	print("ROULETTE PHYSICS TRACE: ball_local=%s nearest=%d distance=%.4f velocity=%s angular=%s contacts=%d rotor_speed=%.4f" % [str(ball_local), nearest_number, nearest_distance, str(ball.linear_velocity), str(ball.angular_velocity), ball.get_contact_count(), float(visuals.get("rotor_angular_speed"))])
+	_check(not _containment_escape_detected, "Ball remains inside the wheel containment volume throughout the spin (%s)" % _containment_escape_trace)
 	_check(RULES.is_valid_number(result_number), "Physical ball settles into one of the 37 European pockets")
 	_check(not bool(table.get("_spinning")), "Physical spin resolves before the configured timeout")
 	var histogram: Array = table.get("_result_histogram")
