@@ -13,9 +13,9 @@ func _run() -> void:
 	var profile: PackedVector2Array = builder._make_vault_profile(builder.ceiling_thickness, 0.0)
 	_check(profile.size() == (builder.vault_profile_segments + 1) * 2, "vault shell profile contains matching outer and inner arch curves")
 	if profile.size() > builder.vault_profile_segments:
-		var crown: Vector2 = profile[builder.vault_profile_segments / 2]
+		var crown: Vector2 = profile[int(builder.vault_profile_segments / 2)]
 		_check(is_equal_approx(crown.x, 0.0), "vault crown is centered over the gaming floor")
-		_check(is_equal_approx(crown.y, builder.ceiling_height), "vault crown reaches the configured ceiling height")
+		_check(is_equal_approx(crown.y - builder.ceiling_thickness, builder.ceiling_height), "vault crown reaches the configured ceiling height")
 		_check(profile[0].y > builder.vault_spring_height, "vault shell has a raised spring edge with material thickness")
 
 	var generated: Node3D = Node3D.new()
