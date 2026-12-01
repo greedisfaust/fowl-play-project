@@ -1,6 +1,6 @@
 # European Roulette
 
-Status: the European rules, multiplayer betting controller, batched chips, host-authoritative physics controller, physical Roulette scene, complete betting layout, and CasinoManager registration are committed. Godot import/parser tests and live physics/multiplayer calibration remain unverified.
+Status: implementation, physical scene, CasinoManager registration, Godot 4.7.2 regression suite, three seeded physics spins, and a two-process ENet host/client replication test are passing in GitHub Actions. Local rendered presentation, long-run outcome distribution, and broader multi-bettor network playtesting remain.
 
 ## Decisions
 
@@ -65,7 +65,7 @@ The hierarchy above is a required binding contract. Decorative mesh names are yo
 
 1. WheelRotor must be an AnimatableBody3D, not a plain Node3D. Its local Y axis is the wheel's rotation axis. Enable Sync to Physics. Put the rotating pocket floor, pocket separators, and any collision geometry that must rotate under this body. The host moves it gradually through physics ticks.
 2. The stationary outer ball track and its collision belong under WheelAssembly, outside WheelRotor. Set the outer track StaticBody3D and WheelRotor collision layers to 1; the runtime ball uses collision layer 1 and mask 1.
-3. Place BallSpawn on the outer track where the ball begins its run. Its origin is the ball centre at rest; the runtime sphere radius defaults to 0.035 m.
+3. Place BallSpawn on the outer track where the ball begins its run. Its origin is the ball centre at rest; the runtime sphere radius defaults to 0.022 m in world space.
 4. PocketAnchors must be a direct child of WheelRotor. Create exactly 37 Marker3D children. Each marker must be at the centre position where the ball centre should rest when that numbered pocket wins.
 5. Add integer metadata named roulette_number to every pocket marker, covering each number exactly once from 0 through 36. The marker node names do not determine the result; the metadata does.
 6. The physical wheel must use the standard European pocket order, clockwise as viewed from above:
@@ -76,7 +76,7 @@ The hierarchy above is a required binding contract. Decorative mesh names are yo
 7. Ensure the ball can leave the outer track, pass the deflectors, and fall into the pockets. The physical separators must keep the ball inside one pocket after it drops. Do not use a hidden trigger or random number to decide the outcome.
 8. The runtime creates one small RigidBody3D ball. Do not add 37 rigid bodies or a script-generated wheel. Keep static collision shapes simple and the moving rotor collision assembly to the minimum needed.
 
-The initial tuning values are intentionally exposed on RouletteVisualBuilder: ball radius 0.035 m, mass 0.045 kg, initial ball speed 8.5 m/s, rotor speed 7.2 rad/s, rotor deceleration 0.62 rad/s², launch-speed variation 8%, rotor-speed variation 8%, spawn-angle variation ±0.2 rad, and pocket capture distance 0.055 m. The capture distance is measured from the ball centre to the matching pocket anchor; place anchors accurately before increasing this tolerance.
+The current CI-verified starting values exposed on RouletteVisualBuilder are: world-space ball radius 0.022 m, mass 0.045 kg, initial ball speed 5.2 m/s, initial lift 0.18 m/s, rotor speed 6.4 rad/s, rotor deceleration 0.62 rad/s², launch-speed variation 8%, rotor-speed variation 8%, spawn-angle variation ±0.2 rad, and pocket capture distance 0.055 m. The wheel assembly scale is 0.64; the smaller ball diameter is required to pass between the 37 pocket separators. The stationary outer track uses friction 0.06 and bounce 0.02; the runtime ball uses friction 0.08, bounce 0.02, linear damping 0.12, and angular damping 0.65. Outer retaining rails and the rotating inner core are 0.42 m high in wheel-local space; pocket entry lips are 0.025 m high. The capture distance is measured from the ball centre to the matching pocket anchor; do not increase this tolerance to hide a geometry problem.
 
 ### Betting layout and metadata
 
@@ -141,23 +141,18 @@ These are gross returns, including the original stake, not net-profit multiplier
 
 ## Verification
 
-The following checks are included in fowl-play/tests/run_casino_checks.bat and the Godot headless workflow:
+Godot 4.7.2 GitHub Actions passed on commit `fe9a4d6` (2026-12-01):
 
-- casino_manager_test (seven-game production roster, including Roulette, six daily selections)
-- roulette_rules_test (European bet coverage and payout limits)
-- roulette_table_test (independent wagers, spin-state replication handlers, departure refunds, day-end void)
-- roulette_table_scene_test (all 37 pockets, 157 unique betting positions, collision zones, terminal/keypad/spin control)
-- roulette_physics_test (a live headless rigid-body spin against the authored wheel geometry)
+- Full casino regression batch passed, including the existing casino, Perya, Roulette rules, wallet lifecycle, and scene checks.
+- `roulette_table_scene_test.gd` checks all 37 numbered pockets, 157 unique betting positions, non-overlapping hit zones, collision coverage, terminal/keypad/spin connections, scaled ball-to-divider clearance, and client snapshot/final-result handlers.
+- `roulette_physics_test.gd` completes three seeded physical spins. It checks wheel containment on every physics frame, pocket capture, one result per round, and exact wallet settlement.
+- `roulette_multiplayer_test.gd` runs two separate Godot processes over ENet. The host starts and simulates the wheel; the client receives changing ball/rotor snapshots, does not simulate its own ball, and receives the reliable final result and transform.
+- Both the Godot Headless Checks and Godot Casino Checks workflows passed.
 
-The automated headless physics test verifies that the ball physically resolves into a numbered pocket before the configured timeout. A separate two-window host/client playtest is still required to verify real network interaction and visual interpolation..gd: scene instantiation, all 37 pocket anchors, all 157 unique betting positions, and terminal/keypad/spin references.
-- roulette_rules_test.gd — pocket colors, full bet coverage, validation, payouts, and malformed-settlement rejection.
-- roulette_table_test.gd — multiple wagers from one player, multiple bettors in one round, a non-bettor starting the round, independent settlement, pre-start departure refunds, and synchronous day-end void refunds.
+Still required before calling the wheel fully playtested:
 
-These checks are authored but have not been run in Godot. Physical ball behavior, collision bias, and multiplayer interpolation still require an in-game host/client playtest.
+- Rendered in-game inspection at player eye level, including table footprint, label readability, hit-zone comfort, lighting, and collision feel.
+- A large outcome histogram across many physical spins. Three seeded spins verify that the ball settles; they do not prove the wheel is statistically unbiased.
+- A live session with multiple human clients placing independent bets on the same spin, followed by disconnect and day-end refund checks.
+- Final confirmation that the seven-game catalog continues selecting six tables per day as intended.
 
-## Remaining verification
-
-- Import the branch in Godot 4.7.2 and run the complete casino regression suite, including the Roulette scene contract test.
-- Calibrate ball/rotor friction, deflector geometry, and pocket capture using a large host-side result sample; the scene is physics-driven, but fairness must be measured rather than assumed.
-- Run a real host/client session to verify replicated betting, independent chip selections, spin snapshots, final pocket agreement, and day-end refunds.
-- Confirm the wheel and full betting layout look correct at player eye level and that the interaction hit zones are comfortable to target.
