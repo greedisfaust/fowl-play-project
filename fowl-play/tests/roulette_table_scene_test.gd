@@ -49,13 +49,8 @@ func _run() -> void:
 	_check(is_instance_valid(board_felt) and board_felt.mesh is BoxMesh and (board_felt.mesh as BoxMesh).size.is_equal_approx(Vector3(1.86, 0.04, 3.0)), "Emerald betting felt is fitted to the complete button layout")
 	_check(is_instance_valid(board_felt) and board_felt.position.is_equal_approx(Vector3(0.0, -0.065, 0.195)), "Betting felt sits directly beneath the terminal buttons")
 	_check((instance.get_node("Visuals/TableTop").get("mesh") as BoxMesh).size.z > 3.0, "Visible tabletop spans the roulette betting board")
-	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_0") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_1") is MeshInstance3D, "Number grid has subtle row separators")
-	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberColumnGuide_00") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/NumberColumnGuide_10") is MeshInstance3D, "Number grid has subtle column separators")
-	_check(instance.get_node_or_null("Visuals/BettingLayout/BettingBandDivider_0") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/BettingBandDivider_1") is MeshInstance3D, "Dozens, number grid, and outside bets are visually separated")
-	var premium_trim: Node3D = instance.get_node_or_null("Visuals/RoulettePremiumTableTrim") as Node3D
-	var board_trim: Node3D = instance.get_node_or_null("Visuals/BettingLayout/RouletteInsetBoardTrim") as Node3D
-	_check(is_instance_valid(premium_trim) and premium_trim.get_child_count() == 4, "Continuous brass perimeter trim finishes the full tabletop")
-	_check(is_instance_valid(board_trim) and board_trim.get_child_count() == 4, "Betting board receives a fitted brass inset frame")
+	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_0") == null, "No extra generated betting-grid guide lines are added")
+	_check(instance.get_node_or_null("Visuals/RoulettePremiumTableTrim") == null, "No extra runtime table trim is generated")
 	var wheel_rotor: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor")
 	_check(wheel_rotor is AnimatableBody3D, "Wheel rotor is a physics-synchronized AnimatableBody3D")
 	_check(instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack") is StaticBody3D, "Outer ball track remains stationary")
@@ -124,19 +119,19 @@ func _run() -> void:
 	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_column_1") == null, "Column betting buttons are removed from the board")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_split_1_2") == null, "Split betting labels and hit zones are removed from the board")
 
-	var pocket_root: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/PocketAnchors")
+	var pocket_root: Node3D = wheel_rotor as Node3D
 	var pocket_numbers: Dictionary = {}
 	var pocket_nodes: Dictionary = {}
 	if is_instance_valid(pocket_root):
-		for pocket: Node in pocket_root.get_children():
-			if not pocket.has_meta("roulette_number"):
+		for pocket_number: int in range(RULES.POCKET_COUNT):
+			var pocket: Node3D = pocket_root.get_node_or_null("PocketSurface_%02d" % pocket_number) as Node3D
+			_check(is_instance_valid(pocket), "Authored pocket surface %02d exists" % pocket_number)
+			if not is_instance_valid(pocket):
 				continue
-			var number: int = int(pocket.get_meta("roulette_number"))
-			_check(RULES.is_valid_number(number), "Pocket metadata uses a valid European number")
-			_check(not pocket_numbers.has(number), "Pocket numbers are unique")
-			pocket_numbers[number] = true
-			pocket_nodes[number] = pocket
-	_check(pocket_numbers.size() == RULES.POCKET_COUNT, "All 37 European pocket anchors exist")
+			_check(RULES.is_valid_number(pocket_number), "Pocket surface uses a valid European number")
+			pocket_numbers[pocket_number] = true
+			pocket_nodes[pocket_number] = pocket
+	_check(pocket_numbers.size() == RULES.POCKET_COUNT, "All 37 authored pocket surfaces are present")
 	if is_instance_valid(wheel_rotor):
 		for number: int in range(RULES.POCKET_COUNT):
 			var pocket_label: Label3D = wheel_rotor.get_node_or_null("PocketLabel_%02d" % number) as Label3D
@@ -146,8 +141,9 @@ func _run() -> void:
 		var number: int = european_order[pocket_index]
 		var pocket: Node3D = pocket_nodes.get(number) as Node3D
 		var angle: float = float(pocket_index) / float(european_order.size()) * TAU
-		var expected_position: Vector3 = Vector3(sin(angle) * 0.66, 0.065, cos(angle) * 0.66)
+		var expected_position: Vector3 = Vector3(sin(angle) * 0.66, 0.021, cos(angle) * 0.66)
 		_check(is_instance_valid(pocket) and pocket.position.distance_to(expected_position) < 0.002, "European wheel order places pocket %d correctly" % number)
+
 
 	var interactables: Array[Node] = []
 	_collect_interactables(instance, interactables)
@@ -206,7 +202,7 @@ func _run() -> void:
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
 		_check(visuals.has_method("get_ball_tracking_number") and visuals.has_method("is_spin_active"), "Wheel exposes live tracking and physical spin-state checks")
 		var wheel_assembly: Node3D = instance.get_node("Visuals/WheelAssembly") as Node3D
-		_check(wheel_assembly.get_node_or_null("RouletteTrackRim") is MeshInstance3D, "A continuous brass rim replaces the segmented wire-like rail visuals")
+		_check(wheel_assembly.get_node_or_null("RouletteTrackRim") == null, "No generated upright brass ring obscures the wheel")
 		var live_outer_track: Node = wheel_assembly.get_node_or_null("OuterTrack")
 		var visible_rail_count: int = 0
 		if is_instance_valid(live_outer_track):
