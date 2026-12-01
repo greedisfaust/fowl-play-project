@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 game_title = "EUROPEAN ROULETTE"
-game_description = "SET CHIP VALUE, CONFIRM, THEN PLACE CHIPS ON THE BETTING LAYOUT. ANY PLAYER CAN SPIN."
+game_description = "CHOOSE CHIP, PLACE BETS, THEN SPIN TO LOCK. GROSS RETURNS: 36X STRAIGHT / 18X SPLIT / 12X STREET-TRIO / 9X CORNER / 6X SIX-LINE / 3X DOZEN-COLUMN / 2X OUTSIDE."
 pending_heading = "CHIP VALUE"
 player_list_heading = "TABLE BETS"
 valid_message = "CHIP VALUE SELECTED"
