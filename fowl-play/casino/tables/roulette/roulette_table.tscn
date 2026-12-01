@@ -216,7 +216,7 @@ depth = 0.001
 size = Vector3(2, 0.175, 3.5)
 
 [sub_resource type="BoxShape3D" id="TableTopCollisionShape"]
-size = Vector3(2.04, 0.12, 3.5)
+size = Vector3(2.04, 0.9979883, 3.0410156)
 
 [sub_resource type="BoxShape3D" id="TableLegCollisionShape"]
 size = Vector3(0.18, 0.82, 0.18)
@@ -230,7 +230,7 @@ roughness = 0.31
 size = Vector3(0.19, 0.025, 0.11146729)
 
 [sub_resource type="BoxMesh" id="TableTopMesh"]
-size = Vector3(2.04, 0.12, 3.0180664)
+size = Vector3(1.5727344, 0.24974121, 3.0180664)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4e53u"]
 size = Vector3(1.5219531, 0.12, 3.3684082)
@@ -348,11 +348,11 @@ table_id = "roulette_main"
 game_id = "roulette"
 
 [node name="Visuals" type="Node3D" parent="." unique_id=820971713]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.15, 0)
 script = ExtResource("2_visual")
 
 [node name="BettingLayout" type="Node3D" parent="Visuals" unique_id=113356287]
-transform = Transform3D(0.88902587, -0.1400963, 0.0024465565, 0.14009577, 0.88902926, 0.000385543, -0.002476748, -6.141543e-09, 0.8999965, -0.35689804, 1.1878653, 1.2729678)
+transform = Transform3D(0.88902587, -0.14009628, 0.0024465562, 0.14009576, 0.8890292, 0.00038554304, -0.002476748, -6.2340404e-09, 0.89999646, -0.35689804, 1.1878653, 1.2729678)
 
 [node name="Dozens" type="Node3D" parent="Visuals/BettingLayout" unique_id=995756851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16783977, 0, -0.000461936)
@@ -669,7 +669,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.42)
 shape = SubResource("TableBodyCollisionShape")
 
 [node name="TableTopShape" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1247997684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.299364)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56100583, 1.5288562)
 shape = SubResource("TableTopCollisionShape")
 
 [node name="TableLegShape_LF" type="CollisionShape3D" parent="Visuals/TableCollision" unique_id=1254045125]
@@ -694,7 +694,7 @@ material_override = SubResource("Mat_walnut")
 mesh = SubResource("SpotMesh")
 
 [node name="TableTop" type="MeshInstance3D" parent="Visuals" unique_id=1916261935]
-transform = Transform3D(0.9954789, -0.09498249, -1.9762325e-10, 0.09498249, 0.9954789, 4.1518167e-09, -1.9762325e-10, -4.1518167e-09, 1, 0, 1, 1.5403308)
+transform = Transform3D(0.98768836, -0.15643448, 0, 0.15643448, 0.98768836, 0, 0, 0, 1, -0.23955622, 1.0422826, 1.5403308)
 material_override = SubResource("Mat_walnut")
 mesh = SubResource("TableTopMesh")
 
@@ -2934,10 +2934,10 @@ collision_mask = 16
 shape = SubResource("ProximityShape")
 
 [node name="SlimWorldScreen" parent="." unique_id=1352291275 instance=ExtResource("7_screen")]
-transform = Transform3D(1, 0, 0, 0, 0.9930562, -0.117640905, 0, 0.117640905, 0.9930562, 1.5376348, 2.100554, -0.6152649)
+transform = Transform3D(1, 0, 0, 0, 0.9930562, -0.117640905, 0, 0.117640905, 0.9930562, 1.5376348, 1.9247787, -0.6152649)
 
 [node name="BettingKeypad" parent="." unique_id=575029324 instance=ExtResource("8_keypad")]
-transform = Transform3D(0.69736063, 0.416914, 0.38713133, 0, 0.6124032, -0.65951645, -0.5689357, 0.51102316, 0.47451776, -1.6170189, 1.2441827, 0.80493057)
+transform = Transform3D(0.69736063, 0.416914, 0.38713133, 0, 0.6124032, -0.65951645, -0.5689357, 0.51102316, 0.47451776, -1.6043808, 1.1048048, 0.80493057)
 
 [node name="BettingTerminalDisplay" type="Node" parent="." unique_id=858554420 node_paths=PackedStringArray("table", "screen_text")]
 script = ExtResource("5_display")
