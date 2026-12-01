@@ -17,10 +17,10 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export_group("Ball Physics")
 @export_range(0.01, 0.15, 0.001) var ball_radius: float = 0.026
 @export_range(0.01, 0.3, 0.005) var ball_mass: float = 0.045
-@export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 5.2
-@export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.18
+@export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 4.4
+@export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.12
 @export_range(0.5, 20.0, 0.1) var initial_rotor_speed: float = 6.4
-@export_range(0.1, 3.0, 0.05) var rotor_deceleration: float = 0.62
+@export_range(0.1, 3.0, 0.05) var rotor_deceleration: float = 0.42
 @export_range(0.02, 0.15, 0.005) var pocket_capture_distance: float = 0.055
 @export_range(0.0, 0.2, 0.01) var ball_speed_variation: float = 0.08
 @export_range(0.0, 0.2, 0.01) var rotor_speed_variation: float = 0.08
@@ -377,10 +377,29 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 	_add_roulette_mesh(bowl, "BallTrackOuterBrassRim", track_outer, brass, Vector3(0.0, 0.085, 0.0))
 	# The apron slopes inward from the ball track to the numbered rotor. It is
 	# deliberately broad and green so the eight diamonds are easy to read.
-	var apron := _make_annulus(0.595, 0.755, 128)
+	var apron := _make_annulus(0.735, 0.825, 128)
 	_add_roulette_mesh(bowl, "SlopedRouletteApron", apron, green_felt, Vector3(0.0, 0.022, 0.0))
-	var apron_inner := _make_torus(0.595, 0.012, 128)
+	var apron_inner := _make_torus(0.735, 0.012, 128)
 	_add_roulette_mesh(bowl, "ApronInnerBrassEdge", apron_inner, brass, Vector3(0.0, 0.035, 0.0))
+	var apron_outer := _make_torus(0.825, 0.012, 128)
+	_add_roulette_mesh(bowl, "ApronOuterBrassEdge", apron_outer, brass, Vector3(0.0, 0.045, 0.0))
+	# A shallow physical apron catches the ball after it leaves the outer run.
+	# The ring is outside the numbered cups, leaving the pocket mouths exposed.
+	for index: int in range(72):
+		var angle: float = float(index) / 72.0 * TAU
+		var apron_tile := CollisionShape3D.new()
+		apron_tile.name = "ApronSupport_%02d" % index
+		var apron_shape := BoxShape3D.new()
+		apron_shape.size = Vector3(0.075, 0.035, 0.09)
+		apron_tile.shape = apron_shape
+		apron_tile.position = Vector3(sin(angle) * 0.78, 0.025, cos(angle) * 0.78)
+		apron_tile.rotation.y = angle
+		var apron_body := StaticBody3D.new()
+		apron_body.name = "ApronSupportBody_%02d" % index
+		apron_body.collision_layer = 1
+		apron_body.collision_mask = 1
+		apron_body.add_child(apron_tile)
+		outer_track.add_child(apron_body)
 	# Eight classic metal diamonds/canoes, evenly spaced around the stator.
 	for index: int in range(8):
 		var angle: float = float(index) / 8.0 * TAU + PI / 8.0
@@ -390,7 +409,7 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 		diamond_mesh.size = Vector3(0.12, 0.035, 0.052)
 		diamond.mesh = diamond_mesh
 		diamond.material_override = pale_brass
-		diamond.position = Vector3(sin(angle) * 0.685, 0.058, cos(angle) * 0.685)
+		diamond.position = Vector3(sin(angle) * 0.785, 0.058, cos(angle) * 0.785)
 		diamond.rotation.y = angle
 		bowl.add_child(diamond)
 	# Add subtle fixed diamond collision bodies to the existing stator. These
@@ -599,12 +618,12 @@ func _create_ball() -> void:
 		ball.queue_free()
 	_ball_physics_material = PhysicsMaterial.new()
 	_ball_physics_material.friction = 0.08
-	_ball_physics_material.bounce = 0.02
+	_ball_physics_material.bounce = 0.08
 	ball = RigidBody3D.new()
 	ball.name = "RouletteBall_Runtime"
 	ball.mass = ball_mass
 	ball.gravity_scale = 1.0
-	ball.linear_damp = 0.12
+	ball.linear_damp = 0.08
 	ball.angular_damp = 0.65
 	ball.physics_material_override = _ball_physics_material
 	ball.collision_layer = 1
