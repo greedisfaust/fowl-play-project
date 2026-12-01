@@ -399,7 +399,11 @@ func _create_chip_batch() -> void:
 
 
 func _create_betting_board_surface(spots_root: Node3D) -> void:
-	# One simple felt surface under the existing shared TerminalButtons.
+	# The roulette table scene already authors its fitted felt surface.
+	# Preserve that exact mesh and transform instead of adding a duplicate.
+	if is_instance_valid(spots_root.get_node_or_null("BoardFelt")):
+		return
+	# Fallback only for an intentionally stripped-down test scene.
 	var felt_material := StandardMaterial3D.new()
 	felt_material.albedo_color = Color("#07513b")
 	felt_material.metallic = 0.025
