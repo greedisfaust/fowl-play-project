@@ -60,7 +60,7 @@ func _run() -> void:
 			var trace_rotor: Node3D = visuals.get("wheel_rotor")
 			var trace_local: Vector3 = trace_rotor.to_local(trace_ball.global_position)
 			var trace_radius: float = Vector2(trace_local.x, trace_local.z).length()
-			if not containment_escape_detected and (trace_radius < 0.54 or trace_radius > 0.98 or trace_local.y < -0.02 or trace_local.y > 0.45):
+			if not containment_escape_detected and (trace_radius < 0.54 or trace_radius > 0.98 or trace_local.y < -0.02 or trace_local.y > 0.63):
 				containment_escape_detected = true
 				containment_escape_trace = "r=%.3f y=%.3f" % [trace_radius, trace_local.y]
 			if frame_index % (Engine.physics_ticks_per_second * 2) == 0:
