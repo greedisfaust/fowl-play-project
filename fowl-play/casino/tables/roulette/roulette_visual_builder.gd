@@ -357,59 +357,60 @@ func _create_chip_batch() -> void:
 
 
 func _create_betting_board_surface(spots_root: Node3D) -> void:
-	# A single emerald felt surface sits beneath the real TerminalButton controls.
-	# Its bounds are fitted to the authored button positions, not guessed from
-	# the wheel or keypad dimensions.
+	# The authored BettingLayout is oriented with its long axis along local Z.
+	# Keep the felt, separators, and frame on that same axis.
 	var felt_material := StandardMaterial3D.new()
 	felt_material.albedo_color = Color("#07513b")
 	felt_material.metallic = 0.025
 	felt_material.roughness = 0.88
 
 	var felt_mesh := BoxMesh.new()
-	felt_mesh.size = Vector3(2.96, 0.04, 1.62)
+	felt_mesh.size = Vector3(1.85, 0.04, 3.05)
 	var felt := MeshInstance3D.new()
 	felt.name = "BoardFelt"
 	felt.mesh = felt_mesh
 	felt.material_override = felt_material
-	felt.position = Vector3(-0.05, -0.065, -0.07)
+	felt.position = Vector3(-0.03, -0.065, 0.0)
 	spots_root.add_child(felt)
 
-	# Fine, low-contrast inlaid guides keep the three betting bands legible
-	# without competing with the physical button faces or chip colors.
 	var guide_material := StandardMaterial3D.new()
 	guide_material.albedo_color = Color("#6d9b7d")
 	guide_material.metallic = 0.12
 	guide_material.roughness = 0.72
 
-	var horizontal_guide := BoxMesh.new()
-	horizontal_guide.size = Vector3(2.62, 0.0025, 0.005)
+	# Two row guides separate the 3 horizontal number rows.
+	var row_guide_mesh := BoxMesh.new()
+	row_guide_mesh.size = Vector3(0.005, 0.0025, 2.62)
 	for guide_index: int in range(2):
 		var guide := MeshInstance3D.new()
 		guide.name = "NumberRowGuide_%d" % guide_index
-		guide.mesh = horizontal_guide
+		guide.mesh = row_guide_mesh
 		guide.material_override = guide_material
-		guide.position = Vector3(-0.05, -0.043, -0.145 + float(guide_index) * 0.21)
+		guide.position = Vector3(-0.286 + float(guide_index) * 0.268, -0.043, 0.0065)
 		spots_root.add_child(guide)
 
-	var column_guide := BoxMesh.new()
-	column_guide.size = Vector3(0.003, 0.0025, 0.61)
+	# Eleven fine separators mark the twelve number columns along local Z.
+	var column_guide_mesh := BoxMesh.new()
+	column_guide_mesh.size = Vector3(0.61, 0.0025, 0.003)
 	for column_index: int in range(11):
 		var guide := MeshInstance3D.new()
 		guide.name = "NumberColumnGuide_%02d" % column_index
-		guide.mesh = column_guide
+		guide.mesh = column_guide_mesh
 		guide.material_override = guide_material
-		guide.position = Vector3(-1.025 + float(column_index) * 0.205, -0.043, -0.04)
+		guide.position = Vector3(-0.152, -0.043, -1.1085 + float(column_index) * 0.223)
 		spots_root.add_child(guide)
 
-	var band_guide := BoxMesh.new()
-	band_guide.size = Vector3(2.72, 0.0025, 0.006)
+	# Band dividers keep the dozen and outside-bet rows visually distinct.
+	var band_guide_mesh := BoxMesh.new()
+	band_guide_mesh.size = Vector3(0.006, 0.0025, 2.72)
 	for guide_index: int in range(2):
 		var guide := MeshInstance3D.new()
 		guide.name = "BettingBandDivider_%d" % guide_index
-		guide.mesh = band_guide
+		guide.mesh = band_guide_mesh
 		guide.material_override = guide_material
-		guide.position = Vector3(-0.05, -0.0425, -0.425 + float(guide_index) * 0.755)
+		guide.position = Vector3([0.44, -0.56][guide_index], -0.0425, 0.0)
 		spots_root.add_child(guide)
+
 
 func _create_premium_table_trim() -> void:
 	# A continuous walnut-and-brass furniture silhouette ties the wheel and
@@ -433,10 +434,10 @@ func _create_premium_table_trim() -> void:
 	if not is_instance_valid(board_layout):
 		return
 	board_layout.add_child(board_root)
-	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.018, 1.62), Vector3(-1.55, -0.038, -0.07), brass)
-	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.018, 1.62), Vector3(1.45, -0.038, -0.07), brass)
-	_add_trim_box(board_root, "BoardRail_Front", Vector3(2.96, 0.018, 0.026), Vector3(-0.05, -0.038, -0.88), brass)
-	_add_trim_box(board_root, "BoardRail_Back", Vector3(2.96, 0.018, 0.026), Vector3(-0.05, -0.038, 0.74), brass)
+	_add_trim_box(board_root, "BoardRail_Left", Vector3(0.026, 0.018, 3.05), Vector3(-0.955, -0.038, 0.0), brass)
+	_add_trim_box(board_root, "BoardRail_Right", Vector3(0.026, 0.018, 3.05), Vector3(0.895, -0.038, 0.0), brass)
+	_add_trim_box(board_root, "BoardRail_Front", Vector3(1.85, 0.018, 0.026), Vector3(-0.03, -0.038, -1.525), brass)
+	_add_trim_box(board_root, "BoardRail_Back", Vector3(1.85, 0.018, 0.026), Vector3(-0.03, -0.038, 1.525), brass)
 
 
 func _add_trim_box(parent_node: Node3D, node_name: String, dimensions: Vector3, position: Vector3, material: Material) -> void:
