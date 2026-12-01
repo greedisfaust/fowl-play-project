@@ -93,3 +93,12 @@ The only missing implementation dependency is the editor-authored physical Roule
 - Godot parser, casino test runner, physical wheel, and host/client runtime tests remain unrun in this environment.
 
 - Follow-up: the replicated spin-start handler now clears each client's cached chip selection at the same moment the host clears its selections; added a table regression check for this state transition.
+
+
+## Physical scene and catalog integration
+
+- Added `fowl-play/casino/tables/roulette/roulette_table.tscn` with the RouletteTable root, RouletteVisualBuilder, wheel rotor, stationary outer rail, 37 numbered pocket anchors in standard European wheel order, pocket dividers, result plaque, shared terminal button, proximity area, SlimWorldScreen, BettingKeypad, and BettingTerminalDisplay.
+- Authored all 157 unique standard betting positions with individually sized collision hit zones and canonical roulette metadata.
+- Registered `roulette` as the seventh catalog entry; the daily roster still selects six of the available seven games. Added Roulette to the table spawner's development selection enum.
+- Updated CasinoManager roster checks and added `roulette_table_scene_test.gd` to the casino runner.
+- Scene, parser, physics, and multiplayer tests remain unexecuted because this environment has no Godot runtime. The first in-engine pass must verify the scene imports and calibrate the physical ball's pocket capture behavior.
