@@ -290,8 +290,19 @@ func _perform_transition(destination: int, packed_scene: PackedScene) -> void:
 	# Re-check the persistent phase after the normal spawn pass as well as on its signal.
 	_apply_rest_spawn_if_needed()
 
-	# Keep the destination world hidden behind black for a deliberate arrival pause.
-	if transition_hold_seconds > 0.0:
+	# The daily report is rendered above the existing black transition overlay.
+	# Only Casino → Apartment uses this intermission; other world swaps keep the
+	# normal destination hold unchanged.
+	var report_was_presented := false
+	if previous_world == World.CASINO and destination == World.APARTMENT:
+		var report_manager: Node = get_node_or_null("/root/DayEndReportManager")
+		if is_instance_valid(report_manager) and report_manager.has_method("present_for_transition"):
+			await report_manager.call("present_for_transition")
+			report_was_presented = true
+
+	# Keep the destination world hidden behind black for the normal arrival pause.
+	# The report itself replaces this hold on the Casino → Apartment return.
+	if not report_was_presented and transition_hold_seconds > 0.0:
 		await get_tree().create_timer(transition_hold_seconds).timeout
 
 	await _fade_to(0.0)

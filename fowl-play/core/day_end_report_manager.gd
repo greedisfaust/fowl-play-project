@@ -1,0 +1,530 @@
+## Host-authoritative daily performance report shown between Casino and Apartment.
+## Tracks settled net wager results only; the shared wallet remains owned by CasinoWallet.
+extends CanvasLayer
+
+signal report_completed
+signal report_started
+signal report_data_ready
+
+const COLOR_GOLD := Color(0.91, 0.72, 0.39)
+const COLOR_TEXT := Color(0.91, 0.92, 0.94)
+const COLOR_MUTED := Color(0.53, 0.57, 0.62)
+const COLOR_PANEL := Color(0.035, 0.045, 0.058, 0.97)
+const SKIP_VOTE_DELAY_SECONDS := 4.5
+
+var _wallet: Node
+var _network: Node
+var _day_manager: Node
+var _day_number := 0
+var _player_totals: Dictionary = {}
+var _player_series: Dictionary = {}
+var _events: Array[String] = []
+var _root: Control
+var _title: Label
+var _subtitle: Label
+var _left_column: VBoxContainer
+var _graph: Control
+var _skip_label: Label
+var _elapsed := 0.0
+var _report_running := false
+var _report_pending := false
+var _report_data_is_ready := false
+var _skip_votes: Dictionary = {}
+var _report_snapshot: Dictionary = {}
+
+
+func _ready() -> void:
+	layer = 120
+	_wallet = get_node_or_null("/root/CasinoWallet")
+	_network = get_node_or_null("/root/Network")
+	_day_manager = get_node_or_null("/root/CasinoDayManager")
+	if is_instance_valid(_day_manager) and _day_manager.has_signal("day_state_changed"):
+		_day_manager.day_state_changed.connect(_on_day_state_changed)
+	if is_instance_valid(_day_manager) and _day_manager.has_signal("day_finished"):
+		_day_manager.day_finished.connect(_on_day_finished)
+	if is_instance_valid(_wallet) and _wallet.has_signal("wager_changed"):
+		_wallet.wager_changed.connect(_on_wager_changed)
+	visible = false
+
+
+func _on_day_state_changed(snapshot: Dictionary) -> void:
+	var incoming_day := int(snapshot.get("day_number", 0))
+	if incoming_day == 0:
+		_day_number = 0
+		_player_totals.clear()
+		_player_series.clear()
+		_events.clear()
+		_skip_votes.clear()
+		_report_pending = false
+		_report_data_is_ready = false
+	elif incoming_day != _day_number:
+		_day_number = incoming_day
+		_player_totals.clear()
+		_player_series.clear()
+		_events.clear()
+		_skip_votes.clear()
+		_report_pending = false
+		_report_data_is_ready = false
+		_initialize_player_series()
+
+
+func _on_wager_changed(wager_id: String, status: String) -> void:
+	if not multiplayer.is_server() or status != "settled" or not is_instance_valid(_wallet):
+		return
+	if not is_instance_valid(_day_manager) or not bool(_day_manager.get("day_active")):
+		return
+	var wager: Dictionary = _wallet.call("get_wager", wager_id)
+	if wager.is_empty():
+		return
+	var peer_id := int(wager.get("peer_id", 0))
+	if peer_id <= 0:
+		return
+	var net_result := int(wager.get("net_result", 0))
+	var total := int(_player_totals.get(peer_id, 0)) + net_result
+	_player_totals[peer_id] = total
+	# Every player receives a sample for every settled wager event, so all lines
+	# share the same horizontal timeline even when only one person is betting.
+	for player_value: Variant in _player_totals.keys():
+		var tracked_peer := int(player_value)
+		var points: Array = _player_series.get(tracked_peer, [0])
+		points.append(int(_player_totals.get(tracked_peer, 0)))
+		_player_series[tracked_peer] = points
+	var table_name := str(wager.get("table_id", "casino")).replace("_", " ").to_upper()
+	if net_result > 0:
+		_events.append("%s WON %s AT %s" % [_player_name(peer_id).to_upper(), _money(net_result), table_name])
+	elif net_result < 0:
+		_events.append("%s LOST %s AT %s" % [_player_name(peer_id).to_upper(), _money(absi(net_result)), table_name])
+	if _events.size() > 60:
+		_events.pop_front()
+
+
+func _initialize_player_series() -> void:
+	var peer_ids: Array[int] = [multiplayer.get_unique_id()]
+	for peer_id: int in multiplayer.get_peers():
+		if not peer_ids.has(peer_id):
+			peer_ids.append(peer_id)
+	for peer_id: int in peer_ids:
+		_player_totals[peer_id] = 0
+		_player_series[peer_id] = [0]
+
+
+func _player_name(peer_id: int) -> String:
+	if is_instance_valid(_network) and _network.has_method("get_player_identity"):
+		var identity: Object = _network.call("get_player_identity", peer_id) as Object
+		if is_instance_valid(identity):
+			return str(identity.get("nickname"))
+	return "PLAYER %d" % peer_id
+
+
+func _player_color(peer_id: int) -> Color:
+	if is_instance_valid(_network) and _network.has_method("get_player_identity"):
+		var identity: Object = _network.call("get_player_identity", peer_id) as Object
+		if is_instance_valid(identity) and identity.has_method("get_color"):
+			var resolved_color: Variant = identity.call("get_color")
+			if resolved_color is Color:
+				return resolved_color
+	return Color.WHITE
+
+
+func _on_day_finished(day_number: int, success: bool, final_wallet: int, quota: int) -> void:
+	if not multiplayer.is_server():
+		return
+	_report_pending = true
+	# Let CasinoDayManager finish its synchronous table cleanup first. The report
+	# still uses the pre-cleanup wallet snapshot supplied by the day manager.
+	call_deferred("_broadcast_report", day_number, success, final_wallet, quota)
+
+
+func _broadcast_report(day_number: int, success: bool, final_wallet: int, quota: int) -> void:
+	var snapshot := _build_report_snapshot(day_number, success, final_wallet, quota)
+	_report_snapshot = snapshot
+	_report_data_is_ready = true
+	report_data_ready.emit()
+
+
+func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, quota: int) -> Dictionary:
+	var peers: Array = _player_totals.keys()
+	peers.sort()
+	var players: Array[Dictionary] = []
+	for peer_value: Variant in peers:
+		var peer_id := int(peer_value)
+		var player_points: Array = _player_series.get(peer_id, [0])
+		players.append({
+			"peer_id": peer_id,
+			"name": _player_name(peer_id),
+			"color": _player_color(peer_id).to_html(false),
+			"total": int(_player_totals[peer_id]),
+			"points": player_points.duplicate(),
+		})
+	var highlights: Array[String] = []
+	if not _events.is_empty():
+		var best_event := ""
+		var worst_event := ""
+		var best_value := -1
+		var worst_value := -1
+		for event_text: String in _events:
+			if event_text.contains(" WON "):
+				var amount := _extract_event_amount(event_text)
+				if amount > best_value:
+					best_value = amount
+					best_event = event_text
+			elif event_text.contains(" LOST "):
+				var amount := _extract_event_amount(event_text)
+				if amount > worst_value:
+					worst_value = amount
+					worst_event = event_text
+		if not best_event.is_empty():
+			highlights.append("THE HOUSE NOTICED: " + best_event)
+		if not worst_event.is_empty() and worst_event != best_event:
+			highlights.append("A PAINFUL DONATION: " + worst_event)
+		if highlights.is_empty():
+			highlights.append("A QUIET DAY. THE HOUSE IS ALMOST DISAPPOINTED.")
+	else:
+		highlights.append("NO SETTLED WAGERS. A FINANCIALLY RESPONSIBLE BUNCH.")
+	var quota_delta := final_wallet - quota
+	var margin_text := "AHEAD BY %s" % _money(quota_delta) if quota_delta >= 0 else "SHORT BY %s" % _money(absi(quota_delta))
+	highlights.append("QUOTA %s — FINAL WALLET %s / TARGET %s (%s)" % ["REACHED" if success else "MISSED", _money(final_wallet), _money(quota), margin_text])
+	if day_number == 10:
+		if success:
+			highlights.append("CONTRACT FULFILLED. THE HOUSE HAS NOTHING LEFT TO SAY.")
+		else:
+			var run_manager: Node = get_node_or_null("/root/RunManager")
+			var continuation_used := is_instance_valid(run_manager) and bool(run_manager.get("continuation_used"))
+			if not continuation_used:
+				var starting_wallet := int(_day_manager.get("starting_wallet")) if is_instance_valid(_day_manager) else 0
+				var house_advance := ceili(float(starting_wallet) * 0.5)
+				highlights.append("EXTRA LIFE: RETRY GRANTED. HOUSE ADVANCE +%s." % _money(house_advance))
+			else:
+				highlights.append("CONTRACT FAILED. THE HOUSE HAS CLOSED THE BOOKS.")
+	return {
+		"day": day_number,
+		"success": success,
+		"wallet": final_wallet,
+		"quota": quota,
+		"players": players,
+		"highlights": highlights,
+	}
+
+
+func _extract_event_amount(event_text: String) -> int:
+	var tokens := event_text.split(" ")
+	for token: String in tokens:
+		if not token.begins_with("$"):
+			continue
+		var cleaned := token.trim_prefix("$").replace(",", "")
+		if cleaned.is_valid_int():
+			return int(cleaned)
+	return 0
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_start_report(snapshot: Dictionary) -> void:
+	_report_snapshot = snapshot.duplicate(true)
+	_report_pending = false
+	_start_presentation()
+	report_started.emit()
+
+
+func _start_presentation() -> void:
+	if _report_running:
+		return
+	_report_running = true
+	_elapsed = 0.0
+	_skip_votes.clear()
+	_build_report_ui()
+	visible = true
+	_root.modulate.a = 0.0
+	var fade := create_tween()
+	fade.tween_property(_root, "modulate:a", 1.0, 0.45)
+	_title.position = Vector2(0.0, 220.0)
+	_title.modulate.a = 0.0
+	_subtitle.position = Vector2(0.0, 272.0)
+	_subtitle.modulate.a = 0.0
+	var title_tween := create_tween()
+	title_tween.tween_property(_title, "modulate:a", 1.0, 0.45)
+	title_tween.parallel().tween_property(_title, "position:y", 44.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	title_tween.parallel().tween_property(_subtitle, "modulate:a", 1.0, 0.45)
+	title_tween.parallel().tween_property(_subtitle, "position:y", 90.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(1.05).timeout
+	if not _report_running:
+		return
+	var notices_in := create_tween()
+	notices_in.tween_property(_left_column, "modulate:a", 1.0, 0.35)
+	await get_tree().create_timer(2.0).timeout
+	if not _report_running:
+		return
+	var left_tween := create_tween()
+	left_tween.set_parallel(true)
+	left_tween.tween_property(_left_column, "anchor_left", 0.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "anchor_right", 0.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_left", 44.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_right", 474.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_top", 125.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	left_tween.tween_property(_left_column, "offset_bottom", 525.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	await left_tween.finished
+	for child: Node in _left_column.get_children():
+		if child is Label:
+			(child as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	if not _report_running:
+		return
+	var graph_in := create_tween()
+	graph_in.tween_property(_graph, "modulate:a", 1.0, 0.55)
+	await graph_in.finished
+	if _graph.has_method("begin_draw"):
+		_graph.call("begin_draw")
+	_skip_label.modulate.a = 1.0
+
+
+func _process(delta: float) -> void:
+	if not _report_running:
+		return
+	_elapsed += delta
+	if not multiplayer.is_server():
+		return
+	var expected := multiplayer.get_peers().size() + 1
+	if _elapsed >= SKIP_VOTE_DELAY_SECONDS and _skip_votes.size() >= expected:
+		_broadcast_report_close()
+	elif _elapsed >= 13.0:
+		_broadcast_report_close()
+
+
+func _input(event: InputEvent) -> void:
+	if not _report_running or _elapsed < SKIP_VOTE_DELAY_SECONDS:
+		return
+	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_SPACE):
+		if multiplayer.is_server():
+			_skip_votes[multiplayer.get_unique_id()] = true
+			if _skip_votes.size() >= multiplayer.get_peers().size() + 1:
+				_broadcast_report_close()
+		else:
+			rpc_id(1, "_rpc_submit_skip_vote")
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_submit_skip_vote() -> void:
+	if not multiplayer.is_server() or not _report_running:
+		return
+	var sender := multiplayer.get_remote_sender_id()
+	if sender > 0 and multiplayer.get_peers().has(sender):
+		_skip_votes[sender] = true
+	if _skip_votes.size() >= multiplayer.get_peers().size() + 1:
+		_broadcast_report_close()
+
+
+@rpc("authority", "call_local", "reliable")
+func _broadcast_report_close() -> void:
+	if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		_rpc_close_report()
+	else:
+		rpc("_rpc_close_report")
+
+
+func _rpc_close_report() -> void:
+	if not _report_running:
+		return
+	_report_running = false
+	_report_pending = false
+	var fade := create_tween()
+	fade.tween_property(_root, "modulate:a", 0.0, 0.45)
+	await fade.finished
+	visible = false
+	if is_instance_valid(_root):
+		_root.queue_free()
+	_root = null
+	report_completed.emit()
+
+
+func present_for_transition() -> void:
+	if multiplayer.is_server():
+		if _report_pending and not _report_data_is_ready:
+			await report_data_ready
+		if _report_data_is_ready:
+			if multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+				_rpc_start_report(_report_snapshot)
+			else:
+				rpc("_rpc_start_report", _report_snapshot)
+			_report_data_is_ready = false
+	else:
+		if not _report_running:
+			await report_started
+	if _report_running:
+		await report_completed
+
+
+func _build_report_ui() -> void:
+	if is_instance_valid(_root):
+		_root.queue_free()
+	_root = Control.new()
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.008, 0.012, 0.019, 0.98)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(backdrop)
+	var frame := PanelContainer.new()
+	frame.anchor_left = 0.04
+	frame.anchor_top = 0.05
+	frame.anchor_right = 0.96
+	frame.anchor_bottom = 0.95
+	var style := StyleBoxFlat.new()
+	style.bg_color = COLOR_PANEL
+	style.border_color = Color(0.35, 0.29, 0.19, 0.8)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 24
+	style.content_margin_right = 24
+	style.content_margin_top = 20
+	style.content_margin_bottom = 20
+	frame.add_theme_stylebox_override("panel", style)
+	_root.add_child(frame)
+	var layout := Control.new()
+	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layout.custom_minimum_size = Vector2(1000, 600)
+	frame.add_child(layout)
+	_title = _make_label("DAY %02d" % int(_report_snapshot.get("day", 1)), 34, COLOR_GOLD, true)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.anchor_left = 0.0
+	_title.anchor_right = 1.0
+	_title.offset_top = 0
+	_title.offset_bottom = 48
+	layout.add_child(_title)
+	_subtitle = _make_label("DAILY PERFORMANCE REPORT", 12, COLOR_MUTED, true)
+	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_subtitle.anchor_left = 0
+	_subtitle.anchor_right = 1
+	_subtitle.offset_top = 272
+	_subtitle.offset_bottom = 294
+	layout.add_child(_subtitle)
+	_left_column = VBoxContainer.new()
+	_left_column.anchor_left = 0.5
+	_left_column.anchor_right = 0.5
+	_left_column.offset_left = -310.0
+	_left_column.offset_top = 170.0
+	_left_column.offset_right = 310.0
+	_left_column.offset_bottom = 560.0
+	_left_column.modulate.a = 0.0
+	_left_column.add_theme_constant_override("separation", 18)
+	layout.add_child(_left_column)
+	for item: String in _report_snapshot.get("highlights", []):
+		var notice := _make_label(item, 15, COLOR_TEXT, true)
+		notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		notice.custom_minimum_size.y = 58
+		_left_column.add_child(notice)
+	var verdict := _make_label("RESULT: %s" % ("QUOTA CLEARED" if bool(_report_snapshot.get("success", false)) else "QUOTA MISSED"), 16, COLOR_GOLD, true)
+	verdict.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_left_column.add_child(verdict)
+	var wallet_line := _make_label("WALLET  %s     QUOTA  %s" % [_money(int(_report_snapshot.get("wallet", 0))), _money(int(_report_snapshot.get("quota", 0)))], 13, COLOR_TEXT, false)
+	wallet_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_left_column.add_child(wallet_line)
+	_graph = _ReportGraph.new()
+	_graph.position = Vector2(510, 128)
+	_graph.size = Vector2(560, 430)
+	_graph.modulate.a = 0.0
+	_graph.set("series", _report_snapshot.get("players", []))
+	layout.add_child(_graph)
+	_skip_label = _make_label("PRESS [E] / [SPACE] — TEAM VOTE TO CONTINUE", 11, COLOR_MUTED, true)
+	_skip_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_skip_label.anchor_left = 0
+	_skip_label.anchor_right = 1
+	_skip_label.anchor_top = 1
+	_skip_label.anchor_bottom = 1
+	_skip_label.offset_top = -32
+	_skip_label.offset_bottom = -8
+	_skip_label.modulate.a = 0.0
+	layout.add_child(_skip_label)
+
+
+func _make_label(text_value: String, font_size: int, color: Color, bold: bool) -> Label:
+	var label := Label.new()
+	label.text = text_value
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	var font_path := "res://assets/fonts/JetBrainsMono-Bold.ttf" if bold else "res://assets/fonts/JetBrainsMonoNL-Regular.ttf"
+	var font := load(font_path) as Font
+	if is_instance_valid(font):
+		label.add_theme_font_override("font", font)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return label
+
+
+func _money(amount: int) -> String:
+	var digits := str(absi(amount))
+	var grouped := ""
+	while digits.length() > 3:
+		grouped = "," + digits.substr(digits.length() - 3, 3) + grouped
+		digits = digits.substr(0, digits.length() - 3)
+	grouped = digits + grouped
+	return ("-$" if amount < 0 else "$") + grouped
+
+
+class _ReportGraph extends Control:
+	const GRAPH_MUTED := Color(0.53, 0.57, 0.62)
+	const GRAPH_TEXT := Color(0.91, 0.92, 0.94)
+	var series: Array = []
+	var draw_progress := 0.0
+	var drawing := false
+
+	func begin_draw() -> void:
+		draw_progress = 0.0
+		drawing = true
+		set_process(true)
+
+	func _process(delta: float) -> void:
+		if drawing:
+			draw_progress = minf(1.0, draw_progress + delta * 0.48)
+			queue_redraw()
+			if draw_progress >= 1.0:
+				drawing = false
+				set_process(false)
+
+	func _draw() -> void:
+		var plot := Rect2(Vector2(42, 24), size - Vector2(64, 64))
+		draw_rect(plot, Color(0.025, 0.035, 0.048), true)
+		draw_line(Vector2(plot.position.x, plot.position.y + plot.size.y * 0.5), Vector2(plot.end.x, plot.position.y + plot.size.y * 0.5), Color(0.45, 0.47, 0.5, 0.6), 1.0)
+		for step in range(1, 4):
+			var y := plot.position.y + plot.size.y * float(step) / 4.0
+			draw_line(Vector2(plot.position.x, y), Vector2(plot.end.x, y), Color(0.28, 0.31, 0.35, 0.35), 1.0)
+		draw_string(ThemeDB.fallback_font, Vector2(0, plot.position.y + 5), "NET", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, GRAPH_MUTED)
+		var legend_y := plot.end.y + 18.0
+		var legend_x := plot.position.x
+		for player_value: Variant in series:
+			var player: Dictionary = player_value
+			var color := Color.from_string(str(player.get("color", "ffffff")), Color.WHITE)
+			var points: Array = player.get("points", [0])
+			var max_abs := 1.0
+			for other_player_value: Variant in series:
+				var other_player: Dictionary = other_player_value
+				for point_value: Variant in other_player.get("points", [0]):
+					max_abs = maxf(max_abs, absf(float(point_value)))
+			var path := PackedVector2Array()
+			for index in range(points.size()):
+				var x := plot.position.x + plot.size.x * float(index) / float(maxi(1, points.size() - 1))
+				var y := plot.position.y + plot.size.y * (0.5 - float(points[index]) / (max_abs * 1.15))
+				path.append(Vector2(x, clampf(y, plot.position.y, plot.end.y)))
+			var visible_count := maxi(2, ceili(float(path.size() - 1) * draw_progress) + 1)
+			var partial := PackedVector2Array()
+			for index in range(mini(visible_count, path.size())):
+				partial.append(path[index])
+			if partial.size() >= 2:
+				draw_polyline(partial, color, 3.0, true)
+				var endpoint: Vector2 = partial[partial.size() - 1]
+				draw_circle(endpoint, 4.0, color)
+				var final_total := int(player.get("total", 0))
+				draw_string(ThemeDB.fallback_font, endpoint + Vector2(-56, -9), _format_net(final_total), HORIZONTAL_ALIGNMENT_RIGHT, 54, 10, color)
+			if legend_x + 160 > size.x:
+				legend_x = plot.position.x
+				legend_y += 18
+			draw_circle(Vector2(legend_x + 4, legend_y - 4), 4, color)
+			draw_string(ThemeDB.fallback_font, Vector2(legend_x + 14, legend_y), str(player.get("name", "PLAYER")), HORIZONTAL_ALIGNMENT_LEFT, 145, 10, GRAPH_TEXT)
+			legend_x += 160
+
+	func _format_net(amount: int) -> String:
+		var digits := str(absi(amount))
+		var grouped := ""
+		while digits.length() > 3:
+			grouped = "," + digits.substr(digits.length() - 3, 3) + grouped
+			digits = digits.substr(0, digits.length() - 3)
+		grouped = digits + grouped
+		return ("-" if amount < 0 else "+") + "$" + grouped

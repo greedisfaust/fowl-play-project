@@ -1,0 +1,94 @@
+## Headless contract checks for the daily report's settled-wager accounting.
+extends SceneTree
+
+var _failed := false
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var report: Node = root.get_node_or_null("DayEndReportManager")
+	var wallet: Node = root.get_node_or_null("CasinoWallet")
+	var day_manager: Node = root.get_node_or_null("CasinoDayManager")
+	if not is_instance_valid(report) or not is_instance_valid(wallet) or not is_instance_valid(day_manager):
+		_finish(false, "Required report, wallet, or day-manager autoload is missing.")
+		return
+
+	var reset_result: Dictionary = wallet.call("begin_run", 1000)
+	_check(bool(reset_result.get("ok", false)), "Wallet test run initializes")
+	report.call("_on_day_state_changed", {"day_number": 1})
+	var day_result: Dictionary = day_manager.call("begin_casino_day", 1, 1000)
+	_check(bool(day_result.get("ok", false)), "Day 1 begins for report accounting")
+	var round_result: Dictionary = wallet.call("open_round", "report_test", "round_1")
+	_check(bool(round_result.get("ok", false)), "Report test round opens")
+	var wager_result: Dictionary = wallet.call("reserve_wager", 1, "report_test", "round_1", 100)
+	_check(bool(wager_result.get("ok", false)), "Report test wager is attributed to peer 1")
+	var wager_id := str(wager_result.get("wager_id", ""))
+	var lock_result: Dictionary = wallet.call("lock_round", "report_test", "round_1")
+	_check(bool(lock_result.get("ok", false)), "Report test round locks")
+	var payout_result: Dictionary = wallet.call("settle_round", "report_test", "round_1", {wager_id: 250})
+	_check(bool(payout_result.get("ok", false)), "Report test wager settles")
+
+	var snapshot: Dictionary = report.call("_build_report_snapshot", 1, false, 1150, 1750)
+	var players: Array = snapshot.get("players", [])
+	var host_player: Dictionary = {}
+	for player_value: Variant in players:
+		var player: Dictionary = player_value
+		if int(player.get("peer_id", 0)) == 1:
+			host_player = player
+	_check(not host_player.is_empty(), "Report includes the host player")
+	_check(int(host_player.get("total", 0)) == 150, "Report records gross return minus stake as net result")
+	var points: Array = host_player.get("points", [])
+	_check(points.size() == 2 and int(points[0]) == 0 and int(points[1]) == 150, "Report graph stores a cumulative series beginning at zero")
+	var highlights: Array = snapshot.get("highlights", [])
+	var has_best_win := false
+	for highlight_value: Variant in highlights:
+		if str(highlight_value).contains("WON $150"):
+			has_best_win = true
+	_check(has_best_win, "House commentary is derived from a real settled win")
+	report.call("_on_day_state_changed", {"day_number": 0})
+	report.call("_on_day_state_changed", {"day_number": 1})
+	var cleared: Dictionary = report.call("_build_report_snapshot", 1, false, 1000, 1750)
+	var cleared_players: Array = cleared.get("players", [])
+	var cleared_total := 0
+	for player_value: Variant in cleared_players:
+		var cleared_player: Dictionary = player_value
+		cleared_total += int(cleared_player.get("total", 0))
+	_check(cleared_total == 0, "Fresh run/day reset clears prior report totals")
+	var run_manager: Node = root.get_node_or_null("RunManager")
+	if is_instance_valid(run_manager):
+		run_manager.set("continuation_used", false)
+		var first_day_ten_failure: Dictionary = report.call("_build_report_snapshot", 10, false, 1000, 2200)
+		var first_failure_text := ""
+		for highlight_value: Variant in first_day_ten_failure.get("highlights", []):
+			first_failure_text += str(highlight_value) + " "
+		_check(first_failure_text.contains("EXTRA LIFE") and first_failure_text.contains("$500"), "First Day 10 failure reports the real 50% House continuation advance")
+		run_manager.set("continuation_used", true)
+		var final_day_ten_failure: Dictionary = report.call("_build_report_snapshot", 10, false, 1000, 2200)
+		var final_failure_text := ""
+		for highlight_value: Variant in final_day_ten_failure.get("highlights", []):
+			final_failure_text += str(highlight_value) + " "
+		_check(final_failure_text.contains("CONTRACT FAILED"), "Second Day 10 failure reports the final contract result")
+
+	if _failed:
+		quit(1)
+		return
+	print("DAY-END REPORT PASS: settled wager attribution, cumulative player series, real House highlights, and day reset")
+	quit(0)
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failed = true
+		push_error("DAY-END REPORT FAIL: %s" % label)
+
+
+func _finish(passed: bool, message: String) -> void:
+	if passed:
+		print("DAY-END REPORT PASS: %s" % message)
+		quit(0)
+	else:
+		push_error("DAY-END REPORT FAIL: %s" % message)
+		quit(1)
