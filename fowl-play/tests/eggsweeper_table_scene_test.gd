@@ -12,6 +12,8 @@ func _run() -> void:
 	root.add_child(table)
 	await process_frame
 	var visuals: Node3D = table.get_node("Visuals") as Node3D
+	var proximity_area: Area3D = table.get_node("ProximityArea") as Area3D
+	_check(proximity_area != null and (proximity_area.collision_mask & 16) != 0, "Proximity area detects player bodies on collision layer 16")
 	_check(visuals.scale.is_equal_approx(Vector3(0.85, 0.85, 0.85)), "Furniture footprint is reduced by 15 percent")
 	var cabinet_collision: StaticBody3D = visuals.get_node_or_null("CabinetCollision") as StaticBody3D
 	_check(is_instance_valid(cabinet_collision), "Furniture has a physical StaticBody3D")
