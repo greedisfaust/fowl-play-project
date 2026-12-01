@@ -5,7 +5,7 @@ Status: implementation, physical scene, CasinoManager registration, Godot 4.7.2 
 ## Decisions
 
 - European wheel: exactly 37 pockets, one green zero, numbers 0–36.
-- Full standard inside and outside betting coverage.
+- Simplified physical board: 37 straight-number buttons, three dozen buttons, and six outside-bet buttons (RED, BLACK, ODD, EVEN, 1–18, 19–36). The rules engine retains its complete European bet catalogue, but the physical board deliberately omits split/intersection bets, columns, and other extra placements.
 - Each player may place multiple separate wagers on the same shared spin.
 - The keypad confirms a chip value only. Each click on a physical betting position reserves one separate wager immediately.
 - Any nearby player may start the round. Starting locks every reserved wager.
@@ -52,14 +52,14 @@ Required children:
     │   │   │   └── ResultText          [MeshInstance3D with TextMesh]
     │   │   └── SpinControl
     │   │       └── TerminalButton      [shared terminal_button.tscn, button_id=SPIN]
-    │   └── BettingLayout               [157 authored positions, 75 readable labels]
+    │   └── BettingLayout               [46 shared TerminalButton instances: 37 numbers, 3 dozens, 6 outside bets]
     ├── ProximityArea                   [Area3D, collision_mask=16]
     │   └── CollisionShape3D
     ├── SlimWorldScreen                 [slim_world_screen.tscn]
     ├── BettingKeypad                   [betting_keypad.tscn]
     └── BettingTerminalDisplay          [betting_terminal_display.gd]
 
-The hierarchy above is a required binding contract. Decorative mesh names are your choice. The named nodes and metadata are not.
+The hierarchy above is a required binding contract. Decorative mesh names are your choice. The named nodes and metadata are not. Each physical bet is a shared `terminal_button.tscn` instance; the `Interactable` child carries `roulette_bet_type`, optional `roulette_selection`, and `roulette_spot_id` metadata.
 
 ### Wheel and physics requirements
 
