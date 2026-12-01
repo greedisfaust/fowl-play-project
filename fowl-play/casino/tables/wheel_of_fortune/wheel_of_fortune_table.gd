@@ -85,7 +85,10 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 	var limits: Dictionary = get_wager_limits()
 	var minimum: int = int(limits.get("minimum", 0))
 	var maximum: int = int(limits.get("maximum", 0))
-	var available: int = maxi(int(_wallet.call("get_snapshot").get("available_balance", 0)), 0)
+	if not is_instance_valid(_wallet) or not _wallet.has_method("get_snapshot"):
+		return _reject(peer_id, "The shared casino wallet is unavailable.")
+	var wallet_snapshot: Dictionary = _wallet.call("get_snapshot")
+	var available: int = maxi(int(wallet_snapshot.get("available_balance", 0)), 0)
 	if minimum <= 0 or maximum <= 0 or amount < minimum or amount > maximum or amount > available:
 		return _reject(peer_id, "Choose a wager within the current wallet and quota limits.")
 	_prepare_new_wager_presentation()
@@ -108,6 +111,23 @@ func _prepare_new_wager_presentation() -> void:
 		terminal_display.call("clear_presentation_override")
 	if is_instance_valid(visuals):
 		visuals.clear_result()
+
+## The shared terminal reads this before the spin from the confirmed selection
+## map. Once the host opens a real round, the base wallet records take precedence.
+func get_round_wagers() -> Array[Dictionary]:
+	if state == TableState.IDLE and not _selected_wagers.is_empty():
+		var selected_rows: Array[Dictionary] = []
+		for peer_value: Variant in _selected_wagers.keys():
+			var peer_id: int = int(peer_value)
+			selected_rows.append({
+				"wager_id": "wheel_selection_%d" % peer_id,
+				"peer_id": peer_id,
+				"stake": int(_selected_wagers[peer_id]),
+				"status": "reserved" if not _spinning else "locked",
+				"payload": {"source": "wheel_selection"},
+			})
+		return selected_rows
+	return super.get_round_wagers()
 
 func get_selected_wager(peer_id: int = 0) -> int:
 	return int(_selected_wagers.get(peer_id, 0))
