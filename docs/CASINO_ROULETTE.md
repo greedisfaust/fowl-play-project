@@ -1,6 +1,6 @@
 # European Roulette
 
-Status: European Roulette gameplay, wheel physics, and host/client replication were verified by the earlier regression suite. The simplified 46-button physical board redesign is now in source but has not yet had a Godot runtime/CI verification. Local rendered presentation, long-run outcome distribution, and broader multi-bettor network playtesting remain.
+Status: European Roulette gameplay, wheel physics, and host/client replication were verified by the earlier regression suite. The simplified 46-button board remains intact. This presentation pass adds a visible timber wheel housing, recessed ball-race bed, brass guide rails, rotating rotor disc, and central spindle as lightweight visual-only meshes. Fresh Godot runtime/CI verification and in-game eye-level inspection are still required.
 
 ## Decisions
 
@@ -60,6 +60,16 @@ Required children:
     └── BettingTerminalDisplay          [betting_terminal_display.gd]
 
 The hierarchy above is a required binding contract. Decorative mesh names are your choice. The named nodes and metadata are not. Each physical bet is a shared `terminal_button.tscn` instance; the `Interactable` child carries `roulette_bet_type`, optional `roulette_selection`, and `roulette_spot_id` metadata.
+
+### Physical wheel presentation
+
+The visual builder adds a lightweight presentation assembly around the authored physics:
+
+- A low-profile dark timber housing and brass lower trim make the wheel read as a complete casino machine.
+- A recessed dark-metal ball-race bed and two slim brass guide rails visibly frame the ball's path. The old tall upright ring remains removed so it cannot obscure the numbered rotor from first-person view.
+- A dark rotor disc, brass perimeter edge, inner accent band, and central spindle/cap are children of WheelRotor and rotate with the authoritative physics body.
+- The existing 37 numbered pocket surfaces and labels remain the visible pocket ring; no duplicate number ring, extra monitor, or decorative side structures are introduced.
+- All new geometry is visual-only. The existing 37 track-floor colliders, rails, deflectors, 37 pocket floors/lips/dividers, ball rigid body, settlement logic, and multiplayer snapshots remain the source of physical behavior.
 
 ### Wheel and physics requirements
 
