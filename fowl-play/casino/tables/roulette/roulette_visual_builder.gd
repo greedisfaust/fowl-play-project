@@ -450,9 +450,14 @@ func _make_pocket_sector_mesh(inner_radius: float, outer_radius: float, center_a
 	for step: int in range(steps):
 		var base: int = step * 2
 		indices.append_array(PackedInt32Array([base, base + 1, base + 2, base + 1, base + 3, base + 2]))
+	var normals := PackedVector3Array()
+	normals.resize(vertices.size())
+	for vertex_index: int in range(normals.size()):
+		normals[vertex_index] = Vector3.UP
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
