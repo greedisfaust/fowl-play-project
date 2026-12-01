@@ -372,6 +372,7 @@ func _settle_success(reason: String) -> void:
 		push_error("Eggsweeper payout failed: " + str(result.get("reason", "")))
 		return
 	_update_readout("%s  /  %s RETURN" % [reason, _money(payout)], _multiplier, "PAID TO  " + _owner_name)
+	_show_payout_terminal(_multiplier, payout, "CASHED OUT")
 	if multiplayer.multiplayer_peer != null:
 		_rpc_round_finished.rpc(reason, payout, true)
 	report_player_feedback(_owner_peer_id, "EGGSWEEPER CASH OUT  /  %s" % _money(payout), &"success")
@@ -447,6 +448,7 @@ func _rpc_round_finished(_reason: String, _payout: int, won: bool) -> void:
 		_show_failure_terminal(_owner_name, _stake)
 	else:
 		_update_readout("ROUND COMPLETE", _multiplier, "PAID TO  " + _owner_name)
+		_show_payout_terminal(_multiplier, _payout, "CASHED OUT")
 
 func _on_auto_resolution_requested(_table_id: String, _round_id: String, reason: String) -> void:
 	if state == TableState.RUNNING:
@@ -522,12 +524,12 @@ func _show_failure_terminal(owner_label: String, lost_amount: int) -> void:
 		&"failure"
 	)
 
-func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
+func _show_payout_terminal(multiplier: float, cashout_value: int, result_title: String = "CASH OUT VALUE") -> void:
 	if not is_instance_valid(terminal_display) or not terminal_display.has_method("show_game_result"):
 		return
 	terminal_display.call(
 		"show_game_result",
-		"CASHED OUT",
+		result_title,
 		_owner_name.to_upper(),
 		multiplier,
 		"RETURN  " + _money(cashout_value),
