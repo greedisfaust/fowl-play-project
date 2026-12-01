@@ -86,10 +86,38 @@ func _run() -> void:
 	_check(Rules.calculate_gross_return(100, &"low", null, 18) == 200, "low win returns 2x gross")
 	_check(Rules.calculate_gross_return(0, &"red", null, 17) == 0, "zero stake cannot pay")
 	_check(Rules.calculate_gross_return(100, &"red", null, 37) == 0, "invalid result cannot pay")
-	var safe_straight_stake: int = Rules.maximum_safe_stake(&"straight")
-	_check(safe_straight_stake * 36 <= Rules.MAX_INT64, "straight maximum safe stake fits a signed 64-bit gross return")
-	_check(Rules.calculate_gross_return(safe_straight_stake, &"straight", 17, 17) >= 0, "maximum safe straight stake can settle")
-	_check(Rules.calculate_gross_return(safe_straight_stake + 1, &"straight", 17, 17) == -1, "straight payout overflow is explicitly rejected")
+	var maximum_stake_cases: Dictionary = {
+		&"straight": [1, 1],
+		&"split": [[1, 2], 1],
+		&"street": [1, 1],
+		&"trio": [[0, 1, 2], 1],
+		&"corner": [1, 1],
+		&"first_four": [null, 1],
+		&"six_line": [1, 1],
+		&"dozen": [1, 1],
+		&"column": [1, 1],
+		&"red": [null, 1],
+		&"black": [null, 2],
+		&"odd": [null, 1],
+		&"even": [null, 2],
+		&"low": [null, 1],
+		&"high": [null, 19],
+	}
+	for bet_type: StringName in Rules.BET_GROSS_MULTIPLIERS.keys():
+		var test_case: Array = maximum_stake_cases[bet_type]
+		var selection: Variant = test_case[0]
+		var winning_number: int = int(test_case[1])
+		var multiplier: int = int(Rules.BET_GROSS_MULTIPLIERS[bet_type])
+		var safe_stake: int = Rules.maximum_safe_stake(bet_type)
+		_check(safe_stake == Rules.MAX_INT64 / multiplier, "%s uses exact integer stake division" % String(bet_type))
+		_check(
+			Rules.calculate_gross_return(safe_stake, bet_type, selection, winning_number) == safe_stake * multiplier,
+			"%s maximum safe stake settles without overflow" % String(bet_type)
+		)
+		_check(
+			Rules.calculate_gross_return(safe_stake + 1, bet_type, selection, winning_number) == -1,
+			"%s stake above the safe maximum is rejected" % String(bet_type)
+		)
 
 	var wagers: Array[Dictionary] = [
 		{"wager_id": "W1", "stake": 100, "status": "locked", "payload": {"bet_type": "straight", "selection": 17}},

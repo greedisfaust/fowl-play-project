@@ -84,3 +84,10 @@ The only missing implementation dependency is the editor-authored physical Roule
 ### Session 1 — 2026-12-01 — GPT-6
 - Did: created `feature/roulette-table` from the working six-table Wheel of Fortune branch; implemented European rules, table/wallet integration, separate player bets, batched colored chips, host-only physics ball/rotor controller, client transform interpolation, terminal profile, rules/table tests, debug watches, and scene documentation.
 - Stopped at: editor-authored physical Roulette scene is the remaining dependency. CasinoManager registration is intentionally deferred until that scene exists.
+
+### Session 2 — 2026-12-01 — Multiplayer replication review
+- Reviewed Roulette RPC paths against the existing BaseTable, Network, SharedWallet, Interactable, and shared keypad contracts.
+- Fixed client presentation refresh after replicated bet records and full chip-snapshot replacements. Clients now recalculate the local Spin control, betting hit zones, and terminal state whenever those wager visuals change; previously the replicated count changed without refreshing those controls.
+- Expanded maximum-safe-stake coverage across all 15 bet types. Confirmed GDScript integer/integer division is integer division; no floating-point payout-limit defect was present, so no unnecessary arithmetic workaround was introduced.
+- Confirmed selected-chip confirmation feedback already flows through BettingKeypadController._on_button_activated() and BaseTable.report_player_feedback(); did not add duplicate feedback.
+- Godot parser, casino test runner, physical wheel, and host/client runtime tests remain unrun in this environment.

@@ -182,7 +182,9 @@ static func expected_bet_placement_keys() -> Array[String]:
 static func maximum_safe_stake(bet_type: StringName) -> int:
 	if not BET_GROSS_MULTIPLIERS.has(bet_type):
 		return 0
-	return int(MAX_INT64 / int(BET_GROSS_MULTIPLIERS[bet_type]))
+	var multiplier: int = int(BET_GROSS_MULTIPLIERS[bet_type])
+	# Both operands are ints, so GDScript performs exact integer division here.
+	return MAX_INT64 / multiplier
 
 
 ## Gross return includes the original stake, matching CasinoWallet.settle_round().

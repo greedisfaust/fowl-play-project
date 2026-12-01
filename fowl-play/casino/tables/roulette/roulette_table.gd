@@ -292,6 +292,8 @@ func _rpc_sync_bet(record: Dictionary) -> void:
 	_replicated_bet_count += 1
 	if is_instance_valid(visuals):
 		visuals.add_chip_record(record)
+	# Bet replication also drives the local Spin control and terminal state.
+	_update_terminal_status()
 
 
 func start_spin(peer_id: int) -> Dictionary:
@@ -569,6 +571,8 @@ func _rpc_sync_chip_snapshot(records: Array[Dictionary]) -> void:
 	_replicated_bet_count = records.size()
 	if is_instance_valid(visuals):
 		visuals.set_chip_snapshot(records)
+	# A proximity refund can replace the full chip snapshot without a new bet RPC.
+	_update_terminal_status()
 
 
 func _on_bet_interacted(actor: Node, action: StringName, spot_id: String) -> void:
