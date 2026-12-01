@@ -135,25 +135,21 @@ func _run() -> void:
 			spot_bounds.append({"id": spot_id, "left": center.x - scaled_width * 0.5, "right": center.x + scaled_width * 0.5, "top": center.z - scaled_depth * 0.5, "bottom": center.z + scaled_depth * 0.5})
 		actual_keys[key] = true
 		type_counts[bet_type] = int(type_counts.get(bet_type, 0)) + 1
-	var expected: Array[String] = RULES.expected_bet_placement_keys()
+	var expected: Array[String] = RULES.expected_table_bet_placement_keys()
 	_check(actual_keys.size() == expected.size(), "Exactly 46 simplified betting positions are present")
-	_check(actual_spot_ids.size() == 157, "All 46 physical TerminalButton betting IDs are unique")
+	_check(actual_spot_ids.size() == 46, "All 46 physical TerminalButton betting IDs are unique")
 	for first_index: int in range(spot_bounds.size()):
 		for second_index: int in range(first_index + 1, spot_bounds.size()):
 			var first: Dictionary = spot_bounds[first_index]
 			var second: Dictionary = spot_bounds[second_index]
 			var overlap_x: float = minf(float(first.get("right", 0.0)), float(second.get("right", 0.0))) - maxf(float(first.get("left", 0.0)), float(second.get("left", 0.0)))
 			var overlap_z: float = minf(float(first.get("bottom", 0.0)), float(second.get("bottom", 0.0))) - maxf(float(first.get("top", 0.0)), float(second.get("top", 0.0)))
-			_check(overlap_x <= 0.001 or overlap_z <= 0.001, "Betting hit zones do not overlap: %s / %s" % [str(first.get("id", "")), str(second.get("id", ""))])
+			_check(overlap_x <= 0.001 or overlap_z <= 0.001, "Physical button hit zones do not overlap: %s / %s" % [str(first.get("id", "")), str(second.get("id", ""))])
 	for expected_key: String in expected:
-		_check(actual_keys.has(expected_key), "Authored betting layout includes " + expected_key)
-	_check(int(type_counts.get(&"straight", 0)) == 37, "37 straight-up positions exist")
-	_check(int(type_counts.get(&"split", 0)) == 60, "60 split positions exist")
-	_check(int(type_counts.get(&"street", 0)) == 12, "12 street positions exist")
-	_check(int(type_counts.get(&"trio", 0)) == 2, "2 zero-trio positions exist")
-	_check(int(type_counts.get(&"corner", 0)) == 22, "22 corner positions exist")
-	_check(int(type_counts.get(&"six_line", 0)) == 11, "11 six-line positions exist")
-	_check(int(type_counts.get(&"dozen", 0)) == 3 and int(type_counts.get(&"column", 0)) == 3, "Dozen and column positions exist")
+		_check(actual_keys.has(expected_key), "Authored simplified board includes " + expected_key)
+	_check(int(type_counts.get(&"straight", 0)) == 37, "37 number buttons exist")
+	_check(int(type_counts.get(&"split", 0)) == 0 and int(type_counts.get(&"street", 0)) == 0 and int(type_counts.get(&"trio", 0)) == 0 and int(type_counts.get(&"corner", 0)) == 0 and int(type_counts.get(&"six_line", 0)) == 0 and int(type_counts.get(&"first_four", 0)) == 0, "Split and intersection bets are removed from the physical board")
+	_check(int(type_counts.get(&"dozen", 0)) == 3 and int(type_counts.get(&"column", 0)) == 0, "Three dozen buttons remain and column bets are removed")
 	_check(int(type_counts.get(&"red", 0)) == 1 and int(type_counts.get(&"black", 0)) == 1 and int(type_counts.get(&"odd", 0)) == 1 and int(type_counts.get(&"even", 0)) == 1 and int(type_counts.get(&"low", 0)) == 1 and int(type_counts.get(&"high", 0)) == 1, "All six outside bets exist")
 
 	if is_instance_valid(visuals):
