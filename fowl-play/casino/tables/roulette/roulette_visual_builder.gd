@@ -374,14 +374,15 @@ func _build_wheel_presentation() -> void:
 	# The broad dark race is the visible stage for the ball. The two narrow
 	# brass rails frame it without the tall upright ring that previously blocked
 	# the view of the numbered rotor.
-	var race := _make_wheel_torus(track_radius, 0.062, 96)
-	_add_wheel_mesh(housing, "RouletteBallTrackBed", race, dark_metal, center + Vector3(0.0, track_y, 0.0))
+	var track_surface_y: float = track_y - ball_radius * 0.95
+	var race := _make_wheel_annulus(track_radius - 0.065, track_radius + 0.065, 96)
+	_add_wheel_mesh(housing, "RouletteBallTrackBed", race, dark_metal, center + Vector3(0.0, track_surface_y, 0.0))
 	var inner_rail := _make_wheel_torus(track_radius - 0.067, 0.012, 96)
-	_add_wheel_mesh(housing, "RouletteBallTrackInnerRail", inner_rail, pale_brass, center + Vector3(0.0, track_y + 0.014, 0.0))
+	_add_wheel_mesh(housing, "RouletteBallTrackInnerRail", inner_rail, pale_brass, center + Vector3(0.0, track_surface_y + 0.012, 0.0))
 	var outer_rail := _make_wheel_torus(track_radius + 0.067, 0.014, 96)
-	_add_wheel_mesh(housing, "RouletteBallTrackOuterRail", outer_rail, brass, center + Vector3(0.0, track_y + 0.012, 0.0))
-	var inner_felt := _make_wheel_torus(track_radius - 0.115, 0.018, 96)
-	_add_wheel_mesh(housing, "RouletteTrackInnerFelt", inner_felt, felt, center + Vector3(0.0, track_y - 0.012, 0.0))
+	_add_wheel_mesh(housing, "RouletteBallTrackOuterRail", outer_rail, brass, center + Vector3(0.0, track_surface_y + 0.012, 0.0))
+	var inner_felt := _make_wheel_annulus(track_radius - 0.15, track_radius - 0.085, 96)
+	_add_wheel_mesh(housing, "RouletteTrackInnerFelt", inner_felt, felt, center + Vector3(0.0, track_surface_y - 0.002, 0.0))
 
 	# All moving wheel details are children of the existing AnimatableBody3D,
 	# so the visible pocket disc and spindle rotate with the real physics rotor.
@@ -408,6 +409,34 @@ func _build_wheel_presentation() -> void:
 	spindle_cap.radial_segments = 32
 	spindle_cap.rings = 16
 	_add_wheel_mesh(wheel_rotor, "RouletteSpindleCap", spindle_cap, pale_brass, Vector3(0.0, 0.155, 0.0))
+
+
+func _make_wheel_annulus(inner_radius: float, outer_radius: float, segments: int) -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for index: int in range(segments):
+		var angle: float = float(index) / float(segments) * TAU
+		for radius: float in [inner_radius, outer_radius]:
+			vertices.append(Vector3(sin(angle) * radius, 0.0, cos(angle) * radius))
+			normals.append(Vector3.UP)
+			uvs.append(Vector2(sin(angle) * radius, cos(angle) * radius))
+		var next_index: int = (index + 1) % segments
+		var inner_a: int = index * 2
+		var outer_a: int = inner_a + 1
+		var inner_b: int = next_index * 2
+		var outer_b: int = inner_b + 1
+		indices.append_array(PackedInt32Array([inner_a, outer_a, inner_b, outer_a, outer_b, inner_b]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 func _make_wheel_torus(major_radius: float, tube_radius: float, segments: int) -> TorusMesh:
