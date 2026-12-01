@@ -1233,7 +1233,7 @@ metadata/roulette_spot_id = "dozen_3"
 material_override = SubResource("Mat_RouletteGreen")
 
 [node name="Spot_red" parent="Visuals/BettingLayout" unique_id=731272512 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.03, 1.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.03, 1.45)
 scale = Vector3(1.36, 1.36, 1.36)
 button_id = &"BET_RED"
 display_text = "RED"
@@ -1247,7 +1247,7 @@ metadata/roulette_spot_id = "red"
 material_override = SubResource("Mat_RouletteRed")
 
 [node name="Spot_black" parent="Visuals/BettingLayout" unique_id=1591599084 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, -0.03, 1.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, -0.03, 1.45)
 scale = Vector3(1.36, 1.36, 1.36)
 button_id = &"BET_BLACK"
 display_text = "BLACK"
@@ -1261,7 +1261,7 @@ metadata/roulette_spot_id = "black"
 material_override = SubResource("Mat_RouletteBlack")
 
 [node name="Spot_odd" parent="Visuals/BettingLayout" unique_id=377972767 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, -0.03, 1.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, -0.03, 1.45)
 scale = Vector3(1.36, 1.36, 1.36)
 button_id = &"BET_ODD"
 display_text = "ODD"
@@ -1275,7 +1275,7 @@ metadata/roulette_spot_id = "odd"
 material_override = SubResource("Mat_RouletteGreen")
 
 [node name="Spot_even" parent="Visuals/BettingLayout" unique_id=1185735055 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.03, 1.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.03, 1.45)
 scale = Vector3(1.36, 1.36, 1.36)
 button_id = &"BET_EVEN"
 display_text = "EVEN"
@@ -1289,7 +1289,7 @@ metadata/roulette_spot_id = "even"
 material_override = SubResource("Mat_RouletteGreen")
 
 [node name="Spot_low" parent="Visuals/BettingLayout" unique_id=1228692777 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, -0.03, 1.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, -0.03, 1.45)
 scale = Vector3(1.36, 1.36, 1.36)
 button_id = &"BET_LOW"
 display_text = "1-18"
@@ -1303,7 +1303,7 @@ metadata/roulette_spot_id = "low"
 material_override = SubResource("Mat_RouletteGreen")
 
 [node name="Spot_high" parent="Visuals/BettingLayout" unique_id=897177491 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.03, 1.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.03, 1.45)
 scale = Vector3(1.36, 1.36, 1.36)
 button_id = &"BET_HIGH"
 display_text = "19-36"
