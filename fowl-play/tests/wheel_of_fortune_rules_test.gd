@@ -18,7 +18,6 @@ func _run() -> void:
 	_check(int(distribution.get(2.0, 0)) == 4 and int(distribution.get(1.5, 0)) == 5, "2x and 1.5x prize frequencies match the wheel")
 	_check(int(distribution.get(1.0, 0)) == 2 and int(distribution.get(0.8, 0)) == 2, "1x and 0.8x frequencies match the wheel")
 	_check(int(distribution.get(0.5, 0)) == 4 and int(distribution.get(0.0, 0)) == 10, "0.5x and zero-return frequencies match the wheel")
-	_check(int(distribution.get(0.0, 0)) == 10, "ten zero-return wedges match the approved risk profile")
 	_check(is_equal_approx(Rules.theoretical_return_rate(), 1.784375), "published segment distribution has a 178.4375% gross return rate")
 	_check(is_equal_approx(Rules.theoretical_house_edge(), -0.784375), "player-friendly distribution has a negative house edge")
 	_check(Rules.calculate_gross_return(100, 0.0) == 0, "0x returns none of the stake")
