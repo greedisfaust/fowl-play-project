@@ -71,6 +71,12 @@ func _run() -> void:
 			has_player_streak = true
 	_check(has_player_streak, "Three consecutive wins produce player-specific commentary across different tables")
 
+	report.set("_combat_stats", {})
+	report.set("_report_pending", true)
+	report.call("_on_combat_knockdown", 1, 2)
+	report.set("_report_pending", false)
+	var captured_combat_stats: Dictionary = report.get("_combat_stats")
+	_check(int(captured_combat_stats.get(1, {}).get("dealt", 0)) == 1 and int(captured_combat_stats.get(2, {}).get("received", 0)) == 1, "Host knockdown events attribute attacker and victim correctly")
 	report.set("_combat_stats", {1: {"dealt": 2, "received": 1}})
 	var combat_announcements: Array = report.call("_build_house_announcements", [])
 	var has_combat_callout := false
