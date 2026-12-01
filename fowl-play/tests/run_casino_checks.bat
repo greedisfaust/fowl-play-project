@@ -33,6 +33,14 @@ echo Running BaseTable checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/base_table_test.gd
 if errorlevel 1 goto failed
 echo.
+echo Running casino manager checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/casino_manager_test.gd
+if errorlevel 1 goto failed
+echo.
+echo Running casino table spawner checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/casino_table_spawner_test.gd
+if errorlevel 1 goto failed
+echo.
 echo Running Chicken Cross rules checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/chicken_cross_rules_test.gd
 if errorlevel 1 goto failed
