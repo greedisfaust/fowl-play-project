@@ -214,6 +214,9 @@ func _run() -> void:
 				if track_child is MeshInstance3D and str(track_child.name).begins_with("TrackRailVisual_") and (track_child as MeshInstance3D).visible:
 					visible_rail_count += 1
 		_check(visible_rail_count == 37, "All 37 authored ball-track rail segments are visible")
+		_check(is_instance_valid(live_outer_track) and live_outer_track.find_children("BallTrackRampSupport_*", "CollisionShape3D", false, false).size() == 72, "Outer ball race has 72 physical ramp supports")
+		var first_track_support: CollisionShape3D = live_outer_track.get_node_or_null("BallTrackRampSupport_00") as CollisionShape3D if is_instance_valid(live_outer_track) else null
+		_check(is_instance_valid(first_track_support) and first_track_support.shape is BoxShape3D and first_track_support.transform.basis.z.y > 0.25, "Outer ball race collision slopes down toward the wheel center")
 		var classic_bowl: Node3D = wheel_assembly.get_node_or_null("ClassicRouletteBowl") as Node3D
 		_check(is_instance_valid(classic_bowl), "Wheel has a dedicated fixed wooden bowl assembly")
 		for bowl_part: String in ["BowlTimberBase", "BowlOuterTimberLip", "BowlOuterBrassInlay", "ContinuousBallTrackVisual", "BallTrackInnerBrassGuide", "BallTrackOuterBrassRim", "SlopedRouletteApron"]:
