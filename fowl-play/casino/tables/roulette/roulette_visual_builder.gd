@@ -370,9 +370,9 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 	# A continuous, visibly recessed track surface under the ball. The authored
 	# floor collision remains in place; this mesh only closes visual seams.
 	var track_surface := _make_annulus(0.755, 0.965, 144)
-	_add_roulette_mesh(bowl, "ContinuousBallTrackVisual", track_surface, dark_track, Vector3(0.0, 0.047, 0.0))
+	_add_roulette_mesh(bowl, "ContinuousBallTrackVisual", track_surface, dark_track, Vector3(0.0, 0.081, 0.0))
 	var track_inner := _make_torus(0.755, 0.018, 128)
-	_add_roulette_mesh(bowl, "BallTrackInnerBrassGuide", track_inner, pale_brass, Vector3(0.0, 0.075, 0.0))
+	_add_roulette_mesh(bowl, "BallTrackInnerBrassGuide", track_inner, pale_brass, Vector3(0.0, 0.085, 0.0))
 	var track_outer := _make_torus(0.955, 0.022, 128)
 	_add_roulette_mesh(bowl, "BallTrackOuterBrassRim", track_outer, brass, Vector3(0.0, 0.085, 0.0))
 	# The apron slopes inward from the ball track to the numbered rotor. It is
@@ -432,6 +432,14 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 	var black := _roulette_material(Color("#11151a"), 0.28, 0.3)
 	var green := _roulette_material(Color("#087548"), 0.18, 0.32)
 	var ivory := _roulette_material(Color("#f3e7c9"), 0.08, 0.32)
+	# The rotor's old hub and lip blocks were placeholder geometry. Keep the
+	# disc as a backing plate, darken it, and replace the hub with the turret.
+	var old_hub: MeshInstance3D = rotor.get_node_or_null("WheelHub") as MeshInstance3D
+	if is_instance_valid(old_hub):
+		old_hub.visible = false
+	var old_disc: MeshInstance3D = rotor.get_node_or_null("RotorVisualDisc") as MeshInstance3D
+	if is_instance_valid(old_disc):
+		old_disc.material_override = _roulette_material(Color("#382317"), 0.18, 0.32)
 	# Hide the tiny square tiles; replace them with 37 proper radial pocket
 	# compartments and retain the authored collision floors/frets.
 	for number: int in range(Rules.POCKET_COUNT):
@@ -441,6 +449,9 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 		var old_divider: MeshInstance3D = rotor.get_node_or_null("PocketDividerVisual_%02d" % number) as MeshInstance3D
 		if is_instance_valid(old_divider):
 			old_divider.visible = false
+		var old_lip: MeshInstance3D = rotor.get_node_or_null("PocketLipVisual_%02d" % number) as MeshInstance3D
+		if is_instance_valid(old_lip):
+			old_lip.visible = false
 		var angle: float = _pocket_angle_for_number(number)
 		var material: Material = green if number == 0 else (red if Rules.pocket_color(number) == &"red" else black)
 		var cup := MeshInstance3D.new()
