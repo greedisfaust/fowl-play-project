@@ -476,6 +476,9 @@ func _update_readout(status: String, multiplier: float, owner_text: String) -> v
 		terminal_display.call("refresh_display")
 
 func _update_terminal_status() -> void:
+	# A newly confirmed draft starts the next betting cycle. Remove the previous
+	# win/loss presentation immediately instead of waiting for the next START.
+	_restore_terminal_identity()
 	var amount: int = get_shared_selected_wager()
 	var status: String = "WAGER CONFIRMED  /  PRESS START" if amount > 0 else "ENTER WAGER  /  PRESS CONFIRM"
 	_update_readout(status, _multiplier, "PLAYER  " + (_nickname(_last_selected_peer_id) if _last_selected_peer_id > 0 else "UNASSIGNED"))
