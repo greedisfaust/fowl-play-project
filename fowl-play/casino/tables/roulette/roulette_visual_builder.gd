@@ -9,7 +9,7 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export var wheel_rotor_path: NodePath = ^"WheelAssembly/WheelRotor"
 @export var ball_spawn_path: NodePath = ^"WheelAssembly/BallSpawn"
 @export var pocket_anchors_path: NodePath = ^"WheelAssembly/WheelRotor/PocketAnchors"
-@export var betting_spots_root_path: NodePath = ^"BettingLayout"
+@export var betting_spots_root_path: NodePath = ^"../BettingControls"
 @export var spin_button_path: NodePath = ^"WheelAssembly/SpinControl/TerminalButton"
 @export var result_text_path: NodePath = ^"WheelAssembly/ResultPlaque/ResultText"
 @export var wheel_glow_path: NodePath = ^"WheelAssembly/WheelGlow"
@@ -89,6 +89,7 @@ func bind_scene() -> bool:
 	if not is_instance_valid(spin_interactable):
 		push_error("Roulette requires a TerminalButton with an Interactable at SpinControl/TerminalButton.")
 		return false
+	_configure_terminal_bet_buttons(spots_root)
 	_bind_betting_spots(spots_root)
 	if not _validate_complete_betting_layout():
 		return false
@@ -104,6 +105,94 @@ func bind_scene() -> bool:
 	clear_result()
 	_bound = true
 	return true
+
+
+func _configure_terminal_bet_buttons(root: Node3D) -> void:
+	var buttons: Array[Node] = []
+	_collect_terminal_buttons(root, buttons)
+	for button: Node in buttons:
+		var button_id: String = str(button.get("button_id")).to_upper()
+		var parts: PackedStringArray = button_id.split("_")
+		if parts.size() < 2 or parts[0] != "BET":
+			continue
+		var bet_type: StringName = &""
+		var selection: Variant = null
+		if parts[1] == "STRAIGHT" and parts.size() == 3 and parts[2].is_valid_int():
+			bet_type = &"straight"
+			selection = int(parts[2])
+		elif parts[1] == "DOZEN" and parts.size() == 3 and parts[2].is_valid_int():
+			bet_type = &"dozen"
+			selection = int(parts[2])
+		elif parts.size() == 2 and ["RED", "BLACK", "ODD", "EVEN", "LOW", "HIGH"].has(parts[1]):
+			bet_type = StringName(parts[1].to_lower())
+		if bet_type == &"" or not Rules.is_valid_bet(bet_type, selection):
+			push_warning("Roulette ignored unrecognized terminal button ID '%s'." % button_id)
+			continue
+		var interactable: Interactable = button.get_node_or_null("Interactable") as Interactable
+		if not is_instance_valid(interactable):
+			push_warning("Roulette button '%s' has no Interactable child." % button_id)
+			continue
+		interactable.set_meta("roulette_bet_type", String(bet_type))
+		interactable.set_meta("roulette_selection", selection)
+		interactable.set_meta("roulette_spot_id", button_id.trim_prefix("BET_").to_lower())
+		_style_betting_button(button, bet_type, selection)
+		var chip_anchor := button.get_node_or_null("ChipAnchor") as Node3D
+		if not is_instance_valid(chip_anchor):
+			chip_anchor = Node3D.new()
+			chip_anchor.name = "ChipAnchor"
+			button.add_child(chip_anchor)
+		chip_anchor.position = Vector3(0.0, 0.075, 0.0)
+
+
+func _collect_terminal_buttons(parent_node: Node, output: Array[Node]) -> void:
+	for child: Node in parent_node.get_children():
+		if child.get("button_id") != null:
+			output.append(child)
+		_collect_terminal_buttons(child, output)
+
+
+func _style_betting_button(button: Node, bet_type: StringName, selection: Variant) -> void:
+	var face_color := Color("#173c35")
+	if bet_type == &"straight":
+		match Rules.pocket_color(int(selection)):
+			&"green": face_color = Color("#168653")
+			&"red": face_color = Color("#b52c38")
+			_: face_color = Color("#20242b")
+	elif bet_type == &"red":
+		face_color = Color("#b52c38")
+	elif bet_type == &"black":
+		face_color = Color("#20242b")
+	elif bet_type == &"odd" or bet_type == &"even":
+		face_color = Color("#245c53")
+	elif bet_type == &"low" or bet_type == &"high":
+		face_color = Color("#80602c")
+	elif bet_type == &"dozen":
+		face_color = [Color("#245b50"), Color("#286b5a"), Color("#327663")][clampi(int(selection) - 1, 0, 2)]
+	var key_mesh := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
+	if is_instance_valid(key_mesh):
+		var key_material := StandardMaterial3D.new()
+		key_material.albedo_color = face_color
+		key_material.metallic = 0.28
+		key_material.roughness = 0.27
+		key_material.emission_enabled = true
+		key_material.emission = face_color * 0.32
+		key_material.emission_energy_multiplier = 0.42
+		key_mesh.material_override = key_material
+	var label := button.get_node_or_null("Visuals/ButtonKey/ButtonLabel") as MeshInstance3D
+	if is_instance_valid(label):
+		var label_material := StandardMaterial3D.new()
+		label_material.albedo_color = Color("#fff1d2")
+		label_material.emission_enabled = true
+		label_material.emission = Color("#f4d89a")
+		label_material.emission_energy_multiplier = 0.45
+		label.material_override = label_material
+	var housing := button.get_node_or_null("Visuals/ButtonHousing") as MeshInstance3D
+	if is_instance_valid(housing):
+		var housing_material := StandardMaterial3D.new()
+		housing_material.albedo_color = Color("#17191d")
+		housing_material.metallic = 0.68
+		housing_material.roughness = 0.3
+		housing.material_override = housing_material
 
 
 func _bind_betting_spots(root: Node3D) -> void:
@@ -123,6 +212,9 @@ func _bind_betting_spots(root: Node3D) -> void:
 		var anchor: Node3D = interactable.get_parent() as Node3D
 		if not is_instance_valid(anchor):
 			continue
+		var chip_anchor := anchor.get_node_or_null("ChipAnchor") as Node3D
+		if not is_instance_valid(chip_anchor):
+			continue
 		var spot_id: String = str(interactable.get_meta("roulette_spot_id", anchor.name)).strip_edges()
 		if spot_id.is_empty() or seen_ids.has(spot_id):
 			push_warning("Roulette ignored empty or duplicate spot ID '%s'." % spot_id)
@@ -134,6 +226,7 @@ func _bind_betting_spots(root: Node3D) -> void:
 			"selection": selection,
 			"interactable": interactable,
 			"anchor": anchor,
+			"chip_anchor": chip_anchor,
 		})
 		interactable.prompt_text = "BET %s" % spot_id.replace("_", " ").to_upper()
 
@@ -381,7 +474,7 @@ func _set_multimesh_data(instance: MultiMeshInstance3D, transforms: Array[Transf
 func _get_spot_anchor(spot_id: String) -> Node3D:
 	for spot: Dictionary in bet_spots:
 		if str(spot.get("spot_id", "")) == spot_id:
-			return spot.get("anchor") as Node3D
+			return spot.get("chip_anchor") as Node3D
 	return null
 
 
