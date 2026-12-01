@@ -26,11 +26,17 @@ func _run() -> void:
 	_check(wheel_rotor is AnimatableBody3D, "Wheel rotor is a physics-synchronized AnimatableBody3D")
 	_check(instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack") is StaticBody3D, "Outer ball track remains stationary")
 	var outer_track: Node = instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack")
-	_check(is_instance_valid(outer_track) and outer_track.get_child_count() == 37, "Outer track has a continuous 37-segment rail")
+	_check(is_instance_valid(outer_track), "Outer track node exists")
+	if is_instance_valid(outer_track):
+		_check(outer_track.find_children("OuterRail_*", "CollisionShape3D", false, false).size() == 37, "Outer track has 37 continuous rail segments")
+		_check(outer_track.find_children("TrackFloor_*", "CollisionShape3D", false, false).size() == 37, "Outer track has 37 overlapping floor segments")
+		_check(outer_track.find_children("TrackDeflector_*", "CollisionShape3D", false, false).size() == 6, "Six physical deflectors scatter the ball toward the wheel pockets")
 	if is_instance_valid(wheel_rotor):
 		_check(bool(wheel_rotor.get("sync_to_physics")), "Rotor collision moves on physics ticks")
 		_check(wheel_rotor.get_child_count() >= 37, "Wheel rotor contains its rotating pocket assembly")
 		_check(wheel_rotor.find_children("InnerGuard_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket inner guards exist")
+		_check(wheel_rotor.find_children("PocketFloor_*", "CollisionShape3D", false, false).size() == 37, "All 37 recessed pocket floors exist")
+		_check(wheel_rotor.find_children("PocketLip_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket entry lips exist")
 		_check(wheel_rotor.find_children("PocketDivider_*", "CollisionShape3D", false, false).size() == 37, "All 37 pocket separators exist")
 		_check(wheel_rotor.find_children("PocketSurface_*", "MeshInstance3D", false, false).size() == 37, "All 37 colored pocket surfaces exist")
 		_check(wheel_rotor.find_children("PocketLabel_*", "Label3D", false, false).size() == 37, "All 37 pocket numbers are visible")
@@ -56,7 +62,7 @@ func _run() -> void:
 		var number: int = european_order[pocket_index]
 		var pocket: Node3D = pocket_nodes.get(number) as Node3D
 		var angle: float = float(pocket_index) / float(european_order.size()) * TAU
-		var expected_position: Vector3 = Vector3(sin(angle) * 0.66, 0.149, cos(angle) * 0.66)
+		var expected_position: Vector3 = Vector3(sin(angle) * 0.66, 0.065, cos(angle) * 0.66)
 		_check(is_instance_valid(pocket) and pocket.position.distance_to(expected_position) < 0.002, "European wheel order places pocket %d correctly" % number)
 
 	var interactables: Array[Node] = []
