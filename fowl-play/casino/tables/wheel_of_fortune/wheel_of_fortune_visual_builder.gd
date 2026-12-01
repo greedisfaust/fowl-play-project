@@ -93,6 +93,10 @@ func play_spin(final_angle: float, duration: float = 7.2) -> void:
 	await _spin_tween.finished
 	_play_pointer_settle()
 
+func wait_for_spin() -> void:
+	if _spin_tween != null and _spin_tween.is_running():
+		await _spin_tween.finished
+
 func _play_pointer_settle() -> void:
 	if not is_instance_valid(_pointer_pivot):
 		return
