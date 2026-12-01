@@ -202,9 +202,19 @@ func _run() -> void:
 		_check(bool(instance.get("_visuals_ready")), "Visual builder binds the complete authored wheel and betting layout")
 		_check(visuals.get("bet_spots").size() == 46, "Visual builder binds all 46 betting positions")
 		var chip_mesh: CylinderMesh = visuals.get("_chip_base_mesh") as CylinderMesh
-		_check(is_instance_valid(chip_mesh) and chip_mesh.top_radius >= 0.017, "Player chips use the enlarged, more readable table scale")
+		_check(is_instance_valid(chip_mesh) and chip_mesh.top_radius >= 0.026, "Player chips are large enough to read clearly on the betting buttons")
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
+		_check(visuals.has_method("get_ball_tracking_number") and visuals.has_method("is_spin_active"), "Wheel exposes live tracking and physical spin-state checks")
 		var wheel_assembly: Node3D = instance.get_node("Visuals/WheelAssembly") as Node3D
+		_check(wheel_assembly.get_node_or_null("RouletteTrackRim") is MeshInstance3D, "A continuous brass rim replaces the segmented wire-like rail visuals")
+		var outer_track: Node = wheel_assembly.get_node_or_null("OuterTrack")
+		var visible_rail_count: int = 0
+		if is_instance_valid(outer_track):
+			for track_child: Node in outer_track.get_children():
+				if track_child is MeshInstance3D and str(track_child.name).begins_with("TrackRailVisual_") and (track_child as MeshInstance3D).visible:
+					visible_rail_count += 1
+		_check(visible_rail_count == 0, "The old upright wire-like rail meshes are hidden without removing collision containment")
+		_check(float(visuals.get("ball_radius")) >= 0.026, "Roulette ball is visibly enlarged")
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
 		var divider_shape: BoxShape3D = divider.shape as BoxShape3D
 		var ball_radius: float = float(visuals.get("ball_radius"))
