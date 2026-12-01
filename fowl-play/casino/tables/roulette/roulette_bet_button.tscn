@@ -9,6 +9,11 @@ albedo_color = Color(0.055, 0.047, 0.039, 1)
 metallic = 0.72
 roughness = 0.28
 
+[sub_resource type="StandardMaterial3D" id="BrassMaterial"]
+albedo_color = Color(0.68, 0.48, 0.22, 1)
+metallic = 0.86
+roughness = 0.24
+
 [sub_resource type="StandardMaterial3D" id="FaceMaterial"]
 albedo_color = Color(0.12, 0.28, 0.23, 1)
 metallic = 0.16
@@ -17,6 +22,10 @@ roughness = 0.38
 [sub_resource type="BoxMesh" id="HousingMesh"]
 material = SubResource("HousingMaterial")
 size = Vector3(0.225, 0.035, 0.175)
+
+[sub_resource type="BoxMesh" id="RimMesh"]
+material = SubResource("BrassMaterial")
+size = Vector3(0.225, 0.008, 0.175)
 
 [sub_resource type="BoxMesh" id="FaceMesh"]
 material = SubResource("FaceMaterial")
@@ -43,6 +52,10 @@ press_depth = 0.004
 [node name="ButtonHousing" type="MeshInstance3D" parent="Visuals"]
 position = Vector3(0, 0.017, 0)
 mesh = SubResource("HousingMesh")
+
+[node name="ButtonRim" type="MeshInstance3D" parent="Visuals"]
+position = Vector3(0, 0.039, 0)
+mesh = SubResource("RimMesh")
 
 [node name="ButtonKey" type="Node3D" parent="Visuals"]
 position = Vector3(0, 0.039, 0)
