@@ -58,6 +58,12 @@ func _exit_tree() -> void:
 ## Called by the shared keypad controller whenever any player edits the shared amount.
 func set_pending_wager_amount(amount: int) -> void:
 	_pending_wager_amount = maxi(amount, 0)
+	# As soon as a player starts entering the next wager on an idle table,
+	# replace the previous result screen with the normal betting interface.
+	if _presentation_override_active and _pending_wager_amount > 0 and is_instance_valid(table):
+		if int(table.get("state")) == BaseTable.TableState.IDLE:
+			_presentation_override_active = false
+			_presentation_override_markup = ""
 	refresh_display()
 
 func get_pending_wager_amount() -> int:
