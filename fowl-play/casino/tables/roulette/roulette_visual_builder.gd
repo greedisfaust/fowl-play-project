@@ -1,3 +1,4 @@
+@tool
 ## Binds the authored Roulette table and builds its numbered wheel, bowl collision, chips, and physical ball.
 extends Node3D
 class_name RouletteVisualBuilder
@@ -52,7 +53,18 @@ var _remote_target_rotor_angle: float = 0.0
 
 func _ready() -> void:
 	_rng.randomize()
+	if Engine.is_editor_hint():
+		# The editor preview and the runtime wheel use the exact same builder.
+		# Do not bind gameplay interactables, create chips, or spawn physics here.
+		call_deferred("_build_editor_wheel_preview")
+		return
 	bind_scene()
+
+
+func _build_editor_wheel_preview() -> void:
+	if not Engine.is_editor_hint() or not is_inside_tree():
+		return
+	_refine_wheel_track_visuals()
 
 
 func _process(delta: float) -> void:
