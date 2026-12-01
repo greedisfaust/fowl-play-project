@@ -25,12 +25,12 @@ func _run() -> void:
 		_check(Rules.is_valid_number(number) and number > 0, "red number %d is valid" % number)
 		_check(not seen_numbers.has(number), "red number %d is unique" % number)
 		seen_numbers[number] = true
-	_check(Rules.pocket_color(number) == &"red", "red number %d resolves red" % number)
+		_check(Rules.pocket_color(number) == &"red", "red number %d resolves red" % number)
 	for number: int in Rules.BLACK_NUMBERS:
 		_check(Rules.is_valid_number(number) and number > 0, "black number %d is valid" % number)
 		_check(not seen_numbers.has(number), "black number %d is unique" % number)
 		seen_numbers[number] = true
-	_check(Rules.pocket_color(number) == &"black", "black number %d resolves black" % number)
+		_check(Rules.pocket_color(number) == &"black", "black number %d resolves black" % number)
 	_check(seen_numbers.size() == 36, "red and black sets cover all non-zero pockets")
 
 	_check(Rules.numbers_for_bet(&"straight", 17) == [17], "straight bet covers one selected number")
