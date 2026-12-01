@@ -336,17 +336,17 @@ button_id = &"BET_STRAIGHT_36"
 display_text = "36"
 
 [node name="Dozen_1" parent="Visuals/BettingLayout/Dozens" unique_id=1909629816 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(0, 0, 1.55, 0, 1.55, 0, -2.72, 0, 0, 1.13, -0.03, -0.8855)
+transform = Transform3D(0, 0, 1.55, 0, 1.55, 0, -2.72, 0, 0, 1.07, -0.03, -0.8855)
 button_id = &"BET_DOZEN_1"
 display_text = "1ST 12"
 
 [node name="Dozen_2" parent="Visuals/BettingLayout/Dozens" unique_id=1098514962 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(0, 0, 1.55, 0, 1.55, 0, -2.72, 0, 0, 1.13, -0.03, 0.0065)
+transform = Transform3D(0, 0, 1.55, 0, 1.55, 0, -2.72, 0, 0, 1.07, -0.03, 0.0065)
 button_id = &"BET_DOZEN_2"
 display_text = "2ND 12"
 
 [node name="Dozen_3" parent="Visuals/BettingLayout/Dozens" unique_id=1481313452 instance=ExtResource("4_terminal_button")]
-transform = Transform3D(0, 0, 1.55, 0, 1.55, 0, -2.72, 0, 0, 1.13, -0.03, 0.8985)
+transform = Transform3D(0, 0, 1.55, 0, 1.55, 0, -2.72, 0, 0, 1.07, -0.03, 0.8985)
 button_id = &"BET_DOZEN_3"
 display_text = "3RD 12"
 
