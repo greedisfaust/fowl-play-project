@@ -80,7 +80,7 @@ func _run() -> void:
 	_check(Rules.calculate_gross_return(100, &"six_line", 16, 21) == 600, "six-line win returns 6x gross")
 	_check(Rules.calculate_gross_return(100, &"dozen", 2, 24) == 300, "dozen win returns 3x gross")
 	_check(Rules.calculate_gross_return(100, &"column", 3, 36) == 300, "column win returns 3x gross")
-	_check(Rules.calculate_gross_return(100, &"red", null, 17) == 200, "red win returns 2x gross")
+	_check(Rules.calculate_gross_return(100, &"red", null, 19) == 200, "red win returns 2x gross")
 	_check(Rules.calculate_gross_return(100, &"black", null, 0) == 0, "zero loses black")
 	_check(Rules.calculate_gross_return(100, &"even", null, 0) == 0, "zero loses even")
 	_check(Rules.calculate_gross_return(100, &"low", null, 18) == 200, "low win returns 2x gross")
@@ -120,17 +120,17 @@ func _run() -> void:
 		)
 
 	var wagers: Array[Dictionary] = [
-		{"wager_id": "W1", "stake": 100, "status": "locked", "payload": {"bet_type": "straight", "selection": 17}},
+		{"wager_id": "W1", "stake": 100, "status": "locked", "payload": {"bet_type": "straight", "selection": 19}},
 		{"wager_id": "W2", "stake": 50, "status": "locked", "payload": {"bet_type": "red"}},
 		{"wager_id": "W3", "stake": 75, "status": "locked", "payload": {"bet_type": "black"}},
 		{"wager_id": "W4", "stake": 200, "status": "locked", "payload": {"bet_type": "dozen", "selection": 2}},
 		{"wager_id": "W5", "stake": 999, "status": "reserved", "payload": {"bet_type": "straight", "selection": 17}},
 	]
-	var payouts: Dictionary = Rules.calculate_round_payouts(wagers, 17)
+	var payouts: Dictionary = Rules.calculate_round_payouts(wagers, 19)
 	_check(payouts.size() == 4, "only locked wagers are settled")
 	_check(int(payouts.get("W1", -1)) == 3600, "straight wager receives its own 36x gross return")
-	_check(int(payouts.get("W2", -1)) == 100, "red wager wins independently on 17")
-	_check(int(payouts.get("W3", -1)) == 0, "black wager loses on 17")
+	_check(int(payouts.get("W2", -1)) == 100, "red wager wins independently on 19")
+	_check(int(payouts.get("W3", -1)) == 0, "black wager loses on 19")
 	_check(int(payouts.get("W4", -1)) == 600, "second dozen wager wins on 17")
 	_check(Rules.calculate_round_payouts(wagers, 37).is_empty(), "invalid result cannot produce payouts")
 
