@@ -529,9 +529,16 @@ func _hide_legacy_rotor_meshes(rotor: Node) -> void:
 				(child as MeshInstance3D).visible = false
 				(child as MeshInstance3D).mesh = null
 			else:
-				child.queue_free()
+				rotor_child_detach_and_free(child)
 		elif child is Node:
 			_hide_legacy_rotor_meshes(child)
+
+
+func rotor_child_detach_and_free(child: Node) -> void:
+	var parent_node: Node = child.get_parent()
+	if is_instance_valid(parent_node):
+		parent_node.remove_child(child)
+	child.queue_free()
 
 
 func _pocket_angle_for_number(number: int) -> float:
