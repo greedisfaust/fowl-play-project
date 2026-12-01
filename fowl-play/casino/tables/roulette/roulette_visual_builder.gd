@@ -94,6 +94,7 @@ func bind_scene() -> bool:
 	if not _validate_complete_betting_layout():
 		return false
 	_bind_pocket_anchors(pocket_root)
+	_reinforce_ball_containment()
 	_refine_wheel_track_visuals()
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
 		push_error("Roulette needs valid betting spots and exactly 37 numbered pocket anchors.")
@@ -291,6 +292,30 @@ func _bind_pocket_anchors(root: Node3D) -> void:
 			push_error("Roulette is missing its authored PocketSurface_%02d." % number)
 			return
 		pocket_anchors.append(by_number[number])
+
+
+func _reinforce_ball_containment() -> void:
+	# The ball can be lifted above the original 0.42 m inner/outer wall height
+	# by a deflector collision. Raise only the authored colliders; add no meshes.
+	var inner_core: CollisionShape3D = get_node_or_null("WheelAssembly/WheelRotor/InnerCore") as CollisionShape3D
+	if is_instance_valid(inner_core) and inner_core.shape is CylinderShape3D:
+		var core_shape: CylinderShape3D = (inner_core.shape as CylinderShape3D).duplicate() as CylinderShape3D
+		core_shape.height = 0.60
+		inner_core.shape = core_shape
+		inner_core.position.y = 0.30
+	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
+	if not is_instance_valid(outer_track):
+		return
+	for child: Node in outer_track.get_children():
+		if not child is CollisionShape3D or not str(child.name).begins_with("OuterRail_"):
+			continue
+		var rail: CollisionShape3D = child as CollisionShape3D
+		if not rail.shape is BoxShape3D:
+			continue
+		var rail_shape: BoxShape3D = (rail.shape as BoxShape3D).duplicate() as BoxShape3D
+		rail_shape.size.y = 0.60
+		rail.shape = rail_shape
+		rail.position.y = 0.30
 
 
 func _refine_wheel_track_visuals() -> void:
