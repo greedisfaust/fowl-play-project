@@ -37,6 +37,33 @@ The Chicken Cross scene already contains the editor-authored `BettingTerminalDis
 - The title is large, bold, and left-aligned in a full-width header area. The description is directly beneath it and capped at two lines. A divider separates the header from the betting columns.
 - The first render is deferred until ScreenText completes its own initialization. Automatic scrolling is disabled for this fixed physical readout.
 
+## Shared game-result presentation
+
+All casino tables use the same result typography and color treatment through `ScreenText.build_game_result_markup()` and `BettingTerminalDisplay.show_game_result()`:
+
+- Multiplier: 250px, gold for a positive result and red for a loss.
+- Result headline without a multiplier: 250px.
+- Gross return / lost stake: 200px.
+- Supporting player, round, and wager detail: 64–68px.
+- A short gold, amber, or red terminal-background flash reinforces the outcome.
+- Result overrides survive ordinary terminal refreshes and clear when the next wager begins.
+
+Chicken Cross, Egg Plinko, Perya, and Eggsweeper use the shared `BettingTerminalDisplay` API. Cluckpot's compact cabinet adapter uses the same `ScreenText` markup builder so its four independent displays remain visually consistent. Eggsweeper distinguishes a live **CASH OUT VALUE** from a completed **CASHED OUT** result.
+
+To add a result to a table with a `BettingTerminalDisplay`, call:
+
+```gdscript
+terminal_display.show_game_result(
+    "CASHED OUT",
+    "PLAYER NAME",
+    2.5,
+    "RETURN  $2,500",
+    &"success"
+)
+```
+
+Use `-1.0` for the multiplier when the result has no multiplier. Supported outcomes are `&"success"`, `&"warning"`, and `&"failure"`.
+
 ## Keypad and confirmation behavior
 
 - Number buttons edit one shared pending amount. CLEAR resets it; BACKSPACE removes its final digit.
