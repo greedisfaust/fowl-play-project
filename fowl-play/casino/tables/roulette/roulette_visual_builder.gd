@@ -394,12 +394,7 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 		apron_tile.shape = apron_shape
 		apron_tile.position = Vector3(sin(angle) * 0.78, 0.025, cos(angle) * 0.78)
 		apron_tile.rotation.y = angle
-		var apron_body := StaticBody3D.new()
-		apron_body.name = "ApronSupportBody_%02d" % index
-		apron_body.collision_layer = 1
-		apron_body.collision_mask = 1
-		apron_body.add_child(apron_tile)
-		outer_track.add_child(apron_body)
+		outer_track.add_child(apron_tile)
 	# Eight classic metal diamonds/canoes, evenly spaced around the stator.
 	for index: int in range(8):
 		var angle: float = float(index) / 8.0 * TAU + PI / 8.0
@@ -416,18 +411,14 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 	# supplement the six authored deflectors without touching the rotor.
 	for index: int in range(8):
 		var angle: float = float(index) / 8.0 * TAU + PI / 8.0
-		var body := StaticBody3D.new()
-		body.name = "ApronDeflectorBody_%02d" % index
-		body.collision_layer = 1
-		body.collision_mask = 1
 		var shape := CollisionShape3D.new()
+		shape.name = "ApronDeflectorCollision_%02d" % index
 		var box := BoxShape3D.new()
 		box.size = Vector3(0.12, 0.055, 0.045)
 		shape.shape = box
 		shape.position = Vector3(sin(angle) * 0.785, 0.065, cos(angle) * 0.785)
 		shape.rotation.y = angle
-		body.add_child(shape)
-		outer_track.add_child(body)
+		outer_track.add_child(shape)
 
 
 func _build_classic_rotor(rotor: Node3D) -> void:
