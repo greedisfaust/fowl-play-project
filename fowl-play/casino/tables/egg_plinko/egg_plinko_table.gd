@@ -286,7 +286,6 @@ func _on_egg_animation_finished(egg_id: String) -> void:
 	if not _active_eggs.has(egg_id):
 		return
 	var record: Dictionary = _active_eggs[egg_id]
-	_show_egg_terminal_result(record)
 	if _is_authority():
 		var payouts: Dictionary = {str(record["wager_id"]): int(record["gross_return"])}
 		var settlement: Dictionary = _wallet.call("settle_round", table_id, str(record["round_id"]), payouts)
@@ -297,6 +296,9 @@ func _on_egg_animation_finished(egg_id: String) -> void:
 			var result_record: Dictionary = record.duplicate(true)
 			result_record["status"] = "settled"
 			_recent_results.append(result_record)
+			_show_egg_terminal_result(result_record)
+			if multiplayer.multiplayer_peer != null:
+				_rpc_show_egg_terminal_result.rpc(result_record)
 			while _recent_results.size() > 8:
 				_recent_results.pop_front()
 			egg_settled.emit(result_record, settlement.duplicate(true))
@@ -312,6 +314,11 @@ func _on_egg_animation_finished(egg_id: String) -> void:
 	_egg_nodes.erase(egg_id)
 	_publish_keypad_snapshot()
 	_update_terminal_status()
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_show_egg_terminal_result(record: Dictionary) -> void:
+	_show_egg_terminal_result(record)
 
 
 func _show_egg_terminal_result(record: Dictionary) -> void:
