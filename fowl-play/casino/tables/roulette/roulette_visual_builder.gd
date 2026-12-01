@@ -101,6 +101,7 @@ func bind_scene() -> bool:
 		return false
 	_create_chip_batch()
 	_create_betting_board_surface(spots_root)
+	_create_payout_legend(spots_root)
 	_create_premium_table_trim()
 	_create_ball()
 	spin_interactable.prompt_text = "START ROULETTE"
@@ -622,6 +623,37 @@ func _create_betting_board_surface(spots_root: Node3D) -> void:
 		var divider_x: float = 0.49 if guide_index == 0 else -0.49
 		guide.position = Vector3(divider_x, -0.0425, 0.3065)
 		spots_root.add_child(guide)
+
+
+func _create_payout_legend(spots_root: Node3D) -> void:
+	# Players should not have to guess what a placement pays. Keep the odds
+	# physically printed on the felt edge, separate from the round result plaque.
+	if not is_instance_valid(spots_root) or is_instance_valid(spots_root.get_node_or_null("RoulettePayoutLegend")):
+		return
+	var plaque_material := StandardMaterial3D.new()
+	plaque_material.albedo_color = Color("#101d19")
+	plaque_material.metallic = 0.42
+	plaque_material.roughness = 0.34
+	var plaque_mesh := BoxMesh.new()
+	plaque_mesh.size = Vector3(1.68, 0.018, 0.19)
+	var plaque := MeshInstance3D.new()
+	plaque.name = "RoulettePayoutLegend"
+	plaque.mesh = plaque_mesh
+	plaque.material_override = plaque_material
+	plaque.position = Vector3(0.0, -0.025, -1.355)
+	spots_root.add_child(plaque)
+	var legend := Label3D.new()
+	legend.name = "RoulettePayoutMultipliers"
+	legend.text = "PAYOUTS   NUMBER 35:1     DOZEN 2:1     EVEN-MONEY 1:1"
+	legend.font_size = 42
+	legend.pixel_size = 0.0017
+	legend.modulate = Color("#f4d9a1")
+	legend.outline_size = 5
+	legend.outline_modulate = Color("#090d0b")
+	legend.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	legend.position = Vector3(0.0, -0.012, -1.355)
+	legend.rotation.x = -PI * 0.5
+	spots_root.add_child(legend)
 
 
 func _create_premium_table_trim() -> void:
