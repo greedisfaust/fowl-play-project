@@ -1358,7 +1358,10 @@ size = Vector3(0.5, 4, 0.3)
 size = Vector3(0.5, 4, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_avd4j"]
-size = Vector3(0.5, 4, 0.3)
+size = Vector3(0.5, 0.9394531, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sq5eu"]
+size = Vector3(4.753418, 1.0510254, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ejv5"]
 size = Vector3(0.5, 4, 0.3)
@@ -5628,22 +5631,12 @@ size = Vector3(0.018, 0.004, 18.16)
 [sub_resource type="BoxMesh" id="BoxMesh_s0xqa"]
 size = Vector3(0.018, 0.004, 18.16)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yqvx"]
-transparency = 1
-cull_mode = 2
-depth_draw_mode = 2
-shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.08421053)
-
-[sub_resource type="QuadMesh" id="QuadMesh_edfn6"]
-size = Vector2(3.5, 4)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uywtx"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.12842105)
+albedo_color = Color(0, 0, 0, 0.08421053)
 
 [sub_resource type="QuadMesh" id="QuadMesh_mw8wp"]
 size = Vector2(3.5, 4)
@@ -5653,7 +5646,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.17263158)
+albedo_color = Color(0, 0, 0, 0.12842105)
 
 [sub_resource type="QuadMesh" id="QuadMesh_at8p0"]
 size = Vector2(3.5, 4)
@@ -5663,7 +5656,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.2168421)
+albedo_color = Color(0, 0, 0, 0.17263158)
 
 [sub_resource type="QuadMesh" id="QuadMesh_r01uk"]
 size = Vector2(3.5, 4)
@@ -5673,7 +5666,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.26105264)
+albedo_color = Color(0, 0, 0, 0.2168421)
 
 [sub_resource type="QuadMesh" id="QuadMesh_42tfj"]
 size = Vector2(3.5, 4)
@@ -5683,7 +5676,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.30526316)
+albedo_color = Color(0, 0, 0, 0.26105264)
 
 [sub_resource type="QuadMesh" id="QuadMesh_643vs"]
 size = Vector2(3.5, 4)
@@ -5693,7 +5686,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.34947369)
+albedo_color = Color(0, 0, 0, 0.30526316)
 
 [sub_resource type="QuadMesh" id="QuadMesh_amvb0"]
 size = Vector2(3.5, 4)
@@ -5703,7 +5696,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.3936842)
+albedo_color = Color(0, 0, 0, 0.34947369)
 
 [sub_resource type="QuadMesh" id="QuadMesh_xtbes"]
 size = Vector2(3.5, 4)
@@ -5713,7 +5706,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.43789473)
+albedo_color = Color(0, 0, 0, 0.3936842)
 
 [sub_resource type="QuadMesh" id="QuadMesh_g5yma"]
 size = Vector2(3.5, 4)
@@ -5723,7 +5716,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.48210526)
+albedo_color = Color(0, 0, 0, 0.43789473)
 
 [sub_resource type="QuadMesh" id="QuadMesh_pru5a"]
 size = Vector2(3.5, 4)
@@ -5733,7 +5726,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.5263158)
+albedo_color = Color(0, 0, 0, 0.48210526)
 
 [sub_resource type="QuadMesh" id="QuadMesh_dnrk0"]
 size = Vector2(3.5, 4)
@@ -5743,7 +5736,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.5705263)
+albedo_color = Color(0, 0, 0, 0.5263158)
 
 [sub_resource type="QuadMesh" id="QuadMesh_gkxex"]
 size = Vector2(3.5, 4)
@@ -5753,7 +5746,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.61473686)
+albedo_color = Color(0, 0, 0, 0.5705263)
 
 [sub_resource type="QuadMesh" id="QuadMesh_b8dei"]
 size = Vector2(3.5, 4)
@@ -5763,7 +5756,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.65894735)
+albedo_color = Color(0, 0, 0, 0.61473686)
 
 [sub_resource type="QuadMesh" id="QuadMesh_g5xaw"]
 size = Vector2(3.5, 4)
@@ -5773,7 +5766,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.7031579)
+albedo_color = Color(0, 0, 0, 0.65894735)
 
 [sub_resource type="QuadMesh" id="QuadMesh_ksesy"]
 size = Vector2(3.5, 4)
@@ -5783,7 +5776,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.7473684)
+albedo_color = Color(0, 0, 0, 0.7031579)
 
 [sub_resource type="QuadMesh" id="QuadMesh_ro0io"]
 size = Vector2(3.5, 4)
@@ -5793,7 +5786,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.79157895)
+albedo_color = Color(0, 0, 0, 0.7473684)
 
 [sub_resource type="QuadMesh" id="QuadMesh_4ia4l"]
 size = Vector2(3.5, 4)
@@ -5803,7 +5796,7 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.8357895)
+albedo_color = Color(0, 0, 0, 0.79157895)
 
 [sub_resource type="QuadMesh" id="QuadMesh_5aomp"]
 size = Vector2(3.5, 4)
@@ -5813,18 +5806,23 @@ transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 1)
+albedo_color = Color(0, 0, 0, 0.8357895)
 
 [sub_resource type="QuadMesh" id="QuadMesh_aeb47"]
 size = Vector2(3.5, 4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0fcil"]
-size = Vector3(3.5, 4, 0.25)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0fcil"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ty7f1"]
-albedo_color = Color(0.1254902, 0.14901961, 0.1882353, 1)
-metallic = 0.8
-roughness = 0.32
+[sub_resource type="QuadMesh" id="QuadMesh_ty7f1"]
+size = Vector2(3.5, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_46h2y"]
+size = Vector3(3.5, 4, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ic65s"]
 albedo_color = Color(0.1254902, 0.14901961, 0.1882353, 1)
@@ -5842,12 +5840,17 @@ metallic = 0.8
 roughness = 0.32
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_513gn"]
+albedo_color = Color(0.1254902, 0.14901961, 0.1882353, 1)
+metallic = 0.8
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rm3ps"]
 albedo_color = Color(0.10280716, 0.12345097, 0.15785909, 1)
 metallic = 0.25
 roughness = 0.8
 
 [sub_resource type="BoxMesh" id="BoxMesh_m7feo"]
-material = SubResource("StandardMaterial3D_513gn")
+material = SubResource("StandardMaterial3D_rm3ps")
 size = Vector3(0.025, 0.115555555, 0.012)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bd7kg"]
@@ -8290,6 +8293,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 2, -17)
 material_override = SubResource("StandardMaterial3D_6x7u6")
 mesh = SubResource("BoxMesh_avd4j")
 
+[node name="ElevatorLobby_East_Return2" type="MeshInstance3D" parent="Environment/Architecture/PerimeterWalls/_GeneratedApartmentWalls" unique_id=2076364302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.876709, 3.4744873, -17.281641)
+material_override = SubResource("StandardMaterial3D_6x7u6")
+mesh = SubResource("BoxMesh_sq5eu")
+
 [node name="ElevatorLobby_East_Return_Collision" type="StaticBody3D" parent="Environment/Architecture/PerimeterWalls/_GeneratedApartmentWalls" unique_id=1701252061]
 
 [node name="@CollisionShape3D@36692" type="CollisionShape3D" parent="Environment/Architecture/PerimeterWalls/_GeneratedApartmentWalls/ElevatorLobby_East_Return_Collision" unique_id=1184961440]
@@ -9937,11 +9945,11 @@ spot_range = 7.0
 spot_angle = 62.0
 
 [node name="Fixture_Downlight_01" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=553126450]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.4142135, -0.16, 1.4142135)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.041658, -0.16000009, 4.574565)
 light_color = Color(1, 0.78, 0.57, 1)
-light_energy = 1.15
-spot_range = 7.0
-spot_angle = 62.0
+light_energy = 15.0
+spot_range = 4096.0
+spot_angle = 87.5
 
 [node name="Fixture_Downlight_02" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=167831537]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.2246064e-16, -0.16, 2)
@@ -9957,6 +9965,25 @@ light_energy = 1.15
 spot_range = 7.0
 spot_angle = 62.0
 
+[node name="Fixture_Downlight_09" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=1213855050]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -12.51902, -0.16000009, 3.7630696)
+light_color = Color(1, 0.78, 0.57, 1)
+light_energy = 15.0
+spot_range = 10.0
+
+[node name="Fixture_Downlight_10" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=520428582]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -12.51902, -0.16000009, -3.8034837)
+light_color = Color(1, 0.78, 0.57, 1)
+light_energy = 6.0
+spot_range = 10.0
+spot_angle = 80.0
+
+[node name="Fixture_Downlight_11" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=123507987]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -12.51902, -0.16000009, -14.073078)
+light_color = Color(1, 0.78, 0.57, 1)
+light_energy = 15.0
+spot_range = 10.0
+
 [node name="Fixture_Downlight_04" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=1442666776]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2, -0.16, 2.4492127e-16)
 light_color = Color(1, 0.78, 0.57, 1)
@@ -9965,18 +9992,25 @@ spot_range = 7.0
 spot_angle = 62.0
 
 [node name="Fixture_Downlight_05" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=1887673462]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.4142135, -0.16, -1.4142135)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.130541, -0.16000009, 5.8160315)
 light_color = Color(1, 0.78, 0.57, 1)
-light_energy = 1.15
-spot_range = 7.0
-spot_angle = 62.0
+light_energy = 15.0
+spot_range = 21.82
+spot_angle = 80.69
 
 [node name="Fixture_Downlight_06" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=2028981355]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3.673819e-16, -0.16, -2)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.1371317, -0.16000009, -6.2294617)
 light_color = Color(1, 0.78, 0.57, 1)
-light_energy = 1.15
-spot_range = 7.0
-spot_angle = 62.0
+light_energy = 15.0
+spot_range = 282.173
+spot_angle = 80.47
+
+[node name="Fixture_Downlight_08" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=495590445]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.553011, -0.16000009, -6.2294617)
+light_color = Color(1, 0.78, 0.57, 1)
+light_energy = 15.0
+spot_range = 282.173
+spot_angle = 80.47
 
 [node name="Fixture_Downlight_07" type="SpotLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling/MainRoom_Grand_Circular_Fixture" unique_id=611520740]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.4142135, -0.16, -1.4142135)
@@ -9984,42 +10018,6 @@ light_color = Color(1, 0.78, 0.57, 1)
 light_energy = 1.15
 spot_range = 7.0
 spot_angle = 62.0
-
-[node name="MainRoom_Warm_Fill_-6_5_-4_8" type="OmniLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling" unique_id=798277813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.48, -4.8)
-light_color = Color(1, 0.82, 0.66, 1)
-light_energy = 0.62
-omni_range = 9.0
-
-[node name="MainRoom_Warm_Fill_-6_5_4_8" type="OmniLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling" unique_id=1725782012]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.48, 4.8)
-light_color = Color(1, 0.82, 0.66, 1)
-light_energy = 0.62
-omni_range = 9.0
-
-[node name="MainRoom_Warm_Fill_0_0_-4_8" type="OmniLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling" unique_id=1477210212]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.48, -4.8)
-light_color = Color(1, 0.82, 0.66, 1)
-light_energy = 0.62
-omni_range = 9.0
-
-[node name="MainRoom_Warm_Fill_0_0_4_8" type="OmniLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling" unique_id=542427598]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.48, 4.8)
-light_color = Color(1, 0.82, 0.66, 1)
-light_energy = 0.62
-omni_range = 9.0
-
-[node name="MainRoom_Warm_Fill_6_5_-4_8" type="OmniLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling" unique_id=35802909]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.48, -4.8)
-light_color = Color(1, 0.82, 0.66, 1)
-light_energy = 0.62
-omni_range = 9.0
-
-[node name="MainRoom_Warm_Fill_6_5_4_8" type="OmniLight3D" parent="Environment/Architecture/Ceiling/_GeneratedApartmentCeiling" unique_id=1050642235]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.48, 4.8)
-light_color = Color(1, 0.82, 0.66, 1)
-light_energy = 0.62
-omni_range = 9.0
 
 [node name="FloorFinish" type="Node3D" parent="Environment/Architecture" unique_id=328204367]
 script = ExtResource("6_6x7u6")
@@ -14700,108 +14698,108 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.
 [node name="HallwayVoid" type="Node3D" parent="." unique_id=895245131]
 script = ExtResource("4_a7ve1")
 
-[node name="_GeneratedHallwayVoid" type="Node3D" parent="HallwayVoid" unique_id=1448194062]
+[node name="_GeneratedHallwayVoid" type="Node3D" parent="HallwayVoid" unique_id=135233320]
 
-[node name="DarknessLayer_1" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1398387730]
+[node name="DarknessLayer_1" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=986382188]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 4.6684213)
-material_override = SubResource("StandardMaterial3D_5yqvx")
-mesh = SubResource("QuadMesh_edfn6")
-
-[node name="DarknessLayer_2" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1133224291]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 5.336842)
 material_override = SubResource("StandardMaterial3D_uywtx")
 mesh = SubResource("QuadMesh_mw8wp")
 
-[node name="DarknessLayer_3" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=718485294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 6.0052633)
+[node name="DarknessLayer_2" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1988790923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 5.336842)
 material_override = SubResource("StandardMaterial3D_dllni")
 mesh = SubResource("QuadMesh_at8p0")
 
-[node name="DarknessLayer_4" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1219721894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 6.673684)
+[node name="DarknessLayer_3" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=466614901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 6.0052633)
 material_override = SubResource("StandardMaterial3D_stfis")
 mesh = SubResource("QuadMesh_r01uk")
 
-[node name="DarknessLayer_5" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1956193330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 7.3421054)
+[node name="DarknessLayer_4" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1358223862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 6.673684)
 material_override = SubResource("StandardMaterial3D_xafkr")
 mesh = SubResource("QuadMesh_42tfj")
 
-[node name="DarknessLayer_6" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1914634930]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 8.010527)
+[node name="DarknessLayer_5" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1993126144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 7.3421054)
 material_override = SubResource("StandardMaterial3D_d6kli")
 mesh = SubResource("QuadMesh_643vs")
 
-[node name="DarknessLayer_7" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=418018766]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 8.678947)
+[node name="DarknessLayer_6" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=491121804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 8.010527)
 material_override = SubResource("StandardMaterial3D_elyep")
 mesh = SubResource("QuadMesh_amvb0")
 
-[node name="DarknessLayer_8" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1887794912]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 9.347368)
+[node name="DarknessLayer_7" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=402152242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 8.678947)
 material_override = SubResource("StandardMaterial3D_0x6re")
 mesh = SubResource("QuadMesh_xtbes")
 
-[node name="DarknessLayer_9" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1738867670]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 10.015789)
+[node name="DarknessLayer_8" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1046013160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 9.347368)
 material_override = SubResource("StandardMaterial3D_3c703")
 mesh = SubResource("QuadMesh_g5yma")
 
-[node name="DarknessLayer_10" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1836217652]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 10.684211)
+[node name="DarknessLayer_9" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=45070120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 10.015789)
 material_override = SubResource("StandardMaterial3D_t3pci")
 mesh = SubResource("QuadMesh_pru5a")
 
-[node name="DarknessLayer_11" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=110879044]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 11.352632)
+[node name="DarknessLayer_10" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1145049426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 10.684211)
 material_override = SubResource("StandardMaterial3D_a3wwf")
 mesh = SubResource("QuadMesh_dnrk0")
 
-[node name="DarknessLayer_12" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1756480116]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 12.021052)
+[node name="DarknessLayer_11" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=771926697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 11.352632)
 material_override = SubResource("StandardMaterial3D_m2rk0")
 mesh = SubResource("QuadMesh_gkxex")
 
-[node name="DarknessLayer_13" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=2134033326]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 12.689474)
+[node name="DarknessLayer_12" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1491358576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 12.021052)
 material_override = SubResource("StandardMaterial3D_jxexd")
 mesh = SubResource("QuadMesh_b8dei")
 
-[node name="DarknessLayer_14" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1217439208]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 13.357895)
+[node name="DarknessLayer_13" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1386285042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 12.689474)
 material_override = SubResource("StandardMaterial3D_8gn31")
 mesh = SubResource("QuadMesh_g5xaw")
 
-[node name="DarknessLayer_15" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=823992806]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 14.026316)
+[node name="DarknessLayer_14" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1087037455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 13.357895)
 material_override = SubResource("StandardMaterial3D_5dchk")
 mesh = SubResource("QuadMesh_ksesy")
 
-[node name="DarknessLayer_16" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1826684743]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 14.6947365)
+[node name="DarknessLayer_15" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=222394240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 14.026316)
 material_override = SubResource("StandardMaterial3D_hs8vy")
 mesh = SubResource("QuadMesh_ro0io")
 
-[node name="DarknessLayer_17" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1157732736]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 15.363158)
+[node name="DarknessLayer_16" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=2079386002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 14.6947365)
 material_override = SubResource("StandardMaterial3D_n4181")
 mesh = SubResource("QuadMesh_4ia4l")
 
-[node name="DarknessLayer_18" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1542443605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 16.031578)
+[node name="DarknessLayer_17" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1172572291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 15.363158)
 material_override = SubResource("StandardMaterial3D_cl1ni")
 mesh = SubResource("QuadMesh_5aomp")
 
-[node name="EndlessBlack" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1572931126]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 16.7)
+[node name="DarknessLayer_18" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1156958753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 16.031578)
 material_override = SubResource("StandardMaterial3D_hxtfu")
 mesh = SubResource("QuadMesh_aeb47")
 
-[node name="InvisibleVoidBarrier" type="StaticBody3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1055992191]
+[node name="EndlessBlack" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1060476108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 16.7)
+material_override = SubResource("StandardMaterial3D_0fcil")
+mesh = SubResource("QuadMesh_ty7f1")
+
+[node name="InvisibleVoidBarrier" type="StaticBody3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1457355634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 16.82)
 
-[node name="@CollisionShape3D@19859" type="CollisionShape3D" parent="HallwayVoid/_GeneratedHallwayVoid/InvisibleVoidBarrier" unique_id=846798602]
-shape = SubResource("BoxShape3D_0fcil")
+[node name="@CollisionShape3D@38932" type="CollisionShape3D" parent="HallwayVoid/_GeneratedHallwayVoid/InvisibleVoidBarrier" unique_id=104701218]
+shape = SubResource("BoxShape3D_46h2y")
 
 [node name="LobbyDevices" type="Node3D" parent="." unique_id=1827874865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.06533, 0.1, 3.2007825)
@@ -14810,16 +14808,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.06533, 0.1, 3.2007825)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.7432876, 2.088204, 5.360796)
 
 [node name="TopArmor" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/InnerArmor" parent_id_path=PackedInt32Array(70243720, 1276401181, 1934588388) index="0" unique_id=1642629032]
-material_override = SubResource("StandardMaterial3D_ty7f1")
-
-[node name="BottomArmor" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/InnerArmor" parent_id_path=PackedInt32Array(70243720, 1276401181, 1934588388) index="1" unique_id=1692322410]
 material_override = SubResource("StandardMaterial3D_ic65s")
 
-[node name="LeftArmor" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/InnerArmor" parent_id_path=PackedInt32Array(70243720, 1276401181, 1934588388) index="2" unique_id=1781666988]
+[node name="BottomArmor" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/InnerArmor" parent_id_path=PackedInt32Array(70243720, 1276401181, 1934588388) index="1" unique_id=1692322410]
 material_override = SubResource("StandardMaterial3D_1yhtf")
 
-[node name="RightArmor" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/InnerArmor" parent_id_path=PackedInt32Array(70243720, 1276401181, 1934588388) index="3" unique_id=978561599]
+[node name="LeftArmor" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/InnerArmor" parent_id_path=PackedInt32Array(70243720, 1276401181, 1934588388) index="2" unique_id=1781666988]
 material_override = SubResource("StandardMaterial3D_un7sl")
+
+[node name="RightArmor" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/InnerArmor" parent_id_path=PackedInt32Array(70243720, 1276401181, 1934588388) index="3" unique_id=978561599]
+material_override = SubResource("StandardMaterial3D_513gn")
 
 [node name="LeftVent" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails" parent_id_path=PackedInt32Array(70243720, 1276401181, 626883711) index="0" unique_id=622792050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1694, 0, 0.02)
@@ -14886,7 +14884,7 @@ material_override = SubResource("StandardMaterial3D_i40ur")
 mesh = SubResource("BoxMesh_qpfio")
 
 [node name="EngravedText" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/ControlPanel/IdentificationPlate" parent_id_path=PackedInt32Array(70243720, 1276401181, 1224424019) index="1" unique_id=129356557]
-transform = Transform3D(8192, 0, 0, 0, 8192, 0, 0, 0, 8192, 0.54, 0, 0.049)
+transform = Transform3D(16384, 0, 0, 0, 16384, 0, 0, 0, 16384, 0.54, 0, 0.049)
 mesh = SubResource("TextMesh_nektu")
 
 [node name="TopLeftFastener" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/Fasteners" parent_id_path=PackedInt32Array(70243720, 1276401181, 892892411) index="0" unique_id=357282570]
