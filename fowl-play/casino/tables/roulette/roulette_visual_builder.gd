@@ -19,7 +19,7 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export_range(0.01, 0.3, 0.005) var ball_mass: float = 0.045
 @export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 4.4
 @export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.12
-@export_range(0.5, 20.0, 0.1) var initial_rotor_speed: float = 6.4
+@export_range(0.5, 20.0, 0.1) var initial_rotor_speed: float = 5.4
 @export_range(0.1, 3.0, 0.05) var rotor_deceleration: float = 0.42
 @export_range(0.02, 0.15, 0.005) var pocket_capture_distance: float = 0.055
 @export_range(0.0, 0.2, 0.01) var ball_speed_variation: float = 0.08
@@ -407,8 +407,8 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 		diamond.position = Vector3(sin(angle) * 0.785, 0.058, cos(angle) * 0.785)
 		diamond.rotation.y = angle
 		bowl.add_child(diamond)
-	# Add subtle fixed diamond collision bodies to the existing stator. These
-	# supplement the six authored deflectors without touching the rotor.
+	# Add the eight matching fixed diamond collisions to the stator. They
+	# replace the disabled legacy blocks and never touch the rotating rotor.
 	for index: int in range(8):
 		var angle: float = float(index) / 8.0 * TAU + PI / 8.0
 		var shape := CollisionShape3D.new()
