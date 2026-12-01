@@ -295,41 +295,278 @@ func _bind_pocket_anchors(root: Node3D) -> void:
 
 
 func _reinforce_ball_containment() -> void:
-	# The ball can be lifted above the original 0.42 m inner/outer wall height
-	# by a deflector collision. Raise only the authored colliders; add no meshes.
-	var inner_core: CollisionShape3D = get_node_or_null("WheelAssembly/WheelRotor/InnerCore") as CollisionShape3D
-	if is_instance_valid(inner_core) and inner_core.shape is CylinderShape3D:
-		var core_shape: CylinderShape3D = (inner_core.shape as CylinderShape3D).duplicate() as CylinderShape3D
-		core_shape.height = 0.60
-		inner_core.shape = core_shape
-		inner_core.position.y = 0.30
-	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
+	# Keep the authored physical bowl and track. The wheel assembly is scaled
+	# uniformly by 0.64, so collision dimensions remain in its local space.
+	var outer_track: StaticBody3D = get_node_or_null("WheelAssembly/OuterTrack") as StaticBody3D
 	if not is_instance_valid(outer_track):
 		return
 	for child: Node in outer_track.get_children():
-		if not child is CollisionShape3D or not str(child.name).begins_with("OuterRail_"):
-			continue
-		var rail: CollisionShape3D = child as CollisionShape3D
-		if not rail.shape is BoxShape3D:
-			continue
-		var rail_shape: BoxShape3D = (rail.shape as BoxShape3D).duplicate() as BoxShape3D
-		rail_shape.size.y = 0.60
-		rail.shape = rail_shape
-		rail.position.y = 0.30
+		if child is CollisionShape3D and str(child.name).begins_with("OuterRail_"):
+			var rail: CollisionShape3D = child as CollisionShape3D
+			if rail.shape is BoxShape3D:
+				var rail_shape: BoxShape3D = (rail.shape as BoxShape3D).duplicate() as BoxShape3D
+				rail_shape.size.y = 0.52
+				rail.shape = rail_shape
+				rail.position.y = 0.26
 
 
 func _refine_wheel_track_visuals() -> void:
-	# Remove the generated upright ring that obscures the wheel in first-person.
-	# Keep the authored collision rails untouched; no replacement mesh is added.
+	# Remove the previous generated wire/ring experiments if this script is
+	# hot-reloaded in an existing editor session. The redo is a classic wheel:
+	# fixed wooden bowl, visible ball track, sloped apron, deflectors, numbered
+	# pocket cups, metal frets, and a central turret.
+	var assembly: Node3D = get_node_or_null("WheelAssembly") as Node3D
+	var rotor: Node3D = get_node_or_null("WheelAssembly/WheelRotor") as Node3D
 	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
-	if not is_instance_valid(outer_track):
+	if not is_instance_valid(assembly) or not is_instance_valid(rotor) or not is_instance_valid(outer_track):
 		return
+	for old_name: String in ["RouletteWheelHousing", "RouletteTrackRim", "NumberedPocketCups", "ContinuousBallRaceFloor", "InnerBallRaceCurb"]:
+		var old_node: Node = assembly.get_node_or_null(old_name)
+		if is_instance_valid(old_node):
+			old_node.queue_free()
+	# Restore the original authored track/floor/deflector artwork. Earlier
+	# experiments hid these pieces, which removed the actual roulette silhouette.
 	for child: Node in outer_track.get_children():
-		if child is MeshInstance3D and str(child.name).begins_with("TrackRailVisual_"):
-			(child as MeshInstance3D).visible = false
-	var generated_rim: Node = get_node_or_null("WheelAssembly/RouletteTrackRim")
-	if is_instance_valid(generated_rim):
-		generated_rim.queue_free()
+		if child is MeshInstance3D:
+			var visual: MeshInstance3D = child as MeshInstance3D
+			visual.visible = true
+			if str(visual.name).begins_with("TrackRailVisual_"):
+				visual.material_override = _roulette_material(Color("#b88b4a"), 0.82, 0.22)
+			elif str(visual.name).begins_with("TrackFloorVisual_"):
+				visual.material_override = _roulette_material(Color("#24282a"), 0.58, 0.3)
+			elif str(visual.name).begins_with("TrackDeflectorVisual_"):
+				visual.material_override = _roulette_material(Color("#e0bd78"), 0.86, 0.19)
+	_build_classic_bowl(assembly, outer_track)
+	_build_classic_rotor(rotor)
+
+
+func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
+	if assembly.get_node_or_null("ClassicRouletteBowl") != null:
+		return
+	var bowl := Node3D.new()
+	bowl.name = "ClassicRouletteBowl"
+	assembly.add_child(bowl)
+	var timber := _roulette_material(Color("#321b11"), 0.12, 0.3)
+	var dark_track := _roulette_material(Color("#202326"), 0.72, 0.24)
+	var brass := _roulette_material(Color("#c99c55"), 0.84, 0.2)
+	var pale_brass := _roulette_material(Color("#f0d69a"), 0.78, 0.18)
+	var green_felt := _roulette_material(Color("#123d30"), 0.08, 0.78)
+	# Broad wooden bowl lip and base, kept low so it reads as a machined wheel
+	# rather than a tall decorative cage.
+	var base := CylinderMesh.new()
+	base.top_radius = 1.015
+	base.bottom_radius = 1.035
+	base.height = 0.115
+	base.radial_segments = 128
+	_add_roulette_mesh(bowl, "BowlTimberBase", base, timber, Vector3(0.0, -0.055, 0.0))
+	var outer_wood := _make_torus(0.985, 0.045, 128)
+	_add_roulette_mesh(bowl, "BowlOuterTimberLip", outer_wood, timber, Vector3(0.0, 0.035, 0.0))
+	var brass_outer := _make_torus(0.985, 0.012, 128)
+	_add_roulette_mesh(bowl, "BowlOuterBrassInlay", brass_outer, brass, Vector3(0.0, 0.072, 0.0))
+	# A continuous, visibly recessed track surface under the ball. The authored
+	# floor collision remains in place; this mesh only closes visual seams.
+	var track_surface := _make_annulus(0.755, 0.965, 144)
+	_add_roulette_mesh(bowl, "ContinuousBallTrackVisual", track_surface, dark_track, Vector3(0.0, 0.047, 0.0))
+	var track_inner := _make_torus(0.755, 0.018, 128)
+	_add_roulette_mesh(bowl, "BallTrackInnerBrassGuide", track_inner, pale_brass, Vector3(0.0, 0.075, 0.0))
+	var track_outer := _make_torus(0.955, 0.022, 128)
+	_add_roulette_mesh(bowl, "BallTrackOuterBrassRim", track_outer, brass, Vector3(0.0, 0.085, 0.0))
+	# The apron slopes inward from the ball track to the numbered rotor. It is
+	# deliberately broad and green so the eight diamonds are easy to read.
+	var apron := _make_annulus(0.595, 0.755, 128)
+	_add_roulette_mesh(bowl, "SlopedRouletteApron", apron, green_felt, Vector3(0.0, 0.022, 0.0))
+	var apron_inner := _make_torus(0.595, 0.012, 128)
+	_add_roulette_mesh(bowl, "ApronInnerBrassEdge", apron_inner, brass, Vector3(0.0, 0.035, 0.0))
+	# Eight classic metal diamonds/canoes, evenly spaced around the stator.
+	for index: int in range(8):
+		var angle: float = float(index) / 8.0 * TAU + PI / 8.0
+		var diamond := MeshInstance3D.new()
+		diamond.name = "ApronDeflector_%02d" % index
+		var diamond_mesh := BoxMesh.new()
+		diamond_mesh.size = Vector3(0.12, 0.035, 0.052)
+		diamond.mesh = diamond_mesh
+		diamond.material_override = pale_brass
+		diamond.position = Vector3(sin(angle) * 0.685, 0.058, cos(angle) * 0.685)
+		diamond.rotation.y = angle
+		bowl.add_child(diamond)
+	# Add subtle fixed diamond collision bodies to the existing stator. These
+	# supplement the six authored deflectors without touching the rotor.
+	for index: int in range(8):
+		var angle: float = float(index) / 8.0 * TAU + PI / 8.0
+		var body := StaticBody3D.new()
+		body.name = "ApronDeflectorBody_%02d" % index
+		body.collision_layer = 1
+		body.collision_mask = 1
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(0.105, 0.055, 0.04)
+		shape.shape = box
+		shape.position = Vector3(sin(angle) * 0.685, 0.065, cos(angle) * 0.685)
+		shape.rotation.y = angle
+		body.add_child(shape)
+		outer_track.add_child(body)
+
+
+func _build_classic_rotor(rotor: Node3D) -> void:
+	if rotor.get_node_or_null("ClassicNumberedWheelhead") != null:
+		return
+	var wheelhead := Node3D.new()
+	wheelhead.name = "ClassicNumberedWheelhead"
+	rotor.add_child(wheelhead)
+	var brass := _roulette_material(Color("#d4ad68"), 0.86, 0.18)
+	var red := _roulette_material(Color("#a91f2b"), 0.18, 0.34)
+	var black := _roulette_material(Color("#11151a"), 0.28, 0.3)
+	var green := _roulette_material(Color("#087548"), 0.18, 0.32)
+	var ivory := _roulette_material(Color("#f3e7c9"), 0.08, 0.32)
+	# Hide the tiny square tiles; replace them with 37 proper radial pocket
+	# compartments and retain the authored collision floors/frets.
+	for number: int in range(Rules.POCKET_COUNT):
+		var old_surface: MeshInstance3D = rotor.get_node_or_null("PocketSurface_%02d" % number) as MeshInstance3D
+		if is_instance_valid(old_surface):
+			old_surface.visible = false
+		var angle: float = _pocket_angle_for_number(number)
+		var material: Material = green if number == 0 else (red if Rules.pocket_color(number) == &"red" else black)
+		var cup := MeshInstance3D.new()
+		cup.name = "NumberedCup_%02d" % number
+		cup.mesh = _make_pocket_prism(0.585, 0.735, angle, TAU / float(Rules.POCKET_COUNT) * 0.46, 0.018)
+		cup.material_override = material
+		wheelhead.add_child(cup)
+		# Brass fret: a narrow raised radial separator at every pocket boundary.
+		var fret := MeshInstance3D.new()
+		fret.name = "NumberedFret_%02d" % number
+		var fret_mesh := BoxMesh.new()
+		fret_mesh.size = Vector3(0.012, 0.045, 0.15)
+		fret.mesh = fret_mesh
+		fret.material_override = brass
+		fret.position = Vector3(sin(angle + PI / Rules.POCKET_COUNT) * 0.66, 0.052, cos(angle + PI / Rules.POCKET_COUNT) * 0.66)
+		fret.rotation.y = angle + PI / Rules.POCKET_COUNT
+		wheelhead.add_child(fret)
+		# Number plaques follow the standard European sequence around the rim.
+		var label: Label3D = rotor.get_node_or_null("PocketLabel_%02d" % number) as Label3D
+		if is_instance_valid(label):
+			var label_angle: float = angle
+			label.position = Vector3(sin(label_angle) * 0.775, 0.105, cos(label_angle) * 0.775)
+			label.rotation = Vector3(-PI * 0.5, 0.0, -label_angle)
+			label.font_size = 72
+			label.pixel_size = 0.00115
+			label.modulate = Color("#fff3d8")
+			label.outline_size = 6
+			label.outline_modulate = Color("#17120d")
+			label.visible = true
+	# Replace the flat cylinder hub with a recognisable central cone and turret.
+	var cone := CylinderMesh.new()
+	cone.top_radius = 0.12
+	cone.bottom_radius = 0.49
+	cone.height = 0.20
+	cone.radial_segments = 96
+	_add_roulette_mesh(wheelhead, "CentralRouletteCone", cone, timber_material(), Vector3(0.0, 0.075, 0.0))
+	var spindle := CylinderMesh.new()
+	spindle.top_radius = 0.075
+	spindle.bottom_radius = 0.11
+	spindle.height = 0.19
+	spindle.radial_segments = 48
+	_add_roulette_mesh(wheelhead, "CentralTurretStem", spindle, brass, Vector3(0.0, 0.22, 0.0))
+	var cap := SphereMesh.new()
+	cap.radius = 0.105
+	cap.height = 0.08
+	cap.radial_segments = 32
+	cap.rings = 16
+	_add_roulette_mesh(wheelhead, "CentralTurretCap", cap, ivory, Vector3(0.0, 0.34, 0.0))
+	var crown := _make_torus(0.12, 0.012, 48)
+	_add_roulette_mesh(wheelhead, "TurretGoldCollar", crown, brass, Vector3(0.0, 0.265, 0.0))
+
+
+func _pocket_angle_for_number(number: int) -> float:
+	var order: Array[int] = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26]
+	var index: int = order.find(number)
+	return float(index) / float(order.size()) * TAU
+
+
+func _make_pocket_prism(inner_radius: float, outer_radius: float, center_angle: float, half_angle: float, height: float) -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	var steps: int = 2
+	for layer: int in range(2):
+		var y: float = 0.018 if layer == 0 else 0.018 + height
+		for index: int in range(steps + 1):
+			var angle: float = center_angle - half_angle + (2.0 * half_angle) * float(index) / float(steps)
+			vertices.append(Vector3(sin(angle) * inner_radius, y, cos(angle) * inner_radius))
+			vertices.append(Vector3(sin(angle) * outer_radius, y, cos(angle) * outer_radius))
+			normals.append(Vector3.UP)
+			normals.append(Vector3.UP)
+	for index: int in range(steps):
+		var a: int = index * 2
+		var b: int = a + 1
+		var c: int = (index + 1) * 2
+		var d: int = c + 1
+		indices.append_array(PackedInt32Array([a, b, c, b, d, c]))
+		indices.append_array(PackedInt32Array([c, b, a, c, d, b]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_INDEX] = indices
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+func _make_annulus(inner_radius: float, outer_radius: float, segments: int) -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for index: int in range(segments):
+		var a: float = float(index) / float(segments) * TAU
+		var b: float = float(index + 1) / float(segments) * TAU
+		var base: int = vertices.size()
+		vertices.append_array(PackedVector3Array([
+			Vector3(sin(a) * inner_radius, 0.0, cos(a) * inner_radius),
+			Vector3(sin(a) * outer_radius, 0.0, cos(a) * outer_radius),
+			Vector3(sin(b) * inner_radius, 0.0, cos(b) * inner_radius),
+			Vector3(sin(b) * outer_radius, 0.0, cos(b) * outer_radius)
+		]))
+		normals.append_array(PackedVector3Array([Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP]))
+		indices.append_array(PackedInt32Array([base, base + 1, base + 2, base + 1, base + 3, base + 2]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_INDEX] = indices
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+func _make_torus(radius: float, tube: float, segments: int) -> TorusMesh:
+	var mesh := TorusMesh.new()
+	mesh.inner_radius = maxf(0.01, radius - tube)
+	mesh.outer_radius = radius + tube
+	mesh.rings = segments
+	mesh.ring_segments = 12
+	return mesh
+
+
+func _roulette_material(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = metallic
+	material.roughness = roughness
+	return material
+
+
+func timber_material() -> StandardMaterial3D:
+	return _roulette_material(Color("#4a2818"), 0.12, 0.32)
+
+
+func _add_roulette_mesh(parent_node: Node3D, mesh_name: String, mesh: Mesh, material: Material, mesh_position: Vector3) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.name = mesh_name
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position = mesh_position
+	parent_node.add_child(instance)
+	return instance
 
 
 func get_ball_tracking_number() -> int:
