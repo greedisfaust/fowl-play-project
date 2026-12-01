@@ -269,7 +269,7 @@ func spawn_tables_for_definitions(day_number: int, definitions: Array[CasinoGame
 static func get_daily_rotation_quadrant(day_number: int, slot_id: String) -> int:
 	var quadrant: int = _get_slot_day_rotation_hash(day_number, slot_id)
 	if day_number > 1:
-		var previous_quadrant: int = _get_slot_day_rotation_hash(day_number - 1, slot_id)
+		var previous_quadrant: int = get_daily_rotation_quadrant(day_number - 1, slot_id)
 		if quadrant == previous_quadrant:
 			var alternate_step: int = 1 + (_get_slot_day_rotation_hash(day_number + 17, slot_id) % 3)
 			quadrant = posmod(quadrant + alternate_step, 4)
