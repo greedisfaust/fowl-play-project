@@ -218,29 +218,36 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 
 	var result_index: int = _rng.randi_range(0, Rules.SEGMENT_COUNT - 1)
 	var full_turns: int = _rng.randi_range(minimum_full_turns, maxi(minimum_full_turns, maximum_full_turns))
-	var start_angle: float = visuals.wheel_rotor.rotation.z if is_instance_valid(visuals) and is_instance_valid(visuals.wheel_rotor) else 0.0
+	var start_angle: float = 0.0
+	if is_instance_valid(visuals) and is_instance_valid(visuals.wheel_rotor):
+		start_angle = fposmod(visuals.wheel_rotor.rotation.z, TAU)
+		visuals.wheel_rotor.rotation.z = start_angle
 	var final_angle: float = Rules.calculate_final_angle(start_angle, result_index, full_turns)
 	_spin_serial += 1
 	_spinning = true
 	_update_terminal_status()
 	var serial: int = _spin_serial
 	if multiplayer.multiplayer_peer != null:
-		_rpc_begin_spin.rpc(serial, result_index, final_angle, spin_duration)
-	_begin_spin_local(serial, result_index, final_angle, spin_duration, false)
+		_rpc_begin_spin.rpc(serial, result_index, start_angle, final_angle, spin_duration)
+	_begin_spin_local(serial, result_index, start_angle, final_angle, spin_duration, false)
 	call_deferred("_animate_and_settle", serial, result_index, final_angle, spin_duration)
 	return _success({"spinning": true, "serial": serial, "participant_count": accepted_count})
 
 @rpc("authority", "call_remote", "reliable")
-func _rpc_begin_spin(serial: int, result_index: int, final_angle: float, duration: float) -> void:
+func _rpc_begin_spin(serial: int, result_index: int, start_angle: float, final_angle: float, duration: float) -> void:
 	if serial <= _spin_serial or not Rules.is_valid_segment(result_index):
 		return
-	_begin_spin_local(serial, result_index, final_angle, duration, true)
+	_begin_spin_local(serial, result_index, start_angle, final_angle, duration, true)
 
-func _begin_spin_local(serial: int, _result_index: int, final_angle: float, duration: float, play_local_animation: bool = true) -> void:
+func _begin_spin_local(serial: int, _result_index: int, start_angle: float, final_angle: float, duration: float, play_local_animation: bool = true) -> void:
 	if serial < _spin_serial:
 		return
 	_spin_serial = serial
 	_spinning = true
+	if is_instance_valid(visuals) and is_instance_valid(visuals.wheel_rotor):
+		# Keep the transform angle bounded and align late-joining peers to the
+		# same starting orientation before their deterministic local tween.
+		visuals.wheel_rotor.rotation.z = start_angle
 	_update_terminal_status()
 	if play_local_animation and is_instance_valid(visuals):
 		visuals.play_spin(final_angle, duration)
