@@ -30,9 +30,9 @@ func _ready() -> void:
 	_owner_text = get_node_or_null("Readout/OwnerText") as MeshInstance3D
 
 func _create_state_materials() -> void:
-	_idle_material = _make_material(Color("#d5a64e"), Color("#d5a64e"), 0.28)
+	_idle_material = _make_material(Color("#171a20"), Color("#242a33"), 0.04)
 	_gold_material = _make_material(Color("#f4c85b"), Color("#ffc94d"), 1.7)
-	_bomb_material = _make_material(Color("#261c25"), Color("#a83245"), 0.9)
+	_bomb_material = _make_material(Color("#641923"), Color("#ed3548"), 1.25)
 	_start_material = _make_material(Color("#0e543d"), Color("#1b8c60"), 0.24)
 	_cashout_material = _make_material(Color("#78501d"), Color("#c58a35"), 0.22)
 
@@ -109,6 +109,47 @@ func set_tile_revealed(index: int, is_golden: bool) -> void:
 	var interactable: Node = button.get("interactable")
 	if is_instance_valid(interactable):
 		interactable.set("prompt_text", "GOLDEN EGG FOUND" if is_golden else "BOMB REVEALED")
+	if not is_golden:
+		_spawn_bomb_burst(button)
+
+func _spawn_bomb_burst(button: Node3D) -> void:
+	if not is_instance_valid(button):
+		return
+	var particles := GPUParticles3D.new()
+	particles.name = "EggsweeperBombBurst"
+	particles.amount = 26
+	particles.lifetime = 0.58
+	particles.one_shot = true
+	particles.explosiveness = 1.0
+	particles.local_coords = false
+
+	var process_material := ParticleProcessMaterial.new()
+	process_material.direction = Vector3.UP
+	process_material.spread = 180.0
+	process_material.initial_velocity_min = 1.8
+	process_material.initial_velocity_max = 4.2
+	process_material.gravity = Vector3(0.0, -2.8, 0.0)
+	process_material.scale_min = 0.035
+	process_material.scale_max = 0.075
+	process_material.color = Color("#ff3b2f")
+	particles.process_material = process_material
+
+	var particle_mesh := SphereMesh.new()
+	particle_mesh.radius = 0.035
+	particle_mesh.height = 0.07
+	var particle_material := StandardMaterial3D.new()
+	particle_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	particle_material.albedo_color = Color("#ff4a32")
+	particle_material.emission_enabled = true
+	particle_material.emission = Color("#ff2a1b")
+	particle_material.emission_energy_multiplier = 1.6
+	particle_mesh.material = particle_material
+	particles.draw_pass_1 = particle_mesh
+
+	add_child(particles)
+	particles.global_position = button.global_position + Vector3.UP * 0.12
+	particles.finished.connect(particles.queue_free)
+	particles.emitting = true
 
 func set_round_readout(status: String, multiplier: float, owner_text: String) -> void:
 	_set_text(_status_text, status)
