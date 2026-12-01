@@ -33,16 +33,15 @@ Required root:
 Required children:
 
     RouletteTable
-    ├── Visuals                         [table frame + collision]
-    │   ├── TableCollision              [StaticBody3D, tabletop/body/four legs]
-    │   ├── Visuals                         [roulette_visual_builder.gd]
+    ├── Visuals                         [roulette_visual_builder.gd]
+    │   ├── TableCollision              [StaticBody3D: body, tabletop, four legs]
     │   ├── WheelAssembly
-    │   │   ├── OuterTrack              [StaticBody3D, segmented stationary track, rails, deflectors]
-    │   │   ├── WheelRotor              [AnimatableBody3D]
+    │   │   ├── WheelSupport            [pedestal beneath the wheel]
+    │   │   ├── OuterTrack              [StaticBody3D: segmented track, rails, six deflectors]
+    │   │   ├── WheelRotor              [AnimatableBody3D, sync_to_physics=true]
     │   │   │   ├── rotating pocket disc and hub
     │   │   │   ├── 37 recessed pocket floors and colored surfaces
-│   │   │   ├── visible European pocket numbers in standard wheel order
-    │   │   │   ├── pocket entry lips, separators, and one inner core
+    │   │   │   ├── pocket entry lips and separators
     │   │   │   └── PocketAnchors
     │   │   │       ├── Pocket_00        [Marker3D, metadata roulette_number=0]
     │   │   │       ├── Pocket_01        [Marker3D, metadata roulette_number=1]
@@ -53,7 +52,7 @@ Required children:
     │   │   │   └── ResultText          [MeshInstance3D with TextMesh]
     │   │   └── SpinControl
     │   │       └── TerminalButton      [shared terminal_button.tscn, button_id=SPIN]
-    │   └── BettingLayout               [157 authored bet positions, 75 readable labels]
+    │   └── BettingLayout               [157 authored positions, 75 readable labels]
     ├── ProximityArea                   [Area3D, collision_mask=16]
     │   └── CollisionShape3D
     ├── SlimWorldScreen                 [slim_world_screen.tscn]
