@@ -18,6 +18,7 @@ func _run() -> void:
 	if not is_instance_valid(instance):
 		quit(1)
 		return
+	root.add_child(instance)
 	_check(instance.get_script() == TABLE, "Roulette scene root uses RouletteTable")
 	var visuals: Node = instance.get_node_or_null("Visuals")
 	_check(is_instance_valid(visuals) and visuals.get_script() == BUILDER, "Visuals uses RouletteVisualBuilder")
@@ -88,7 +89,7 @@ func _run() -> void:
 		if not interactable.has_meta("roulette_bet_type"):
 			continue
 		var bet_type: StringName = StringName(str(interactable.get_meta("roulette_bet_type")))
-		var selection: Variant = interactable.get_meta("roulette_selection", null)
+		var selection: Variant = interactable.get_meta("roulette_selection") if interactable.has_meta("roulette_selection") else null
 		var key: String = RULES.bet_placement_key(bet_type, selection)
 		_check(RULES.is_valid_bet(bet_type, selection), "Every authored betting position is a valid roulette bet")
 		_check(not actual_keys.has(key), "Betting positions do not duplicate a standard coverage")
@@ -126,7 +127,7 @@ func _run() -> void:
 	_check(int(type_counts.get(&"red", 0)) == 1 and int(type_counts.get(&"black", 0)) == 1 and int(type_counts.get(&"odd", 0)) == 1 and int(type_counts.get(&"even", 0)) == 1 and int(type_counts.get(&"low", 0)) == 1 and int(type_counts.get(&"high", 0)) == 1, "All six outside bets exist")
 
 	if is_instance_valid(visuals):
-		_check(bool(visuals.call("bind_scene")), "Visual builder binds the complete authored wheel and betting layout")
+		_check(bool(instance.get("_visuals_ready")), "Visual builder binds the complete authored wheel and betting layout")
 		_check(visuals.get("bet_spots").size() == 157, "Visual builder binds all 157 betting positions")
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
 
