@@ -16,6 +16,7 @@ func _run() -> void:
 	var wallet: Node = root.get_node("CasinoWallet")
 	_check_result(wallet.call("begin_run", 1000), true, "Initialize wallet for Roulette settlement test")
 	_test_multiple_independent_bets(wallet)
+	_test_spin_start_clears_selected_chip_values(wallet)
 	_test_departure_refunds(wallet)
 	_test_day_end_void_refund(wallet)
 	if _failed:
@@ -64,6 +65,22 @@ func _test_multiple_independent_bets(wallet: Node) -> void:
 	_check_result(table.call("settle_round", payouts), true, "The shared Roulette round settles atomically")
 	_check(int(wallet.call("get_snapshot").get("available_balance", 0)) == 4500, "Wallet receives the sum of all gross returns")
 	_check(int(table.get("state")) == 0 and str(table.get("current_round_id")) == "", "Settled Roulette round returns to IDLE")
+	var visuals: Node = table.get("visuals") as Node
+	table.free()
+	if is_instance_valid(visuals):
+		visuals.free()
+
+
+func _test_spin_start_clears_selected_chip_values(wallet: Node) -> void:
+	_check_result(wallet.call("begin_run", 1000), true, "Reset wallet for replicated spin-start test")
+	var table: Node3D = _create_table("roulette_spin_sync_test")
+	_check_result(table.call("enter_proximity", 1), true, "Player enters replicated spin-start test table")
+	_check_result(table.call("set_selected_wager", 1, 100), true, "Player selects a chip value before the spin")
+	_check(int(table.call("get_selected_wager", 1)) == 100, "Selected chip value is present before spin-start replication")
+	# Call the authority RPC handler directly to exercise the client-side state transition.
+	table.call("_rpc_begin_spin", 1)
+	_check(bool(table.get("_spinning")), "Replicated spin-start marks the client table as spinning")
+	_check(int(table.call("get_selected_wager", 1)) == 0, "Replicated spin-start clears stale selected chip values")
 	var visuals: Node = table.get("visuals") as Node
 	table.free()
 	if is_instance_valid(visuals):

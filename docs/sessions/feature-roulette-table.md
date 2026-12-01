@@ -91,3 +91,5 @@ The only missing implementation dependency is the editor-authored physical Roule
 - Expanded maximum-safe-stake coverage across all 15 bet types. Confirmed GDScript integer/integer division is integer division; no floating-point payout-limit defect was present, so no unnecessary arithmetic workaround was introduced.
 - Confirmed selected-chip confirmation feedback already flows through BettingKeypadController._on_button_activated() and BaseTable.report_player_feedback(); did not add duplicate feedback.
 - Godot parser, casino test runner, physical wheel, and host/client runtime tests remain unrun in this environment.
+
+- Follow-up: the replicated spin-start handler now clears each client's cached chip selection at the same moment the host clears its selections; added a table regression check for this state transition.

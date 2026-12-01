@@ -344,6 +344,7 @@ func _rpc_begin_spin(serial: int) -> void:
 		return
 	_spin_serial = serial
 	_spinning = true
+	_selected_wagers.clear()
 	_elapsed_spin_seconds = 0.0
 	_stable_spin_seconds = 0.0
 	if is_instance_valid(visuals):
