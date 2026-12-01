@@ -1,4 +1,4 @@
-## Solo Eggsweeper board: one player owns the wager and all round actions.
+## Shared Eggsweeper board: one player owns the wager; nearby players may reveal and cash out.
 extends BaseTable
 class_name EggsweeperTable
 
@@ -278,8 +278,6 @@ func _handle_reveal(peer_id: int, tile_index: int) -> Dictionary:
 	_refresh_peer_proximity(peer_id)
 	if not _is_authority() or not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to reveal a tile.")
-	if peer_id != _owner_peer_id:
-		return _reject(peer_id, "This is a solo round. Only the wager owner can reveal tiles.")
 	if state != TableState.RUNNING or _round_over:
 		return _reject(peer_id, "There is no active Eggsweeper board.")
 	if not Rules.is_valid_tile(tile_index) or _revealed.has(tile_index):
@@ -326,8 +324,6 @@ func _cash_out(peer_id: int) -> Dictionary:
 	_refresh_peer_proximity(peer_id)
 	if not _is_authority() or not _is_near_table(peer_id):
 		return _reject(peer_id, "Move closer to cash out.")
-	if peer_id != _owner_peer_id:
-		return _reject(peer_id, "This is a solo round. Only the wager owner can cash out.")
 	if state != TableState.RUNNING or _round_over or _golden_found <= 0:
 		return _reject(peer_id, "Find at least one golden egg before cashing out.")
 	_settle_success("CASHED OUT BY %s" % _nickname(peer_id).to_upper())
