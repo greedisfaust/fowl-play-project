@@ -27,18 +27,6 @@ var _active_final_angle: float = 0.0
 var _spin_serial: int = 0
 var _last_settled_serial: int = -1
 var _last_announced_serial: int = -1
-var _live_tracker_elapsed: float = 0.0
-
-func _process(delta: float) -> void:
-	if not _spinning or not is_instance_valid(visuals) or not is_instance_valid(terminal_display):
-		return
-	_live_tracker_elapsed += delta
-	if _live_tracker_elapsed < 0.075:
-		return
-	_live_tracker_elapsed = 0.0
-	var current_segment: int = visuals.get_current_pointer_segment_index()
-	if Rules.is_valid_segment(current_segment) and terminal_display.has_method("show_live_multiplier"):
-		terminal_display.call("show_live_multiplier", Rules.get_multiplier(current_segment))
 
 func _ready() -> void:
 	super._ready()
@@ -241,7 +229,6 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 	_spin_serial += 1
 	_active_result_index = result_index
 	_spinning = true
-	_live_tracker_elapsed = 0.0
 	_update_terminal_status()
 	var serial: int = _spin_serial
 	if multiplayer.multiplayer_peer != null:
@@ -500,9 +487,9 @@ func _update_terminal_status() -> void:
 		if _spinning:
 			profile.game_description = "WHEEL SPINNING / WAGERS LOCKED. WAIT FOR THE POINTER."
 		elif has_wagers:
-			profile.game_description = "%d READY / SPIN TO LOCK WAGERS. 0X LOSES, 0.5X AND 0.8X PARTIAL RETURNS. JACKPOT 20X." % _selected_wagers.size()
+			profile.game_description = "%d READY / SPIN TO LOCK WAGERS. 0X LOSES, 0.5X HALF, 1X EVEN, UP TO 5X." % _selected_wagers.size()
 		else:
-			profile.game_description = "SET WAGER, CONFIRM, THEN SPIN. LIVE POINTER TRACKER. MULTIPLIERS 0X TO 20X."
+			profile.game_description = "SET WAGER, CONFIRM, THEN SPIN. ALL PLAYERS SHARE ONE RESULT. MULTIPLIERS 0X TO 5X."
 	if terminal_display.has_method("refresh_display"):
 		terminal_display.call("refresh_display")
 

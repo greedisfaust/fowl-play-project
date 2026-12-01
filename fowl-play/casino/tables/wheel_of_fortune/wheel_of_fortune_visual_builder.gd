@@ -124,7 +124,8 @@ func get_current_pointer_segment_index() -> int:
 	if not is_instance_valid(wheel_rotor):
 		return -1
 	var local_angle: float = fposmod(PI * 0.5 - wheel_rotor.rotation.z, TAU)
-	return posmod(roundi(local_angle / Rules.SEGMENT_ANGLE), Rules.SEGMENT_COUNT)
+	var segment_offset: float = fposmod(local_angle - PI * 0.5, TAU)
+	return posmod(roundi(segment_offset / Rules.SEGMENT_ANGLE), Rules.SEGMENT_COUNT)
 
 func is_spin_running() -> bool:
 	return _spin_tween != null and _spin_tween.is_running()
