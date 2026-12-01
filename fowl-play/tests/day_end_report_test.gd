@@ -57,6 +57,41 @@ func _run() -> void:
 		if int(event.get("net", 0)) == 150 and str(event.get("name", "")) != "" and str(event.get("color", "")).length() == 6:
 			has_best_win = true
 	_check(has_best_win, "House commentary preserves the winning player's identity and net result")
+
+	var streak_events: Array[Dictionary] = [
+		{"peer_id": 1, "name": "HOST", "color": "FFFFFF", "table": "EGG PLINKO", "net": 20},
+		{"peer_id": 1, "name": "HOST", "color": "FFFFFF", "table": "CLUCKPOT", "net": 30},
+		{"peer_id": 1, "name": "HOST", "color": "FFFFFF", "table": "CHICKEN CROSS", "net": 40},
+	]
+	var streak_announcements: Array = report.call("_build_house_announcements", streak_events)
+	var has_player_streak := false
+	for announcement_value: Variant in streak_announcements:
+		var announcement: Dictionary = announcement_value
+		if str(announcement.get("tag", "")) == "UNUSUALLY HOT HAND" and str(announcement.get("text", "")).contains("HOST"):
+			has_player_streak = true
+	_check(has_player_streak, "Three consecutive wins produce player-specific commentary across different tables")
+
+	report.set("_combat_stats", {1: {"dealt": 2, "received": 1}})
+	var combat_announcements: Array = report.call("_build_house_announcements", [])
+	var has_combat_callout := false
+	var has_knockdown_callout := false
+	for announcement_value: Variant in combat_announcements:
+		var announcement: Dictionary = announcement_value
+		has_combat_callout = has_combat_callout or str(announcement.get("tag", "")) == "PUBLIC MENACE"
+		has_knockdown_callout = has_knockdown_callout or str(announcement.get("tag", "")) == "GRAVITY'S FAVORITE"
+	_check(has_combat_callout and has_knockdown_callout, "Combat report records knockdowns dealt and received")
+
+	report.set("_combat_stats", {})
+	report.set("_house_commentary_history", [])
+	var rare_observations: Array[String] = []
+	for index: int in range(10):
+		var rare_announcements: Array = report.call("_build_house_announcements", [])
+		for announcement_value: Variant in rare_announcements:
+			var announcement: Dictionary = announcement_value
+			if str(announcement.get("tag", "")) == "A RARE HOUSE OBSERVATION":
+				rare_observations.append(str(announcement.get("text", "")))
+	_check(rare_observations.size() == 10 and rare_observations.size() == rare_observations.duplicate().size(), "Rare House commentary does not repeat across ten reports")
+
 	report.call("_on_day_state_changed", {"day_number": 0})
 	report.call("_on_day_state_changed", {"day_number": 1})
 	var cleared: Dictionary = report.call("_build_report_snapshot", 1, false, 1000, 1750)
@@ -68,6 +103,12 @@ func _run() -> void:
 	_check(cleared_total == 0, "Fresh run/day reset clears prior report totals")
 	var run_manager: Node = root.get_node_or_null("RunManager")
 	if is_instance_valid(run_manager):
+		day_manager.set("day_active", false)
+		var set_day_result: Dictionary = run_manager.call("_debug_set_day", [10])
+		_check(bool(set_day_result.get("ok", false)), "run_set_day accepts Day 10 for host testing")
+		_check(int(run_manager.get("current_day")) == 10 and int(run_manager.get("phase")) == 1, "run_set_day starts Day 10 in the Apartment")
+		var test_wallet: Dictionary = wallet.call("get_snapshot")
+		_check(int(test_wallet.get("available_balance", 0)) == 1000, "run_set_day resets the shared wallet to $1,000")
 		run_manager.set("continuation_used", true)
 		run_manager.set("continuation_loan_amount", 500)
 		run_manager.set("phase", 3)
@@ -93,7 +134,7 @@ func _run() -> void:
 	if _failed:
 		quit(1)
 		return
-	print("DAY-END REPORT PASS: settled wager attribution, cumulative player series, real House highlights, and day reset")
+	print("DAY-END REPORT PASS: wager attribution, announcement sequencing data, player streaks, combat callouts, rare House lines, run_set_day, and day reset")
 	quit(0)
 
 
