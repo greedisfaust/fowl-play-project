@@ -90,8 +90,15 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 		return _reject(peer_id, "The shared casino wallet is unavailable.")
 	var wallet_snapshot: Dictionary = _wallet.call("get_snapshot")
 	var available: int = maxi(int(wallet_snapshot.get("available_balance", 0)), 0)
+	var other_selected_total: int = 0
+	for selected_peer_value: Variant in _selected_wagers.keys():
+		var selected_peer_id: int = int(selected_peer_value)
+		if selected_peer_id != peer_id:
+			other_selected_total += int(_selected_wagers[selected_peer_id])
 	if minimum <= 0 or maximum <= 0 or amount < minimum or amount > maximum or amount > available:
 		return _reject(peer_id, "Choose a wager within the current wallet and quota limits.")
+	if other_selected_total + amount > mini(maximum, available):
+		return _reject(peer_id, "Confirmed wagers cannot exceed the shared available balance or table limit.")
 	_prepare_new_wager_presentation()
 	_selected_wagers[peer_id] = amount
 	_last_selected_peer_id = peer_id
@@ -166,6 +173,14 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 		return _reject(peer_id, "The wheel is already in use.")
 	if _selected_wagers.is_empty():
 		return _reject(peer_id, "Confirm a wager on the keypad before pressing SPIN.")
+	var wallet_snapshot: Dictionary = _wallet.call("get_snapshot") if is_instance_valid(_wallet) else {}
+	var selected_total: int = 0
+	for selected_value: Variant in _selected_wagers.values():
+		selected_total += int(selected_value)
+	var live_limits: Dictionary = get_wager_limits()
+	var total_limit: int = mini(int(live_limits.get("maximum", 0)), int(wallet_snapshot.get("available_balance", 0)))
+	if total_limit <= 0 or selected_total > total_limit:
+		return _reject(peer_id, "Confirmed wagers now exceed the shared wallet or daily table limit. Adjust the wagers before spinning.")
 
 	var selected_peer_ids: Array[int] = []
 	for peer_value: Variant in _selected_wagers.keys():
