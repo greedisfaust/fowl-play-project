@@ -600,8 +600,6 @@ func _update_controlled_ball(_delta: float) -> void:
 	# The ball is outside the wheel's uniformly 0.64-scaled assembly, so
 	# convert its world-space radius into wheel-local units. Its center must sit
 	# one full radius ABOVE every running surface or it visibly clips through.
-	var wheel_scale: float = maxf(wheel_assembly.global_basis.y.length(), 0.001)
-	var local_ball_radius: float = ball_radius / wheel_scale
 	var height: float = lerpf(0.155, 0.062, smoothstep(0.55, 1.0, progress))
 	if progress >= 1.0 and _ball_target_number >= 0 and _ball_target_number < pocket_anchors.size():
 		# The ball now rides the selected pocket while the rotor completes its
