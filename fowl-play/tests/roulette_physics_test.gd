@@ -29,10 +29,15 @@ func _run() -> void:
 		_finish(table, false, "Physical spin did not start")
 		return
 	var maximum_frames: int = int(float(table.get("maximum_spin_seconds")) * float(Engine.physics_ticks_per_second)) + 120
-	for _frame: int in range(maximum_frames):
+	for frame_index: int in range(maximum_frames):
 		if not bool(table.get("_spinning")):
 			break
 		await physics_frame
+		if frame_index % (Engine.physics_ticks_per_second * 2) == 0:
+			var trace_ball: RigidBody3D = table.get("visuals").get("ball")
+			var trace_rotor: Node3D = table.get("visuals").get("wheel_rotor")
+			var trace_local: Vector3 = trace_rotor.to_local(trace_ball.global_position)
+			print("ROULETTE PHYSICS SAMPLE: t=%.1f local=%s speed=%.3f contacts=%d" % [float(frame_index) / float(Engine.physics_ticks_per_second), str(trace_local), trace_ball.linear_velocity.length(), trace_ball.get_contact_count()])
 	var result_number: int = int(table.get("_last_result_number"))
 	var visuals: Node = table.get("visuals")
 	var ball: RigidBody3D = visuals.get("ball")
