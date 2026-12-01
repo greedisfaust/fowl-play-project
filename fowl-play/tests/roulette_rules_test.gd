@@ -143,6 +143,7 @@ func _run() -> void:
 		{"wager_id": "DUP", "stake": 100, "status": "locked", "payload": {"bet_type": "black"}},
 	]
 	_check(Rules.calculate_round_payouts(duplicate_wagers, 1).is_empty(), "duplicate wager IDs reject settlement")
+	var safe_straight_stake: int = Rules.maximum_safe_stake(&"straight")
 	var overflowing_wagers: Array[Dictionary] = [
 		{"wager_id": "OVERFLOW", "stake": safe_straight_stake + 1, "status": "locked", "payload": {"bet_type": "straight", "selection": 17}},
 	]
