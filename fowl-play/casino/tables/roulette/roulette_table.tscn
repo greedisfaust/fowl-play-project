@@ -1587,445 +1587,445 @@ mesh = SubResource("WheelHubMesh")
 material_override = SubResource("Mat_dark")
 
 [node name="PocketSurface_00" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.00000, 0.105, 0.66000)
+position = Vector3(0.00000, 0.021, 0.66000)
 rotation = Vector3(0, 0.000000, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_green")
 
 [node name="PocketDividerVisual_00" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.05597, 0.135, 0.65762)
+position = Vector3(0.05597, 0.075, 0.65762)
 rotation = Vector3(0, 0.084908, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_32" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.11154, 0.105, 0.65051)
+position = Vector3(0.11154, 0.021, 0.65051)
 rotation = Vector3(0, 0.169816, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_32" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.16631, 0.135, 0.63870)
+position = Vector3(0.16631, 0.075, 0.63870)
 rotation = Vector3(0, 0.254724, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_15" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.21987, 0.105, 0.62230)
+position = Vector3(0.21987, 0.021, 0.62230)
 rotation = Vector3(0, 0.339632, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_15" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.27185, 0.135, 0.60141)
+position = Vector3(0.27185, 0.075, 0.60141)
 rotation = Vector3(0, 0.424540, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_19" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.32188, 0.105, 0.57619)
+position = Vector3(0.32188, 0.021, 0.57619)
 rotation = Vector3(0, 0.509447, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_19" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.36958, 0.135, 0.54682)
+position = Vector3(0.36958, 0.075, 0.54682)
 rotation = Vector3(0, 0.594355, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_04" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.41463, 0.105, 0.51350)
+position = Vector3(0.41463, 0.021, 0.51350)
 rotation = Vector3(0, 0.679263, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_04" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.45668, 0.135, 0.47649)
+position = Vector3(0.45668, 0.075, 0.47649)
 rotation = Vector3(0, 0.764171, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_21" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.49544, 0.105, 0.43605)
+position = Vector3(0.49544, 0.021, 0.43605)
 rotation = Vector3(0, 0.849079, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_21" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.53064, 0.135, 0.39246)
+position = Vector3(0.53064, 0.075, 0.39246)
 rotation = Vector3(0, 0.933987, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_02" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.56201, 0.105, 0.34604)
+position = Vector3(0.56201, 0.021, 0.34604)
 rotation = Vector3(0, 1.018895, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_02" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.58933, 0.135, 0.29713)
+position = Vector3(0.58933, 0.075, 0.29713)
 rotation = Vector3(0, 1.103803, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_25" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.61241, 0.105, 0.24609)
+position = Vector3(0.61241, 0.021, 0.24609)
 rotation = Vector3(0, 1.188711, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_25" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.63107, 0.135, 0.19326)
+position = Vector3(0.63107, 0.075, 0.19326)
 rotation = Vector3(0, 1.273619, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_17" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.64519, 0.105, 0.13905)
+position = Vector3(0.64519, 0.021, 0.13905)
 rotation = Vector3(0, 1.358527, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_17" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.65465, 0.135, 0.08383)
+position = Vector3(0.65465, 0.075, 0.08383)
 rotation = Vector3(0, 1.443434, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_34" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.65941, 0.105, 0.02801)
+position = Vector3(0.65941, 0.021, 0.02801)
 rotation = Vector3(0, 1.528342, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_34" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.65941, 0.135, -0.02801)
+position = Vector3(0.65941, 0.075, -0.02801)
 rotation = Vector3(0, 1.613250, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_06" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.65465, 0.105, -0.08383)
+position = Vector3(0.65465, 0.021, -0.08383)
 rotation = Vector3(0, 1.698158, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_06" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.64519, 0.135, -0.13905)
+position = Vector3(0.64519, 0.075, -0.13905)
 rotation = Vector3(0, 1.783066, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_27" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.63107, 0.105, -0.19326)
+position = Vector3(0.63107, 0.021, -0.19326)
 rotation = Vector3(0, 1.867974, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_27" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.61241, 0.135, -0.24609)
+position = Vector3(0.61241, 0.075, -0.24609)
 rotation = Vector3(0, 1.952882, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_13" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.58933, 0.105, -0.29713)
+position = Vector3(0.58933, 0.021, -0.29713)
 rotation = Vector3(0, 2.037790, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_13" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.56201, 0.135, -0.34604)
+position = Vector3(0.56201, 0.075, -0.34604)
 rotation = Vector3(0, 2.122698, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_36" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.53064, 0.105, -0.39246)
+position = Vector3(0.53064, 0.021, -0.39246)
 rotation = Vector3(0, 2.207606, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_36" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.49544, 0.135, -0.43605)
+position = Vector3(0.49544, 0.075, -0.43605)
 rotation = Vector3(0, 2.292514, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_11" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.45668, 0.105, -0.47649)
+position = Vector3(0.45668, 0.021, -0.47649)
 rotation = Vector3(0, 2.377421, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_11" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.41463, 0.135, -0.51350)
+position = Vector3(0.41463, 0.075, -0.51350)
 rotation = Vector3(0, 2.462329, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_30" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.36958, 0.105, -0.54682)
+position = Vector3(0.36958, 0.021, -0.54682)
 rotation = Vector3(0, 2.547237, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_30" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.32188, 0.135, -0.57619)
+position = Vector3(0.32188, 0.075, -0.57619)
 rotation = Vector3(0, 2.632145, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_08" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.27185, 0.105, -0.60141)
+position = Vector3(0.27185, 0.021, -0.60141)
 rotation = Vector3(0, 2.717053, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_08" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.21987, 0.135, -0.62230)
+position = Vector3(0.21987, 0.075, -0.62230)
 rotation = Vector3(0, 2.801961, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_23" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.16631, 0.105, -0.63870)
+position = Vector3(0.16631, 0.021, -0.63870)
 rotation = Vector3(0, 2.886869, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_23" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.11154, 0.135, -0.65051)
+position = Vector3(0.11154, 0.075, -0.65051)
 rotation = Vector3(0, 2.971777, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_10" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.05597, 0.105, -0.65762)
+position = Vector3(0.05597, 0.021, -0.65762)
 rotation = Vector3(0, 3.056685, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_10" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.00000, 0.135, -0.66000)
+position = Vector3(0.00000, 0.075, -0.66000)
 rotation = Vector3(0, 3.141593, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_05" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.05597, 0.105, -0.65762)
+position = Vector3(-0.05597, 0.021, -0.65762)
 rotation = Vector3(0, 3.226501, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_05" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.11154, 0.135, -0.65051)
+position = Vector3(-0.11154, 0.075, -0.65051)
 rotation = Vector3(0, 3.311408, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_24" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.16631, 0.105, -0.63870)
+position = Vector3(-0.16631, 0.021, -0.63870)
 rotation = Vector3(0, 3.396316, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_24" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.21987, 0.135, -0.62230)
+position = Vector3(-0.21987, 0.075, -0.62230)
 rotation = Vector3(0, 3.481224, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_16" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.27185, 0.105, -0.60141)
+position = Vector3(-0.27185, 0.021, -0.60141)
 rotation = Vector3(0, 3.566132, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_16" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.32188, 0.135, -0.57619)
+position = Vector3(-0.32188, 0.075, -0.57619)
 rotation = Vector3(0, 3.651040, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_33" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.36958, 0.105, -0.54682)
+position = Vector3(-0.36958, 0.021, -0.54682)
 rotation = Vector3(0, 3.735948, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_33" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.41463, 0.135, -0.51350)
+position = Vector3(-0.41463, 0.075, -0.51350)
 rotation = Vector3(0, 3.820856, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_01" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.45668, 0.105, -0.47649)
+position = Vector3(-0.45668, 0.021, -0.47649)
 rotation = Vector3(0, 3.905764, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_01" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.49544, 0.135, -0.43605)
+position = Vector3(-0.49544, 0.075, -0.43605)
 rotation = Vector3(0, 3.990672, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_20" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.53064, 0.105, -0.39246)
+position = Vector3(-0.53064, 0.021, -0.39246)
 rotation = Vector3(0, 4.075580, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_20" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.56201, 0.135, -0.34604)
+position = Vector3(-0.56201, 0.075, -0.34604)
 rotation = Vector3(0, 4.160488, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_14" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.58933, 0.105, -0.29713)
+position = Vector3(-0.58933, 0.021, -0.29713)
 rotation = Vector3(0, 4.245395, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_14" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.61241, 0.135, -0.24609)
+position = Vector3(-0.61241, 0.075, -0.24609)
 rotation = Vector3(0, 4.330303, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_31" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.63107, 0.105, -0.19326)
+position = Vector3(-0.63107, 0.021, -0.19326)
 rotation = Vector3(0, 4.415211, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_31" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.64519, 0.135, -0.13905)
+position = Vector3(-0.64519, 0.075, -0.13905)
 rotation = Vector3(0, 4.500119, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_09" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.65465, 0.105, -0.08383)
+position = Vector3(-0.65465, 0.021, -0.08383)
 rotation = Vector3(0, 4.585027, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_09" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.65941, 0.135, -0.02801)
+position = Vector3(-0.65941, 0.075, -0.02801)
 rotation = Vector3(0, 4.669935, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_22" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.65941, 0.105, 0.02801)
+position = Vector3(-0.65941, 0.021, 0.02801)
 rotation = Vector3(0, 4.754843, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_22" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.65465, 0.135, 0.08383)
+position = Vector3(-0.65465, 0.075, 0.08383)
 rotation = Vector3(0, 4.839751, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_18" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.64519, 0.105, 0.13905)
+position = Vector3(-0.64519, 0.021, 0.13905)
 rotation = Vector3(0, 4.924659, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_18" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.63107, 0.135, 0.19326)
+position = Vector3(-0.63107, 0.075, 0.19326)
 rotation = Vector3(0, 5.009567, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_29" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.61241, 0.105, 0.24609)
+position = Vector3(-0.61241, 0.021, 0.24609)
 rotation = Vector3(0, 5.094475, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_29" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.58933, 0.135, 0.29713)
+position = Vector3(-0.58933, 0.075, 0.29713)
 rotation = Vector3(0, 5.179382, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_07" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.56201, 0.105, 0.34604)
+position = Vector3(-0.56201, 0.021, 0.34604)
 rotation = Vector3(0, 5.264290, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_07" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.53064, 0.135, 0.39246)
+position = Vector3(-0.53064, 0.075, 0.39246)
 rotation = Vector3(0, 5.349198, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_28" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.49544, 0.105, 0.43605)
+position = Vector3(-0.49544, 0.021, 0.43605)
 rotation = Vector3(0, 5.434106, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_28" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.45668, 0.135, 0.47649)
+position = Vector3(-0.45668, 0.075, 0.47649)
 rotation = Vector3(0, 5.519014, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_12" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.41463, 0.105, 0.51350)
+position = Vector3(-0.41463, 0.021, 0.51350)
 rotation = Vector3(0, 5.603922, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_12" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.36958, 0.135, 0.54682)
+position = Vector3(-0.36958, 0.075, 0.54682)
 rotation = Vector3(0, 5.688830, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_35" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.32188, 0.105, 0.57619)
+position = Vector3(-0.32188, 0.021, 0.57619)
 rotation = Vector3(0, 5.773738, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_35" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.27185, 0.135, 0.60141)
+position = Vector3(-0.27185, 0.075, 0.60141)
 rotation = Vector3(0, 5.858646, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_03" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.21987, 0.105, 0.62230)
+position = Vector3(-0.21987, 0.021, 0.62230)
 rotation = Vector3(0, 5.943554, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_red")
 
 [node name="PocketDividerVisual_03" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.16631, 0.135, 0.63870)
+position = Vector3(-0.16631, 0.075, 0.63870)
 rotation = Vector3(0, 6.028462, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
 
 [node name="PocketSurface_26" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.11154, 0.105, 0.65051)
+position = Vector3(-0.11154, 0.021, 0.65051)
 rotation = Vector3(0, 6.113369, 0)
 mesh = SubResource("PocketSurfaceMesh")
 material_override = SubResource("Mat_black")
 
 [node name="PocketDividerVisual_26" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.05597, 0.135, 0.65762)
+position = Vector3(-0.05597, 0.075, 0.65762)
 rotation = Vector3(0, 6.198277, 0)
 mesh = SubResource("PocketDividerVisualMesh")
 material_override = SubResource("Mat_gold")
@@ -2368,187 +2368,187 @@ modulate = Color(0.94, 0.83, 0.61, 1)
 
 
 [node name="InnerGuard_00" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.00000, 0.13, 0.61000)
+position = Vector3(0.00000, 0.075, 0.61000)
 rotation = Vector3(0, 0.000000, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_01" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.10309, 0.13, 0.60123)
+position = Vector3(0.10309, 0.075, 0.60123)
 rotation = Vector3(0, 0.169816, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_02" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.20322, 0.13, 0.57516)
+position = Vector3(0.20322, 0.075, 0.57516)
 rotation = Vector3(0, 0.339632, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_03" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.29749, 0.13, 0.53254)
+position = Vector3(0.29749, 0.075, 0.53254)
 rotation = Vector3(0, 0.509447, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_04" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.38321, 0.13, 0.47460)
+position = Vector3(0.38321, 0.075, 0.47460)
 rotation = Vector3(0, 0.679263, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_05" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.45791, 0.13, 0.40301)
+position = Vector3(0.45791, 0.075, 0.40301)
 rotation = Vector3(0, 0.849079, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_06" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.51943, 0.13, 0.31983)
+position = Vector3(0.51943, 0.075, 0.31983)
 rotation = Vector3(0, 1.018895, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_07" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.56601, 0.13, 0.22744)
+position = Vector3(0.56601, 0.075, 0.22744)
 rotation = Vector3(0, 1.188711, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_08" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.59631, 0.13, 0.12851)
+position = Vector3(0.59631, 0.075, 0.12851)
 rotation = Vector3(0, 1.358527, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_09" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.60945, 0.13, 0.02589)
+position = Vector3(0.60945, 0.075, 0.02589)
 rotation = Vector3(0, 1.528342, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_10" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.60506, 0.13, -0.07748)
+position = Vector3(0.60506, 0.075, -0.07748)
 rotation = Vector3(0, 1.698158, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_11" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.58326, 0.13, -0.17862)
+position = Vector3(0.58326, 0.075, -0.17862)
 rotation = Vector3(0, 1.867974, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_12" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.54468, 0.13, -0.27462)
+position = Vector3(0.54468, 0.075, -0.27462)
 rotation = Vector3(0, 2.037790, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_13" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.49044, 0.13, -0.36273)
+position = Vector3(0.49044, 0.075, -0.36273)
 rotation = Vector3(0, 2.207606, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_14" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.42208, 0.13, -0.44039)
+position = Vector3(0.42208, 0.075, -0.44039)
 rotation = Vector3(0, 2.377421, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_15" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.34158, 0.13, -0.50539)
+position = Vector3(0.34158, 0.075, -0.50539)
 rotation = Vector3(0, 2.547237, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_16" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.25126, 0.13, -0.55585)
+position = Vector3(0.25126, 0.075, -0.55585)
 rotation = Vector3(0, 2.717053, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_17" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.15371, 0.13, -0.59032)
+position = Vector3(0.15371, 0.075, -0.59032)
 rotation = Vector3(0, 2.886869, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_18" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.05173, 0.13, -0.60780)
+position = Vector3(0.05173, 0.075, -0.60780)
 rotation = Vector3(0, 3.056685, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_19" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.05173, 0.13, -0.60780)
+position = Vector3(-0.05173, 0.075, -0.60780)
 rotation = Vector3(0, 3.226501, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_20" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.15371, 0.13, -0.59032)
+position = Vector3(-0.15371, 0.075, -0.59032)
 rotation = Vector3(0, 3.396316, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_21" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.25126, 0.13, -0.55585)
+position = Vector3(-0.25126, 0.075, -0.55585)
 rotation = Vector3(0, 3.566132, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_22" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.34158, 0.13, -0.50539)
+position = Vector3(-0.34158, 0.075, -0.50539)
 rotation = Vector3(0, 3.735948, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_23" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.42208, 0.13, -0.44039)
+position = Vector3(-0.42208, 0.075, -0.44039)
 rotation = Vector3(0, 3.905764, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_24" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.49044, 0.13, -0.36273)
+position = Vector3(-0.49044, 0.075, -0.36273)
 rotation = Vector3(0, 4.075580, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_25" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.54468, 0.13, -0.27462)
+position = Vector3(-0.54468, 0.075, -0.27462)
 rotation = Vector3(0, 4.245395, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_26" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.58326, 0.13, -0.17862)
+position = Vector3(-0.58326, 0.075, -0.17862)
 rotation = Vector3(0, 4.415211, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_27" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.60506, 0.13, -0.07748)
+position = Vector3(-0.60506, 0.075, -0.07748)
 rotation = Vector3(0, 4.585027, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_28" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.60945, 0.13, 0.02589)
+position = Vector3(-0.60945, 0.075, 0.02589)
 rotation = Vector3(0, 4.754843, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_29" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.59631, 0.13, 0.12851)
+position = Vector3(-0.59631, 0.075, 0.12851)
 rotation = Vector3(0, 4.924659, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_30" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.56601, 0.13, 0.22744)
+position = Vector3(-0.56601, 0.075, 0.22744)
 rotation = Vector3(0, 5.094475, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_31" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.51943, 0.13, 0.31983)
+position = Vector3(-0.51943, 0.075, 0.31983)
 rotation = Vector3(0, 5.264290, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_32" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.45791, 0.13, 0.40301)
+position = Vector3(-0.45791, 0.075, 0.40301)
 rotation = Vector3(0, 5.434106, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_33" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.38321, 0.13, 0.47460)
+position = Vector3(-0.38321, 0.075, 0.47460)
 rotation = Vector3(0, 5.603922, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_34" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.29749, 0.13, 0.53254)
+position = Vector3(-0.29749, 0.075, 0.53254)
 rotation = Vector3(0, 5.773738, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_35" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.20322, 0.13, 0.57516)
+position = Vector3(-0.20322, 0.075, 0.57516)
 rotation = Vector3(0, 5.943554, 0)
 shape = SubResource("RotorOuterRailShape")
 
 [node name="InnerGuard_36" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.10309, 0.13, 0.60123)
+position = Vector3(-0.10309, 0.075, 0.60123)
 rotation = Vector3(0, 6.113369, 0)
 shape = SubResource("RotorOuterRailShape")
 
@@ -3193,335 +3193,335 @@ screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
 profile = ExtResource("6_profile")
 
 [node name="Pocket_00" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.00000, 0.149, 0.66000)
+position = Vector3(0.00000, 0.065, 0.66000)
 metadata/roulette_number = 0
 
 [node name="Pocket_01" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.45668, 0.149, -0.47649)
+position = Vector3(-0.45668, 0.065, -0.47649)
 metadata/roulette_number = 1
 
 [node name="Pocket_02" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.56201, 0.149, 0.34604)
+position = Vector3(0.56201, 0.065, 0.34604)
 metadata/roulette_number = 2
 
 [node name="Pocket_03" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.21987, 0.149, 0.62230)
+position = Vector3(-0.21987, 0.065, 0.62230)
 metadata/roulette_number = 3
 
 [node name="Pocket_04" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.41463, 0.149, 0.51350)
+position = Vector3(0.41463, 0.065, 0.51350)
 metadata/roulette_number = 4
 
 [node name="Pocket_05" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.05597, 0.149, -0.65762)
+position = Vector3(-0.05597, 0.065, -0.65762)
 metadata/roulette_number = 5
 
 [node name="Pocket_06" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.65465, 0.149, -0.08383)
+position = Vector3(0.65465, 0.065, -0.08383)
 metadata/roulette_number = 6
 
 [node name="Pocket_07" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.56201, 0.149, 0.34604)
+position = Vector3(-0.56201, 0.065, 0.34604)
 metadata/roulette_number = 7
 
 [node name="Pocket_08" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.27185, 0.149, -0.60141)
+position = Vector3(0.27185, 0.065, -0.60141)
 metadata/roulette_number = 8
 
 [node name="Pocket_09" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.65465, 0.149, -0.08383)
+position = Vector3(-0.65465, 0.065, -0.08383)
 metadata/roulette_number = 9
 
 [node name="Pocket_10" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.05597, 0.149, -0.65762)
+position = Vector3(0.05597, 0.065, -0.65762)
 metadata/roulette_number = 10
 
 [node name="Pocket_11" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.45668, 0.149, -0.47649)
+position = Vector3(0.45668, 0.065, -0.47649)
 metadata/roulette_number = 11
 
 [node name="Pocket_12" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.41463, 0.149, 0.51350)
+position = Vector3(-0.41463, 0.065, 0.51350)
 metadata/roulette_number = 12
 
 [node name="Pocket_13" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.58933, 0.149, -0.29713)
+position = Vector3(0.58933, 0.065, -0.29713)
 metadata/roulette_number = 13
 
 [node name="Pocket_14" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.58933, 0.149, -0.29713)
+position = Vector3(-0.58933, 0.065, -0.29713)
 metadata/roulette_number = 14
 
 [node name="Pocket_15" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.21987, 0.149, 0.62230)
+position = Vector3(0.21987, 0.065, 0.62230)
 metadata/roulette_number = 15
 
 [node name="Pocket_16" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.27185, 0.149, -0.60141)
+position = Vector3(-0.27185, 0.065, -0.60141)
 metadata/roulette_number = 16
 
 [node name="Pocket_17" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.64519, 0.149, 0.13905)
+position = Vector3(0.64519, 0.065, 0.13905)
 metadata/roulette_number = 17
 
 [node name="Pocket_18" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.64519, 0.149, 0.13905)
+position = Vector3(-0.64519, 0.065, 0.13905)
 metadata/roulette_number = 18
 
 [node name="Pocket_19" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.32188, 0.149, 0.57619)
+position = Vector3(0.32188, 0.065, 0.57619)
 metadata/roulette_number = 19
 
 [node name="Pocket_20" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.53064, 0.149, -0.39246)
+position = Vector3(-0.53064, 0.065, -0.39246)
 metadata/roulette_number = 20
 
 [node name="Pocket_21" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.49544, 0.149, 0.43605)
+position = Vector3(0.49544, 0.065, 0.43605)
 metadata/roulette_number = 21
 
 [node name="Pocket_22" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.65941, 0.149, 0.02801)
+position = Vector3(-0.65941, 0.065, 0.02801)
 metadata/roulette_number = 22
 
 [node name="Pocket_23" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.16631, 0.149, -0.63870)
+position = Vector3(0.16631, 0.065, -0.63870)
 metadata/roulette_number = 23
 
 [node name="Pocket_24" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.16631, 0.149, -0.63870)
+position = Vector3(-0.16631, 0.065, -0.63870)
 metadata/roulette_number = 24
 
 [node name="Pocket_25" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.61241, 0.149, 0.24609)
+position = Vector3(0.61241, 0.065, 0.24609)
 metadata/roulette_number = 25
 
 [node name="Pocket_26" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.11154, 0.149, 0.65051)
+position = Vector3(-0.11154, 0.065, 0.65051)
 metadata/roulette_number = 26
 
 [node name="Pocket_27" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.63107, 0.149, -0.19326)
+position = Vector3(0.63107, 0.065, -0.19326)
 metadata/roulette_number = 27
 
 [node name="Pocket_28" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.49544, 0.149, 0.43605)
+position = Vector3(-0.49544, 0.065, 0.43605)
 metadata/roulette_number = 28
 
 [node name="Pocket_29" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.61241, 0.149, 0.24609)
+position = Vector3(-0.61241, 0.065, 0.24609)
 metadata/roulette_number = 29
 
 [node name="Pocket_30" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.36958, 0.149, -0.54682)
+position = Vector3(0.36958, 0.065, -0.54682)
 metadata/roulette_number = 30
 
 [node name="Pocket_31" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.63107, 0.149, -0.19326)
+position = Vector3(-0.63107, 0.065, -0.19326)
 metadata/roulette_number = 31
 
 [node name="Pocket_32" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.11154, 0.149, 0.65051)
+position = Vector3(0.11154, 0.065, 0.65051)
 metadata/roulette_number = 32
 
 [node name="Pocket_33" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.36958, 0.149, -0.54682)
+position = Vector3(-0.36958, 0.065, -0.54682)
 metadata/roulette_number = 33
 
 [node name="Pocket_34" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.65941, 0.149, 0.02801)
+position = Vector3(0.65941, 0.065, 0.02801)
 metadata/roulette_number = 34
 
 [node name="Pocket_35" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(-0.32188, 0.149, 0.57619)
+position = Vector3(-0.32188, 0.065, 0.57619)
 metadata/roulette_number = 35
 
 [node name="Pocket_36" type="Marker3D" parent="Visuals/WheelAssembly/WheelRotor/PocketAnchors"]
-position = Vector3(0.53064, 0.149, -0.39246)
+position = Vector3(0.53064, 0.065, -0.39246)
 metadata/roulette_number = 36
 
 [node name="PocketDivider_00" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.05597, 0.135, 0.65762)
+position = Vector3(0.05597, 0.075, 0.65762)
 rotation = Vector3(0, 0.084908, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_01" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.49544, 0.135, -0.43605)
+position = Vector3(-0.49544, 0.075, -0.43605)
 rotation = Vector3(0, 3.990672, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_02" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.58933, 0.135, 0.29713)
+position = Vector3(0.58933, 0.075, 0.29713)
 rotation = Vector3(0, 1.103803, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_03" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.16631, 0.135, 0.63870)
+position = Vector3(-0.16631, 0.075, 0.63870)
 rotation = Vector3(0, 6.028462, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_04" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.45668, 0.135, 0.47649)
+position = Vector3(0.45668, 0.075, 0.47649)
 rotation = Vector3(0, 0.764171, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_05" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.11154, 0.135, -0.65051)
+position = Vector3(-0.11154, 0.075, -0.65051)
 rotation = Vector3(0, 3.311408, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_06" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.64519, 0.135, -0.13905)
+position = Vector3(0.64519, 0.075, -0.13905)
 rotation = Vector3(0, 1.783066, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_07" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.53064, 0.135, 0.39246)
+position = Vector3(-0.53064, 0.075, 0.39246)
 rotation = Vector3(0, 5.349198, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_08" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.21987, 0.135, -0.62230)
+position = Vector3(0.21987, 0.075, -0.62230)
 rotation = Vector3(0, 2.801961, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_09" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.65941, 0.135, -0.02801)
+position = Vector3(-0.65941, 0.075, -0.02801)
 rotation = Vector3(0, 4.669935, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_10" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.00000, 0.135, -0.66000)
+position = Vector3(0.00000, 0.075, -0.66000)
 rotation = Vector3(0, 3.141593, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_11" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.41463, 0.135, -0.51350)
+position = Vector3(0.41463, 0.075, -0.51350)
 rotation = Vector3(0, 2.462329, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_12" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.36958, 0.135, 0.54682)
+position = Vector3(-0.36958, 0.075, 0.54682)
 rotation = Vector3(0, 5.688830, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_13" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.56201, 0.135, -0.34604)
+position = Vector3(0.56201, 0.075, -0.34604)
 rotation = Vector3(0, 2.122698, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_14" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.61241, 0.135, -0.24609)
+position = Vector3(-0.61241, 0.075, -0.24609)
 rotation = Vector3(0, 4.330303, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_15" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.27185, 0.135, 0.60141)
+position = Vector3(0.27185, 0.075, 0.60141)
 rotation = Vector3(0, 0.424540, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_16" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.32188, 0.135, -0.57619)
+position = Vector3(-0.32188, 0.075, -0.57619)
 rotation = Vector3(0, 3.651040, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_17" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.65465, 0.135, 0.08383)
+position = Vector3(0.65465, 0.075, 0.08383)
 rotation = Vector3(0, 1.443434, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_18" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.63107, 0.135, 0.19326)
+position = Vector3(-0.63107, 0.075, 0.19326)
 rotation = Vector3(0, 5.009567, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_19" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.36958, 0.135, 0.54682)
+position = Vector3(0.36958, 0.075, 0.54682)
 rotation = Vector3(0, 0.594355, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_20" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.56201, 0.135, -0.34604)
+position = Vector3(-0.56201, 0.075, -0.34604)
 rotation = Vector3(0, 4.160488, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_21" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.53064, 0.135, 0.39246)
+position = Vector3(0.53064, 0.075, 0.39246)
 rotation = Vector3(0, 0.933987, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_22" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.65465, 0.135, 0.08383)
+position = Vector3(-0.65465, 0.075, 0.08383)
 rotation = Vector3(0, 4.839751, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_23" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.11154, 0.135, -0.65051)
+position = Vector3(0.11154, 0.075, -0.65051)
 rotation = Vector3(0, 2.971777, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_24" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.21987, 0.135, -0.62230)
+position = Vector3(-0.21987, 0.075, -0.62230)
 rotation = Vector3(0, 3.481224, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_25" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.63107, 0.135, 0.19326)
+position = Vector3(0.63107, 0.075, 0.19326)
 rotation = Vector3(0, 1.273619, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_26" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.05597, 0.135, 0.65762)
+position = Vector3(-0.05597, 0.075, 0.65762)
 rotation = Vector3(0, 6.198277, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_27" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.61241, 0.135, -0.24609)
+position = Vector3(0.61241, 0.075, -0.24609)
 rotation = Vector3(0, 1.952882, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_28" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.45668, 0.135, 0.47649)
+position = Vector3(-0.45668, 0.075, 0.47649)
 rotation = Vector3(0, 5.519014, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_29" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.58933, 0.135, 0.29713)
+position = Vector3(-0.58933, 0.075, 0.29713)
 rotation = Vector3(0, 5.179382, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_30" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.32188, 0.135, -0.57619)
+position = Vector3(0.32188, 0.075, -0.57619)
 rotation = Vector3(0, 2.632145, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_31" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.64519, 0.135, -0.13905)
+position = Vector3(-0.64519, 0.075, -0.13905)
 rotation = Vector3(0, 4.500119, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_32" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.16631, 0.135, 0.63870)
+position = Vector3(0.16631, 0.075, 0.63870)
 rotation = Vector3(0, 0.254724, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_33" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.41463, 0.135, -0.51350)
+position = Vector3(-0.41463, 0.075, -0.51350)
 rotation = Vector3(0, 3.820856, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_34" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.65941, 0.135, -0.02801)
+position = Vector3(0.65941, 0.075, -0.02801)
 rotation = Vector3(0, 1.613250, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_35" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.27185, 0.135, 0.60141)
+position = Vector3(-0.27185, 0.075, 0.60141)
 rotation = Vector3(0, 5.858646, 0)
 shape = SubResource("RotorDividerShape")
 
 [node name="PocketDivider_36" type="CollisionShape3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.49544, 0.135, -0.43605)
+position = Vector3(0.49544, 0.075, -0.43605)
 rotation = Vector3(0, 2.292514, 0)
 shape = SubResource("RotorDividerShape")
 
