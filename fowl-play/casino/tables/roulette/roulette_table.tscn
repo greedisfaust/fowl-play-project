@@ -82,7 +82,7 @@ radial_segments = 64
 size = Vector3(0.19, 0.025, 0.19)
 
 [sub_resource type="BoxShape3D" id="TrackFloorShape"]
-size = Vector3(0.145, 0.08, 0.20)
+size = Vector3(0.20, 0.08, 0.22)
 
 [sub_resource type="CylinderShape3D" id="InnerCoreShape"]
 radius = 0.61
@@ -140,7 +140,7 @@ size = Vector3(0.012, 0.04, 0.13)
 size = Vector3(0.018, 0.075, 0.13)
 
 [sub_resource type="BoxShape3D" id="RotorOuterRailShape"]
-size = Vector3(0.18, 0.15, 0.04)
+size = Vector3(0.22, 0.20, 0.04)
 
 [sub_resource type="BoxShape3D" id="SpotShape_0"]
 size = Vector3(0.80000, 0.10, 0.13000)
