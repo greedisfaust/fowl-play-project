@@ -51,25 +51,46 @@ func _bind_authored_buttons() -> void:
 	if not is_instance_valid(tile_root):
 		push_error("Eggsweeper scene is missing Visuals/TileButtons.")
 		return
-	var buttons := tile_root.get_children()
-	buttons.sort_custom(func(a: Node, b: Node) -> bool: return a.name < b.name)
-	var tile_index: int = 0
-	for button_variant: Variant in buttons:
+
+	# Bind by the explicit two-digit scene node suffix, never by child order.
+	# Decorative nodes or a missing button can no longer shift tile results.
+	tile_buttons.resize(30)
+	tile_key_meshes.resize(30)
+	for button_variant: Variant in tile_root.get_children():
 		var button := button_variant as Node3D
 		if not is_instance_valid(button) or not button.has_signal("button_activated"):
+			continue
+		var suffix: String = button.name.trim_prefix("TileButton")
+		if not suffix.is_valid_int():
+			push_error("Eggsweeper button %s has no numeric tile index." % button.name)
+			continue
+		var tile_index: int = suffix.to_int() - 1
+		if tile_index < 0 or tile_index >= 30:
+			push_error("Eggsweeper button %s has an out-of-range tile index." % button.name)
+			continue
+		if tile_buttons[tile_index] != null:
+			push_error("Eggsweeper has duplicate tile index %d." % (tile_index + 1))
 			continue
 		var key := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
 		var interactable: Node = button.get("interactable")
 		if not is_instance_valid(key) or not is_instance_valid(interactable):
 			push_error("Eggsweeper tile %s is missing its shared button key or Interactable." % button.name)
 			continue
+		var expected_id := StringName("TILE_%02d" % (tile_index + 1))
+		if StringName(button.get("button_id")) != expected_id:
+			push_error("Eggsweeper %s must use button_id %s." % [button.name, expected_id])
+			continue
 		button.set("display_text", "")
 		interactable.set("prompt_text", "REVEAL EGG")
+		_configure_tile_hitbox(button)
 		button.connect("button_activated", _on_tile_button_activated.bind(tile_index))
-		tile_buttons.append(button)
-		tile_key_meshes.append(key)
+		tile_buttons[tile_index] = button
+		tile_key_meshes[tile_index] = key
 		_apply_key_material(key, _idle_material)
-		tile_index += 1
+
+	for tile_index: int in range(30):
+		if tile_buttons[tile_index] == null:
+			push_error("Eggsweeper is missing TileButton%02d." % (tile_index + 1))
 
 	var controls_root := get_node_or_null("ControlButtons")
 	if not is_instance_valid(controls_root):
@@ -94,6 +115,18 @@ func _bind_authored_buttons() -> void:
 		button.connect("button_activated", _on_control_button_activated)
 		control_interactables[action] = interactable
 
+func _configure_tile_hitbox(button: Node3D) -> void:
+	# The shared prefab is intentionally generous for standalone terminals.
+	# Eggsweeper packs 30 keys tightly, so shrink only these per-instance ray
+	# targets to stop neighboring keys from occluding one another.
+	var collision := button.get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
+	if not is_instance_valid(collision) or not collision.shape is BoxShape3D:
+		push_error("Eggsweeper tile %s is missing its box interaction hitbox." % button.name)
+		return
+	var tile_shape := collision.shape.duplicate() as BoxShape3D
+	tile_shape.size = Vector3(0.16, 0.06, 0.115)
+	collision.shape = tile_shape
+
 func _on_tile_button_activated(_button_id: StringName, peer_id: int, tile_index: int) -> void:
 	tile_interacted.emit(tile_index, peer_id)
 
@@ -111,6 +144,7 @@ func set_tile_revealed(index: int, is_golden: bool) -> void:
 	var interactable: Node = button.get("interactable")
 	if is_instance_valid(interactable):
 		interactable.set("prompt_text", "")
+		interactable.set("enabled", false)
 	if not is_golden:
 		_spawn_bomb_burst(button)
 
@@ -167,6 +201,7 @@ func _spawn_bomb_burst(button: Node3D) -> void:
 	particles.global_position = button.global_position + Vector3.UP * 0.12
 	particles.finished.connect(particles.queue_free)
 	particles.restart()
+	particles.emitting = true
 
 func set_round_readout(status: String, multiplier: float, owner_text: String) -> void:
 	_set_text(_status_text, status)
@@ -183,8 +218,11 @@ func _set_text(mesh_instance: MeshInstance3D, value: String) -> void:
 func clear_board() -> void:
 	for index: int in range(tile_buttons.size()):
 		var button := tile_buttons[index]
+		if not is_instance_valid(button):
+			continue
 		button.set("display_text", "")
 		_apply_key_material(tile_key_meshes[index], _idle_material)
 		var interactable: Node = button.get("interactable")
 		if is_instance_valid(interactable):
 			interactable.set("prompt_text", "REVEAL EGG")
+			interactable.set("enabled", true)
