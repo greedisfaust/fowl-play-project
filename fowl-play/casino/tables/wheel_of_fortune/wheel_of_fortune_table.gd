@@ -283,8 +283,20 @@ func _show_spin_result(segment_index: int, title: String, detail: String, multip
 @rpc("authority", "call_remote", "reliable")
 func _rpc_show_spin_result(segment_index: int, title: String, detail: String, multiplier: float, amount_text: String, outcome: StringName) -> void:
 	_show_spin_result(segment_index, title, detail, multiplier, amount_text, outcome)
+	_spinning = false
+	_selected_wagers.clear()
+	_update_terminal_status()
 
 func _on_round_cancelled(_table_id: String, _round_id: String, _refund_total: int) -> void:
+	if multiplayer.multiplayer_peer != null:
+		_rpc_clear_selection.rpc()
+	_clear_selection_local()
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_clear_selection() -> void:
+	_clear_selection_local()
+
+func _clear_selection_local() -> void:
 	_spinning = false
 	_selected_wagers.clear()
 	if is_instance_valid(visuals):
