@@ -192,8 +192,8 @@ func _create_ball() -> void:
 	if is_instance_valid(ball):
 		ball.queue_free()
 	_ball_physics_material = PhysicsMaterial.new()
-	_ball_physics_material.friction = 0.32
-	_ball_physics_material.bounce = 0.12
+	_ball_physics_material.friction = 0.08
+	_ball_physics_material.bounce = 0.02
 	ball = RigidBody3D.new()
 	ball.name = "RouletteBall_Runtime"
 	ball.mass = ball_mass
