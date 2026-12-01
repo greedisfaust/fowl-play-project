@@ -388,7 +388,8 @@ func _create_ball() -> void:
 	spawn_transform.basis = spawn_transform.basis.orthonormalized()
 	ball.global_transform = spawn_transform
 	ball.freeze = true
-	ball.visible = false
+	# Keep the physical ball visible at rest as well as during a spin.
+	ball.visible = true
 
 
 func _create_chip_batch() -> void:
