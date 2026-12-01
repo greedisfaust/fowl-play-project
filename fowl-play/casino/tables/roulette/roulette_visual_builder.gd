@@ -343,11 +343,11 @@ func _create_betting_intersection_markers() -> void:
 	# Split, street, corner and line bets live on the printed grid lines. Use
 	# small raised gold markers at their exact anchors instead of overlapping
 	# rectangular tiles.
-	var marker_mesh := CylinderMesh.new()
-	marker_mesh.top_radius = 0.5
-	marker_mesh.bottom_radius = 0.5
-	marker_mesh.height = 0.008
-	marker_mesh.radial_segments = 20
+	var marker_mesh := TorusMesh.new()
+	marker_mesh.inner_radius = 0.34
+	marker_mesh.outer_radius = 0.5
+	marker_mesh.rings = 6
+	marker_mesh.ring_segments = 24
 	var marker_material := StandardMaterial3D.new()
 	marker_material.albedo_color = Color("#c4a05d")
 	marker_material.metallic = 0.72
@@ -379,7 +379,7 @@ func _create_betting_intersection_markers() -> void:
 		var world_basis: Basis = anchor.global_basis.orthonormalized()
 		var marker_basis: Basis = world_basis.scaled_local(Vector3(marker_diameter, 1.0, marker_diameter))
 		var normal: Vector3 = anchor.global_basis.y.normalized()
-		var marker_origin: Vector3 = anchor.global_position - normal * 0.012
+		var marker_origin: Vector3 = anchor.global_position - normal * 0.0145
 		var local_transform: Transform3D = inverse_root * Transform3D(marker_basis, marker_origin)
 		multimesh.instance_count = marker_index + 1
 		multimesh.set_instance_transform(marker_index, local_transform)
