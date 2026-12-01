@@ -33,7 +33,9 @@ Required root:
 Required children:
 
     RouletteTable
-    ├── Visuals                         [roulette_visual_builder.gd]
+    ├── Visuals                         [table frame + collision]
+    │   ├── TableCollision              [StaticBody3D, tabletop/body/four legs]
+    │   ├── Visuals                         [roulette_visual_builder.gd]
     │   ├── WheelAssembly
     │   │   ├── OuterTrack              [StaticBody3D, segmented stationary track, rails, deflectors]
     │   │   ├── WheelRotor              [AnimatableBody3D]
