@@ -77,6 +77,35 @@ jobs:
               raise SystemExit("Casino checks failed: " + ", ".join(failed_scripts))
           PY
 
+      - name: Run Roulette host-client ENet replication test
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          import time
+          from pathlib import Path
+
+          project = Path("fowl-play")
+          base = ["godot", "--headless", "--path", str(project), "--script", "res://tests/roulette_multiplayer_test.gd", "--"]
+          host_command = base + ["--test-role=host"]
+          client_command = base + ["--test-role=client"]
+          host = subprocess.Popen(host_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+          time.sleep(1.5)
+          try:
+              client = subprocess.run(client_command, capture_output=True, text=True, timeout=55)
+              host_output, _ = host.communicate(timeout=55)
+          except subprocess.TimeoutExpired:
+              host.kill()
+              host_output, _ = host.communicate()
+              raise SystemExit("Roulette host/client ENet test timed out\n" + host_output)
+          print("----- HOST -----")
+          print(host_output)
+          print("----- CLIENT -----")
+          print(client.stdout)
+          print(client.stderr)
+          if host.returncode != 0 or client.returncode != 0:
+              raise SystemExit(f"Roulette ENet test failed (host={host.returncode}, client={client.returncode})")
+          PY
+
       - name: Upload casino test logs
         if: always()
         uses: actions/upload-artifact@v4
