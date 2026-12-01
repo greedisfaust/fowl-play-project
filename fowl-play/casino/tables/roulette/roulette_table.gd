@@ -237,7 +237,7 @@ func _handle_place_bet(peer_id: int, spot_id: String) -> Dictionary:
 		if is_instance_valid(visuals):
 			visuals.clear_result()
 		if _is_network_session_active():
-			_rpc_clear_round_visuals.rpc()
+			_rpc_clear_round_visuals.rpc(false)
 	var joined: Dictionary = join_table(peer_id)
 	if not bool(joined.get("ok", false)):
 		return _reject(peer_id, str(joined.get("reason", "Could not join the Roulette round.")))
@@ -513,7 +513,7 @@ func _show_terminal_result(title: String, detail: String, amount_text: String, o
 func _on_round_cancelled(_table_id: String, _round_id: String, _refund_total: int) -> void:
 	_selected_wagers.clear()
 	if _is_network_session_active():
-		_rpc_clear_round_visuals.rpc()
+		_rpc_clear_round_visuals.rpc(true)
 	_replicated_bet_count = 0
 	if is_instance_valid(visuals):
 		visuals.clear_chips()
@@ -522,7 +522,9 @@ func _on_round_cancelled(_table_id: String, _round_id: String, _refund_total: in
 
 
 @rpc("authority", "call_remote", "reliable")
-func _rpc_clear_round_visuals() -> void:
+func _rpc_clear_round_visuals(clear_selection: bool) -> void:
+	if clear_selection:
+		_selected_wagers.clear()
 	_replicated_bet_count = 0
 	if is_instance_valid(visuals):
 		visuals.clear_chips()
