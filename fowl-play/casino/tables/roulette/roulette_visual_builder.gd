@@ -161,6 +161,11 @@ func _style_betting_button(button: Node, bet_type: StringName, selection: Varian
 		var face_mesh: BoxMesh = (key_mesh.mesh as BoxMesh).duplicate() as BoxMesh
 		face_mesh.size = Vector3(key_width, 0.018, 0.155)
 		key_mesh.mesh = face_mesh
+	var rim := button.get_node_or_null("Visuals/ButtonRim") as MeshInstance3D
+	if is_instance_valid(rim) and rim.mesh is BoxMesh:
+		var rim_mesh: BoxMesh = (rim.mesh as BoxMesh).duplicate() as BoxMesh
+		rim_mesh.size = Vector3(key_width + 0.02, 0.008, 0.175)
+		rim.mesh = rim_mesh
 	var housing := button.get_node_or_null("Visuals/ButtonHousing") as MeshInstance3D
 	if is_instance_valid(housing) and housing.mesh is BoxMesh:
 		var housing_mesh: BoxMesh = (housing.mesh as BoxMesh).duplicate() as BoxMesh
