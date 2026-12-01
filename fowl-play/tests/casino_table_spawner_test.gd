@@ -2,6 +2,7 @@ extends SceneTree
 
 const SPAWN_POINT_SCRIPT: Script = preload("res://world/casino/casino_table_spawn_point.gd")
 const SPAWNER_SCRIPT: Script = preload("res://world/casino/casino_table_spawner.gd")
+const WHEEL_OF_FORTUNE_SCENE: PackedScene = preload("res://casino/tables/wheel_of_fortune/wheel_of_fortune_table.tscn")
 
 func _initialize() -> void:
 	call_deferred("_run_checks")
@@ -82,7 +83,8 @@ func _run_checks() -> void:
 		return
 
 	_test_single_chicken_cross_fallback()
-	print("CASINO TABLE SPAWNER PASS: daily game definitions, Chicken Cross development fallback, enabled slots, disabled slots, scene instantiation, transform placement, metadata, slot-count validation, and duplicate prevention")
+	_test_single_wheel_of_fortune_fallback()
+	print("CASINO TABLE SPAWNER PASS: daily game definitions, Chicken Cross and Wheel of Fortune development fallbacks, enabled slots, disabled slots, scene instantiation, transform placement, metadata, slot-count validation, and duplicate prevention")
 	quit(0)
 
 func _test_single_chicken_cross_fallback() -> void:
@@ -127,6 +129,36 @@ func _test_single_chicken_cross_fallback() -> void:
 	var repeated: Dictionary = spawner.call("spawn_single_test_table", 1, definition)
 	if int(repeated.get("spawned_count", -1)) != 0 or spawned_tables.get_child_count() != 1:
 		_fail("Repeated Chicken Cross fallback call created a duplicate.")
+	spawner.queue_free()
+
+
+func _test_single_wheel_of_fortune_fallback() -> void:
+	var spawner: Node3D = Node3D.new()
+	spawner.set_script(SPAWNER_SCRIPT)
+	spawner.set("spawn_on_ready", false)
+	var spawn_points: Node3D = Node3D.new()
+	spawn_points.name = "SpawnPoints"
+	var spawned_tables: Node3D = Node3D.new()
+	spawned_tables.name = "SpawnedTables"
+	spawner.add_child(spawn_points)
+	spawner.add_child(spawned_tables)
+	root.add_child(spawner)
+	var slot: Marker3D = _make_slot("WheelSlot", "wheel_test", true)
+	spawn_points.add_child(slot)
+	var definition: CasinoGameDefinition = CasinoGameDefinition.new()
+	definition.game_id = &"wheel_of_fortune"
+	definition.display_name = "Wheel of Fortune"
+	definition.table_scene = WHEEL_OF_FORTUNE_SCENE
+	var result: Dictionary = spawner.call("spawn_single_test_table", 1, definition)
+	if not bool(result.get("ok", false)) or int(result.get("spawned_count", 0)) != 1:
+		_fail("Default development fallback should spawn the Wheel of Fortune scene.")
+		return
+	var table: Node3D = spawned_tables.get_child(0) as Node3D
+	if table == null or table.get_meta("casino_game_id", "") != "wheel_of_fortune":
+		_fail("Wheel of Fortune fallback did not preserve its game ID metadata.")
+		return
+	if table.get_node_or_null("Visuals/WheelAssembly/WheelRotor") == null:
+		_fail("Wheel of Fortune fallback did not instantiate its authored wheel assembly.")
 	spawner.queue_free()
 
 
