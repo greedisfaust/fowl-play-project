@@ -131,7 +131,7 @@ func _run() -> void:
 	_check(int(payouts.get("W1", -1)) == 3600, "straight wager receives its own 36x gross return")
 	_check(int(payouts.get("W2", -1)) == 100, "red wager wins independently on 19")
 	_check(int(payouts.get("W3", -1)) == 0, "black wager loses on 19")
-	_check(int(payouts.get("W4", -1)) == 600, "second dozen wager wins on 17")
+	_check(int(payouts.get("W4", -1)) == 600, "second dozen wager wins on 19")
 	_check(Rules.calculate_round_payouts(wagers, 37).is_empty(), "invalid result cannot produce payouts")
 
 	var malformed_wagers: Array[Dictionary] = [
