@@ -33,7 +33,7 @@ func _run() -> void:
 	_check(manager.call("get_selected_game_ids") == first_ids, "The active day's selection cannot be rerolled")
 
 	# Future additions must remain possible without changing today's six-table requirement.
-	for index: int in range(6):
+	for index: int in range(3):
 		var definition: Resource = CasinoGameDefinitionScript.new()
 		definition.set("game_id", StringName("future_game_%02d" % index))
 		definition.set("display_name", "Future Game %02d" % index)
@@ -44,18 +44,18 @@ func _run() -> void:
 		_check(pack_result == OK, "Future game test scene packs")
 		definition.set("table_scene", test_scene)
 		_check(bool(manager.call("register_game", definition).get("ok", false)), "Future game definitions can be registered")
-	_check(manager.call("get_registered_game_ids").size() == 12, "Catalog can expand to twelve game types")
+	_check(manager.call("get_registered_game_ids").size() == 12, "Catalog can expand to nine game types")
 	_check(bool(manager.call("is_catalog_complete")), "Expanded catalog remains eligible for daily selection")
 
 	var overflow: Resource = CasinoGameDefinitionScript.new()
-	overflow.set("game_id", &"thirteenth_game")
+	overflow.set("game_id", &"tenth_game")
 	overflow.set("display_name", "Thirteenth Game")
 	var overflow_root: Node = Node.new()
 	var overflow_scene: PackedScene = PackedScene.new()
 	_check(overflow_scene.pack(overflow_root) == OK, "Overflow test scene packs")
 	overflow_root.free()
 	overflow.set("table_scene", overflow_scene)
-	_check(not bool(manager.call("register_game", overflow).get("ok", false)), "Catalog rejects a thirteenth game type")
+	_check(not bool(manager.call("register_game", overflow).get("ok", false)), "Catalog rejects a tenth game type")
 
 	var duplicate: Resource = CasinoGameDefinitionScript.new()
 	duplicate.set("game_id", &"chicken_cross")
@@ -96,15 +96,15 @@ func _run() -> void:
 			draw_unique[game_id] = true
 			seen[game_id] = true
 		_check(draw_unique.size() == 6, "Every seeded draw contains six unique games")
-	_check(seen.size() == 12, "Repeated seeded draws demonstrate all twelve catalog entries are eligible")
+	_check(seen.size() == 9, "Repeated seeded draws demonstrate all nine catalog entries are eligible")
 
-	_check(CasinoManagerScript.draw_unique_game_ids(roster, 13, 1).is_empty(), "Selection larger than roster is rejected")
+	_check(CasinoManagerScript.draw_unique_game_ids(roster, 10, 1).is_empty(), "Selection larger than roster is rejected")
 	_check(CasinoManagerScript.draw_unique_game_ids(["same", "same"], 1, 1).is_empty(), "Duplicate roster IDs are rejected")
 
 	if _failed:
 		quit(1)
 		return
-	print("CASINO MANAGER PASS: six-game production roster, expandable twelve-game catalog, six unique daily selections, stable active-day draw, and fair-roster eligibility")
+	print("CASINO MANAGER PASS: six-game production roster, expandable nine-game catalog, six unique daily selections, stable active-day draw, and fair-roster eligibility")
 	quit(0)
 
 

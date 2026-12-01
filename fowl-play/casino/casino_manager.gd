@@ -3,7 +3,7 @@
 extends Node
 
 const REQUIRED_GAME_COUNT: int = 6
-const MAX_REGISTERED_GAME_COUNT: int = 12
+const MAX_REGISTERED_GAME_COUNT: int = 9
 const DAILY_SELECTION_COUNT: int = 6
 const MAX_DAYS: int = 10
 const CHICKEN_CROSS_SCENE: PackedScene = preload("res://casino/tables/chicken_cross/chicken_cross_table.tscn")
