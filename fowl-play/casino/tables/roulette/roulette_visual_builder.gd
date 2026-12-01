@@ -94,14 +94,12 @@ func bind_scene() -> bool:
 	if not _validate_complete_betting_layout():
 		return false
 	_bind_pocket_anchors(pocket_root)
-	_build_runtime_wheel_visuals()
 	_refine_wheel_track_visuals()
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
 		push_error("Roulette needs valid betting spots and exactly 37 numbered pocket anchors.")
 		return false
 	_create_chip_batch()
 	_create_betting_board_surface(spots_root)
-	_create_payout_legend(spots_root)
 	_create_premium_table_trim()
 	_create_ball()
 	spin_interactable.prompt_text = "START ROULETTE"
@@ -322,168 +320,6 @@ func _refine_wheel_track_visuals() -> void:
 	wheel_assembly.add_child(rim)
 
 
-func _build_runtime_wheel_visuals() -> void:
-	# The scene's authored pocket collision anchors are the source of truth,
-	# but the wheel's visible pocket surfaces are rebuilt here so an imported
-	# or hidden mesh cannot leave players staring at an empty circular plate.
-	if not is_instance_valid(wheel_rotor) or pocket_anchors.size() != Rules.POCKET_COUNT:
-		return
-	wheel_rotor.visible = true
-	var old_visuals: Node = wheel_rotor.get_node_or_null("RouletteWheelLiveVisuals")
-	if is_instance_valid(old_visuals):
-		old_visuals.queue_free()
-	var live_root := Node3D.new()
-	live_root.name = "RouletteWheelLiveVisuals"
-	wheel_rotor.add_child(live_root)
-
-	var dark_material := StandardMaterial3D.new()
-	dark_material.albedo_color = Color("#17120f")
-	dark_material.metallic = 0.72
-	dark_material.roughness = 0.24
-	var bowl_mesh := CylinderMesh.new()
-	bowl_mesh.top_radius = 0.835
-	bowl_mesh.bottom_radius = 0.835
-	bowl_mesh.height = 0.105
-	bowl_mesh.radial_segments = 96
-	var bowl := MeshInstance3D.new()
-	bowl.name = "WheelBowl"
-	bowl.mesh = bowl_mesh
-	bowl.material_override = dark_material
-	bowl.position.y = 0.012
-	live_root.add_child(bowl)
-
-	var pocket_order: Array[int] = [
-		0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8,
-		23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12,
-		35, 3, 26
-	]
-	var red_material := _make_pocket_material(Color("#a51f2b"))
-	var black_material := _make_pocket_material(Color("#171b20"))
-	var green_material := _make_pocket_material(Color("#087c4b"))
-	for pocket_index: int in range(pocket_order.size()):
-		var number: int = pocket_order[pocket_index]
-		var anchor: Node3D = pocket_anchors[number]
-		var center_angle: float = atan2(anchor.position.x, anchor.position.z)
-		var half_width: float = PI / float(Rules.POCKET_COUNT) * 0.91
-		var sector := MeshInstance3D.new()
-		sector.name = "LivePocketSurface_%02d" % number
-		sector.mesh = _make_pocket_sector_mesh(0.515, 0.805, center_angle, half_width, 0.071)
-		sector.material_override = green_material if number == 0 else (red_material if Rules.pocket_color(number) == &"red" else black_material)
-		live_root.add_child(sector)
-		var label := Label3D.new()
-		label.name = "LivePocketLabel_%02d" % number
-		label.text = str(number)
-		label.font_size = 42
-		label.pixel_size = 0.0025
-		label.modulate = Color("#fff0cf")
-		label.outline_size = 5
-		label.outline_modulate = Color("#080808")
-		label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		label.position = Vector3(sin(center_angle) * 0.66, 0.094, cos(center_angle) * 0.66)
-		label.rotation.x = -PI * 0.5
-		label.rotation.z = -center_angle
-		live_root.add_child(label)
-		var authored_surface := wheel_rotor.get_node_or_null("PocketSurface_%02d" % number) as MeshInstance3D
-		if is_instance_valid(authored_surface):
-			authored_surface.visible = false
-		var authored_label := wheel_rotor.get_node_or_null("PocketLabel_%02d" % number) as Label3D
-		if is_instance_valid(authored_label):
-			authored_label.visible = false
-
-	var inner_rail := _make_wheel_rail("InnerPocketRail", 0.505, 0.018, Color("#d5a453"))
-	inner_rail.position.y = 0.079
-	live_root.add_child(inner_rail)
-	var outer_rail := _make_wheel_rail("OuterPocketRail", 0.815, 0.024, Color("#d5a453"))
-	outer_rail.position.y = 0.081
-	live_root.add_child(outer_rail)
-
-	var hub_material := StandardMaterial3D.new()
-	hub_material.albedo_color = Color("#b88743")
-	hub_material.metallic = 0.88
-	hub_material.roughness = 0.2
-	hub_material.emission_enabled = true
-	hub_material.emission = Color("#5a3514")
-	hub_material.emission_energy_multiplier = 0.18
-	var hub_mesh := CylinderMesh.new()
-	hub_mesh.top_radius = 0.49
-	hub_mesh.bottom_radius = 0.42
-	hub_mesh.height = 0.115
-	hub_mesh.radial_segments = 96
-	var hub := MeshInstance3D.new()
-	hub.name = "BrassWheelHub"
-	hub.mesh = hub_mesh
-	hub.material_override = hub_material
-	hub.position.y = 0.025
-	live_root.add_child(hub)
-	var hub_cap_mesh := CylinderMesh.new()
-	hub_cap_mesh.top_radius = 0.19
-	hub_cap_mesh.bottom_radius = 0.23
-	hub_cap_mesh.height = 0.045
-	hub_cap_mesh.radial_segments = 64
-	var hub_cap := MeshInstance3D.new()
-	hub_cap.name = "WheelCenterCap"
-	hub_cap.mesh = hub_cap_mesh
-	hub_cap.material_override = dark_material
-	hub_cap.position.y = 0.105
-	live_root.add_child(hub_cap)
-
-
-func _make_pocket_material(color: Color) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.metallic = 0.42
-	material.roughness = 0.29
-	material.emission_enabled = true
-	material.emission = color * 0.18
-	material.emission_energy_multiplier = 0.35
-	return material
-
-
-func _make_pocket_sector_mesh(inner_radius: float, outer_radius: float, center_angle: float, half_width: float, height: float) -> ArrayMesh:
-	var vertices := PackedVector3Array()
-	var indices := PackedInt32Array()
-	var steps := 5
-	for step: int in range(steps + 1):
-		var angle: float = center_angle - half_width + (2.0 * half_width) * float(step) / float(steps)
-		vertices.append(Vector3(sin(angle) * inner_radius, height, cos(angle) * inner_radius))
-		vertices.append(Vector3(sin(angle) * outer_radius, height, cos(angle) * outer_radius))
-	for step: int in range(steps):
-		var base: int = step * 2
-		indices.append_array(PackedInt32Array([base, base + 1, base + 2, base + 1, base + 3, base + 2]))
-	var normals := PackedVector3Array()
-	normals.resize(vertices.size())
-	for vertex_index: int in range(normals.size()):
-		normals[vertex_index] = Vector3.UP
-	var arrays: Array = []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_INDEX] = indices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	return mesh
-
-
-func _make_wheel_rail(rail_name: String, radius: float, thickness: float, color: Color) -> MeshInstance3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.metallic = 0.9
-	material.roughness = 0.2
-	material.emission_enabled = true
-	material.emission = color * 0.22
-	var torus := TorusMesh.new()
-	torus.inner_radius = radius - thickness * 0.5
-	torus.outer_radius = radius + thickness * 0.5
-	torus.rings = 12
-	torus.ring_segments = 96
-	var instance := MeshInstance3D.new()
-	instance.name = rail_name
-	instance.mesh = torus
-	instance.material_override = material
-	instance.rotation.x = PI * 0.5
-	return instance
-
-
 func get_ball_tracking_number() -> int:
 	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or pocket_anchors.size() != Rules.POCKET_COUNT:
 		return -1
@@ -552,8 +388,7 @@ func _create_ball() -> void:
 	spawn_transform.basis = spawn_transform.basis.orthonormalized()
 	ball.global_transform = spawn_transform
 	ball.freeze = true
-	# Keep the ivory ball visible at rest; it should never look like an empty wheel.
-	ball.visible = true
+	ball.visible = false
 
 
 func _create_chip_batch() -> void:
@@ -629,37 +464,6 @@ func _create_betting_board_surface(spots_root: Node3D) -> void:
 		var divider_x: float = 0.49 if guide_index == 0 else -0.49
 		guide.position = Vector3(divider_x, -0.0425, 0.3065)
 		spots_root.add_child(guide)
-
-
-func _create_payout_legend(spots_root: Node3D) -> void:
-	# Players should not have to guess what a placement pays. Keep the odds
-	# physically printed on the felt edge, separate from the round result plaque.
-	if not is_instance_valid(spots_root) or is_instance_valid(spots_root.get_node_or_null("RoulettePayoutLegend")):
-		return
-	var plaque_material := StandardMaterial3D.new()
-	plaque_material.albedo_color = Color("#101d19")
-	plaque_material.metallic = 0.42
-	plaque_material.roughness = 0.34
-	var plaque_mesh := BoxMesh.new()
-	plaque_mesh.size = Vector3(1.68, 0.018, 0.19)
-	var plaque := MeshInstance3D.new()
-	plaque.name = "RoulettePayoutLegend"
-	plaque.mesh = plaque_mesh
-	plaque.material_override = plaque_material
-	plaque.position = Vector3(0.0, -0.025, -1.355)
-	spots_root.add_child(plaque)
-	var legend := Label3D.new()
-	legend.name = "RoulettePayoutMultipliers"
-	legend.text = "PAYOUTS   NUMBER 35:1     DOZEN 2:1     EVEN-MONEY 1:1"
-	legend.font_size = 42
-	legend.pixel_size = 0.0017
-	legend.modulate = Color("#f4d9a1")
-	legend.outline_size = 5
-	legend.outline_modulate = Color("#090d0b")
-	legend.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-	legend.position = Vector3(0.0, -0.012, -1.355)
-	legend.rotation.x = -PI * 0.5
-	spots_root.add_child(legend)
 
 
 func _create_premium_table_trim() -> void:
