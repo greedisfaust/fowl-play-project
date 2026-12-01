@@ -186,16 +186,16 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 	highlights.append("QUOTA %s — FINAL WALLET %s / TARGET %s (%s)" % ["REACHED" if success else "MISSED", _money(final_wallet), _money(quota), margin_text])
 	if day_number == 10:
 		if success:
-			highlights.append("CONTRACT FULFILLED. THE HOUSE HAS NOTHING LEFT TO SAY.")
+			highlights.append("DEBT SETTLED. CONTRACT FULFILLED. THE HOUSE HAS NOTHING LEFT TO SAY.")
 		else:
 			var run_manager: Node = get_node_or_null("/root/RunManager")
 			var continuation_used := is_instance_valid(run_manager) and bool(run_manager.get("continuation_used"))
 			if not continuation_used:
 				var starting_wallet := int(_day_manager.get("starting_wallet")) if is_instance_valid(_day_manager) else 0
 				var house_advance := ceili(float(starting_wallet) * 0.5)
-				highlights.append("EXTRA LIFE: RETRY GRANTED. HOUSE ADVANCE +%s." % _money(house_advance))
+				highlights.append("DEBT REMAINS. EXTRA LIFE: RETRY GRANTED. HOUSE ADVANCE +%s." % _money(house_advance))
 			else:
-				highlights.append("CONTRACT FAILED. THE HOUSE HAS CLOSED THE BOOKS.")
+				highlights.append("DEBT REMAINS. CONTRACT FAILED. THE HOUSE HAS CLOSED THE BOOKS.")
 	return {
 		"day": day_number,
 		"success": success,
