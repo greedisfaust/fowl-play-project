@@ -24,7 +24,7 @@ func _run() -> void:
 	_check_result(table.call("enter_proximity", 1), "Test player enters Roulette range")
 	_check_result(table.call("set_selected_wager", 1, 10), "Player selects a $10 chip")
 	_check_result(table.call("place_bet", "red", 1), "Player places a red outside bet")
-	_check_result(table.call("start_round", 1), "Player starts the physical spin")
+	_check_result(table.call("start_spin", 1), "Player starts the physical spin")
 	if not bool(table.get("_spinning")):
 		_finish(table, false, "Physical spin did not start")
 		return
