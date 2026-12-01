@@ -10,6 +10,11 @@ func _initialize() -> void:
 func _run() -> void:
 	_check(Rules.SEGMENT_COUNT == 16, "wheel has sixteen equal-probability segments")
 	_check(Rules.MULTIPLIERS.size() == Rules.SEGMENT_COUNT, "every segment has one multiplier")
+	var distribution: Dictionary = {}
+	for multiplier: float in Rules.MULTIPLIERS:
+		distribution[multiplier] = int(distribution.get(multiplier, 0)) + 1
+	_check(int(distribution.get(0.0, 0)) == 6 and int(distribution.get(0.5, 0)) == 3 and int(distribution.get(1.0, 0)) == 4, "common multiplier frequencies match the designed wheel")
+	_check(int(distribution.get(2.0, 0)) == 1 and int(distribution.get(3.0, 0)) == 1 and int(distribution.get(5.0, 0)) == 1, "2x, 3x and 5x prizes each occupy one rare segment")
 	_check(is_equal_approx(Rules.theoretical_return_rate(), 0.96875), "published segment distribution has a 96.875% gross return rate")
 	_check(is_equal_approx(Rules.theoretical_house_edge(), 0.03125), "published segment distribution has a 3.125% house edge")
 	_check(Rules.calculate_gross_return(100, 0.0) == 0, "0x loses the full stake")
@@ -35,6 +40,10 @@ func _run() -> void:
 		var landed_angle: float = fposmod(PI * 0.5 + float(segment_index) * Rules.SEGMENT_ANGLE + final_angle, TAU)
 		var angular_error: float = absf(wrapf(landed_angle - PI * 0.5, -PI, PI))
 		_check(angular_error < 0.0001, "segment %d centers beneath the fixed pointer after the spin" % segment_index)
+		var offset_start: float = 1.234
+		var offset_final: float = Rules.calculate_final_angle(offset_start, segment_index, 10)
+		var offset_landed: float = fposmod(PI * 0.5 + float(segment_index) * Rules.SEGMENT_ANGLE + offset_final, TAU)
+		_check(absf(wrapf(offset_landed - PI * 0.5, -PI, PI)) < 0.0001, "segment %d remains pointer-aligned after a previous spin offset" % segment_index)
 
 	if _failed:
 		push_error("WHEEL OF FORTUNE RULES FAIL")
