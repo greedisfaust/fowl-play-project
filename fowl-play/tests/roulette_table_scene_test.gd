@@ -221,7 +221,16 @@ func _run() -> void:
 			for track_child: Node in live_outer_track.get_children():
 				if track_child is MeshInstance3D and str(track_child.name).begins_with("TrackRailVisual_") and (track_child as MeshInstance3D).visible:
 					visible_rail_count += 1
-		_check(visible_rail_count == 0, "The old upright wire-like rail meshes are hidden without removing collision containment")
+		_check(visible_rail_count == 37, "All 37 authored outer track rail segments are visibly restored")
+		var continuous_floor: Node = live_outer_track.get_node_or_null("ContinuousBallRaceFloor") if is_instance_valid(live_outer_track) else null
+		_check(is_instance_valid(continuous_floor) and continuous_floor.find_children("RaceFloor_*", "CollisionShape3D", false, false).size() == 72, "Ball race floor has 72 overlapping collision shoes with no gaps")
+		_check(is_instance_valid(continuous_floor) and continuous_floor.get_node_or_null("ContinuousBallRaceSurface") is MeshInstance3D, "Continuous ball race has a visible dark floor surface")
+		var inner_curb: Node = live_outer_track.get_node_or_null("InnerBallRaceCurb") if is_instance_valid(live_outer_track) else null
+		_check(is_instance_valid(inner_curb) and inner_curb.find_children("InnerCurb_*", "CollisionShape3D", false, false).size() == 72, "Inner ball race curb physically retains the ball")
+		_check(is_instance_valid(inner_curb) and inner_curb.get_node_or_null("InnerCurbBrassRail") is MeshInstance3D, "Inner retaining curb has a visible brass rail")
+		var pocket_cups: Node = wheel_rotor.get_node_or_null("NumberedPocketCups") if is_instance_valid(wheel_rotor) else null
+		_check(is_instance_valid(pocket_cups) and pocket_cups.find_children("PocketCup_*", "MeshInstance3D", false, false).size() == 37, "All 37 numbered pocket compartments have visible cup floors")
+		_check(is_instance_valid(pocket_cups) and pocket_cups.get_node_or_null("PocketInnerBrassLip") is MeshInstance3D and pocket_cups.get_node_or_null("PocketOuterBrassLip") is MeshInstance3D, "Pocket compartments are framed by inner and outer brass lips")
 		_check(float(visuals.get("ball_radius")) >= 0.026, "Roulette ball is visibly enlarged")
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
 		var divider_shape: BoxShape3D = divider.shape as BoxShape3D
