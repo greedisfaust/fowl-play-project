@@ -551,7 +551,7 @@ size = Vector3(0.16999, 0.10, 0.16999)
 size = Vector3(0.16999, 0.10, 0.16999)
 
 [sub_resource type="BoxShape3D" id="SpotShape_156"]
-size = Vector3(0.16999, 0.10, 0.16999)
+size = Vector3(0.80, 0.10, 0.055)
 
 [node name="RouletteTable" type="Node3D" node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display", "spin_interactable")]
 script = ExtResource("1_table")
@@ -4315,7 +4315,7 @@ position = Vector3(-0.1520, 0.015, -1.1175)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_1"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_1"]
@@ -4336,7 +4336,7 @@ position = Vector3(-0.1520, 0.015, -0.8945)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_4"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_4"]
@@ -4357,7 +4357,7 @@ position = Vector3(-0.1520, 0.015, -0.6715)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_7"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_7"]
@@ -4378,7 +4378,7 @@ position = Vector3(-0.1520, 0.015, -0.4485)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_10"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_10"]
@@ -4399,7 +4399,7 @@ position = Vector3(-0.1520, 0.015, -0.2255)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_13"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_13"]
@@ -4420,7 +4420,7 @@ position = Vector3(-0.1520, 0.015, -0.0025)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_16"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_16"]
@@ -4441,7 +4441,7 @@ position = Vector3(-0.1520, 0.015, 0.2205)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_19"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_19"]
@@ -4462,7 +4462,7 @@ position = Vector3(-0.1520, 0.015, 0.4435)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_22"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_22"]
@@ -4483,7 +4483,7 @@ position = Vector3(-0.1520, 0.015, 0.6665)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_25"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_25"]
@@ -4504,7 +4504,7 @@ position = Vector3(-0.1520, 0.015, 0.8895)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_28"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_28"]
@@ -4525,7 +4525,7 @@ position = Vector3(-0.1520, 0.015, 1.1125)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_six_line_31"]
 mesh = SubResource("SpotMesh")
-scale = Vector3(0.4211, 1, 0.2895)
+scale = Vector3(4.2105, 1, 0.2895)
 material_override = SubResource("Mat_gold")
 
 [node name="InteractionBody" type="StaticBody3D" parent="Visuals/BettingLayout/Spot_six_line_31"]
