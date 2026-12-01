@@ -25,7 +25,6 @@ var _network: Node
 var _terminal_original_title: String = ""
 var _terminal_original_accent_color: Color = Color.WHITE
 var _terminal_original_invalid_color: Color = Color.WHITE
-var _terminal_flash_tween: Tween
 
 func _ready() -> void:
 	super._ready()
@@ -511,53 +510,29 @@ func _restore_terminal_identity() -> void:
 		screen_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	terminal_display.call("refresh_display")
 
-func _show_failure_terminal(_owner_label: String, _lost_amount: int) -> void:
-	if not is_instance_valid(terminal_display) or not terminal_display.has_method("set_presentation_override"):
+func _show_failure_terminal(owner_label: String, lost_amount: int) -> void:
+	if not is_instance_valid(terminal_display) or not terminal_display.has_method("show_game_result"):
 		return
-	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
-	if not is_instance_valid(screen_text):
-		return
-	var font_size: int = 500
-	var markup: String = "[center][color=#ff6570][font_size=%d][b]GREED WILL CONSUME YOU[/b][/font_size][/color][/center]" % font_size
-	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
-	_flash_terminal(Color("#e34b55"))
+	terminal_display.call(
+		"show_game_result",
+		"GREED WILL CONSUME YOU",
+		owner_label.to_upper(),
+		-1.0,
+		"LOST  " + _money(lost_amount),
+		&"failure"
+	)
 
 func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
-	if not is_instance_valid(terminal_display) or not terminal_display.has_method("set_presentation_override"):
+	if not is_instance_valid(terminal_display) or not terminal_display.has_method("show_game_result"):
 		return
-	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
-	if not is_instance_valid(screen_text):
-		return
-
-	# Result typography is independent of the terminal's dense wager layout.
-	var multiplier_size: int = 500
-	var cashout_size: int = 300
-	var gold_hex: String = Color("#ffd36a").to_html(false)
-	var markup: String = "[center][color=#%s][font_size=%d][b]%.2fX[/b][/font_size][/color][/center]\n" % [gold_hex, multiplier_size, multiplier]
-	markup += "\n[center][color=#fff1cf][font_size=%d][b]%s[/b][/font_size][/color][/center]" % [cashout_size, _money(cashout_value)]
-	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
-	_flash_terminal(Color("#e0ad3d"))
-
-func _flash_terminal(flash_color: Color) -> void:
-	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
-	if not is_instance_valid(screen_text):
-		return
-	if _terminal_flash_tween != null and _terminal_flash_tween.is_running():
-		_terminal_flash_tween.kill()
-
-	var background: ColorRect = screen_text.get_parent().get_node_or_null("Background") as ColorRect
-	if is_instance_valid(background):
-		var base_color: Color = screen_text.background_color
-		var peak_color: Color = base_color.lerp(flash_color, 0.96)
-		background.color = base_color
-		_terminal_flash_tween = background.create_tween()
-		_terminal_flash_tween.tween_property(background, "color", peak_color, 0.18)
-		_terminal_flash_tween.tween_property(background, "color", base_color, 0.85)
-	else:
-		screen_text.modulate = Color.WHITE
-		_terminal_flash_tween = screen_text.create_tween()
-		_terminal_flash_tween.tween_property(screen_text, "modulate", Color(2.0, 1.65, 0.8, 1.0), 0.18)
-		_terminal_flash_tween.tween_property(screen_text, "modulate", Color.WHITE, 0.85)
+	terminal_display.call(
+		"show_game_result",
+		"CASHED OUT",
+		_owner_name.to_upper(),
+		multiplier,
+		"RETURN  " + _money(cashout_value),
+		&"success"
+	)
 
 func _update_readout(status: String, multiplier: float, owner_text: String) -> void:
 	if is_instance_valid(visuals):
