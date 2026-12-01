@@ -60,6 +60,17 @@ func _apply_display_text() -> void:
 	unique_text_mesh.text = display_text
 	label.mesh = unique_text_mesh
 
+## Return the physical interaction volume's center, not the button root origin.
+## The network validator raycasts to this point; the root origin can sit below
+## the tabletop and make otherwise visible buttons appear obstructed.
+func get_interaction_world_position() -> Vector3:
+	var collision_shape: CollisionShape3D = get_node_or_null("InteractionBody/CollisionShape3D") as CollisionShape3D
+	if is_instance_valid(collision_shape):
+		return collision_shape.global_position
+	if is_instance_valid(button_key):
+		return button_key.global_position
+	return global_position
+
 func _exit_tree() -> void:
 	if _press_tween != null and _press_tween.is_running():
 		_press_tween.kill()
