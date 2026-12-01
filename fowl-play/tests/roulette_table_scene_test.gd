@@ -22,6 +22,8 @@ func _run() -> void:
 	var visuals: Node = instance.get_node_or_null("Visuals")
 	_check(is_instance_valid(visuals) and visuals.get_script() == BUILDER, "Visuals uses RouletteVisualBuilder")
 	_check(instance.get_node_or_null("ProximityArea") is Area3D, "Table proximity Area3D exists")
+	var table_collision: Node = instance.get_node_or_null("Visuals/TableCollision")
+	_check(table_collision is StaticBody3D and table_collision.get_child_count() == 6, "Physical table body, tabletop, and four legs have collision")
 	var wheel_rotor: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor")
 	_check(wheel_rotor is AnimatableBody3D, "Wheel rotor is a physics-synchronized AnimatableBody3D")
 	_check(instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack") is StaticBody3D, "Outer ball track remains stationary")
