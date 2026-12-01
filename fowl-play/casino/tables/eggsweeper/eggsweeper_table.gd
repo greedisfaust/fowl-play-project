@@ -478,7 +478,7 @@ func _show_failure_terminal(_owner_label: String, _lost_amount: int) -> void:
 	var screen_text: ScreenText = terminal_display.get("screen_text") as ScreenText
 	if not is_instance_valid(screen_text):
 		return
-	var font_size: int = 148
+	var font_size: int = 500
 	var markup: String = "[center][color=#ff6570][font_size=%d][b]GREED WILL CONSUME YOU[/b][/font_size][/color][/center]" % font_size
 	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
 	_flash_terminal(Color("#e34b55"))
@@ -491,8 +491,8 @@ func _show_payout_terminal(multiplier: float, cashout_value: int) -> void:
 		return
 
 	# Result typography is independent of the terminal's dense wager layout.
-	var multiplier_size: int = 204
-	var cashout_size: int = 132
+	var multiplier_size: int = 500
+	var cashout_size: int = 300
 	var gold_hex: String = Color("#ffd36a").to_html(false)
 	var markup: String = "[center][color=#%s][font_size=%d][b]%.2fX[/b][/font_size][/color][/center]\n" % [gold_hex, multiplier_size, multiplier]
 	markup += "\n[center][color=#fff1cf][font_size=%d][b]%s[/b][/font_size][/color][/center]" % [cashout_size, _money(cashout_value)]
