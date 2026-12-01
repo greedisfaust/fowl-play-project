@@ -215,7 +215,7 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 	var first_event: int = maxi(0, _events.size() - 8)
 	for event_index: int in range(first_event, _events.size()):
 		featured_events.append(_events[event_index].duplicate(true))
-	var announcements := _build_house_announcements(featured_events)
+	var announcements := _build_house_announcements(_events)
 	var highlights: Array[String] = []
 	if featured_events.is_empty():
 		highlights.append("NO SETTLED WAGERS. A FINANCIALLY RESPONSIBLE BUNCH.")
