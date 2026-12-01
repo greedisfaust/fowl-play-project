@@ -225,7 +225,7 @@ func _run() -> void:
 		_check(wheel_rotor.get_node_or_null("RotorVisualDisc") is MeshInstance3D, "Authored rotor disc is preserved")
 		_check(wheel_rotor.get_node_or_null("WheelHub") is MeshInstance3D, "Authored central wheel hub is preserved")
 		_check(wheel_rotor == authored_rotor, "Runtime binds the exact WheelRotor node authored in the scene")
-		_check(is_instance_valid(authored_disc) and authored_disc.mesh is CylinderMesh and is_equal_approx((authored_disc.mesh as CylinderMesh).top_radius, 0.54) and authored_disc.transform.is_equal_approx(authored_disc_transform), "Runtime corrects the oversized authored disc so all numbered pockets remain exposed without replacing the rotor node")
+		_check(is_instance_valid(authored_disc) and authored_disc.mesh == authored_disc_mesh and authored_disc.transform.is_equal_approx(authored_disc_transform), "Runtime leaves the authored rotor disc mesh and transform untouched")
 		_check(is_instance_valid(authored_hub) and authored_hub.mesh == authored_hub_mesh, "Runtime leaves the authored central hub mesh untouched")
 		var authored_pockets: int = 0
 		var authored_dividers: int = 0
