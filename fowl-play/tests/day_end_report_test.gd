@@ -46,7 +46,7 @@ func _run() -> void:
 	var has_best_win := false
 	for event_value: Variant in events:
 		var event: Dictionary = event_value
-		if int(event.get("net", 0)) == 150 and str(event.get("name", "")) != "":
+		if int(event.get("net", 0)) == 150 and str(event.get("name", "")) != "" and str(event.get("color", "")).length() == 6:
 			has_best_win = true
 	_check(has_best_win, "House commentary preserves the winning player's identity and net result")
 	report.call("_on_day_state_changed", {"day_number": 0})

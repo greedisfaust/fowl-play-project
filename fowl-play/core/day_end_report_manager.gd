@@ -26,6 +26,7 @@ var _subtitle: Label
 var _left_column: VBoxContainer
 var _graph: Control
 var _skip_label: Label
+var _timer_bar: ProgressBar
 var _close_started := false
 var _elapsed := 0.0
 var _report_running := false
@@ -94,7 +95,7 @@ func _on_wager_changed(wager_id: String, status: String) -> void:
 		_player_series[tracked_peer] = points
 	var table_name := str(wager.get("table_id", "casino")).replace("_", " ").to_upper()
 	if net_result != 0:
-		_events.append({"peer_id": peer_id, "name": _player_name(peer_id), "table": table_name, "net": net_result})
+		_events.append({"peer_id": peer_id, "name": _player_name(peer_id), "color": _player_color(peer_id).to_html(false), "table": table_name, "net": net_result})
 	if _events.size() > 60:
 		_events.pop_front()
 
@@ -247,9 +248,9 @@ func _start_presentation() -> void:
 	_subtitle.modulate.a = 0.0
 	var title_tween := create_tween()
 	title_tween.tween_property(_title, "modulate:a", 1.0, 0.45)
-	title_tween.parallel().tween_property(_title, "position:y", 44.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	title_tween.parallel().tween_property(_title, "position:y", 44.0, 0.95).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	title_tween.parallel().tween_property(_subtitle, "modulate:a", 1.0, 0.45)
-	title_tween.parallel().tween_property(_subtitle, "position:y", 90.0, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	title_tween.parallel().tween_property(_subtitle, "position:y", 90.0, 0.95).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await get_tree().create_timer(0.9).timeout
 	if not _report_running:
 		return
@@ -293,6 +294,8 @@ func _process(delta: float) -> void:
 	var remaining := maxi(0, ceili(REPORT_DURATION_SECONDS - _elapsed))
 	if is_instance_valid(_skip_label):
 		_skip_label.text = "PRESS [E] / [SPACE] TO VOTE  •  AUTO CONTINUE IN %02d" % remaining
+	if is_instance_valid(_timer_bar):
+		_timer_bar.value = clampf((_elapsed / REPORT_DURATION_SECONDS) * 100.0, 0.0, 100.0)
 	if not multiplayer.is_server() or _close_started:
 		return
 	var expected := multiplayer.get_peers().size() + 1
@@ -422,19 +425,38 @@ func _build_report_ui() -> void:
 	layout.add_child(_left_column)
 	for event_value: Variant in _report_snapshot.get("events", []):
 		var event: Dictionary = event_value
-		var notice := RichTextLabel.new()
-		notice.bbcode_enabled = true
-		notice.fit_content = true
-		notice.scroll_active = false
-		notice.custom_minimum_size.y = 64
-		notice.add_theme_font_size_override("normal_font_size", 14)
-		notice.add_theme_font_size_override("bold_font_size", 14)
-		var player_color := _player_color(int(event.get("peer_id", 0))).to_html(false)
 		var net := int(event.get("net", 0))
-		var money_color := "#58D68D" if net > 0 else "#FF6268"
+		var player_color := Color.from_string(str(event.get("color", "ffffff")), Color.WHITE)
+		var money_color := Color("#58D68D") if net > 0 else Color("#FF6268")
 		var money_text := "+%s" % _money(net) if net > 0 else "-%s" % _money(absi(net))
-		notice.text = "[color=#8B96A5][b]%s[/b][/color]\n[color=#%s][b]%s[/b][/color]  [color=%s][b]%s[/b][/color]\n[color=#8B96A5]%s[/color]" % [str(event.get("headline", "TABLE NEWS")), player_color, str(event.get("name", "PLAYER")).to_upper(), money_color, money_text, str(event.get("table", "CASINO"))]
-		_left_column.add_child(notice)
+		var card := PanelContainer.new()
+		card.custom_minimum_size = Vector2(0, 78)
+		var card_style := StyleBoxFlat.new()
+		card_style.bg_color = Color(0.055, 0.068, 0.083, 0.94)
+		card_style.border_color = player_color.darkened(0.18)
+		card_style.border_width_left = 3
+		card_style.border_width_top = 1
+		card_style.border_width_right = 1
+		card_style.border_width_bottom = 1
+		card_style.corner_radius_top_left = 3
+		card_style.corner_radius_top_right = 3
+		card_style.corner_radius_bottom_left = 3
+		card_style.corner_radius_bottom_right = 3
+		card_style.content_margin_left = 14
+		card_style.content_margin_right = 12
+		card_style.content_margin_top = 8
+		card_style.content_margin_bottom = 8
+		card.add_theme_stylebox_override("panel", card_style)
+		var card_text := RichTextLabel.new()
+		card_text.bbcode_enabled = true
+		card_text.fit_content = true
+		card_text.scroll_active = false
+		card_text.custom_minimum_size.y = 58
+		card_text.add_theme_font_size_override("normal_font_size", 13)
+		card_text.add_theme_font_size_override("bold_font_size", 13)
+		card_text.text = "[color=#AAB3BF][b]%s[/b][/color]     [color=%s][b]%s[/b][/color]\\n[color=#%s][b]%s[/b][/color]   [color=#AAB3BF]%s[/color]" % [str(event.get("headline", "TABLE NEWS")), money_color.to_html(false), money_text, player_color.to_html(false), str(event.get("name", "PLAYER")).to_upper(), str(event.get("table", "CASINO"))]
+		card.add_child(card_text)
+		_left_column.add_child(card)
 	for item: String in _report_snapshot.get("highlights", []):
 		var notice := _make_label(item, 12, COLOR_TEXT, true)
 		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -447,11 +469,31 @@ func _build_report_ui() -> void:
 	wallet_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_left_column.add_child(wallet_line)
 	_graph = _ReportGraph.new()
-	_graph.position = Vector2(530, 155)
-	_graph.size = Vector2(455, 310)
+	_graph.position = Vector2(545, 178)
+	_graph.size = Vector2(405, 252)
 	_graph.modulate.a = 0.0
 	_graph.set("series", _report_snapshot.get("players", []))
 	layout.add_child(_graph)
+	_timer_bar = ProgressBar.new()
+	_timer_bar.min_value = 0.0
+	_timer_bar.max_value = 100.0
+	_timer_bar.value = 0.0
+	_timer_bar.show_percentage = false
+	_timer_bar.anchor_left = 0.30
+	_timer_bar.anchor_right = 0.70
+	_timer_bar.anchor_top = 1.0
+	_timer_bar.anchor_bottom = 1.0
+	_timer_bar.offset_top = -43.0
+	_timer_bar.offset_bottom = -39.0
+	var timer_background := StyleBoxFlat.new()
+	timer_background.bg_color = Color(0.12, 0.14, 0.17, 0.95)
+	timer_background.set_corner_radius_all(2)
+	_timer_bar.add_theme_stylebox_override("background", timer_background)
+	var timer_fill := StyleBoxFlat.new()
+	timer_fill.bg_color = COLOR_GOLD
+	timer_fill.set_corner_radius_all(2)
+	_timer_bar.add_theme_stylebox_override("fill", timer_fill)
+	layout.add_child(_timer_bar)
 	_skip_label = _make_label("PRESS [E] / [SPACE] — TEAM VOTE TO CONTINUE", 11, COLOR_MUTED, true)
 	_skip_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_skip_label.anchor_left = 0
@@ -508,7 +550,7 @@ class _ReportGraph extends Control:
 				set_process(false)
 
 	func _draw() -> void:
-		var plot := Rect2(Vector2(42, 24), size - Vector2(64, 64))
+		var plot := Rect2(Vector2(30, 18), size - Vector2(48, 58))
 		draw_rect(plot, Color(0.025, 0.035, 0.048), true)
 		draw_line(Vector2(plot.position.x, plot.position.y + plot.size.y * 0.5), Vector2(plot.end.x, plot.position.y + plot.size.y * 0.5), Color(0.45, 0.47, 0.5, 0.6), 1.0)
 		for step in range(1, 4):
@@ -536,9 +578,9 @@ class _ReportGraph extends Control:
 			for index in range(mini(visible_count, path.size())):
 				partial.append(path[index])
 			if partial.size() >= 2:
-				draw_polyline(partial, color, 3.0, true)
+				draw_polyline(partial, color, 2.5, true)
 				var endpoint: Vector2 = partial[partial.size() - 1]
-				draw_circle(endpoint, 4.0, color)
+				draw_circle(endpoint, 3.5, color)
 				var final_total := int(player.get("total", 0))
 				draw_string(ThemeDB.fallback_font, endpoint + Vector2(-56, -9), _format_net(final_total), HORIZONTAL_ALIGNMENT_RIGHT, 54, 10, color)
 			if legend_x + 160 > size.x:
