@@ -38,6 +38,7 @@ var _chip_base_instance: MultiMeshInstance3D
 var _chip_rim_instance: MultiMeshInstance3D
 var _chip_center_instance: MultiMeshInstance3D
 var _bet_panel_frame_instance: MultiMeshInstance3D
+var _bet_intersection_marker_instance: MultiMeshInstance3D
 var _chip_base_mesh: CylinderMesh
 var _chip_rim_mesh: TorusMesh
 var _chip_center_mesh: CylinderMesh
@@ -99,6 +100,7 @@ func bind_scene() -> bool:
 		return false
 	_create_chip_batch()
 	_create_betting_panel_frames()
+	_create_betting_intersection_markers()
 	_create_ball()
 	spin_interactable.prompt_text = "START ROULETTE"
 	set_spin_ready(false, false)
@@ -261,9 +263,14 @@ func _create_chip_batch() -> void:
 	_chip_center_instance = _make_chip_instance("RouletteChips_Center", _chip_center_mesh)
 
 
+func _is_primary_panel_bet_type(bet_type: StringName) -> bool:
+	return bet_type in [&"straight", &"dozen", &"column", &"red", &"black", &"odd", &"even", &"low", &"high"]
+
+
 func _create_betting_panel_frames() -> void:
-	# One batched bronze underlay gives every chip target a clean, readable edge
-	# without adding 157 separate scene nodes or changing any bet anchor.
+	# Number cells and outside-bet panels form the printed layout. Their visible
+	# surfaces are rebuilt to match the real hit zones, so no painted rectangles
+	# spill into neighboring bets.
 	var frame_mesh := BoxMesh.new()
 	frame_mesh.size = Vector3(1.0, 0.014, 1.0)
 	var frame_material := StandardMaterial3D.new()
@@ -276,7 +283,6 @@ func _create_betting_panel_frames() -> void:
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.mesh = frame_mesh
-	multimesh.instance_count = bet_spots.size()
 	_bet_panel_frame_instance.multimesh = multimesh
 	_bet_panel_frame_instance.material_override = frame_material
 	add_child(_bet_panel_frame_instance)
@@ -284,7 +290,14 @@ func _create_betting_panel_frames() -> void:
 	var inverse_root: Transform3D = global_transform.affine_inverse()
 	var frame_index: int = 0
 	for spot: Dictionary in bet_spots:
+		var bet_type: StringName = StringName(str(spot.get("bet_type", "")))
 		var anchor: Node3D = spot.get("anchor") as Node3D
+		var panel_visual: MeshInstance3D = anchor.get_node_or_null("Visual") as MeshInstance3D if is_instance_valid(anchor) else null
+		if not _is_primary_panel_bet_type(bet_type):
+			if is_instance_valid(panel_visual):
+				panel_visual.visible = false
+			continue
+
 		if not is_instance_valid(anchor):
 			continue
 		var hit_body: StaticBody3D = anchor.get_node_or_null("InteractionBody") as StaticBody3D
@@ -293,15 +306,16 @@ func _create_betting_panel_frames() -> void:
 		if not is_instance_valid(box):
 			continue
 
-		var panel_size: Vector2 = Vector2(box.size.x, box.size.z)
-		var panel_visual: MeshInstance3D = anchor.get_node_or_null("Visual") as MeshInstance3D
-		if is_instance_valid(panel_visual) and is_instance_valid(panel_visual.mesh):
-			var visual_size: Vector3 = panel_visual.mesh.get_aabb().size
-			panel_size.x = maxf(panel_size.x, visual_size.x * absf(panel_visual.scale.x))
-			panel_size.y = maxf(panel_size.y, visual_size.z * absf(panel_visual.scale.z))
-		# A restrained 12 mm local reveal leaves a visible border around each felt tile.
-		panel_size += Vector2(0.024, 0.024)
+		if is_instance_valid(panel_visual):
+			var panel_mesh := BoxMesh.new()
+			panel_mesh.size = Vector3(box.size.x, 0.028, box.size.z)
+			panel_visual.mesh = panel_mesh
+			panel_visual.scale = Vector3.ONE
+			panel_visual.visible = true
 
+		# The bronze reveal is deliberately narrow: it frames the real panel
+		# rather than creating a second, oversized clickable-looking rectangle.
+		var panel_size: Vector2 = Vector2(box.size.x + 0.014, box.size.z + 0.014)
 		var world_basis: Basis = anchor.global_basis
 		var frame_basis: Basis = world_basis.orthonormalized()
 		frame_basis = frame_basis.scaled_local(Vector3(
@@ -312,10 +326,60 @@ func _create_betting_panel_frames() -> void:
 		var normal: Vector3 = world_basis.y.normalized()
 		var frame_origin: Vector3 = anchor.global_position - normal * 0.018
 		var local_transform: Transform3D = inverse_root * Transform3D(frame_basis, frame_origin)
+		multimesh.instance_count = frame_index + 1
 		multimesh.set_instance_transform(frame_index, local_transform)
 		frame_index += 1
 
 	multimesh.instance_count = frame_index
+
+
+func _create_betting_intersection_markers() -> void:
+	# Split, street, corner and line bets live on the printed grid lines. Use
+	# small raised gold markers at their exact anchors instead of overlapping
+	# rectangular tiles.
+	var marker_mesh := CylinderMesh.new()
+	marker_mesh.top_radius = 0.5
+	marker_mesh.bottom_radius = 0.5
+	marker_mesh.height = 0.008
+	marker_mesh.radial_segments = 20
+	var marker_material := StandardMaterial3D.new()
+	marker_material.albedo_color = Color("#c4a05d")
+	marker_material.metallic = 0.72
+	marker_material.roughness = 0.28
+
+	_bet_intersection_marker_instance = MultiMeshInstance3D.new()
+	_bet_intersection_marker_instance.name = "RouletteBetIntersectionMarkers"
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = marker_mesh
+	_bet_intersection_marker_instance.multimesh = multimesh
+	_bet_intersection_marker_instance.material_override = marker_material
+	add_child(_bet_intersection_marker_instance)
+
+	var inverse_root: Transform3D = global_transform.affine_inverse()
+	var marker_index: int = 0
+	for spot: Dictionary in bet_spots:
+		var bet_type: StringName = StringName(str(spot.get("bet_type", "")))
+		if _is_primary_panel_bet_type(bet_type):
+			continue
+		var anchor: Node3D = spot.get("anchor") as Node3D
+		if not is_instance_valid(anchor):
+			continue
+		var marker_diameter: float = 0.032
+		if bet_type == &"corner" or bet_type == &"split":
+			marker_diameter = 0.028
+		elif bet_type == &"first_four":
+			marker_diameter = 0.036
+		var world_basis: Basis = anchor.global_basis.orthonormalized()
+		var marker_basis: Basis = world_basis.scaled_local(Vector3(marker_diameter, 1.0, marker_diameter))
+		var normal: Vector3 = anchor.global_basis.y.normalized()
+		var marker_origin: Vector3 = anchor.global_position + normal * 0.012
+		var local_transform: Transform3D = inverse_root * Transform3D(marker_basis, marker_origin)
+		multimesh.instance_count = marker_index + 1
+		multimesh.set_instance_transform(marker_index, local_transform)
+		marker_index += 1
+
+	multimesh.instance_count = marker_index
 
 
 func _make_chip_instance(instance_name: String, mesh: Mesh) -> MultiMeshInstance3D:
