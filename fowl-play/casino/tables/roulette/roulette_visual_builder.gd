@@ -552,7 +552,8 @@ func _create_ball() -> void:
 	spawn_transform.basis = spawn_transform.basis.orthonormalized()
 	ball.global_transform = spawn_transform
 	ball.freeze = true
-	ball.visible = false
+	# Keep the ivory ball visible at rest; it should never look like an empty wheel.
+	ball.visible = true
 
 
 func _create_chip_batch() -> void:
