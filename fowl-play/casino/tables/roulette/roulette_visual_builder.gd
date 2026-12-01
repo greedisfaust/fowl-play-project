@@ -187,7 +187,6 @@ func _style_betting_button(button: Node, bet_type: StringName, selection: Varian
 		face_color = Color("#80602c")
 	elif bet_type == &"dozen":
 		face_color = [Color("#245b50"), Color("#286b5a"), Color("#327663")][clampi(int(selection) - 1, 0, 2)]
-	var key_mesh := button.get_node_or_null("Visuals/ButtonKey/KeyMesh") as MeshInstance3D
 	if is_instance_valid(key_mesh):
 		var key_material := StandardMaterial3D.new()
 		key_material.albedo_color = face_color
