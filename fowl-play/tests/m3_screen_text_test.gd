@@ -33,6 +33,12 @@ func _run() -> void:
 	_check(terminal.background_color == ScreenText.DEFAULT_BACKGROUND, "Terminal should use the dark blue-black backing by default")
 	_check(terminal.header_color == ScreenText.DEFAULT_HEADER, "Terminal should use gold headers by default")
 	_check(terminal.body_color == ScreenText.DEFAULT_BODY, "Terminal should use bright body text by default")
+
+	var win_markup: String = ScreenTextScript.build_game_result_markup("CASHED OUT", "PLAYER ONE", 2.5, "RETURN  $2,500", &"success")
+	_check(win_markup.contains("[font_size=250]") and win_markup.contains("[font_size=200]"), "Shared result layout uses 250px multiplier and 200px payout typography")
+	_check(win_markup.contains("2.50X") and win_markup.contains("$2,500") and win_markup.contains("PLAYER ONE"), "Shared result layout includes multiplier, payout, and player detail")
+	var failure_markup: String = ScreenTextScript.build_game_result_markup("GREED WILL CONSUME YOU", "PLAYER ONE", -1.0, "LOST  $1,000", &"failure")
+	_check(failure_markup.contains("[font_size=250]") and failure_markup.contains("#ff6570") and failure_markup.contains("LOST  $1,000"), "Shared failure layout uses large red text and the lost stake")
 	terminal.append_centered_header("BETTING TERMINAL")
 	_check(terminal.get_total_character_count() > 0, "Centered headers should append visible text using RichTextLabel alignment")
 	terminal.clear_screen()
