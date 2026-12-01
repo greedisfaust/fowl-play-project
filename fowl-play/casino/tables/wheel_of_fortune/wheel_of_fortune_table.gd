@@ -301,6 +301,7 @@ func _settle_spin(serial: int, result_index: int) -> void:
 
 	_spinning = false
 	_selected_wagers.clear()
+	_last_selected_peer_id = 0
 	_update_terminal_status()
 
 func _show_spin_result(segment_index: int, title: String, detail: String, multiplier: float, amount_text: String, outcome: StringName) -> void:
@@ -316,6 +317,7 @@ func _rpc_show_spin_result(segment_index: int, title: String, detail: String, mu
 	_show_spin_result(segment_index, title, detail, multiplier, amount_text, outcome)
 	_spinning = false
 	_selected_wagers.clear()
+	_last_selected_peer_id = 0
 	_update_terminal_status()
 
 func _on_round_cancelled(_table_id: String, _round_id: String, _refund_total: int) -> void:
