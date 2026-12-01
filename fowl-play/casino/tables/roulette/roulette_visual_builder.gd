@@ -339,13 +339,34 @@ func _refine_wheel_track_visuals() -> void:
 				visual.visible = false
 		elif child is CollisionShape3D and str(child.name).begins_with("TrackDeflector_"):
 			(child as CollisionShape3D).disabled = true
+	# These two calls are the sole source of truth for wheel appearance.
+	# Clear generated geometry synchronously before rebuilding so there is no
+	# stale editor/runtime copy and no frame with duplicate wheel assemblies.
 	_build_classic_bowl(assembly, outer_track)
 	_build_classic_rotor(rotor)
+	_validate_generated_wheel(assembly, rotor)
+
+
+func _validate_generated_wheel(assembly: Node3D, rotor: Node3D) -> void:
+	var bowl: Node3D = assembly.get_node_or_null("ClassicRouletteBowl") as Node3D
+	var wheelhead: Node3D = rotor.get_node_or_null("ClassicNumberedWheelhead") as Node3D
+	if not is_instance_valid(bowl) or not is_instance_valid(wheelhead):
+		push_error("Roulette centralized builder failed to create the bowl and numbered wheelhead.")
+		return
+	var cups: int = wheelhead.find_children("NumberedCup_*", "MeshInstance3D", false, false).size()
+	var frets: int = wheelhead.find_children("NumberedFret_*", "MeshInstance3D", false, false).size()
+	var floors: int = rotor.find_children("NumberedPocketFloor_*", "CollisionShape3D", false, false).size()
+	if cups != Rules.POCKET_COUNT or frets != Rules.POCKET_COUNT or floors != Rules.POCKET_COUNT:
+		push_error("Roulette wheel build incomplete: %d cups, %d frets, %d pocket floors; expected 37 of each." % [cups, frets, floors])
 
 
 func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
-	if assembly.get_node_or_null("ClassicRouletteBowl") != null:
-		return
+	# Always rebuild from this builder's specification. Never trust a stale
+	# generated node left by an earlier scene/script revision.
+	var previous_bowl: Node = assembly.get_node_or_null("ClassicRouletteBowl")
+	if is_instance_valid(previous_bowl):
+		assembly.remove_child(previous_bowl)
+		previous_bowl.queue_free()
 	var bowl := Node3D.new()
 	bowl.name = "ClassicRouletteBowl"
 	assembly.add_child(bowl)
@@ -433,8 +454,13 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 
 
 func _build_classic_rotor(rotor: Node3D) -> void:
-	if rotor.get_node_or_null("ClassicNumberedWheelhead") != null:
-		return
+	# Rebuild the wheelhead every time from the centralized specification.
+	# The previous early-return kept stale/empty wheelheads alive at runtime,
+	# even when the builder had changed and the editor showed newer geometry.
+	var previous_wheelhead: Node = rotor.get_node_or_null("ClassicNumberedWheelhead")
+	if is_instance_valid(previous_wheelhead):
+		rotor.remove_child(previous_wheelhead)
+		previous_wheelhead.queue_free()
 	# The old scene wheel was a flat disc with small square pocket tiles and a
 	# block hub. Remove every legacy rotor mesh, not just the few known names.
 	# Keep CollisionShape3D nodes and Label3D number plaques: physics and the
