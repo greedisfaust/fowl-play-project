@@ -38,8 +38,8 @@ func _run() -> void:
 	_check(is_instance_valid(table_top_shape) and table_top_shape.shape is BoxShape3D and is_equal_approx((table_top_shape.shape as BoxShape3D).size.z, 3.5), "Tabletop collision matches the extended furniture surface")
 	_check(is_instance_valid(table_body_shape) and table_body_shape.shape is BoxShape3D and is_equal_approx((table_body_shape.shape as BoxShape3D).size.z, 3.5), "Table body collision supports the full extended top")
 	var board_felt: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/BoardFelt") as MeshInstance3D
-	_check(is_instance_valid(board_felt) and board_felt.mesh is BoxMesh and (board_felt.mesh as BoxMesh).size.is_equal_approx(Vector3(2.96, 0.04, 1.62)), "Emerald betting felt is fitted to the complete button layout")
-	_check(is_instance_valid(board_felt) and board_felt.position.is_equal_approx(Vector3(-0.05, -0.065, -0.07)), "Betting felt sits directly beneath the terminal buttons")
+	_check(is_instance_valid(board_felt) and board_felt.mesh is BoxMesh and (board_felt.mesh as BoxMesh).size.is_equal_approx(Vector3(1.85, 0.04, 3.05)), "Emerald betting felt is fitted to the complete button layout")
+	_check(is_instance_valid(board_felt) and board_felt.position.is_equal_approx(Vector3(-0.03, -0.065, 0.0)), "Betting felt sits directly beneath the terminal buttons")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_0") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/NumberRowGuide_1") is MeshInstance3D, "Number grid has subtle row separators")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/NumberColumnGuide_00") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/NumberColumnGuide_10") is MeshInstance3D, "Number grid has subtle column separators")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/BettingBandDivider_0") is MeshInstance3D and instance.get_node_or_null("Visuals/BettingLayout/BettingBandDivider_1") is MeshInstance3D, "Dozens, number grid, and outside bets are visually separated")
@@ -93,17 +93,24 @@ func _run() -> void:
 	var number_04: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_04") as Node3D
 	var number_34: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_34") as Node3D
 	var number_36: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_36") as Node3D
-	_check(zero_button.position.x < number_01.position.x, "Green zero occupies its own left-side column")
-	_check(number_01.position.x == number_02.position.x and number_02.position.x == number_03.position.x, "Each roulette number column groups three consecutive numbers")
-	_check(number_03.position.z < number_02.position.z and number_02.position.z < number_01.position.z, "Each number column reads 3-2-1 from back to front")
-	_check(number_34.position.x > number_01.position.x and number_36.position.x == number_34.position.x, "The number grid spans twelve aligned columns")
+	_check(zero_button.position.z < number_01.position.z, "Green zero sits before the first number column")
+	_check(number_01.position.z == number_02.position.z and number_02.position.z == number_03.position.z, "Each roulette column groups three consecutive numbers")
+	_check(number_01.position.x < number_02.position.x and number_02.position.x < number_03.position.x, "Each column reads 1-2-3 across the three rows")
+	_check(number_34.position.z > number_01.position.z and number_36.position.z == number_34.position.z, "The number grid spans twelve aligned columns")
 	var dozen_1: Node3D = instance.get_node("Visuals/BettingLayout/Dozens/Dozen_1") as Node3D
 	var dozen_2: Node3D = instance.get_node("Visuals/BettingLayout/Dozens/Dozen_2") as Node3D
 	var dozen_3: Node3D = instance.get_node("Visuals/BettingLayout/Dozens/Dozen_3") as Node3D
-	_check(dozen_1.position.z < number_01.position.z and dozen_2.position.z == dozen_1.position.z and dozen_3.position.z == dozen_1.position.z, "Dozen controls form one aligned row above the number grid")
+	_check(dozen_1.position.x > number_03.position.x and dozen_2.position.x == dozen_1.position.x and dozen_3.position.x == dozen_1.position.x, "Dozen controls form one aligned band above the number grid")
+	_check(dozen_1.position.z < dozen_2.position.z and dozen_2.position.z < dozen_3.position.z, "Dozen controls align over the three number groups")
 	var low_bet: Node3D = instance.get_node("Visuals/BettingLayout/OutsideBets/Outside_low") as Node3D
+	var even_bet: Node3D = instance.get_node("Visuals/BettingLayout/OutsideBets/Outside_even") as Node3D
+	var red_bet: Node3D = instance.get_node("Visuals/BettingLayout/OutsideBets/Outside_red") as Node3D
+	var black_bet: Node3D = instance.get_node("Visuals/BettingLayout/OutsideBets/Outside_black") as Node3D
+	var odd_bet: Node3D = instance.get_node("Visuals/BettingLayout/OutsideBets/Outside_odd") as Node3D
 	var high_bet: Node3D = instance.get_node("Visuals/BettingLayout/OutsideBets/Outside_high") as Node3D
-	_check(low_bet.position.z > number_03.position.z and high_bet.position.z == low_bet.position.z, "Six outside bets form one aligned row below the number grid")
+	_check(low_bet.position.x < number_01.position.x and high_bet.position.x == low_bet.position.x, "Outside bets form one aligned band below the number grid")
+	_check(low_bet.position.z < even_bet.position.z and even_bet.position.z < red_bet.position.z and red_bet.position.z < black_bet.position.z and black_bet.position.z < odd_bet.position.z and odd_bet.position.z < high_bet.position.z, "Outside bets follow the 1-18, EVEN, RED, BLACK, ODD, 19-36 order")
+
 	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_column_1") == null, "Column betting buttons are removed from the board")
 	_check(instance.get_node_or_null("Visuals/BettingLayout/Spot_split_1_2") == null, "Split betting labels and hit zones are removed from the board")
 
