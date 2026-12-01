@@ -295,27 +295,90 @@ func _bind_pocket_anchors(root: Node3D) -> void:
 
 
 func _reinforce_ball_containment() -> void:
-	# The ball can be lifted above the original 0.42 m inner/outer wall height
-	# by a deflector collision. Raise only the authored colliders; add no meshes.
+	# The ball path must be a continuous physical bowl, not 37 disconnected
+	# floor tiles. Keep the authored outer wall colliders and add a lightweight
+	# overlapping annular floor plus a low inner curb so the ball stays in the
+	# race until the deflectors send it down toward the numbered pockets.
 	var inner_core: CollisionShape3D = get_node_or_null("WheelAssembly/WheelRotor/InnerCore") as CollisionShape3D
 	if is_instance_valid(inner_core) and inner_core.shape is CylinderShape3D:
 		var core_shape: CylinderShape3D = (inner_core.shape as CylinderShape3D).duplicate() as CylinderShape3D
 		core_shape.height = 0.60
 		inner_core.shape = core_shape
 		inner_core.position.y = 0.30
-	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
+	var outer_track: StaticBody3D = get_node_or_null("WheelAssembly/OuterTrack") as StaticBody3D
 	if not is_instance_valid(outer_track):
 		return
 	for child: Node in outer_track.get_children():
-		if not child is CollisionShape3D or not str(child.name).begins_with("OuterRail_"):
-			continue
-		var rail: CollisionShape3D = child as CollisionShape3D
-		if not rail.shape is BoxShape3D:
-			continue
-		var rail_shape: BoxShape3D = (rail.shape as BoxShape3D).duplicate() as BoxShape3D
-		rail_shape.size.y = 0.60
-		rail.shape = rail_shape
-		rail.position.y = 0.30
+		if child is CollisionShape3D and str(child.name).begins_with("OuterRail_"):
+			var rail: CollisionShape3D = child as CollisionShape3D
+			if rail.shape is BoxShape3D:
+				var rail_shape: BoxShape3D = (rail.shape as BoxShape3D).duplicate() as BoxShape3D
+				rail_shape.size.y = 0.60
+				rail.shape = rail_shape
+				rail.position.y = 0.30
+		elif child is MeshInstance3D and str(child.name).begins_with("TrackRailVisual_"):
+			# These are the authored curved rail sections. They were hidden in
+			# the previous pass, leaving the track visibly naked despite colliders.
+			var rail_visual: MeshInstance3D = child as MeshInstance3D
+			rail_visual.visible = true
+			rail_visual.scale.y = 1.45
+			var rail_material := _wheel_material(Color("#b88a43"), 0.78, 0.24)
+			rail_visual.material_override = rail_material
+	_add_continuous_track_floor(outer_track)
+	_add_inner_track_curb(outer_track)
+
+
+func _add_continuous_track_floor(outer_track: StaticBody3D) -> void:
+	if outer_track.get_node_or_null("ContinuousBallRaceFloor") != null:
+		return
+	var floor_body := StaticBody3D.new()
+	floor_body.name = "ContinuousBallRaceFloor"
+	floor_body.collision_layer = 1
+	floor_body.collision_mask = 0
+	outer_track.add_child(floor_body)
+	var floor_material := _wheel_material(Color("#202326"), 0.72, 0.3)
+	var floor_mesh := _make_wheel_annulus(0.715, 0.945, 144)
+	var floor_visual := MeshInstance3D.new()
+	floor_visual.name = "ContinuousBallRaceSurface"
+	floor_visual.mesh = floor_mesh
+	floor_visual.material_override = floor_material
+	floor_visual.position.y = 0.081
+	floor_body.add_child(floor_visual)
+	# 72 overlapping radial floor shoes close the seams between the original
+	# 37 collision tiles. Their top is aligned with the authored track floor.
+	for index: int in range(72):
+		var angle: float = float(index) / 72.0 * TAU
+		var shoe := CollisionShape3D.new()
+		shoe.name = "RaceFloor_%02d" % index
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(0.092, 0.08, 0.23)
+		shoe.shape = shape
+		shoe.position = Vector3(sin(angle) * 0.83, 0.04, cos(angle) * 0.83)
+		shoe.rotation.y = angle
+		floor_body.add_child(shoe)
+
+
+func _add_inner_track_curb(outer_track: StaticBody3D) -> void:
+	if outer_track.get_node_or_null("InnerBallRaceCurb") != null:
+		return
+	var curb_body := StaticBody3D.new()
+	curb_body.name = "InnerBallRaceCurb"
+	curb_body.collision_layer = 1
+	curb_body.collision_mask = 0
+	outer_track.add_child(curb_body)
+	var curb_material := _wheel_material(Color("#d0a65d"), 0.82, 0.22)
+	var visual_ring := _make_wheel_torus(0.715, 0.022, 96)
+	_add_wheel_mesh(curb_body, "InnerCurbBrassRail", visual_ring, curb_material, Vector3(0.0, 0.115, 0.0))
+	for index: int in range(72):
+		var angle: float = float(index) / 72.0 * TAU
+		var segment := CollisionShape3D.new()
+		segment.name = "InnerCurb_%02d" % index
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(0.092, 0.10, 0.045)
+		segment.shape = shape
+		segment.position = Vector3(sin(angle) * 0.715, 0.10, cos(angle) * 0.715)
+		segment.rotation.y = angle
+		curb_body.add_child(segment)
 
 
 func _refine_wheel_track_visuals() -> void:
