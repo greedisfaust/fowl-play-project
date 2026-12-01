@@ -206,7 +206,15 @@ func _run() -> void:
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
 		_check(visuals.has_method("get_ball_tracking_number") and visuals.has_method("is_spin_active"), "Wheel exposes live tracking and physical spin-state checks")
 		var wheel_assembly: Node3D = instance.get_node("Visuals/WheelAssembly") as Node3D
-		_check(wheel_assembly.get_node_or_null("RouletteTrackRim") == null, "No generated upright brass ring obscures the wheel")
+		_check(wheel_assembly.get_node_or_null("RouletteTrackRim") == null, "No oversized upright brass ring obscures the wheel")
+		var wheel_housing: Node3D = wheel_assembly.get_node_or_null("RouletteWheelHousing") as Node3D
+		_check(is_instance_valid(wheel_housing), "Roulette has a visible physical wheel housing")
+		for visual_name: String in ["WheelTimberBase", "WheelLowerBrassTrim", "RouletteBallTrackBed", "RouletteBallTrackInnerRail", "RouletteBallTrackOuterRail"]:
+			var wheel_part: MeshInstance3D = wheel_housing.get_node_or_null(visual_name) as MeshInstance3D if is_instance_valid(wheel_housing) else null
+			_check(is_instance_valid(wheel_part) and wheel_part.visible and is_instance_valid(wheel_part.mesh), "Wheel stage includes visible %s geometry" % visual_name)
+		for rotor_part_name: String in ["RouletteRotorDisc", "RouletteRotorBrassEdge", "RouletteWheelSpindle", "RouletteSpindleCap"]:
+			var rotor_part: MeshInstance3D = wheel_rotor.get_node_or_null(rotor_part_name) as MeshInstance3D if is_instance_valid(wheel_rotor) else null
+			_check(is_instance_valid(rotor_part) and rotor_part.visible, "Rotating wheel includes %s" % rotor_part_name)
 		var live_outer_track: Node = wheel_assembly.get_node_or_null("OuterTrack")
 		var visible_rail_count: int = 0
 		if is_instance_valid(live_outer_track):
