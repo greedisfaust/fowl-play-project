@@ -104,11 +104,13 @@ func set_tile_revealed(index: int, is_golden: bool) -> void:
 	if index < 0 or index >= tile_buttons.size():
 		return
 	var button := tile_buttons[index]
-	button.set("display_text", "GOLD" if is_golden else "BOMB")
+	# The tile's material is its state indicator. Keep every physical key face
+	# text-free so the board stays clean and the colors do the communication.
+	button.set("display_text", "")
 	_apply_key_material(tile_key_meshes[index], _gold_material if is_golden else _bomb_material)
 	var interactable: Node = button.get("interactable")
 	if is_instance_valid(interactable):
-		interactable.set("prompt_text", "GOLDEN EGG FOUND" if is_golden else "BOMB REVEALED")
+		interactable.set("prompt_text", "")
 	if not is_golden:
 		_spawn_bomb_burst(button)
 
