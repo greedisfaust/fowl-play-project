@@ -102,7 +102,6 @@ func bind_scene() -> bool:
 	if not _validate_complete_betting_layout():
 		return false
 	_bind_pocket_anchors(pocket_root)
-	_create_pocket_number_labels()
 	# The authored wheel remains the source model. The only visual correction is
 	# shrinking its oversized center disc so it no longer occludes the pockets.
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
@@ -305,35 +304,6 @@ func _bind_pocket_anchors(root: Node3D) -> void:
 
 
 
-func _create_pocket_number_labels() -> void:
-	# Number labels are children of the existing authored PocketSurface nodes,
-	# so they rotate with WheelRotor and stay aligned with their real pockets.
-	for number: int in range(pocket_anchors.size()):
-		var anchor: Node3D = pocket_anchors[number]
-		if not is_instance_valid(anchor) or anchor.get_node_or_null("PocketNumberLabel") != null:
-			continue
-		var text_mesh := TextMesh.new()
-		text_mesh.text = str(number)
-		text_mesh.font_size = 18
-		text_mesh.pixel_size = 0.002
-		text_mesh.depth = 0.001
-		text_mesh.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		text_mesh.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		var label := MeshInstance3D.new()
-		label.name = "PocketNumberLabel"
-		label.mesh = text_mesh
-		label.position = Vector3(0.0, 0.012, 0.0)
-		label.rotation.x = -PI * 0.5
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color("#f7e8c9")
-		material.emission_enabled = true
-		material.emission = Color("#d9bd87")
-		material.emission_energy_multiplier = 0.22
-		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		label.material_override = material
-		anchor.add_child(label)
-
-
 func get_ball_tracking_number() -> int:
 	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or pocket_anchors.size() != Rules.POCKET_COUNT:
 		return -1
@@ -351,26 +321,27 @@ func get_ball_tracking_number() -> int:
 	return closest_number
 
 
-func is_spin_active() -> bool:
-	return is_instance_valid(ball) and ball.visible and _ball_spin_duration > 0.0 and absf(rotor_angular_speed) > 0.1
 
+func is_spin_active() -> bool:
+	return is_instance_valid(ball) and ball.visible and not ball.freeze and absf(rotor_angular_speed) > 0.1
 
 func _create_ball() -> void:
 	if is_instance_valid(ball):
 		ball.queue_free()
 	_ball_physics_material = PhysicsMaterial.new()
-	_ball_physics_material.friction = 0.08
-	_ball_physics_material.bounce = 0.08
+	_ball_physics_material.friction = 0.22
+	_ball_physics_material.bounce = 0.16
 	ball = RigidBody3D.new()
 	ball.name = "RouletteBall_Runtime"
 	ball.mass = ball_mass
 	ball.gravity_scale = 1.0
-	ball.linear_damp = 0.08
-	ball.angular_damp = 0.65
+	ball.linear_damp = 0.035
+	ball.angular_damp = 0.08
 	ball.physics_material_override = _ball_physics_material
 	ball.collision_layer = 1
 	ball.collision_mask = 1
 	ball.continuous_cd = true
+	ball.can_sleep = true
 	ball.contact_monitor = true
 	ball.max_contacts_reported = 6
 	ball.freeze = true
@@ -535,92 +506,68 @@ func set_spin_ready(ready: bool, spinning: bool) -> void:
 		spin_interactable.prompt_text = "WHEEL SPINNING" if spinning else ("START ROULETTE" if ready else "PLACE A BET FIRST")
 
 
+
 func begin_authoritative_spin(direction: float = -1.0) -> void:
 	_remote_snapshot_received = false
-	if not is_instance_valid(ball) or not is_instance_valid(ball_spawn) or not is_instance_valid(wheel_rotor):
+	if not is_instance_valid(ball) or not is_instance_valid(ball_spawn) or not is_instance_valid(wheel_rotor) or not is_instance_valid(wheel_assembly):
+		push_error("Roulette cannot start: the authored ball spawn or wheel assembly is missing.")
 		return
-	# The previous free rigid-body launch was unstable against the overlapping
-	# legacy track colliders: the ball could tunnel through the race or escape
-	# the bowl. Keep the visible ball collisionless and drive a controlled,
-	# deterministic roulette path in wheel-local space instead.
-	ball.freeze = true
-	ball.sleeping = false
-	ball.collision_layer = 0
-	ball.collision_mask = 0
-	ball.linear_velocity = Vector3.ZERO
-	ball.angular_velocity = Vector3.ZERO
-	ball.visible = true
+
+	# The authored outer track, rails, deflectors and pocket colliders provide
+	# the actual roulette physics. Never animate the ball by setting its
+	# position every frame: the RigidBody must collide with the real assembly.
 	var spawn_local: Vector3 = wheel_assembly.to_local(ball_spawn.global_position)
+	var spawn_radius: float = clampf(Vector2(spawn_local.x, spawn_local.z).length(), 0.79, 0.94)
 	_ball_spin_start_angle = atan2(spawn_local.x, spawn_local.z) + _rng.randf_range(-spawn_angle_variation, spawn_angle_variation)
-	_ball_spin_start_radius = clampf(Vector2(spawn_local.x, spawn_local.z).length(), 0.79, 0.94)
+	_ball_spin_start_radius = spawn_radius
 	_ball_spin_direction = signf(direction)
 	_ball_spin_elapsed = 0.0
-	_ball_spin_duration = _rng.randf_range(8.0, 10.0)
-	_ball_target_number = _rng.randi_range(0, Rules.POCKET_COUNT - 1)
+	_ball_spin_duration = 0.0
+	_ball_target_number = -1
+
+	var launch_position: Vector3 = wheel_assembly.to_global(Vector3(
+		sin(_ball_spin_start_angle) * spawn_radius,
+		spawn_local.y,
+		cos(_ball_spin_start_angle) * spawn_radius
+	))
+	ball.global_position = launch_position
+	ball.global_basis = Basis.IDENTITY
+	ball.visible = true
+	ball.collision_layer = 1
+	ball.collision_mask = 1
+	ball.freeze = true
+	ball.sleeping = false
+	ball.linear_velocity = Vector3.ZERO
+	ball.angular_velocity = Vector3.ZERO
+	ball.reset_physics_interpolation()
+
+	var tangent_local := Vector3(cos(_ball_spin_start_angle), 0.0, -sin(_ball_spin_start_angle)) * _ball_spin_direction
+	var tangent_world: Vector3 = (wheel_assembly.global_basis * tangent_local).normalized()
+	var launch_speed: float = initial_ball_speed * _rng.randf_range(1.0 - ball_speed_variation, 1.0 + ball_speed_variation)
+	var launch_velocity: Vector3 = tangent_world * launch_speed + wheel_assembly.global_basis.y.normalized() * initial_ball_lift
+	ball.linear_velocity = launch_velocity
+	ball.angular_velocity = wheel_assembly.global_basis.y.normalized().cross(launch_velocity) / maxf(ball_radius, 0.001)
+	ball.freeze = false
+	ball.sleeping = false
+
 	var rotor_speed: float = initial_rotor_speed * _rng.randf_range(1.0 - rotor_speed_variation, 1.0 + rotor_speed_variation)
-	rotor_angular_speed = -signf(direction) * rotor_speed
-	_update_controlled_ball(0.0)
+	rotor_angular_speed = -_ball_spin_direction * rotor_speed
 	if is_instance_valid(_wheel_glow):
 		_wheel_glow.light_energy = 2.0
 
 
 func advance_ball(delta: float) -> void:
-	if not is_instance_valid(ball) or not ball.visible or _ball_spin_duration <= 0.0:
+	if not is_instance_valid(ball) or ball.freeze:
 		return
-	if _ball_spin_elapsed >= _ball_spin_duration:
-		_update_controlled_ball(0.0)
-		return
-	_ball_spin_elapsed = minf(_ball_spin_elapsed + delta, _ball_spin_duration)
-	_update_controlled_ball(delta)
-
+	_ball_spin_elapsed += delta
+	_ball_spin_duration = _ball_spin_elapsed
 
 
 func _update_controlled_ball(_delta: float) -> void:
-	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or not is_instance_valid(wheel_assembly):
-		return
+	# Kept as a no-op compatibility hook for older scene tooling.
+	# The live ball is a RigidBody3D and is moved exclusively by Godot physics.
+	pass
 
-	var progress: float = clampf(_ball_spin_elapsed / maxf(_ball_spin_duration, 0.001), 0.0, 1.0)
-	# The ball runs around the fixed outer track while the numbered rotor turns
-	# in the opposite direction. Its angular velocity eases down continuously.
-	var revolutions: float = 8.0 * progress - 3.0 * progress * progress
-	var orbit_angle: float = _ball_spin_start_angle + TAU * revolutions * _ball_spin_direction
-	var radius: float
-	var height: float
-	if progress < 0.62:
-		var outer_progress: float = smoothstep(0.0, 0.62, progress)
-		radius = lerpf(_ball_spin_start_radius, 0.79, outer_progress)
-		height = lerpf(0.155, 0.125, outer_progress)
-	else:
-		var drop_progress: float = smoothstep(0.62, 1.0, progress)
-		radius = lerpf(0.79, 0.0, drop_progress)
-		height = lerpf(0.125, 0.0, drop_progress)
-
-	if progress < 0.72 or _ball_target_number < 0 or _ball_target_number >= pocket_anchors.size():
-		ball.global_position = wheel_assembly.to_global(Vector3(sin(orbit_angle) * radius, height, cos(orbit_angle) * radius))
-	else:
-		# The ball drops into the rotating pocket ring. It rolls and rattles
-		# across the pockets before settling; it is never teleported to the
-		# winning pocket at the end of the animation.
-		var target_anchor: Node3D = pocket_anchors[_ball_target_number]
-		var target_local: Vector3 = wheel_assembly.to_local(target_anchor.global_position)
-		var target_angle: float = atan2(target_local.x, target_local.z)
-		var settle_progress: float = clampf((progress - 0.72) / 0.28, 0.0, 1.0)
-		var settle_blend: float = smoothstep(0.0, 1.0, settle_progress)
-		var landing_angle: float = lerp_angle(orbit_angle, target_angle, settle_blend)
-		var bounce_envelope: float = (1.0 - settle_blend) * (1.0 - settle_blend)
-		var pocket_bounce: float = sin(settle_progress * TAU * 5.0) * 0.105 * bounce_envelope
-		landing_angle += pocket_bounce
-		var pocket_radius: float = Vector2(target_local.x, target_local.z).length()
-		var landing_radius: float = lerpf(0.69, pocket_radius, settle_blend)
-		var local_ball_radius: float = ball_radius / maxf(wheel_assembly.global_basis.y.length(), 0.001)
-		var landing_height: float = lerpf(0.075, target_local.y + local_ball_radius, settle_blend)
-		ball.global_position = wheel_assembly.to_global(Vector3(
-			sin(landing_angle) * landing_radius,
-			landing_height,
-			cos(landing_angle) * landing_radius
-		))
-
-	ball.rotate_object_local(Vector3.UP, _delta * 18.0 * (1.0 - progress * 0.8))
 
 func begin_remote_spin() -> void:
 	_remote_snapshot_received = false
@@ -630,7 +577,7 @@ func begin_remote_spin() -> void:
 	ball.visible = true
 	ball.linear_velocity = Vector3.ZERO
 	ball.angular_velocity = Vector3.ZERO
-
+	ball.sleeping = true
 
 func advance_rotor(delta: float) -> void:
 	if not is_instance_valid(wheel_rotor):
@@ -639,18 +586,27 @@ func advance_rotor(delta: float) -> void:
 	rotor_angular_speed = move_toward(rotor_angular_speed, 0.0, rotor_deceleration * delta)
 
 
-func is_ball_settled(_linear_threshold: float, _angular_threshold: float) -> bool:
-	return is_instance_valid(ball) and _ball_spin_duration > 0.0 and _ball_spin_elapsed >= _ball_spin_duration and absf(rotor_angular_speed) <= 0.12
+
+func is_ball_settled(linear_threshold: float, angular_threshold: float) -> bool:
+	if not is_instance_valid(ball) or ball.freeze or _ball_spin_elapsed < 0.1:
+		return false
+	var ball_stopped: bool = ball.sleeping or (
+		ball.linear_velocity.length() <= linear_threshold
+		and ball.angular_velocity.length() <= angular_threshold
+	)
+	return ball_stopped and absf(rotor_angular_speed) <= 0.12 and get_landed_number() >= 0
 
 
 func get_landed_number() -> int:
-	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor):
+	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or pocket_anchors.size() != Rules.POCKET_COUNT:
 		return -1
 	var ball_local: Vector3 = wheel_rotor.to_local(ball.global_position)
 	var closest_number: int = -1
 	var closest_distance: float = INF
 	for number: int in range(pocket_anchors.size()):
 		var anchor: Node3D = pocket_anchors[number]
+		if not is_instance_valid(anchor):
+			continue
 		var pocket_local: Vector3 = wheel_rotor.to_local(anchor.global_position)
 		var distance: float = ball_local.distance_to(pocket_local)
 		if distance < closest_distance:
@@ -659,7 +615,6 @@ func get_landed_number() -> int:
 	if closest_distance > pocket_capture_distance:
 		return -1
 	return closest_number
-
 
 func get_ball_transform() -> Transform3D:
 	return ball.global_transform if is_instance_valid(ball) else Transform3D.IDENTITY
