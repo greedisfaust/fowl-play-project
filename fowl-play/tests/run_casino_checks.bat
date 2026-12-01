@@ -108,6 +108,10 @@ echo Running European Roulette table checks...
 "%GODOT%" --headless --path "%PROJECT%" --script res://tests/roulette_table_test.gd
 if errorlevel 1 goto failed
 echo.
+echo Running European Roulette scene checks...
+"%GODOT%" --headless --path "%PROJECT%" --script res://tests/roulette_table_scene_test.gd
+if errorlevel 1 goto failed
+echo.
 echo ALL CASINO CHECKS PASSED
 pause
 exit /b 0
