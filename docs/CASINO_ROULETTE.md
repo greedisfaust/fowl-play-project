@@ -39,7 +39,7 @@ Required children:
     │   │   ├── WheelRotor              [AnimatableBody3D]
     │   │   │   ├── rotating pocket disc and hub
     │   │   │   ├── 37 recessed pocket floors and colored surfaces
-    │   │   │   ├── pocket entry lips, separators, and inner guards
+    │   │   │   ├── pocket entry lips, separators, and one inner core
     │   │   │   └── PocketAnchors
     │   │   │       ├── Pocket_00        [Marker3D, metadata roulette_number=0]
     │   │   │       ├── Pocket_01        [Marker3D, metadata roulette_number=1]
