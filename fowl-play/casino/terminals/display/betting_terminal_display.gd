@@ -17,6 +17,10 @@ var _network_wagers: Array[Dictionary] = []
 var _network_available_balance: int = 0
 var _network_nearby_peer_ids: Array[int] = []
 var _player_row_colors: Dictionary = {}
+var _presentation_override_active: bool = false
+var _presentation_override_markup: String = ""
+var _presentation_override_horizontal_alignment: int = HORIZONTAL_ALIGNMENT_CENTER
+var _presentation_override_vertical_alignment: int = VERTICAL_ALIGNMENT_CENTER
 
 func _ready() -> void:
 	_wallet = get_node_or_null("/root/CasinoWallet")
@@ -79,12 +83,43 @@ func set_profile(next_profile: BettingTerminalProfile) -> void:
 	profile = next_profile
 	refresh_display()
 
+## Temporarily replaces the betting layout with game-result content.
+## The override remains active across wallet/table refreshes until explicitly cleared.
+func set_presentation_override(markup: String, horizontal_alignment: int = HORIZONTAL_ALIGNMENT_CENTER, vertical_alignment: int = VERTICAL_ALIGNMENT_CENTER) -> void:
+	_presentation_override_active = true
+	_presentation_override_markup = markup
+	_presentation_override_horizontal_alignment = horizontal_alignment
+	_presentation_override_vertical_alignment = vertical_alignment
+	if is_instance_valid(screen_text):
+		screen_text.modulate = Color.WHITE
+	refresh_display()
+
+func clear_presentation_override() -> void:
+	if not _presentation_override_active:
+		return
+	_presentation_override_active = false
+	_presentation_override_markup = ""
+	refresh_display()
+
 ## Rebuilds the readout as paired rows: each column owns a fixed character budget.
 ## The longest column determines row count; no blank-line positioning is used.
 func refresh_display() -> void:
 	if not is_instance_valid(screen_text) or profile == null:
 		return
 
+	if _presentation_override_active:
+		screen_text.clear_screen()
+		screen_text.scroll_active = false
+		screen_text.scroll_following = false
+		screen_text.horizontal_alignment = _presentation_override_horizontal_alignment
+		screen_text.vertical_alignment = _presentation_override_vertical_alignment
+		screen_text.append_text(_presentation_override_markup)
+		display_refreshed.emit()
+		return
+
+	screen_text.modulate = Color.WHITE
+	screen_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	screen_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	screen_text.clear_screen()
 	# This is a fixed physical readout, not a scrollable document. Following the
 	# newest appended row would scroll the title and headings out of view.
