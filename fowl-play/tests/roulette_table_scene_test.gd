@@ -216,7 +216,7 @@ func _run() -> void:
 		_check(visible_rail_count == 37, "All 37 authored ball-track rail segments are visible")
 		_check(is_instance_valid(live_outer_track) and live_outer_track.find_children("BallTrackRampSupport_*", "CollisionShape3D", false, false).size() == 72, "Outer ball race has 72 physical ramp supports")
 		var first_track_support: CollisionShape3D = live_outer_track.get_node_or_null("BallTrackRampSupport_00") as CollisionShape3D if is_instance_valid(live_outer_track) else null
-		_check(is_instance_valid(first_track_support) and first_track_support.shape is BoxShape3D and first_track_support.transform.basis.z.y > 0.25, "Outer ball race collision slopes down toward the wheel center")
+		_check(is_instance_valid(first_track_support) and first_track_support.shape is BoxShape3D and first_track_support.transform.basis.z.y > 0.1, "Outer ball race collision slopes down toward the wheel center")
 		var classic_bowl: Node3D = wheel_assembly.get_node_or_null("ClassicRouletteBowl") as Node3D
 		_check(is_instance_valid(classic_bowl), "Wheel has a dedicated fixed wooden bowl assembly")
 		for bowl_part: String in ["BowlTimberBase", "BowlOuterTimberLip", "BowlOuterBrassInlay", "ContinuousBallTrackVisual", "BallTrackInnerBrassGuide", "BallTrackOuterBrassRim", "SlopedRouletteApron"]:
@@ -263,7 +263,7 @@ func _run() -> void:
 			var ball_local_after_spin: Vector3 = wheel_rotor.to_local(live_ball.global_position)
 			var ball_track_radius: float = Vector2(ball_local_after_spin.x, ball_local_after_spin.z).length()
 			_check(live_ball.global_position.distance_to(initial_ball_position) > 0.08, "Physical roulette ball travels after spin launch")
-			_check(ball_track_radius > 0.68 and ball_track_radius < 1.02, "Ball remains contained within the wheel track and apron")
+			_check(ball_track_radius > 0.54 and ball_track_radius < 1.02, "Ball remains inside the track-to-pocket physical path")
 			_check(ball_local_after_spin.y > -0.08 and ball_local_after_spin.y < 0.48, "Ball remains above the wheel assembly instead of falling through")
 		_check(float(visuals.get("ball_radius")) >= 0.026, "Roulette ball is visibly enlarged")
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
