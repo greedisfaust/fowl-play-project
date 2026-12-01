@@ -95,6 +95,16 @@ func _on_day_state_changed(snapshot: Dictionary) -> void:
 		_pending_day_result.clear()
 		_initialize_player_series()
 		call_deferred("_connect_existing_table_sources")
+	elif incoming_day == _day_number and not bool(snapshot.get("day_active", false)) and not bool(snapshot.get("day_result_recorded", false)) and not _report_pending:
+		# Day 10 may be replayed without changing its number. Treat the prepared
+		# replay as a fresh report ledger rather than carrying the failed attempt.
+		_player_totals.clear()
+		_player_series.clear()
+		_events.clear()
+		_table_announcements.clear()
+		_skip_votes.clear()
+		_initialize_player_series()
+		call_deferred("_connect_existing_table_sources")
 
 
 func _connect_existing_table_sources() -> void:
