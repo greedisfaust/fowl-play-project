@@ -28,6 +28,7 @@ var _last_settled_serial: int = -1
 var _elapsed_spin_seconds: float = 0.0
 var _stable_spin_seconds: float = 0.0
 var _snapshot_elapsed: float = 0.0
+var _tracker_refresh_elapsed: float = 0.0
 var _last_result_number: int = -1
 var _last_announced_serial: int = -1
 var _replicated_bet_count: int = 0
@@ -38,6 +39,8 @@ var _visuals_ready: bool = false
 
 func _ready() -> void:
 	super._ready()
+	set_physics_process(true)
+	set_process(true)
 	_network = get_node_or_null("/root/Network")
 	max_participants = 4
 	_result_histogram.resize(Rules.POCKET_COUNT)
@@ -111,6 +114,19 @@ func _exit_tree() -> void:
 		_debug_hub.call("unregister_command", &"roulette_spin")
 		_debug_hub.call("unregister_command", &"roulette_status")
 	super._exit_tree()
+
+
+func _process(delta: float) -> void:
+	if not _spinning:
+		return
+	# Clients follow the host's interpolated ball snapshots and keep their own
+	# terminal tracker clock; only the host advances the physical simulation.
+	if not _is_authority():
+		_elapsed_spin_seconds += delta
+	_tracker_refresh_elapsed += delta
+	if _tracker_refresh_elapsed >= 0.16:
+		_tracker_refresh_elapsed = 0.0
+		_update_live_spin_tracker()
 
 
 func _physics_process(delta: float) -> void:
@@ -230,6 +246,8 @@ func _handle_place_bet(peer_id: int, spot_id: String) -> Dictionary:
 	if stake > available or stake > int(limits.get("maximum", 0)):
 		return _reject(peer_id, "That chip value is above the remaining available wager limit.")
 	if state == TableState.IDLE:
+		if is_instance_valid(terminal_display) and terminal_display.has_method("clear_presentation_override"):
+			terminal_display.call("clear_presentation_override")
 		var opened: Dictionary = open_round(peer_id)
 		if not bool(opened.get("ok", false)):
 			return _reject(peer_id, str(opened.get("reason", "Could not open Roulette betting.")))
@@ -331,6 +349,9 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 	_log_roulette("Spin %d started; %d wagers locked." % [_spin_serial, int(start_result.get("locked_count", 0))])
 	if is_instance_valid(visuals):
 		visuals.begin_authoritative_spin(-1.0 if _spin_serial % 2 == 0 else 1.0)
+		if not visuals.is_spin_active():
+			_void_failed_spin(_spin_serial, "PHYSICS START FAILED")
+			return _reject(peer_id, "The roulette ball could not start moving. All wagers have been refunded.")
 	if _is_network_session_active():
 		_rpc_begin_spin.rpc(_spin_serial)
 	_update_terminal_status()
@@ -668,6 +689,34 @@ func _prepare_terminal_profile() -> void:
 	var profile: BettingTerminalProfile = terminal_display.get("profile") as BettingTerminalProfile
 	if is_instance_valid(profile):
 		terminal_display.set("profile", profile.duplicate(true))
+
+
+func _update_live_spin_tracker() -> void:
+	if not _spinning or not is_instance_valid(terminal_display):
+		return
+	if not terminal_display.has_method("set_presentation_override") or not is_instance_valid(visuals):
+		return
+	var tracking_number: int = visuals.get_ball_tracking_number()
+	var tracking_text: String = "OUTER TRACK" if tracking_number < 0 else "PASSING  %02d  /  %s" % [
+		tracking_number,
+		String(Rules.pocket_color(tracking_number)).to_upper(),
+	]
+	var elapsed_text: String = "%.1f S" % _elapsed_spin_seconds
+	var motion_text: String = "LIVE PHYSICS" if _is_authority() else "HOST SYNC"
+	var speed_text: String = ""
+	if _is_authority() and is_instance_valid(visuals.ball):
+		speed_text = "BALL  %.1f M/S    WHEEL  %.1F RAD/S" % [
+			visuals.ball.linear_velocity.length(),
+			absf(visuals.rotor_angular_speed),
+		]
+	var markup: String = "[center][color=#c89a53][font_size=38][b]EUROPEAN ROULETTE[/b][/font_size][/color]\n"
+	markup += "[color=#f5e9d2][font_size=112][b]BALL IN MOTION[/b][/font_size][/color]\n"
+	markup += "[color=#e7c77e][font_size=86][b]%s[/b][/font_size][/color]\n" % tracking_text
+	markup += "[color=#aeb5b4][font_size=34]%s    /    %s[/font_size][/color]\n" % [motion_text, elapsed_text]
+	if not speed_text.is_empty():
+		markup += "[color=#aeb5b4][font_size=30]%s[/font_size][/color]\n" % speed_text
+	markup += "[color=#c89a53][font_size=28]ALL BETS LOCKED  /  WAIT FOR THE RESULT[/font_size][/color][/center]"
+	terminal_display.call("set_presentation_override", markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
 
 
 func _update_terminal_status() -> void:
