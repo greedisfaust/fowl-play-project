@@ -71,7 +71,7 @@ func _run() -> void:
 	var red_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_red/Label") as Label3D
 	var street_label: Label3D = instance.get_node_or_null("Visuals/BettingLayout/Spot_street_1/Label") as Label3D
 	_check(is_instance_valid(zero_label) and zero_label.text == "0", "Zero pocket is visibly labelled")
-	_check(is_instance_valid(zero_label) and zero_label.pixel_size >= 0.0012, "Betting labels use the improved readable size")
+	_check(is_instance_valid(zero_label) and zero_label.pixel_size >= 0.0015, "Betting labels use the larger readable size")
 	_check(is_instance_valid(zero_label) and zero_label.position.y > 0.01, "Betting labels sit visibly above the felt panel")
 	_check(is_instance_valid(red_label) and red_label.text == "RED", "Outside bets are visibly labelled")
 	_check(is_instance_valid(street_label) and street_label.position.y < 0.0, "Intersection labels remain printed on the felt beside their gold rings")
