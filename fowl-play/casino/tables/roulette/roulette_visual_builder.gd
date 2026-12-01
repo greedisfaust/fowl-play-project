@@ -102,7 +102,6 @@ func bind_scene() -> bool:
 	if not _validate_complete_betting_layout():
 		return false
 	_bind_pocket_anchors(pocket_root)
-	_reinforce_ball_containment()
 	# Never modify WheelAssembly geometry. This script only binds and animates
 	# the authored wheel scene; all authored meshes and collisions remain untouched.
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
@@ -301,22 +300,6 @@ func _bind_pocket_anchors(root: Node3D) -> void:
 			push_error("Roulette is missing its authored PocketSurface_%02d." % number)
 			return
 		pocket_anchors.append(by_number[number])
-
-
-func _reinforce_ball_containment() -> void:
-	# Keep the authored physical bowl and track. The wheel assembly is scaled
-	# uniformly by 0.64, so collision dimensions remain in its local space.
-	var outer_track: StaticBody3D = get_node_or_null("WheelAssembly/OuterTrack") as StaticBody3D
-	if not is_instance_valid(outer_track):
-		return
-	for child: Node in outer_track.get_children():
-		if child is CollisionShape3D and str(child.name).begins_with("OuterRail_"):
-			var rail: CollisionShape3D = child as CollisionShape3D
-			if rail.shape is BoxShape3D:
-				var rail_shape: BoxShape3D = (rail.shape as BoxShape3D).duplicate() as BoxShape3D
-				rail_shape.size.y = 0.52
-				rail.shape = rail_shape
-				rail.position.y = 0.26
 
 
 func get_ball_tracking_number() -> int:
