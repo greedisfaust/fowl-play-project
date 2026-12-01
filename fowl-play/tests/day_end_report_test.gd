@@ -98,10 +98,10 @@ func _run() -> void:
 	_check(has_combat_callout and has_knockdown_callout, "Combat report records knockdowns dealt and received")
 
 	report.set("_combat_stats", {})
-	var commentary_history: Array = report.get("_house_commentary_history")
-	commentary_history.clear()
 	var rare_observations: Array[String] = []
-	for index: int in range(10):
+	# Three earlier assertions already generated three distinct observations;
+	# consume the remaining nine from the same run without resetting history.
+	for index: int in range(9):
 		var rare_announcements: Array = report.call("_build_house_announcements", empty_events)
 		for announcement_value: Variant in rare_announcements:
 			var announcement: Dictionary = announcement_value
@@ -110,7 +110,7 @@ func _run() -> void:
 	var rare_seen: Dictionary = {}
 	for observation: String in rare_observations:
 		rare_seen[observation] = true
-	_check(rare_observations.size() == 10 and rare_seen.size() == 10, "Rare House commentary does not repeat across ten reports")
+	_check(rare_observations.size() == 9 and rare_seen.size() == 9, "Rare House commentary does not repeat across the remaining reports in a run")
 
 	report.call("_on_day_state_changed", {"day_number": 0})
 	report.call("_on_day_state_changed", {"day_number": 1})
