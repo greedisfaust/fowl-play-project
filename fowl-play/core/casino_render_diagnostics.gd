@@ -44,7 +44,7 @@ func _build_overlay() -> void:
 	_panel.custom_minimum_size = Vector2(310.0, 142.0)
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = PANEL_BG
-	panel_style.border_color = Color(ACCENT, 0.65)
+	panel_style.border_color = Color(ACCENT.r, ACCENT.g, ACCENT.b, 0.65)
 	panel_style.set_border_width_all(1)
 	panel_style.set_corner_radius_all(4)
 	panel_style.content_margin_left = 12
@@ -57,7 +57,7 @@ func _build_overlay() -> void:
 	_readout = Label.new()
 	_readout.add_theme_color_override("font_color", TEXT_COLOR)
 	_readout.add_theme_font_size_override("font_size", 13)
-	_readout.text = "RENDER DIAGNOSTICS\\nSampling..."
+	_readout.text = "RENDER DIAGNOSTICS\nSampling..."
 	_panel.add_child(_readout)
 
 
@@ -69,7 +69,7 @@ func _update_readout() -> void:
 	var video_bytes := int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))
 	var texture_bytes := int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED))
 	var buffer_bytes := int(Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED))
-	_readout.text = "RENDER DIAGNOSTICS  [F8]\\nFPS                 %d\\nVISIBLE OBJECTS     %d\\nPRIMITIVES          %s\\nDRAW CALLS          %d\\nVIDEO MEMORY        %.0f MiB\\nTEXTURES / BUFFERS  %.0f / %.0f MiB" % [
+	_readout.text = "RENDER DIAGNOSTICS  [F8]\nFPS                 %d\nVISIBLE OBJECTS     %d\nPRIMITIVES          %s\nDRAW CALLS          %d\nVIDEO MEMORY        %.0f MiB\nTEXTURES / BUFFERS  %.0f / %.0f MiB" % [
 		fps,
 		objects,
 		_abbreviate(primitives),
