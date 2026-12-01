@@ -140,16 +140,16 @@ func _spawn_bomb_burst(button: Node3D) -> void:
 	particles.local_coords = false
 	particles.visibility_aabb = AABB(Vector3(-2.0, -2.0, -2.0), Vector3(4.0, 4.0, 4.0))
 
-	var process_material := ParticleProcessMaterial.new()
-	process_material.direction = Vector3.UP
-	process_material.spread = 180.0
-	process_material.initial_velocity_min = 1.8
-	process_material.initial_velocity_max = 4.2
-	process_material.gravity = Vector3(0.0, -2.8, 0.0)
-	process_material.scale_min = 0.035
-	process_material.scale_max = 0.075
-	process_material.color = Color("#ff3b2f")
-	particles.process_material = process_material
+	# CPUParticles3D exposes simulation settings directly; it does not accept
+	# a ParticleProcessMaterial resource (that belongs to GPUParticles3D).
+	particles.direction = Vector3.UP
+	particles.spread = 180.0
+	particles.initial_velocity_min = 1.8
+	particles.initial_velocity_max = 4.2
+	particles.gravity = Vector3(0.0, -2.8, 0.0)
+	particles.scale_amount_min = 0.035
+	particles.scale_amount_max = 0.075
+	particles.color = Color("#ff3b2f")
 
 	var particle_mesh := SphereMesh.new()
 	particle_mesh.radius = 0.035
@@ -161,7 +161,7 @@ func _spawn_bomb_burst(button: Node3D) -> void:
 	particle_material.emission = Color("#ff2a1b")
 	particle_material.emission_energy_multiplier = 1.6
 	particle_mesh.material = particle_material
-	particles.draw_pass_1 = particle_mesh
+	particles.mesh = particle_mesh
 
 	add_child(particles)
 	particles.global_position = button.global_position + Vector3.UP * 0.12
