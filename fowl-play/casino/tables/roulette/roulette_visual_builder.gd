@@ -103,8 +103,8 @@ func bind_scene() -> bool:
 		return false
 	_bind_pocket_anchors(pocket_root)
 	_expose_authored_pocket_ring()
-	# Never modify WheelAssembly geometry. This script only binds and animates
-	# the authored wheel scene; all authored meshes and collisions remain untouched.
+	# The authored wheel remains the source model. The only visual correction is
+	# shrinking its oversized center disc so it no longer occludes the pockets.
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
 		push_error("Roulette needs valid betting spots and exactly 37 numbered pocket anchors.")
 		return false
@@ -125,7 +125,7 @@ func _expose_authored_pocket_ring() -> void:
 	# Keep the authored node and mesh type, but correct that one obstructive
 	# dimension so the 37 authored pockets/dividers are visible in-game.
 	var disc := wheel_rotor.get_node_or_null("RotorVisualDisc") as MeshInstance3D
-	if not is_instance_valid(disc) or not disc.mesh is CylinderMesh:
+	if not is_instance_valid(disc) or not (disc.mesh is CylinderMesh):
 		push_error("Roulette authored WheelRotor requires its RotorVisualDisc CylinderMesh.")
 		return
 	var disc_mesh := (disc.mesh as CylinderMesh).duplicate() as CylinderMesh
