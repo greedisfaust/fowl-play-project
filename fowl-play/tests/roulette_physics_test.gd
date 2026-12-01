@@ -38,7 +38,7 @@ func _run() -> void:
 		if not bool(table.get("_spinning")):
 			_finish(table, false, "Physical spin %d did not start" % (spin_index + 1))
 			return
-				var spin_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
+		var spin_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
 		var initial_ball_position: Vector3 = spin_ball.global_position
 		var initial_rotor_angle: float = float(visuals.call("get_rotor_angle"))
 		_check(is_instance_valid(spin_ball) and spin_ball.visible and not spin_ball.freeze, "Spin %d visibly launches the physical roulette ball" % (spin_index + 1))
