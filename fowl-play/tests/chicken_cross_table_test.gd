@@ -32,6 +32,8 @@ func _test_physical_collisions() -> void:
 		for child: Node in table_body.get_children():
 			_check(child is CollisionShape3D and (child as CollisionShape3D).shape is BoxShape3D, "Table collision uses simple box shapes")
 	_check(table.get_node_or_null("SlimWorldScreen/ChickenCrossScreenCollision/ScreenHousing") is CollisionShape3D, "World screen housing blocks player movement")
+	var terminal_display: Node = table.get_node_or_null("BettingTerminalDisplay")
+	_check(is_instance_valid(terminal_display) and terminal_display.has_method("show_game_result"), "Chicken Cross terminal supports shared win, cash-out, and failure results")
 	_check(table.get_node_or_null("BettingKeypad/Housing/ChickenCrossHousingCollision/HousingShape") is CollisionShape3D, "Betting keypad housing blocks player movement")
 	_check(table.get_node_or_null("BettingKeypad/Key_1/InteractionBody/CollisionShape3D") is CollisionShape3D, "Keypad keys retain their individual interaction collisions")
 	_check(table.get_node_or_null("Controls/CrossButton/InteractionBody/CollisionShape3D") is CollisionShape3D, "Cross button retains its interaction collision")
