@@ -58,7 +58,8 @@ jobs:
             perya_physics_test.gd \
             roulette_rules_test.gd \
             roulette_table_test.gd \
-            roulette_table_scene_test.gd
+            roulette_table_scene_test.gd \
+            roulette_physics_test.gd
           do
             echo "::group::${test_script}"
             timeout --signal=TERM --kill-after=10s 120s "${GODOT_BIN}" --headless --path fowl-play --script "res://tests/${test_script}"
