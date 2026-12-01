@@ -48,6 +48,7 @@ class_name CasinoCeilingBuilder
 	set(value):
 		if value:
 			call_deferred("_rebuild_geometry")
+			rebuild_geometry = false
 
 const GENERATED_ROOT_NAME: String = "_GeneratedCeiling"
 
