@@ -189,7 +189,7 @@ func _test_single_chicken_cross_fallback() -> void:
 		_fail("Chicken Cross fallback must leave the other five table slots empty.")
 		return
 	var table: Node3D = spawned_tables.get_child(0) as Node3D
-	if table == null or table.name != "table_01_ChickenCrossTest":
+	if table == null or table.name != "table_01_ChickenCross_Test":
 		_fail("Chicken Cross fallback did not use the first enabled table slot.")
 		return
 	if table.get_meta("casino_game_id", "") != "chicken_cross":
