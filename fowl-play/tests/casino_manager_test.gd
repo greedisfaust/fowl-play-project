@@ -17,7 +17,7 @@ func _run() -> void:
 		return
 
 	var initial_ids: Array[StringName] = manager.call("get_registered_game_ids")
-	_check(initial_ids.size() == 7 and initial_ids.has(&"chicken_cross") and initial_ids.has(&"egg_plinko") and initial_ids.has(&"cluckpot") and initial_ids.has(&"perya") and initial_ids.has(&"eggsweeper") and initial_ids.has(&"wheel_of_fortune") and initial_ids.has(&"roulette"), "All six current production games are registered")
+	_check(initial_ids.size() == 7 and initial_ids.has(&"chicken_cross") and initial_ids.has(&"egg_plinko") and initial_ids.has(&"cluckpot") and initial_ids.has(&"perya") and initial_ids.has(&"eggsweeper") and initial_ids.has(&"wheel_of_fortune") and initial_ids.has(&"roulette"), "All seven production games, including Roulette, are registered")
 	_check(bool(manager.call("is_catalog_complete")), "The seven-game production roster is ready immediately")
 	var first_selection: Dictionary = manager.call("select_games_for_day", 1, 42)
 	_check(bool(first_selection.get("ok", false)), "The six current games can be selected without future games")
