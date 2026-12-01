@@ -18,6 +18,12 @@ func _run() -> void:
 	if not is_instance_valid(instance):
 		quit(1)
 		return
+	var authored_rotor: Node3D = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor") as Node3D
+	var authored_disc: MeshInstance3D = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/RotorVisualDisc") as MeshInstance3D
+	var authored_hub: MeshInstance3D = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor/WheelHub") as MeshInstance3D
+	var authored_disc_mesh: Mesh = authored_disc.mesh if is_instance_valid(authored_disc) else null
+	var authored_hub_mesh: Mesh = authored_hub.mesh if is_instance_valid(authored_hub) else null
+	var authored_disc_transform: Transform3D = authored_disc.transform if is_instance_valid(authored_disc) else Transform3D.IDENTITY
 	root.add_child(instance)
 	_check(instance.get_script() == TABLE, "Roulette scene root uses RouletteTable")
 	var visuals: Node = instance.get_node_or_null("Visuals")
@@ -213,7 +219,49 @@ func _run() -> void:
 			for track_child: Node in live_outer_track.get_children():
 				if track_child is MeshInstance3D and str(track_child.name).begins_with("TrackRailVisual_") and (track_child as MeshInstance3D).visible:
 					visible_rail_count += 1
-		_check(visible_rail_count == 0, "The old upright wire-like rail meshes are hidden without removing collision containment")
+		_check(visible_rail_count == 37, "All 37 authored ball-track rail segments are visible")
+		_check(wheel_assembly.get_node_or_null("ClassicRouletteBowl") == null, "Authored WheelAssembly is used without a generated replacement bowl")
+		_check(wheel_rotor.get_node_or_null("ClassicNumberedWheelhead") == null, "Authored WheelRotor is used without a generated replacement wheelhead")
+		_check(wheel_rotor.get_node_or_null("RotorVisualDisc") is MeshInstance3D, "Authored rotor disc is preserved")
+		_check(wheel_rotor.get_node_or_null("WheelHub") is MeshInstance3D, "Authored central wheel hub is preserved")
+		_check(wheel_rotor == authored_rotor, "Runtime binds the exact WheelRotor node authored in the scene")
+		_check(is_instance_valid(authored_disc) and authored_disc.mesh == authored_disc_mesh and authored_disc.transform.is_equal_approx(authored_disc_transform), "Runtime leaves the authored rotor disc mesh and transform untouched")
+		_check(is_instance_valid(authored_hub) and authored_hub.mesh == authored_hub_mesh, "Runtime leaves the authored central hub mesh untouched")
+		var authored_pockets: int = 0
+		var authored_dividers: int = 0
+		for pocket_child: Node in wheel_rotor.get_children():
+			if pocket_child is MeshInstance3D and str(pocket_child.name).begins_with("PocketSurface_"):
+				var pocket_mesh: MeshInstance3D = pocket_child as MeshInstance3D
+				if pocket_mesh.visible and is_instance_valid(pocket_mesh.mesh):
+					authored_pockets += 1
+			if pocket_child is MeshInstance3D and str(pocket_child.name).begins_with("PocketDividerVisual_") and (pocket_child as MeshInstance3D).visible:
+				authored_dividers += 1
+		_check(authored_pockets == RULES.POCKET_COUNT, "All 37 authored colored pocket meshes remain visible")
+		_check(authored_dividers == RULES.POCKET_COUNT, "All 37 authored pocket dividers remain visible")
+		var zero_plaque: Label3D = wheel_rotor.get_node_or_null("PocketLabel_00") as Label3D
+		_check(is_instance_valid(zero_plaque) and zero_plaque.visible, "Authored wheel keeps its visible zero number plaque")
+		var live_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
+		_check(is_instance_valid(live_ball), "Roulette has a physical ball body")
+		if is_instance_valid(live_ball):
+			var initial_ball_position: Vector3 = live_ball.global_position
+			var initial_rotor_angle: float = wheel_rotor.rotation.y
+			var initial_assembly_ball: Vector3 = wheel_assembly.to_local(initial_ball_position)
+			visuals.call("begin_authoritative_spin", -1.0)
+			for frame: int in range(36):
+				visuals.call("advance_rotor", 1.0 / 60.0)
+				visuals.call("advance_ball", 1.0 / 60.0)
+				await create_timer(1.0 / 60.0).timeout
+			var ball_local_after_spin: Vector3 = wheel_rotor.to_local(live_ball.global_position)
+			var ball_assembly_after: Vector3 = wheel_assembly.to_local(live_ball.global_position)
+			var ball_track_radius: float = Vector2(ball_local_after_spin.x, ball_local_after_spin.z).length()
+			var ball_orbit_angle_before: float = atan2(initial_assembly_ball.x, initial_assembly_ball.z)
+			var ball_orbit_angle_after: float = atan2(ball_assembly_after.x, ball_assembly_after.z)
+			var ball_orbit_delta: float = absf(wrapf(ball_orbit_angle_after - ball_orbit_angle_before, -PI, PI))
+			_check(ball_orbit_delta > 0.25, "Ball visibly orbits independently in stationary WheelAssembly space")
+			_check(absf(wrapf(wheel_rotor.rotation.y - initial_rotor_angle, -PI, PI)) > 0.25, "Numbered rotor spins independently beneath the ball")
+			_check(live_ball.global_position.distance_to(initial_ball_position) > 0.08, "Physical roulette ball travels after spin launch")
+			_check(ball_track_radius > 0.54 and ball_track_radius < 1.02, "Ball remains inside the track-to-pocket physical path")
+			_check(ball_local_after_spin.y > -0.08 and ball_local_after_spin.y < 0.48, "Ball remains above the wheel assembly instead of falling through")
 		_check(float(visuals.get("ball_radius")) >= 0.026, "Roulette ball is visibly enlarged")
 		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
 		var divider_shape: BoxShape3D = divider.shape as BoxShape3D

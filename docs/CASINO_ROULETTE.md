@@ -1,6 +1,6 @@
 # European Roulette
 
-Status: European Roulette gameplay, wheel physics, and host/client replication were verified by the earlier regression suite. The simplified 46-button physical board redesign is now in source but has not yet had a Godot runtime/CI verification. Local rendered presentation, long-run outcome distribution, and broader multi-bettor network playtesting remain.
+Status: The 46-button betting board, wager settlement, and host/client replication remain based on the established implementation. The wheel presentation is being redone as a classic European wheel. The new bowl, track, apron, eight deflectors, numbered wheelhead, frets, and turret are in source; Godot runtime validation and in-game inspection are still required.
 
 ## Decisions
 
@@ -37,7 +37,7 @@ Required children:
     │   ├── TableCollision              [StaticBody3D: body, tabletop, four legs]
     │   ├── WheelAssembly
     │   │   ├── WheelSupport            [pedestal beneath the wheel]
-    │   │   ├── OuterTrack              [StaticBody3D: segmented track, rails, six deflectors]
+    │   │   ├── OuterTrack              [StaticBody3D: segmented track, visible rails, apron support, eight deflectors]
     │   │   ├── WheelRotor              [AnimatableBody3D, sync_to_physics=true]
     │   │   │   ├── rotating pocket disc and hub
     │   │   │   ├── 37 recessed pocket floors and colored surfaces
@@ -60,6 +60,20 @@ Required children:
     └── BettingTerminalDisplay          [betting_terminal_display.gd]
 
 The hierarchy above is a required binding contract. Decorative mesh names are your choice. The named nodes and metadata are not. Each physical bet is a shared `terminal_button.tscn` instance; the `Interactable` child carries `roulette_bet_type`, optional `roulette_selection`, and `roulette_spot_id` metadata.
+
+### Classic European wheel presentation redo
+
+The previous generated wire/ring experiment is discarded. The redo uses the authored scene's fixed stator and rotating rotor, with the following visual structure:
+
+- **Stationary bowl:** low-profile dark hardwood base and outer lip with restrained brass inlay. It must remain visually separate from the rotor.
+- **Ball track:** continuous dark-metal annular surface over the authored segmented floor, with a clearly visible inner guide and raised outer rim. The original 37 floor tiles and 37 outer rail colliders remain in the fixed stator.
+- **Apron:** a narrow green sloped transition between the ball track and numbered wheelhead. It must not cover or obscure the pocket mouths.
+- **Deflectors:** eight small polished metal diamonds/canoes on the apron. Retire the old six oversized blocks; keep the eight visual and collision pieces in matching positions.
+- **Wheelhead:** 37 individual red/black/green radial pocket compartments in the standard European sequence, each separated by a visible brass fret. Keep all 37 number plaques legible around the pocket ring.
+- **Turret:** a tapered central cone with a metal stem, collar and cap.
+- **Motion:** only WheelRotor and its pocket cups/frets/numbers/turret rotate. Bowl, ball track, apron and deflectors remain fixed. The ball circles the fixed outer track opposite the rotor, then descends onto the apron, scatters off the diamonds and enters one of the numbered pockets.
+
+Do not add duplicate number rings, oversized upright hoops, decorative wire cages, extra side panels, or a second result screen. The existing betting terminal and 46 shared TerminalButton placements are outside the redesign scope.
 
 ### Wheel and physics requirements
 

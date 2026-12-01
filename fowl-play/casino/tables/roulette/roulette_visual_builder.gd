@@ -1,11 +1,11 @@
-## Binds the editor-authored Roulette wheel and betting layout.
-## Static geometry/collision belongs to the scene; this script creates only live chips and the physical ball.
+## Binds and animates the authored Roulette wheel, betting layout, chips, and ball.
 extends Node3D
 class_name RouletteVisualBuilder
 
 const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 
 @export_group("Authored Scene")
+@export var wheel_assembly_path: NodePath = ^"WheelAssembly"
 @export var wheel_rotor_path: NodePath = ^"WheelAssembly/WheelRotor"
 @export var ball_spawn_path: NodePath = ^"WheelAssembly/BallSpawn"
 @export var pocket_anchors_path: NodePath = ^"WheelAssembly/WheelRotor"
@@ -17,15 +17,16 @@ const Rules = preload("res://casino/tables/roulette/roulette_rules.gd")
 @export_group("Ball Physics")
 @export_range(0.01, 0.15, 0.001) var ball_radius: float = 0.026
 @export_range(0.01, 0.3, 0.005) var ball_mass: float = 0.045
-@export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 5.2
-@export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.18
-@export_range(0.5, 20.0, 0.1) var initial_rotor_speed: float = 6.4
-@export_range(0.1, 3.0, 0.05) var rotor_deceleration: float = 0.62
+@export_range(2.0, 18.0, 0.1) var initial_ball_speed: float = 4.4
+@export_range(0.1, 3.0, 0.05) var initial_ball_lift: float = 0.12
+@export_range(0.5, 20.0, 0.1) var initial_rotor_speed: float = 5.4
+@export_range(0.1, 3.0, 0.05) var rotor_deceleration: float = 0.42
 @export_range(0.02, 0.15, 0.005) var pocket_capture_distance: float = 0.055
 @export_range(0.0, 0.2, 0.01) var ball_speed_variation: float = 0.08
 @export_range(0.0, 0.2, 0.01) var rotor_speed_variation: float = 0.08
 @export_range(0.0, 0.5, 0.01) var spawn_angle_variation: float = 0.2
 
+var wheel_assembly: Node3D
 var wheel_rotor: Node3D
 var ball_spawn: Node3D
 var spin_interactable: Interactable
@@ -48,6 +49,12 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _remote_snapshot_received: bool = false
 var _remote_target_ball_transform: Transform3D = Transform3D.IDENTITY
 var _remote_target_rotor_angle: float = 0.0
+var _ball_spin_elapsed: float = 0.0
+var _ball_spin_duration: float = 9.0
+var _ball_spin_start_angle: float = 0.0
+var _ball_spin_start_radius: float = 0.88
+var _ball_spin_direction: float = 1.0
+var _ball_target_number: int = -1
 @export_range(4.0, 30.0, 0.5) var remote_smoothing_rate: float = 18.0
 
 
@@ -67,6 +74,7 @@ func _process(delta: float) -> void:
 func bind_scene() -> bool:
 	if _bound:
 		return true
+	wheel_assembly = get_node_or_null(wheel_assembly_path) as Node3D
 	wheel_rotor = get_node_or_null(wheel_rotor_path) as Node3D
 	ball_spawn = get_node_or_null(ball_spawn_path) as Node3D
 	var spots_root: Node3D = get_node_or_null(betting_spots_root_path) as Node3D
@@ -74,8 +82,8 @@ func bind_scene() -> bool:
 	var spin_button: Node3D = get_node_or_null(spin_button_path) as Node3D
 	_result_text = get_node_or_null(result_text_path) as MeshInstance3D
 	_wheel_glow = get_node_or_null(wheel_glow_path) as OmniLight3D
-	if not is_instance_valid(wheel_rotor) or not is_instance_valid(ball_spawn):
-		push_error("RouletteVisualBuilder requires WheelRotor and BallSpawn scene references.")
+	if not is_instance_valid(wheel_assembly) or not is_instance_valid(wheel_rotor) or not is_instance_valid(ball_spawn):
+		push_error("RouletteVisualBuilder requires WheelAssembly, WheelRotor and BallSpawn scene references.")
 		return false
 	if not (wheel_rotor is AnimatableBody3D):
 		push_error("Roulette WheelRotor must be an AnimatableBody3D so its collision assembly moves correctly during the spin.")
@@ -94,8 +102,8 @@ func bind_scene() -> bool:
 	if not _validate_complete_betting_layout():
 		return false
 	_bind_pocket_anchors(pocket_root)
-	_reinforce_ball_containment()
-	_refine_wheel_track_visuals()
+	# The authored wheel remains the source model. The only visual correction is
+	# shrinking its oversized center disc so it no longer occludes the pockets.
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
 		push_error("Roulette needs valid betting spots and exactly 37 numbered pocket anchors.")
 		return false
@@ -107,6 +115,7 @@ func bind_scene() -> bool:
 	clear_result()
 	_bound = true
 	return true
+
 
 
 func _configure_terminal_bet_buttons(root: Node3D) -> void:
@@ -294,43 +303,6 @@ func _bind_pocket_anchors(root: Node3D) -> void:
 		pocket_anchors.append(by_number[number])
 
 
-func _reinforce_ball_containment() -> void:
-	# The ball can be lifted above the original 0.42 m inner/outer wall height
-	# by a deflector collision. Raise only the authored colliders; add no meshes.
-	var inner_core: CollisionShape3D = get_node_or_null("WheelAssembly/WheelRotor/InnerCore") as CollisionShape3D
-	if is_instance_valid(inner_core) and inner_core.shape is CylinderShape3D:
-		var core_shape: CylinderShape3D = (inner_core.shape as CylinderShape3D).duplicate() as CylinderShape3D
-		core_shape.height = 0.60
-		inner_core.shape = core_shape
-		inner_core.position.y = 0.30
-	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
-	if not is_instance_valid(outer_track):
-		return
-	for child: Node in outer_track.get_children():
-		if not child is CollisionShape3D or not str(child.name).begins_with("OuterRail_"):
-			continue
-		var rail: CollisionShape3D = child as CollisionShape3D
-		if not rail.shape is BoxShape3D:
-			continue
-		var rail_shape: BoxShape3D = (rail.shape as BoxShape3D).duplicate() as BoxShape3D
-		rail_shape.size.y = 0.60
-		rail.shape = rail_shape
-		rail.position.y = 0.30
-
-
-func _refine_wheel_track_visuals() -> void:
-	# Remove the generated upright ring that obscures the wheel in first-person.
-	# Keep the authored collision rails untouched; no replacement mesh is added.
-	var outer_track: Node3D = get_node_or_null("WheelAssembly/OuterTrack") as Node3D
-	if not is_instance_valid(outer_track):
-		return
-	for child: Node in outer_track.get_children():
-		if child is MeshInstance3D and str(child.name).begins_with("TrackRailVisual_"):
-			(child as MeshInstance3D).visible = false
-	var generated_rim: Node = get_node_or_null("WheelAssembly/RouletteTrackRim")
-	if is_instance_valid(generated_rim):
-		generated_rim.queue_free()
-
 
 func get_ball_tracking_number() -> int:
 	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or pocket_anchors.size() != Rules.POCKET_COUNT:
@@ -349,26 +321,27 @@ func get_ball_tracking_number() -> int:
 	return closest_number
 
 
+
 func is_spin_active() -> bool:
 	return is_instance_valid(ball) and ball.visible and not ball.freeze and absf(rotor_angular_speed) > 0.1
-
 
 func _create_ball() -> void:
 	if is_instance_valid(ball):
 		ball.queue_free()
 	_ball_physics_material = PhysicsMaterial.new()
-	_ball_physics_material.friction = 0.08
-	_ball_physics_material.bounce = 0.02
+	_ball_physics_material.friction = 0.22
+	_ball_physics_material.bounce = 0.16
 	ball = RigidBody3D.new()
 	ball.name = "RouletteBall_Runtime"
 	ball.mass = ball_mass
 	ball.gravity_scale = 1.0
-	ball.linear_damp = 0.12
-	ball.angular_damp = 0.65
+	ball.linear_damp = 0.035
+	ball.angular_damp = 0.08
 	ball.physics_material_override = _ball_physics_material
 	ball.collision_layer = 1
 	ball.collision_mask = 1
 	ball.continuous_cd = true
+	ball.can_sleep = true
 	ball.contact_monitor = true
 	ball.max_contacts_reported = 6
 	ball.freeze = true
@@ -426,7 +399,11 @@ func _create_chip_batch() -> void:
 
 
 func _create_betting_board_surface(spots_root: Node3D) -> void:
-	# One simple felt surface under the existing shared TerminalButtons.
+	# The roulette table scene already authors its fitted felt surface.
+	# Preserve that exact mesh and transform instead of adding a duplicate.
+	if is_instance_valid(spots_root.get_node_or_null("BoardFelt")):
+		return
+	# Fallback only for an intentionally stripped-down test scene.
 	var felt_material := StandardMaterial3D.new()
 	felt_material.albedo_color = Color("#07513b")
 	felt_material.metallic = 0.025
@@ -533,37 +510,67 @@ func set_spin_ready(ready: bool, spinning: bool) -> void:
 		spin_interactable.prompt_text = "WHEEL SPINNING" if spinning else ("START ROULETTE" if ready else "PLACE A BET FIRST")
 
 
+
 func begin_authoritative_spin(direction: float = -1.0) -> void:
 	_remote_snapshot_received = false
-	if not is_instance_valid(ball) or not is_instance_valid(ball_spawn) or not is_instance_valid(wheel_rotor):
+	if not is_instance_valid(ball) or not is_instance_valid(ball_spawn) or not is_instance_valid(wheel_rotor) or not is_instance_valid(wheel_assembly):
+		push_error("Roulette cannot start: the authored ball spawn or wheel assembly is missing.")
 		return
+
+	# The authored outer track, rails, deflectors and pocket colliders provide
+	# the actual roulette physics. Never animate the ball by setting its
+	# position every frame: the RigidBody must collide with the real assembly.
+	var spawn_local: Vector3 = wheel_assembly.to_local(ball_spawn.global_position)
+	var spawn_radius: float = clampf(Vector2(spawn_local.x, spawn_local.z).length(), 0.79, 0.94)
+	_ball_spin_start_angle = atan2(spawn_local.x, spawn_local.z) + _rng.randf_range(-spawn_angle_variation, spawn_angle_variation)
+	_ball_spin_start_radius = spawn_radius
+	_ball_spin_direction = signf(direction)
+	_ball_spin_elapsed = 0.0
+	_ball_spin_duration = 0.0
+	_ball_target_number = -1
+
+	var launch_position: Vector3 = wheel_assembly.to_global(Vector3(
+		sin(_ball_spin_start_angle) * spawn_radius,
+		spawn_local.y,
+		cos(_ball_spin_start_angle) * spawn_radius
+	))
+	ball.global_position = launch_position
+	ball.global_basis = Basis.IDENTITY
+	ball.visible = true
+	ball.collision_layer = 1
+	ball.collision_mask = 1
 	ball.freeze = true
 	ball.sleeping = false
-	var spawn_transform: Transform3D = ball_spawn.global_transform
-	spawn_transform.basis = spawn_transform.basis.orthonormalized()
-	ball.global_transform = spawn_transform
-	var spawn_local: Vector3 = wheel_rotor.to_local(ball_spawn.global_position)
-	var spawn_offset: float = _rng.randf_range(-spawn_angle_variation, spawn_angle_variation)
-	ball.global_position = wheel_rotor.to_global(Basis(Vector3.UP, spawn_offset) * spawn_local)
 	ball.linear_velocity = Vector3.ZERO
 	ball.angular_velocity = Vector3.ZERO
-	ball.visible = true
+	ball.reset_physics_interpolation()
+
+	var tangent_local := Vector3(cos(_ball_spin_start_angle), 0.0, -sin(_ball_spin_start_angle)) * _ball_spin_direction
+	var tangent_world: Vector3 = (wheel_assembly.global_basis * tangent_local).normalized()
+	var launch_speed: float = initial_ball_speed * _rng.randf_range(1.0 - ball_speed_variation, 1.0 + ball_speed_variation)
+	var launch_velocity: Vector3 = tangent_world * launch_speed + wheel_assembly.global_basis.y.normalized() * initial_ball_lift
+	ball.linear_velocity = launch_velocity
+	ball.angular_velocity = wheel_assembly.global_basis.y.normalized().cross(launch_velocity) / maxf(ball_radius, 0.001)
 	ball.freeze = false
-	var radial: Vector3 = ball.global_position - wheel_rotor.global_position
-	radial.y = 0.0
-	if radial.length_squared() < 0.0001:
-		radial = Vector3(1.0, 0.0, 0.0)
-	radial = radial.normalized()
-	var tangent: Vector3 = Vector3(radial.z, 0.0, -radial.x) * signf(direction)
-	var ball_speed: float = initial_ball_speed * _rng.randf_range(1.0 - ball_speed_variation, 1.0 + ball_speed_variation)
-	var ball_lift: float = initial_ball_lift * _rng.randf_range(0.85, 1.15)
-	ball.apply_central_impulse(tangent * ball_speed * ball.mass)
-	ball.apply_central_impulse(Vector3.UP * ball_lift * ball.mass)
-	ball.apply_torque_impulse(Vector3(_rng.randf_range(-0.025, 0.025), _rng.randf_range(-0.008, 0.008), _rng.randf_range(-0.025, 0.025)))
+	ball.sleeping = false
+
 	var rotor_speed: float = initial_rotor_speed * _rng.randf_range(1.0 - rotor_speed_variation, 1.0 + rotor_speed_variation)
-	rotor_angular_speed = -signf(direction) * rotor_speed
+	rotor_angular_speed = -_ball_spin_direction * rotor_speed
 	if is_instance_valid(_wheel_glow):
 		_wheel_glow.light_energy = 2.0
+
+
+func advance_ball(delta: float) -> void:
+	if not is_instance_valid(ball) or ball.freeze:
+		return
+	_ball_spin_elapsed += delta
+	_ball_spin_duration = _ball_spin_elapsed
+
+
+func _update_controlled_ball(_delta: float) -> void:
+	# Kept as a no-op compatibility hook for older scene tooling.
+	# The live ball is a RigidBody3D and is moved exclusively by Godot physics.
+	pass
 
 
 func begin_remote_spin() -> void:
@@ -574,7 +581,7 @@ func begin_remote_spin() -> void:
 	ball.visible = true
 	ball.linear_velocity = Vector3.ZERO
 	ball.angular_velocity = Vector3.ZERO
-
+	ball.sleeping = true
 
 func advance_rotor(delta: float) -> void:
 	if not is_instance_valid(wheel_rotor):
@@ -583,20 +590,27 @@ func advance_rotor(delta: float) -> void:
 	rotor_angular_speed = move_toward(rotor_angular_speed, 0.0, rotor_deceleration * delta)
 
 
+
 func is_ball_settled(linear_threshold: float, angular_threshold: float) -> bool:
-	if not is_instance_valid(ball):
+	if not is_instance_valid(ball) or ball.freeze or _ball_spin_elapsed < 0.1:
 		return false
-	return ball.linear_velocity.length() <= linear_threshold and ball.angular_velocity.length() <= angular_threshold and absf(rotor_angular_speed) <= 0.12
+	var ball_stopped: bool = ball.sleeping or (
+		ball.linear_velocity.length() <= linear_threshold
+		and ball.angular_velocity.length() <= angular_threshold
+	)
+	return ball_stopped and absf(rotor_angular_speed) <= 0.12 and get_landed_number() >= 0
 
 
 func get_landed_number() -> int:
-	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor):
+	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or pocket_anchors.size() != Rules.POCKET_COUNT:
 		return -1
 	var ball_local: Vector3 = wheel_rotor.to_local(ball.global_position)
 	var closest_number: int = -1
 	var closest_distance: float = INF
 	for number: int in range(pocket_anchors.size()):
 		var anchor: Node3D = pocket_anchors[number]
+		if not is_instance_valid(anchor):
+			continue
 		var pocket_local: Vector3 = wheel_rotor.to_local(anchor.global_position)
 		var distance: float = ball_local.distance_to(pocket_local)
 		if distance < closest_distance:
@@ -605,7 +619,6 @@ func get_landed_number() -> int:
 	if closest_distance > pocket_capture_distance:
 		return -1
 	return closest_number
-
 
 func get_ball_transform() -> Transform3D:
 	return ball.global_transform if is_instance_valid(ball) else Transform3D.IDENTITY
@@ -633,6 +646,7 @@ func freeze_ball() -> void:
 		ball.linear_velocity = Vector3.ZERO
 		ball.angular_velocity = Vector3.ZERO
 		ball.freeze = true
+	_ball_spin_elapsed = _ball_spin_duration
 	rotor_angular_speed = 0.0
 
 

@@ -11437,199 +11437,199 @@ size = Vector3(2.392, 0.014, 0.152)
 [sub_resource type="BoxMesh" id="BoxMesh_41x0c"]
 size = Vector3(2.292, 0.014, 0.152)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8t880"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feb43"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
 albedo_color = Color(0.2, 0.72, 0.78, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_w8kkm"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_ff5vl"]
 size = Vector2(3.2, 2.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47n7t"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3ud5"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aueay"]
+size = Vector3(3.2, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e6uwr"]
+size = Vector3(3.2, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w6m8s"]
+size = Vector3(0.055, 0.035, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yprls"]
-size = Vector3(3.2, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_75u1c"]
-size = Vector3(3.2, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_r5un5"]
 size = Vector3(0.055, 0.035, 2.4)
+
+[sub_resource type="TorusMesh" id="TorusMesh_lasvr"]
+inner_radius = 0.18
+outer_radius = 0.23
+rings = 24
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2l1s5"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0.2, 0.72, 0.78, 0.2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_r5un5"]
+size = Vector2(3.2, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbbon"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gt103"]
-size = Vector3(0.055, 0.035, 2.4)
+size = Vector3(3.2, 0.035, 0.055)
 
-[sub_resource type="TorusMesh" id="TorusMesh_5btsb"]
-inner_radius = 0.18
-outer_radius = 0.23
-rings = 24
-ring_segments = 8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6npaf"]
-transparency = 1
-cull_mode = 2
-depth_draw_mode = 2
-shading_mode = 0
-albedo_color = Color(0.2, 0.72, 0.78, 0.2)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_la3u8"]
-size = Vector2(3.2, 2.4)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u66ut"]
-cull_mode = 2
-shading_mode = 0
-albedo_color = Color(0.62, 0.39, 0.17, 0.95)
+[sub_resource type="BoxMesh" id="BoxMesh_la3u8"]
+size = Vector3(3.2, 0.035, 0.055)
 
 [sub_resource type="BoxMesh" id="BoxMesh_06bfj"]
-size = Vector3(3.2, 0.035, 0.055)
+size = Vector3(0.055, 0.035, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_h14gq"]
-size = Vector3(3.2, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3mehx"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7jei0"]
-size = Vector3(0.055, 0.035, 2.4)
-
-[sub_resource type="TorusMesh" id="TorusMesh_l54f5"]
+[sub_resource type="TorusMesh" id="TorusMesh_3mehx"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jei0"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0.2, 0.72, 0.78, 0.2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_l54f5"]
+size = Vector2(3.2, 2.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hamf4"]
-transparency = 1
-cull_mode = 2
-depth_draw_mode = 2
-shading_mode = 0
-albedo_color = Color(0.2, 0.72, 0.78, 0.2)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_ddf0n"]
-size = Vector2(3.2, 2.4)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pplup"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ddf0n"]
+size = Vector3(3.2, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pplup"]
+size = Vector3(3.2, 0.035, 0.055)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1j7r5"]
-size = Vector3(3.2, 0.035, 0.055)
+size = Vector3(0.055, 0.035, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1c5fn"]
-size = Vector3(3.2, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_fpi6g"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_e7e77"]
-size = Vector3(0.055, 0.035, 2.4)
-
-[sub_resource type="TorusMesh" id="TorusMesh_ux33k"]
+[sub_resource type="TorusMesh" id="TorusMesh_fpi6g"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7e77"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0.2, 0.72, 0.78, 0.2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ux33k"]
+size = Vector2(3.2, 2.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13gpo"]
-transparency = 1
-cull_mode = 2
-depth_draw_mode = 2
-shading_mode = 0
-albedo_color = Color(0.2, 0.72, 0.78, 0.2)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_u5gal"]
-size = Vector2(3.2, 2.4)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m3psi"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u5gal"]
+size = Vector3(3.2, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m3psi"]
+size = Vector3(3.2, 0.035, 0.055)
 
 [sub_resource type="BoxMesh" id="BoxMesh_rw7vf"]
-size = Vector3(3.2, 0.035, 0.055)
+size = Vector3(0.055, 0.035, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_v6ba0"]
-size = Vector3(3.2, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_nupw2"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_f8u3h"]
-size = Vector3(0.055, 0.035, 2.4)
-
-[sub_resource type="TorusMesh" id="TorusMesh_3dq3w"]
+[sub_resource type="TorusMesh" id="TorusMesh_nupw2"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f8u3h"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0.2, 0.72, 0.78, 0.2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3dq3w"]
+size = Vector2(3.2, 2.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kqdar"]
-transparency = 1
-cull_mode = 2
-depth_draw_mode = 2
-shading_mode = 0
-albedo_color = Color(0.2, 0.72, 0.78, 0.2)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_imkj5"]
-size = Vector2(3.2, 2.4)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqort"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
-[sub_resource type="BoxMesh" id="BoxMesh_46xbc"]
+[sub_resource type="BoxMesh" id="BoxMesh_imkj5"]
 size = Vector3(3.2, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dqort"]
+size = Vector3(3.2, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_46xbc"]
+size = Vector3(0.055, 0.035, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_say55"]
-size = Vector3(3.2, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_xo4kp"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_8rn8i"]
-size = Vector3(0.055, 0.035, 2.4)
-
-[sub_resource type="TorusMesh" id="TorusMesh_bqvrp"]
+[sub_resource type="TorusMesh" id="TorusMesh_xo4kp"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
 ring_segments = 8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvrtr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8rn8i"]
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
 shading_mode = 0
 albedo_color = Color(0.2, 0.72, 0.78, 0.2)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_l4boh"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_bqvrp"]
 size = Vector2(3.2, 2.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hf4r3"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvrtr"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.62, 0.39, 0.17, 0.95)
 
-[sub_resource type="BoxMesh" id="BoxMesh_plhu5"]
+[sub_resource type="BoxMesh" id="BoxMesh_l4boh"]
 size = Vector3(3.2, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hf4r3"]
+size = Vector3(3.2, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plhu5"]
+size = Vector3(0.055, 0.035, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_534fs"]
-size = Vector3(3.2, 0.035, 0.055)
-
-[sub_resource type="BoxMesh" id="BoxMesh_cdvpy"]
 size = Vector3(0.055, 0.035, 2.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_566mv"]
-size = Vector3(0.055, 0.035, 2.4)
-
-[sub_resource type="TorusMesh" id="TorusMesh_0x318"]
+[sub_resource type="TorusMesh" id="TorusMesh_cdvpy"]
 inner_radius = 0.18
 outer_radius = 0.23
 rings = 24
@@ -12758,10 +12758,10 @@ mesh = SubResource("CylinderMesh_7o564")
 
 [node name="WallSconce_WarmLight_00_03" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=2066332934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.415, 2.45, -25.29)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_00_10" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=1754621786]
@@ -12786,10 +12786,10 @@ mesh = SubResource("CylinderMesh_h12u5")
 
 [node name="WallSconce_WarmLight_00_10" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=1905564500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.415, 2.45, -18.54)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_00_16" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=1316468082]
@@ -12814,10 +12814,10 @@ mesh = SubResource("CylinderMesh_cobfw")
 
 [node name="WallSconce_WarmLight_00_16" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=636985546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.415, 2.45, -11.790001)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_00_23" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=532291107]
@@ -12842,10 +12842,10 @@ mesh = SubResource("CylinderMesh_h0srb")
 
 [node name="WallSconce_WarmLight_00_23" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=964096255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.415, 2.45, -5.040001)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_01_10" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=173513765]
@@ -12870,10 +12870,10 @@ mesh = SubResource("CylinderMesh_hqbtc")
 
 [node name="WallSconce_WarmLight_01_10" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=560373358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.45, -2.25)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_01_17" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=7677747]
@@ -12898,10 +12898,10 @@ mesh = SubResource("CylinderMesh_grfgj")
 
 [node name="WallSconce_WarmLight_01_17" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=577966823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.45, -2.25)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_01_24" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=1937280516]
@@ -12926,10 +12926,10 @@ mesh = SubResource("CylinderMesh_u1mw2")
 
 [node name="WallSconce_WarmLight_01_24" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=515343717]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 2.45, -2.25)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_01_31" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=169964436]
@@ -12954,10 +12954,11 @@ mesh = SubResource("CylinderMesh_6ofct")
 
 [node name="WallSconce_WarmLight_01_31" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=230065020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 2.45, -2.25)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
+light_indirect_energy = 5.77
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_02_04" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=1009619058]
@@ -12982,10 +12983,10 @@ mesh = SubResource("CylinderMesh_3txqq")
 
 [node name="WallSconce_WarmLight_02_04" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=1247358712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.414999, 2.45, -5.915)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="WallSconce_Backplate_02_12" type="MeshInstance3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=981288485]
@@ -13010,10 +13011,10 @@ mesh = SubResource("CylinderMesh_eiw3g")
 
 [node name="WallSconce_WarmLight_02_12" type="OmniLight3D" parent="Architecture/Perimeter/_GeneratedPerimeter" unique_id=1125506863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.414999, 2.45, -14.415)
-light_color = Color(1, 0.69, 0.42, 1)
-light_energy = 2.35
+light_color = Color(0.99999815, 0.6879488, 0.4317785, 1)
+light_energy = 5.0
 light_specular = 0.42
-omni_range = 7.5
+omni_range = 6.87
 omni_attenuation = 1.15
 
 [node name="Divider" type="Node3D" parent="Architecture" unique_id=1135937379]
@@ -14547,8 +14548,8 @@ mesh = SubResource("CylinderMesh_0f0vw")
 [node name="Downlight_0_0_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=719663653]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -16, 7.805405, -22)
 light_color = Color(1, 0.78, 0.58, 1)
-light_energy = 0.65
-spot_range = 8.0
+light_energy = 10.0
+spot_range = 20.0
 spot_angle = 58.0
 
 [node name="Downlight_0_1_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=759045249]
@@ -14564,8 +14565,8 @@ mesh = SubResource("CylinderMesh_028lf")
 [node name="Downlight_0_1_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=481848117]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -8, 8.337487, -22)
 light_color = Color(1, 0.78, 0.58, 1)
-light_energy = 0.65
-spot_range = 8.0
+light_energy = 10.0
+spot_range = 20.0
 spot_angle = 58.0
 
 [node name="Downlight_0_2_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=873712215]
@@ -14581,8 +14582,8 @@ mesh = SubResource("CylinderMesh_o28qh")
 [node name="Downlight_0_2_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=984933799]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.10677, -22)
 light_color = Color(1, 0.78, 0.58, 1)
-light_energy = 0.65
-spot_range = 8.0
+light_energy = 10.0
+spot_range = 20.0
 spot_angle = 58.0
 
 [node name="Downlight_0_3_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=262921124]
@@ -14598,8 +14599,8 @@ mesh = SubResource("CylinderMesh_x66bc")
 [node name="Downlight_0_3_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=970522931]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6, 7.3295045, -22)
 light_color = Color(1, 0.78, 0.58, 1)
-light_energy = 0.65
-spot_range = 8.0
+light_energy = 10.0
+spot_range = 20.0
 spot_angle = 58.0
 
 [node name="Downlight_1_0_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1867355821]
@@ -14615,8 +14616,8 @@ mesh = SubResource("CylinderMesh_j6gs2")
 [node name="Downlight_1_0_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=481106755]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -16, 7.805405, -12)
 light_color = Color(1, 0.78, 0.58, 1)
-light_energy = 0.65
-spot_range = 8.0
+light_energy = 10.0
+spot_range = 20.0
 spot_angle = 58.0
 
 [node name="Downlight_1_1_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1100720881]
@@ -14632,8 +14633,8 @@ mesh = SubResource("CylinderMesh_oepmg")
 [node name="Downlight_1_1_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1105823866]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -8, 8.337487, -12)
 light_color = Color(1, 0.78, 0.58, 1)
-light_energy = 0.65
-spot_range = 8.0
+light_energy = 10.0
+spot_range = 20.0
 spot_angle = 58.0
 
 [node name="Downlight_1_2_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=2004809683]
@@ -14649,8 +14650,8 @@ mesh = SubResource("CylinderMesh_aueay")
 [node name="Downlight_1_2_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=536519295]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.10677, -12)
 light_color = Color(1, 0.78, 0.58, 1)
-light_energy = 0.65
-spot_range = 8.0
+light_energy = 10.0
+spot_range = 20.0
 spot_angle = 58.0
 
 [node name="Downlight_1_3_Bronze_Rim" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=563870748]
@@ -14666,8 +14667,8 @@ mesh = SubResource("CylinderMesh_qdia6")
 [node name="Downlight_1_3_Light" type="SpotLight3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=1854655341]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6, 7.3295045, -12)
 light_color = Color(1, 0.78, 0.58, 1)
-light_energy = 0.65
-spot_range = 8.0
+light_energy = 10.0
+spot_range = 20.0
 spot_angle = 58.0
 
 [node name="GrandCasinoRing_OuterBronze" type="MeshInstance3D" parent="Architecture/Ceiling/_GeneratedCeiling" unique_id=239035988]
@@ -25303,222 +25304,222 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_01"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01" unique_id=815852265]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01" unique_id=429171814]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=22809270]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=814968623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_8t880")
-mesh = SubResource("PlaneMesh_w8kkm")
+material_override = SubResource("StandardMaterial3D_feb43")
+mesh = SubResource("PlaneMesh_ff5vl")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1047970624]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=584968088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_47n7t")
+material_override = SubResource("StandardMaterial3D_s3ud5")
+mesh = SubResource("BoxMesh_aueay")
+
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=446959253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
+material_override = SubResource("StandardMaterial3D_s3ud5")
+mesh = SubResource("BoxMesh_e6uwr")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1636630031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_s3ud5")
+mesh = SubResource("BoxMesh_w6m8s")
+
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=165369712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_s3ud5")
 mesh = SubResource("BoxMesh_yprls")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=377708510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_47n7t")
-mesh = SubResource("BoxMesh_75u1c")
-
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1110954248]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_47n7t")
-mesh = SubResource("BoxMesh_r5un5")
-
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1994963985]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_47n7t")
-mesh = SubResource("BoxMesh_gt103")
-
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=320708098]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_01/_TableSpawnPreview" unique_id=1609886860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_47n7t")
-mesh = SubResource("TorusMesh_5btsb")
+material_override = SubResource("StandardMaterial3D_s3ud5")
+mesh = SubResource("TorusMesh_lasvr")
 
 [node name="TableSlot_02" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=194278063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
 script = ExtResource("9_r5tfs")
 slot_id = "table_02"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02" unique_id=1408321064]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02" unique_id=1840563788]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1566184060]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=844965271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_6npaf")
-mesh = SubResource("PlaneMesh_la3u8")
+material_override = SubResource("StandardMaterial3D_2l1s5")
+mesh = SubResource("PlaneMesh_r5un5")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=221131634]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=650430330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_u66ut")
+material_override = SubResource("StandardMaterial3D_mbbon")
+mesh = SubResource("BoxMesh_gt103")
+
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1263400853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
+material_override = SubResource("StandardMaterial3D_mbbon")
+mesh = SubResource("BoxMesh_la3u8")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=351850764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_mbbon")
 mesh = SubResource("BoxMesh_06bfj")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1966416711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_u66ut")
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1679165229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_mbbon")
 mesh = SubResource("BoxMesh_h14gq")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=460671804]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_u66ut")
-mesh = SubResource("BoxMesh_3mehx")
-
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=742703213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_u66ut")
-mesh = SubResource("BoxMesh_7jei0")
-
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=1784890367]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_02/_TableSpawnPreview" unique_id=744376346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_u66ut")
-mesh = SubResource("TorusMesh_l54f5")
+material_override = SubResource("StandardMaterial3D_mbbon")
+mesh = SubResource("TorusMesh_3mehx")
 
 [node name="TableSlot_03" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=86204490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, 8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_03"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03" unique_id=392234679]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03" unique_id=352080644]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=93485608]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1284475547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_hamf4")
-mesh = SubResource("PlaneMesh_ddf0n")
+material_override = SubResource("StandardMaterial3D_7jei0")
+mesh = SubResource("PlaneMesh_l54f5")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=99598832]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1963550884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_pplup")
+material_override = SubResource("StandardMaterial3D_hamf4")
+mesh = SubResource("BoxMesh_ddf0n")
+
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1945009466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
+material_override = SubResource("StandardMaterial3D_hamf4")
+mesh = SubResource("BoxMesh_pplup")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1477930327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_hamf4")
 mesh = SubResource("BoxMesh_1j7r5")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=155519246]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_pplup")
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1573244664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_hamf4")
 mesh = SubResource("BoxMesh_1c5fn")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=911928633]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_pplup")
-mesh = SubResource("BoxMesh_fpi6g")
-
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=1786579010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_pplup")
-mesh = SubResource("BoxMesh_e7e77")
-
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=2097165253]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_03/_TableSpawnPreview" unique_id=821956698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_pplup")
-mesh = SubResource("TorusMesh_ux33k")
+material_override = SubResource("StandardMaterial3D_hamf4")
+mesh = SubResource("TorusMesh_fpi6g")
 
 [node name="TableSlot_04" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=1481430920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, 0)
 script = ExtResource("9_r5tfs")
 slot_id = "table_04"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04" unique_id=1365425433]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04" unique_id=896908280]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=2128563033]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=2028015902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_13gpo")
-mesh = SubResource("PlaneMesh_u5gal")
+material_override = SubResource("StandardMaterial3D_e7e77")
+mesh = SubResource("PlaneMesh_ux33k")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=699544118]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=26494574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_m3psi")
+material_override = SubResource("StandardMaterial3D_13gpo")
+mesh = SubResource("BoxMesh_u5gal")
+
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1061802848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
+material_override = SubResource("StandardMaterial3D_13gpo")
+mesh = SubResource("BoxMesh_m3psi")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=852056861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_13gpo")
 mesh = SubResource("BoxMesh_rw7vf")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1269658100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_m3psi")
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1263889681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_13gpo")
 mesh = SubResource("BoxMesh_v6ba0")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=526839902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_m3psi")
-mesh = SubResource("BoxMesh_nupw2")
-
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1742195796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_m3psi")
-mesh = SubResource("BoxMesh_f8u3h")
-
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=1259218396]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_04/_TableSpawnPreview" unique_id=553995463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_m3psi")
-mesh = SubResource("TorusMesh_3dq3w")
+material_override = SubResource("StandardMaterial3D_13gpo")
+mesh = SubResource("TorusMesh_nupw2")
 
 [node name="TableSlot_05" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=1588481136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0, -8)
 script = ExtResource("9_r5tfs")
 slot_id = "table_05"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05" unique_id=1894038845]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05" unique_id=1515444615]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=121666592]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=2011747666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_kqdar")
-mesh = SubResource("PlaneMesh_imkj5")
+material_override = SubResource("StandardMaterial3D_f8u3h")
+mesh = SubResource("PlaneMesh_3dq3w")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=109901010]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=449944762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_dqort")
+material_override = SubResource("StandardMaterial3D_kqdar")
+mesh = SubResource("BoxMesh_imkj5")
+
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1991935407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
+material_override = SubResource("StandardMaterial3D_kqdar")
+mesh = SubResource("BoxMesh_dqort")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=633769574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_kqdar")
 mesh = SubResource("BoxMesh_46xbc")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=1634613982]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_dqort")
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=132998732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_kqdar")
 mesh = SubResource("BoxMesh_say55")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=121757215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_dqort")
-mesh = SubResource("BoxMesh_xo4kp")
-
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=504512025]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_dqort")
-mesh = SubResource("BoxMesh_8rn8i")
-
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=2117695565]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_05/_TableSpawnPreview" unique_id=4470912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_dqort")
-mesh = SubResource("TorusMesh_bqvrp")
+material_override = SubResource("StandardMaterial3D_kqdar")
+mesh = SubResource("TorusMesh_xo4kp")
 
 [node name="TableSlot_06" type="Marker3D" parent="Architecture/TableSpawners/SpawnPoints" unique_id=2027547547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -9)
 script = ExtResource("9_r5tfs")
 slot_id = "table_06"
 
-[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06" unique_id=426645565]
+[node name="_TableSpawnPreview" type="Node3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06" unique_id=1293933913]
 
-[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1367642974]
+[node name="Footprint" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=751671501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
-material_override = SubResource("StandardMaterial3D_nvrtr")
-mesh = SubResource("PlaneMesh_l4boh")
+material_override = SubResource("StandardMaterial3D_8rn8i")
+mesh = SubResource("PlaneMesh_bqvrp")
 
-[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=99918634]
+[node name="FrontEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1797566788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -1.2)
-material_override = SubResource("StandardMaterial3D_hf4r3")
+material_override = SubResource("StandardMaterial3D_nvrtr")
+mesh = SubResource("BoxMesh_l4boh")
+
+[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1494998222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
+material_override = SubResource("StandardMaterial3D_nvrtr")
+mesh = SubResource("BoxMesh_hf4r3")
+
+[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=270051756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_nvrtr")
 mesh = SubResource("BoxMesh_plhu5")
 
-[node name="BackEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=828810997]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 1.2)
-material_override = SubResource("StandardMaterial3D_hf4r3")
+[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1360627572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_nvrtr")
 mesh = SubResource("BoxMesh_534fs")
 
-[node name="LeftEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=1103141194]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_hf4r3")
-mesh = SubResource("BoxMesh_cdvpy")
-
-[node name="RightEdge" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=679877830]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.025, 0)
-material_override = SubResource("StandardMaterial3D_hf4r3")
-mesh = SubResource("BoxMesh_566mv")
-
-[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=941001682]
+[node name="CenterOrientationRing" type="MeshInstance3D" parent="Architecture/TableSpawners/SpawnPoints/TableSlot_06/_TableSpawnPreview" unique_id=494354942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
-material_override = SubResource("StandardMaterial3D_hf4r3")
-mesh = SubResource("TorusMesh_0x318")
+material_override = SubResource("StandardMaterial3D_nvrtr")
+mesh = SubResource("TorusMesh_cdvpy")
 
 [node name="SpawnedTables" type="Node3D" parent="Architecture/TableSpawners" unique_id=495716833]
 
