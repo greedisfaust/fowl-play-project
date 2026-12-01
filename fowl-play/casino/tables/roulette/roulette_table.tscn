@@ -742,12 +742,12 @@ collision_mask = 1
 
 [node name="TrackFloor_00" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.00000, 0.04, 0.82000)
-rotation = Vector3(0, 0.000000, 0)
+rotation = Vector3(-0.18, 0.000000, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_00" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.00000, 0.04, 0.82000)
-rotation = Vector3(0, 0.000000, 0)
+rotation = Vector3(-0.18, 0.000000, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -759,12 +759,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_01" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.13858, 0.04, 0.80821)
-rotation = Vector3(0, 0.169816, 0)
+rotation = Vector3(-0.18, 0.169816, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_01" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.13858, 0.04, 0.80821)
-rotation = Vector3(0, 0.169816, 0)
+rotation = Vector3(-0.18, 0.169816, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -776,12 +776,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_02" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.27317, 0.04, 0.77316)
-rotation = Vector3(0, 0.339632, 0)
+rotation = Vector3(-0.18, 0.339632, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_02" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.27317, 0.04, 0.77316)
-rotation = Vector3(0, 0.339632, 0)
+rotation = Vector3(-0.18, 0.339632, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -793,12 +793,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_03" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.39991, 0.04, 0.71587)
-rotation = Vector3(0, 0.509447, 0)
+rotation = Vector3(-0.18, 0.509447, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_03" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.39991, 0.04, 0.71587)
-rotation = Vector3(0, 0.509447, 0)
+rotation = Vector3(-0.18, 0.509447, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -810,12 +810,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_04" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.51514, 0.04, 0.63799)
-rotation = Vector3(0, 0.679263, 0)
+rotation = Vector3(-0.18, 0.679263, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_04" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.51514, 0.04, 0.63799)
-rotation = Vector3(0, 0.679263, 0)
+rotation = Vector3(-0.18, 0.679263, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -827,12 +827,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_05" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.61555, 0.04, 0.54175)
-rotation = Vector3(0, 0.849079, 0)
+rotation = Vector3(-0.18, 0.849079, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_05" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.61555, 0.04, 0.54175)
-rotation = Vector3(0, 0.849079, 0)
+rotation = Vector3(-0.18, 0.849079, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -844,12 +844,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_06" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.69825, 0.04, 0.42993)
-rotation = Vector3(0, 1.018895, 0)
+rotation = Vector3(-0.18, 1.018895, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_06" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.69825, 0.04, 0.42993)
-rotation = Vector3(0, 1.018895, 0)
+rotation = Vector3(-0.18, 1.018895, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -861,12 +861,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_07" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.76087, 0.04, 0.30574)
-rotation = Vector3(0, 1.188711, 0)
+rotation = Vector3(-0.18, 1.188711, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_07" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.76087, 0.04, 0.30574)
-rotation = Vector3(0, 1.188711, 0)
+rotation = Vector3(-0.18, 1.188711, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -878,12 +878,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_08" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.80160, 0.04, 0.17276)
-rotation = Vector3(0, 1.358527, 0)
+rotation = Vector3(-0.18, 1.358527, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_08" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.80160, 0.04, 0.17276)
-rotation = Vector3(0, 1.358527, 0)
+rotation = Vector3(-0.18, 1.358527, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -895,12 +895,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_09" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.81926, 0.04, 0.03480)
-rotation = Vector3(0, 1.528342, 0)
+rotation = Vector3(-0.18, 1.528342, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_09" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.81926, 0.04, 0.03480)
-rotation = Vector3(0, 1.528342, 0)
+rotation = Vector3(-0.18, 1.528342, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -912,12 +912,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_10" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.81336, 0.04, -0.10415)
-rotation = Vector3(0, 1.698158, 0)
+rotation = Vector3(-0.18, 1.698158, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_10" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.81336, 0.04, -0.10415)
-rotation = Vector3(0, 1.698158, 0)
+rotation = Vector3(-0.18, 1.698158, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -929,12 +929,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_11" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.78406, 0.04, -0.24011)
-rotation = Vector3(0, 1.867974, 0)
+rotation = Vector3(-0.18, 1.867974, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_11" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.78406, 0.04, -0.24011)
-rotation = Vector3(0, 1.867974, 0)
+rotation = Vector3(-0.18, 1.867974, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -946,12 +946,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_12" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.73220, 0.04, -0.36917)
-rotation = Vector3(0, 2.037790, 0)
+rotation = Vector3(-0.18, 2.037790, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_12" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.73220, 0.04, -0.36917)
-rotation = Vector3(0, 2.037790, 0)
+rotation = Vector3(-0.18, 2.037790, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -963,12 +963,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_13" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.65928, 0.04, -0.48760)
-rotation = Vector3(0, 2.207606, 0)
+rotation = Vector3(-0.18, 2.207606, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_13" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.65928, 0.04, -0.48760)
-rotation = Vector3(0, 2.207606, 0)
+rotation = Vector3(-0.18, 2.207606, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -980,12 +980,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_14" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.56739, 0.04, -0.59200)
-rotation = Vector3(0, 2.377421, 0)
+rotation = Vector3(-0.18, 2.377421, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_14" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.56739, 0.04, -0.59200)
-rotation = Vector3(0, 2.377421, 0)
+rotation = Vector3(-0.18, 2.377421, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -997,12 +997,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_15" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.45918, 0.04, -0.67938)
-rotation = Vector3(0, 2.547237, 0)
+rotation = Vector3(-0.18, 2.547237, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_15" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.45918, 0.04, -0.67938)
-rotation = Vector3(0, 2.547237, 0)
+rotation = Vector3(-0.18, 2.547237, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1014,12 +1014,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_16" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.33776, 0.04, -0.74721)
-rotation = Vector3(0, 2.717053, 0)
+rotation = Vector3(-0.18, 2.717053, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_16" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.33776, 0.04, -0.74721)
-rotation = Vector3(0, 2.717053, 0)
+rotation = Vector3(-0.18, 2.717053, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1031,12 +1031,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_17" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.20662, 0.04, -0.79354)
-rotation = Vector3(0, 2.886869, 0)
+rotation = Vector3(-0.18, 2.886869, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_17" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.20662, 0.04, -0.79354)
-rotation = Vector3(0, 2.886869, 0)
+rotation = Vector3(-0.18, 2.886869, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1048,12 +1048,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_18" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.06954, 0.04, -0.81705)
-rotation = Vector3(0, 3.056685, 0)
+rotation = Vector3(-0.18, 3.056685, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_18" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(0.06954, 0.04, -0.81705)
-rotation = Vector3(0, 3.056685, 0)
+rotation = Vector3(-0.18, 3.056685, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1065,12 +1065,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_19" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.06954, 0.04, -0.81705)
-rotation = Vector3(0, 3.226501, 0)
+rotation = Vector3(-0.18, 3.226501, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_19" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.06954, 0.04, -0.81705)
-rotation = Vector3(0, 3.226501, 0)
+rotation = Vector3(-0.18, 3.226501, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1082,12 +1082,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_20" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.20662, 0.04, -0.79354)
-rotation = Vector3(0, 3.396316, 0)
+rotation = Vector3(-0.18, 3.396316, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_20" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.20662, 0.04, -0.79354)
-rotation = Vector3(0, 3.396316, 0)
+rotation = Vector3(-0.18, 3.396316, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1099,12 +1099,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_21" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.33776, 0.04, -0.74721)
-rotation = Vector3(0, 3.566132, 0)
+rotation = Vector3(-0.18, 3.566132, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_21" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.33776, 0.04, -0.74721)
-rotation = Vector3(0, 3.566132, 0)
+rotation = Vector3(-0.18, 3.566132, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1116,12 +1116,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_22" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.45918, 0.04, -0.67938)
-rotation = Vector3(0, 3.735948, 0)
+rotation = Vector3(-0.18, 3.735948, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_22" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.45918, 0.04, -0.67938)
-rotation = Vector3(0, 3.735948, 0)
+rotation = Vector3(-0.18, 3.735948, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1133,12 +1133,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_23" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.56739, 0.04, -0.59200)
-rotation = Vector3(0, 3.905764, 0)
+rotation = Vector3(-0.18, 3.905764, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_23" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.56739, 0.04, -0.59200)
-rotation = Vector3(0, 3.905764, 0)
+rotation = Vector3(-0.18, 3.905764, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1150,12 +1150,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_24" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.65928, 0.04, -0.48760)
-rotation = Vector3(0, 4.075580, 0)
+rotation = Vector3(-0.18, 4.075580, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_24" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.65928, 0.04, -0.48760)
-rotation = Vector3(0, 4.075580, 0)
+rotation = Vector3(-0.18, 4.075580, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1167,12 +1167,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_25" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.73220, 0.04, -0.36917)
-rotation = Vector3(0, 4.245395, 0)
+rotation = Vector3(-0.18, 4.245395, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_25" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.73220, 0.04, -0.36917)
-rotation = Vector3(0, 4.245395, 0)
+rotation = Vector3(-0.18, 4.245395, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1184,12 +1184,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_26" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.78406, 0.04, -0.24011)
-rotation = Vector3(0, 4.415211, 0)
+rotation = Vector3(-0.18, 4.415211, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_26" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.78406, 0.04, -0.24011)
-rotation = Vector3(0, 4.415211, 0)
+rotation = Vector3(-0.18, 4.415211, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1201,12 +1201,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_27" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.81336, 0.04, -0.10415)
-rotation = Vector3(0, 4.585027, 0)
+rotation = Vector3(-0.18, 4.585027, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_27" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.81336, 0.04, -0.10415)
-rotation = Vector3(0, 4.585027, 0)
+rotation = Vector3(-0.18, 4.585027, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1218,12 +1218,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_28" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.81926, 0.04, 0.03480)
-rotation = Vector3(0, 4.754843, 0)
+rotation = Vector3(-0.18, 4.754843, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_28" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.81926, 0.04, 0.03480)
-rotation = Vector3(0, 4.754843, 0)
+rotation = Vector3(-0.18, 4.754843, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1235,12 +1235,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_29" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.80160, 0.04, 0.17276)
-rotation = Vector3(0, 4.924659, 0)
+rotation = Vector3(-0.18, 4.924659, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_29" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.80160, 0.04, 0.17276)
-rotation = Vector3(0, 4.924659, 0)
+rotation = Vector3(-0.18, 4.924659, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1252,12 +1252,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_30" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.76087, 0.04, 0.30574)
-rotation = Vector3(0, 5.094475, 0)
+rotation = Vector3(-0.18, 5.094475, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_30" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.76087, 0.04, 0.30574)
-rotation = Vector3(0, 5.094475, 0)
+rotation = Vector3(-0.18, 5.094475, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1269,12 +1269,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_31" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.69825, 0.04, 0.42993)
-rotation = Vector3(0, 5.264290, 0)
+rotation = Vector3(-0.18, 5.264290, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_31" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.69825, 0.04, 0.42993)
-rotation = Vector3(0, 5.264290, 0)
+rotation = Vector3(-0.18, 5.264290, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1286,12 +1286,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_32" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.61555, 0.04, 0.54175)
-rotation = Vector3(0, 5.434106, 0)
+rotation = Vector3(-0.18, 5.434106, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_32" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.61555, 0.04, 0.54175)
-rotation = Vector3(0, 5.434106, 0)
+rotation = Vector3(-0.18, 5.434106, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1303,12 +1303,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_33" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.51514, 0.04, 0.63799)
-rotation = Vector3(0, 5.603922, 0)
+rotation = Vector3(-0.18, 5.603922, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_33" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.51514, 0.04, 0.63799)
-rotation = Vector3(0, 5.603922, 0)
+rotation = Vector3(-0.18, 5.603922, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1320,12 +1320,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_34" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.39991, 0.04, 0.71587)
-rotation = Vector3(0, 5.773738, 0)
+rotation = Vector3(-0.18, 5.773738, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_34" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.39991, 0.04, 0.71587)
-rotation = Vector3(0, 5.773738, 0)
+rotation = Vector3(-0.18, 5.773738, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1337,12 +1337,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_35" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.27317, 0.04, 0.77316)
-rotation = Vector3(0, 5.943554, 0)
+rotation = Vector3(-0.18, 5.943554, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_35" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.27317, 0.04, 0.77316)
-rotation = Vector3(0, 5.943554, 0)
+rotation = Vector3(-0.18, 5.943554, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -1354,12 +1354,12 @@ material_override = SubResource("Mat_gold")
 
 [node name="TrackFloor_36" type="CollisionShape3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.13858, 0.04, 0.80821)
-rotation = Vector3(0, 6.113369, 0)
+rotation = Vector3(-0.18, 6.113369, 0)
 shape = SubResource("TrackFloorShape")
 
 [node name="TrackFloorVisual_36" type="MeshInstance3D" parent="Visuals/WheelAssembly/OuterTrack"]
 position = Vector3(-0.13858, 0.04, 0.80821)
-rotation = Vector3(0, 6.113369, 0)
+rotation = Vector3(-0.18, 6.113369, 0)
 mesh = SubResource("TrackFloorMesh")
 material_override = SubResource("Mat_dark")
 
@@ -3049,7 +3049,7 @@ material_override = SubResource("Mat_gold")
 [node name="PocketAnchors" type="Node3D" parent="Visuals/WheelAssembly/WheelRotor"]
 
 [node name="BallSpawn" type="Marker3D" parent="Visuals/WheelAssembly"]
-position = Vector3(0.84, 0.135, 0)
+position = Vector3(0.84, 0.155, 0)
 
 [node name="SpinControl" type="Node3D" parent="Visuals/WheelAssembly"]
 position = Vector3(1.25, 0.12, 0.55)
