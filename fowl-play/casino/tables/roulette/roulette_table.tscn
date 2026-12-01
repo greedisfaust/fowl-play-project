@@ -4685,7 +4685,7 @@ metadata/roulette_selection = 3
 metadata/roulette_spot_id = "column_3"
 
 [node name="Spot_red" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(0.8300, 0.015, 1.4300)
+position = Vector3(-0.6000, 0.015, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_red"]
 mesh = SubResource("SpotMesh")
@@ -4706,7 +4706,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "red"
 
 [node name="Spot_black" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(1.0400, 0.015, 1.4300)
+position = Vector3(-0.3600, 0.015, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_black"]
 mesh = SubResource("SpotMesh")
@@ -4727,7 +4727,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "black"
 
 [node name="Spot_odd" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(1.2500, 0.015, 1.4300)
+position = Vector3(-0.1200, 0.015, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_odd"]
 mesh = SubResource("SpotMesh")
@@ -4748,7 +4748,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "odd"
 
 [node name="Spot_even" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(1.4600, 0.015, 1.4300)
+position = Vector3(0.1200, 0.015, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_even"]
 mesh = SubResource("SpotMesh")
@@ -4769,7 +4769,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "even"
 
 [node name="Spot_low" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(1.6700, 0.015, 1.4300)
+position = Vector3(0.3600, 0.015, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_low"]
 mesh = SubResource("SpotMesh")
@@ -4790,7 +4790,7 @@ metadata/roulette_selection = null
 metadata/roulette_spot_id = "low"
 
 [node name="Spot_high" type="Node3D" parent="Visuals/BettingLayout"]
-position = Vector3(1.8800, 0.015, 1.4300)
+position = Vector3(0.6000, 0.015, 1.4300)
 
 [node name="Visual" type="MeshInstance3D" parent="Visuals/BettingLayout/Spot_high"]
 mesh = SubResource("SpotMesh")
