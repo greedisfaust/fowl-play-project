@@ -60,7 +60,7 @@ jobs:
             roulette_rules_test.gd \
             roulette_table_test.gd \
             roulette_table_scene_test.gd \
-            roulette_physics_test.gd
+            roulette_physics_test.gd \
             day_end_report_test.gd
           do
             echo "::group::${test_script}"
