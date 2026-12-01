@@ -19,7 +19,7 @@ var _day_manager: Node
 var _day_number := 0
 var _player_totals: Dictionary = {}
 var _player_series: Dictionary = {}
-var _events: Array[String] = []
+var _events: Array[Dictionary] = []
 var _root: Control
 var _title: Label
 var _subtitle: Label
@@ -93,10 +93,8 @@ func _on_wager_changed(wager_id: String, status: String) -> void:
 		points.append(int(_player_totals.get(tracked_peer, 0)))
 		_player_series[tracked_peer] = points
 	var table_name := str(wager.get("table_id", "casino")).replace("_", " ").to_upper()
-	if net_result > 0:
-		_events.append("%s WON %s AT %s" % [_player_name(peer_id).to_upper(), _money(net_result), table_name])
-	elif net_result < 0:
-		_events.append("%s LOST %s AT %s" % [_player_name(peer_id).to_upper(), _money(absi(net_result)), table_name])
+	if net_result != 0:
+		_events.append({"peer_id": peer_id, "name": _player_name(peer_id), "table": table_name, "net": net_result})
 	if _events.size() > 60:
 		_events.pop_front()
 
@@ -162,38 +160,32 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 	var players: Array[Dictionary] = []
 	for peer_value: Variant in peers:
 		var peer_id := int(peer_value)
-		var player_points: Array = _player_series.get(peer_id, [0])
 		players.append({
 			"peer_id": peer_id,
 			"name": _player_name(peer_id),
 			"color": _player_color(peer_id).to_html(false),
 			"total": int(_player_totals[peer_id]),
-			"points": player_points.duplicate(),
+			"points": (_player_series.get(peer_id, [0]) as Array).duplicate(),
 		})
+	var best_win: Dictionary = {}
+	var worst_loss: Dictionary = {}
+	for event: Dictionary in _events:
+		var net := int(event.get("net", 0))
+		if net > int(best_win.get("net", 0)):
+			best_win = event
+		elif net < int(worst_loss.get("net", 0)):
+			worst_loss = event
+	var featured_events: Array[Dictionary] = []
+	if not best_win.is_empty():
+		var win := best_win.duplicate(true)
+		win["headline"] = "THE HOUSE NOTICED"
+		featured_events.append(win)
+	if not worst_loss.is_empty():
+		var loss := worst_loss.duplicate(true)
+		loss["headline"] = "A PAINFUL DONATION"
+		featured_events.append(loss)
 	var highlights: Array[String] = []
-	if not _events.is_empty():
-		var best_event := ""
-		var worst_event := ""
-		var best_value := -1
-		var worst_value := -1
-		for event_text: String in _events:
-			if event_text.contains(" WON "):
-				var amount := _extract_event_amount(event_text)
-				if amount > best_value:
-					best_value = amount
-					best_event = event_text
-			elif event_text.contains(" LOST "):
-				var amount := _extract_event_amount(event_text)
-				if amount > worst_value:
-					worst_value = amount
-					worst_event = event_text
-		if not best_event.is_empty():
-			highlights.append("THE HOUSE NOTICED: " + best_event)
-		if not worst_event.is_empty() and worst_event != best_event:
-			highlights.append("A PAINFUL DONATION: " + worst_event)
-		if highlights.is_empty():
-			highlights.append("A QUIET DAY. THE HOUSE IS ALMOST DISAPPOINTED.")
-	else:
+	if featured_events.is_empty():
 		highlights.append("NO SETTLED WAGERS. A FINANCIALLY RESPONSIBLE BUNCH.")
 	var quota_delta := final_wallet - quota
 	var margin_text := "AHEAD BY %s" % _money(quota_delta) if quota_delta >= 0 else "SHORT BY %s" % _money(absi(quota_delta))
@@ -210,14 +202,7 @@ func _build_report_snapshot(day_number: int, success: bool, final_wallet: int, q
 				highlights.append("DEBT REMAINS. EXTRA LIFE: RETRY GRANTED. HOUSE ADVANCE +%s." % _money(house_advance))
 			else:
 				highlights.append("DEBT REMAINS. CONTRACT FAILED. THE HOUSE HAS CLOSED THE BOOKS.")
-	return {
-		"day": day_number,
-		"success": success,
-		"wallet": final_wallet,
-		"quota": quota,
-		"players": players,
-		"highlights": highlights,
-	}
+	return {"day": day_number, "success": success, "wallet": final_wallet, "quota": quota, "players": players, "events": featured_events, "highlights": highlights}
 
 
 func _extract_event_amount(event_text: String) -> int:
@@ -424,11 +409,25 @@ func _build_report_ui() -> void:
 	_left_column.modulate.a = 0.0
 	_left_column.add_theme_constant_override("separation", 18)
 	layout.add_child(_left_column)
+	for event_value: Variant in _report_snapshot.get("events", []):
+		var event: Dictionary = event_value
+		var notice := RichTextLabel.new()
+		notice.bbcode_enabled = true
+		notice.fit_content = true
+		notice.scroll_active = false
+		notice.custom_minimum_size.y = 64
+		notice.add_theme_font_size_override("normal_font_size", 14)
+		notice.add_theme_font_size_override("bold_font_size", 14)
+		var player_color := _player_color(int(event.get("peer_id", 0))).to_html(false)
+		var net := int(event.get("net", 0))
+		var money_color := "#58D68D" if net > 0 else "#FF6268"
+		var money_text := "+%s" % _money(net) if net > 0 else "-%s" % _money(absi(net))
+		notice.text = "[color=#8B96A5][b]%s[/b][/color]\\n[color=#%s][b]%s[/b][/color]  [color=%s][b]%s[/b][/color]\\n[color=#8B96A5]%s[/color]" % [str(event.get("headline", "TABLE NEWS")), player_color, str(event.get("name", "PLAYER")).to_upper(), money_color, money_text, str(event.get("table", "CASINO"))]
+		_left_column.add_child(notice)
 	for item: String in _report_snapshot.get("highlights", []):
-		var notice := _make_label(item, 15, COLOR_TEXT, true)
-		notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var notice := _make_label(item, 12, COLOR_TEXT, true)
 		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		notice.custom_minimum_size.y = 58
+		notice.custom_minimum_size.y = 48
 		_left_column.add_child(notice)
 	var verdict := _make_label("RESULT: %s" % ("QUOTA CLEARED" if bool(_report_snapshot.get("success", false)) else "QUOTA MISSED"), 16, COLOR_GOLD, true)
 	verdict.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
