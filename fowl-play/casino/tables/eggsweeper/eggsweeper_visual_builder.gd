@@ -127,7 +127,7 @@ func _configure_tile_hitbox(button: Node3D) -> void:
 	# Match the visible 0.12 m keycap instead of the oversized shared-terminal
 	# hitbox. The old wide/deep volume overlapped neighboring keys at the
 	# board's shallow viewing angle, so the ray could select an adjacent tile.
-	tile_shape.size = Vector3(0.13, 0.05, 0.13)
+	tile_shape.size = Vector3(0.12, 0.045, 0.12)
 	collision.shape = tile_shape
 	collision.position.y = 0.047
 
