@@ -102,3 +102,12 @@ The only missing implementation dependency is the editor-authored physical Roule
 - Registered `roulette` as the seventh catalog entry; the daily roster still selects six of the available seven games. Added Roulette to the table spawner's development selection enum.
 - Updated CasinoManager roster checks and added `roulette_table_scene_test.gd` to the casino runner.
 - Scene, parser, physics, and multiplayer tests remain unexecuted because this environment has no Godot runtime. The first in-engine pass must verify the scene imports and calibrate the physical ball's pocket capture behavior.
+
+
+## Final scene refinement
+
+- The wheel now has a stationary segmented ball track, outer rail, six deflectors, a physics-synchronized rotating pocket disc, 37 recessed pocket floors, colored pocket surfaces, dividers, entry lips, and a compact rotating inner core. The ball is host-physics driven and can physically drop into a pocket rather than stopping on a flat disc.
+- The full scene is compacted to approximately 2.04 m × 2.4 m so it fits the existing casino table-slot footprint. The felt layout has all 157 unique betting zones, 75 visible number/bet labels, and non-overlapping collision hit zones.
+- The table frame, top, and four legs have collision. The shared terminal button, SlimWorldScreen, and BettingKeypad are connected in the authored scene.
+- Added headless scene-contract checks for wheel order, track/pocket geometry, all bet positions, non-overlapping hit zones, visible labels, and terminal references. A Godot 4.7.2 GitHub Actions workflow now runs the casino regression batch when triggered by a branch push/PR.
+- These checks and real multiplayer physics calibration have not yet been executed in this environment because no Godot runtime or multiplayer clients are available here.
