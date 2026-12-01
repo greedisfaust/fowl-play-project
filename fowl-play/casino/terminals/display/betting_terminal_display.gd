@@ -108,6 +108,33 @@ func clear_presentation_override() -> void:
 	_presentation_override_markup = ""
 	refresh_display()
 
+## Live pointer readout during Wheel of Fortune spins.
+## Live pointer readout during Wheel of Fortune spins.
+func show_live_multiplier(multiplier: float) -> void:
+	if not is_instance_valid(screen_text):
+		return
+	var color_hex: String = "f6c85f"
+	if multiplier >= 20.0:
+		color_hex = "ffd45c"
+	elif multiplier >= 2.0:
+		color_hex = "72e0a4"
+	elif multiplier > 1.0:
+		color_hex = "70d8ff"
+	elif multiplier == 0.0:
+		color_hex = "f05a62"
+	var label: String = "JACKPOT 20X" if multiplier >= 20.0 else _format_live_multiplier(multiplier)
+	var markup: String = "[center][color=#%s][font_size=30][b]CURRENT[/b][/font_size][/color][/center]\n" % color_hex
+	markup += "[center][color=#%s][font_size=64][b]%s[/b][/font_size][/color][/center]" % [color_hex, label]
+	set_presentation_override(markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
+
+func _format_live_multiplier(multiplier: float) -> String:
+	if is_equal_approx(multiplier, roundf(multiplier)):
+		return "%dX" % roundi(multiplier)
+	var value: String = "%.2f" % multiplier
+	if value.ends_with("0"):
+		value = value.trim_suffix("0")
+	return value + "X"
+
 ## Standard result treatment shared by every casino terminal.
 ## multiplier < 0 hides the multiplier line; amount_text is already formatted.
 func show_game_result(title: String, detail: String = "", multiplier: float = -1.0, amount_text: String = "", outcome: StringName = &"success") -> void:
