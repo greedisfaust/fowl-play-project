@@ -368,6 +368,8 @@ func _settle_success(reason: String) -> void:
 	var payout: int = Rules.calculate_gross_return(_stake, _golden_found)
 	var result: Dictionary = settle_round({_wager_id: payout})
 	if not bool(result.get("ok", false)):
+		_round_over = false
+		_set_state(TableState.RUNNING)
 		push_error("Eggsweeper payout failed: " + str(result.get("reason", "")))
 		return
 	_update_readout("%s  /  %s RETURN" % [reason, _money(payout)], _multiplier, "PAID TO  " + _owner_name)
@@ -387,6 +389,7 @@ func _settle_loss(bomb_actor_peer_id: int = 0, bomb_tile_index: int = -1) -> voi
 	var result: Dictionary = settle_round({_wager_id: 0})
 	if not bool(result.get("ok", false)):
 		_round_over = false
+		_set_state(TableState.RUNNING)
 		push_error("Eggsweeper loss settlement failed: " + str(result.get("reason", "")))
 		return
 
