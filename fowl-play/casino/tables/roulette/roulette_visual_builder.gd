@@ -495,13 +495,16 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 	# Rebuild the rotating wheelhead as a single coherent assembly: dark timber
 	# backing, 37 colored pocket cups, brass frets, readable number plaques,
 	# and a tapered central turret. No legacy flat-disc artwork remains.
+	# The backing is ONLY the central wooden hub. It must not extend under
+	# the numbered pocket ring: doing so covers all 37 colored pocket meshes
+	# and produces the empty brown disc seen in the in-game screenshot.
 	var backing := CylinderMesh.new()
-	backing.top_radius = 0.755
-	backing.bottom_radius = 0.765
+	backing.top_radius = 0.575
+	backing.bottom_radius = 0.585
 	backing.height = 0.055
 	backing.radial_segments = 144
 	_add_roulette_mesh(wheelhead, "NumberedWheelheadBacking", backing, _roulette_material(Color("#3a2418"), 0.28, 0.3), Vector3(0.0, 0.005, 0.0))
-	var backing_inlay := _make_torus(0.748, 0.009, 128)
+	var backing_inlay := _make_torus(0.568, 0.009, 128)
 	_add_roulette_mesh(wheelhead, "WheelheadOuterBrassInlay", backing_inlay, brass, Vector3(0.0, 0.037, 0.0))
 	# Hide the tiny square tiles; replace them with 37 proper radial pocket
 	# compartments and retain the authored collision floors/frets.
