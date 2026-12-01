@@ -357,9 +357,20 @@ func request_day_end_cleanup(reason: String) -> Dictionary:
 	_spin_locked = false
 	_selected_wagers.clear()
 	_set_status("DAY CLOSED")
+	var payout: int = int(record.get("payout", 0))
+	var stake: int = int(record.get("stake", 0))
+	var jackpot: bool = payout >= stake * 20 and payout > 0
+	var title: String = "GOLDEN JACKPOT" if jackpot else ("CLUCKPOT WIN" if payout > stake else ("BREAK EVEN" if payout == stake else "TRY AGAIN"))
+	var outcome: StringName = &"success" if payout > stake else (&"warning" if payout == stake else &"failure")
+	var multiplier: float = float(payout) / float(stake) if payout > 0 and stake > 0 else -1.0
+	var amount_text: String = "RETURN  " + _format_money(payout) if payout > 0 else "LOST  " + _format_money(stake)
+	var detail: String = "%s  /  %s" % [str(record.get("nickname", "PLAYER")).to_upper(), reason.to_upper()]
 	if multiplayer.multiplayer_peer != null:
 		_rpc_clear_spin.rpc()
-	return _success({"round_id": str(record.get("round_id", "")), "action": "settled_in_flight", "payout": int(record.get("payout", 0))})
+	_show_spin_terminal_result(title, detail, multiplier, amount_text, outcome)
+	if multiplayer.multiplayer_peer != null:
+		_rpc_show_spin_terminal_result.rpc(title, detail, multiplier, amount_text, outcome)
+	return _success({"round_id": str(record.get("round_id", "")), "action": "settled_in_flight", "payout": payout})
 
 
 @rpc("authority", "call_remote", "reliable")
