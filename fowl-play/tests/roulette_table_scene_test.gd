@@ -38,6 +38,12 @@ func _run() -> void:
 	_check(is_instance_valid(table_top_shape) and table_top_shape.shape is BoxShape3D and is_equal_approx((table_top_shape.shape as BoxShape3D).size.z, 3.5), "Tabletop collision matches the extended furniture surface")
 	_check(is_instance_valid(table_body_shape) and table_body_shape.shape is BoxShape3D and is_equal_approx((table_body_shape.shape as BoxShape3D).size.z, 3.5), "Table body collision supports the full extended top")
 	var betting_layout: Node3D = instance.get_node_or_null("Visuals/BettingLayout") as Node3D
+	var dozens_group: Node3D = instance.get_node_or_null("Visuals/BettingLayout/Dozens") as Node3D
+	var numbers_group: Node3D = instance.get_node_or_null("Visuals/BettingLayout/NumberButtons") as Node3D
+	var outside_group: Node3D = instance.get_node_or_null("Visuals/BettingLayout/OutsideBets") as Node3D
+	_check(is_instance_valid(dozens_group) and dozens_group.get_child_count() == 3, "All three dozen buttons are grouped under Dozens")
+	_check(is_instance_valid(numbers_group) and numbers_group.get_child_count() == 37, "All 37 number buttons are grouped under NumberButtons")
+	_check(is_instance_valid(outside_group) and outside_group.get_child_count() == 6, "All six outside bets are grouped under OutsideBets")
 	_check(is_instance_valid(betting_layout) and betting_layout.transform.is_equal_approx(Transform3D(Basis.IDENTITY, Vector3(0.0, 1.09, 0.94837))), "Betting layout uses a clean, unscaled tabletop transform")
 	var board_felt: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/BoardFelt") as MeshInstance3D
 	_check(is_instance_valid(board_felt) and board_felt.mesh is BoxMesh and (board_felt.mesh as BoxMesh).size.is_equal_approx(Vector3(1.86, 0.04, 3.0)), "Emerald betting felt is fitted to the complete button layout")
