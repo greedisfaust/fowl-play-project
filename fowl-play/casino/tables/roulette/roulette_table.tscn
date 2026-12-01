@@ -2120,7 +2120,7 @@ material_override = SubResource("Mat_gold")
 
 
 [node name="PocketLabel_00" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.00000, 0.14, 0.78000)
+position = Vector3(0.00000, 0.095, 0.78000)
 rotation = Vector3(-1.570796, 0, 0)
 text = "0"
 font_size = 28
@@ -2128,7 +2128,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_32" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.13182, 0.14, 0.76878)
+position = Vector3(0.13182, 0.095, 0.76878)
 rotation = Vector3(-1.570796, 0, 0)
 text = "32"
 font_size = 28
@@ -2136,7 +2136,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_15" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.25985, 0.14, 0.73544)
+position = Vector3(0.25985, 0.095, 0.73544)
 rotation = Vector3(-1.570796, 0, 0)
 text = "15"
 font_size = 28
@@ -2144,7 +2144,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_19" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.38040, 0.14, 0.68095)
+position = Vector3(0.38040, 0.095, 0.68095)
 rotation = Vector3(-1.570796, 0, 0)
 text = "19"
 font_size = 28
@@ -2152,7 +2152,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_04" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.49001, 0.14, 0.60687)
+position = Vector3(0.49001, 0.095, 0.60687)
 rotation = Vector3(-1.570796, 0, 0)
 text = "4"
 font_size = 28
@@ -2160,7 +2160,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_21" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.58552, 0.14, 0.51533)
+position = Vector3(0.58552, 0.095, 0.51533)
 rotation = Vector3(-1.570796, 0, 0)
 text = "21"
 font_size = 28
@@ -2168,7 +2168,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_02" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.66419, 0.14, 0.40896)
+position = Vector3(0.66419, 0.095, 0.40896)
 rotation = Vector3(-1.570796, 0, 0)
 text = "2"
 font_size = 28
@@ -2176,7 +2176,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_25" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.72375, 0.14, 0.29083)
+position = Vector3(0.72375, 0.095, 0.29083)
 rotation = Vector3(-1.570796, 0, 0)
 text = "25"
 font_size = 28
@@ -2184,7 +2184,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_17" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.76249, 0.14, 0.16433)
+position = Vector3(0.76249, 0.095, 0.16433)
 rotation = Vector3(-1.570796, 0, 0)
 text = "17"
 font_size = 28
@@ -2192,7 +2192,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_34" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.77930, 0.14, 0.03310)
+position = Vector3(0.77930, 0.095, 0.03310)
 rotation = Vector3(-1.570796, 0, 0)
 text = "34"
 font_size = 28
@@ -2200,7 +2200,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_06" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.77368, 0.14, -0.09907)
+position = Vector3(0.77368, 0.095, -0.09907)
 rotation = Vector3(-1.570796, 0, 0)
 text = "6"
 font_size = 28
@@ -2208,7 +2208,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_27" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.74581, 0.14, -0.22840)
+position = Vector3(0.74581, 0.095, -0.22840)
 rotation = Vector3(-1.570796, 0, 0)
 text = "27"
 font_size = 28
@@ -2216,7 +2216,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_13" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.69648, 0.14, -0.35116)
+position = Vector3(0.69648, 0.095, -0.35116)
 rotation = Vector3(-1.570796, 0, 0)
 text = "13"
 font_size = 28
@@ -2224,7 +2224,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_36" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.62712, 0.14, -0.46381)
+position = Vector3(0.62712, 0.095, -0.46381)
 rotation = Vector3(-1.570796, 0, 0)
 text = "36"
 font_size = 28
@@ -2232,7 +2232,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_11" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.53971, 0.14, -0.56313)
+position = Vector3(0.53971, 0.095, -0.56313)
 rotation = Vector3(-1.570796, 0, 0)
 text = "11"
 font_size = 28
@@ -2240,7 +2240,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_30" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.43678, 0.14, -0.64624)
+position = Vector3(0.43678, 0.095, -0.64624)
 rotation = Vector3(-1.570796, 0, 0)
 text = "30"
 font_size = 28
@@ -2248,7 +2248,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_08" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.32128, 0.14, -0.71076)
+position = Vector3(0.32128, 0.095, -0.71076)
 rotation = Vector3(-1.570796, 0, 0)
 text = "8"
 font_size = 28
@@ -2256,7 +2256,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_23" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.19654, 0.14, -0.75483)
+position = Vector3(0.19654, 0.095, -0.75483)
 rotation = Vector3(-1.570796, 0, 0)
 text = "23"
 font_size = 28
@@ -2264,7 +2264,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_10" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0.06615, 0.14, -0.77719)
+position = Vector3(0.06615, 0.095, -0.77719)
 rotation = Vector3(-1.570796, 0, 0)
 text = "10"
 font_size = 28
@@ -2272,7 +2272,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_05" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.06615, 0.14, -0.77719)
+position = Vector3(-0.06615, 0.095, -0.77719)
 rotation = Vector3(-1.570796, 0, 0)
 text = "5"
 font_size = 28
@@ -2280,7 +2280,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_24" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.19654, 0.14, -0.75483)
+position = Vector3(-0.19654, 0.095, -0.75483)
 rotation = Vector3(-1.570796, 0, 0)
 text = "24"
 font_size = 28
@@ -2288,7 +2288,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_16" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.32128, 0.14, -0.71076)
+position = Vector3(-0.32128, 0.095, -0.71076)
 rotation = Vector3(-1.570796, 0, 0)
 text = "16"
 font_size = 28
@@ -2296,7 +2296,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_33" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.43678, 0.14, -0.64624)
+position = Vector3(-0.43678, 0.095, -0.64624)
 rotation = Vector3(-1.570796, 0, 0)
 text = "33"
 font_size = 28
@@ -2304,7 +2304,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_01" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.53971, 0.14, -0.56313)
+position = Vector3(-0.53971, 0.095, -0.56313)
 rotation = Vector3(-1.570796, 0, 0)
 text = "1"
 font_size = 28
@@ -2312,7 +2312,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_20" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.62712, 0.14, -0.46381)
+position = Vector3(-0.62712, 0.095, -0.46381)
 rotation = Vector3(-1.570796, 0, 0)
 text = "20"
 font_size = 28
@@ -2320,7 +2320,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_14" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.69648, 0.14, -0.35116)
+position = Vector3(-0.69648, 0.095, -0.35116)
 rotation = Vector3(-1.570796, 0, 0)
 text = "14"
 font_size = 28
@@ -2328,7 +2328,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_31" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.74581, 0.14, -0.22840)
+position = Vector3(-0.74581, 0.095, -0.22840)
 rotation = Vector3(-1.570796, 0, 0)
 text = "31"
 font_size = 28
@@ -2336,7 +2336,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_09" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.77368, 0.14, -0.09907)
+position = Vector3(-0.77368, 0.095, -0.09907)
 rotation = Vector3(-1.570796, 0, 0)
 text = "9"
 font_size = 28
@@ -2344,7 +2344,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_22" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.77930, 0.14, 0.03310)
+position = Vector3(-0.77930, 0.095, 0.03310)
 rotation = Vector3(-1.570796, 0, 0)
 text = "22"
 font_size = 28
@@ -2352,7 +2352,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_18" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.76249, 0.14, 0.16433)
+position = Vector3(-0.76249, 0.095, 0.16433)
 rotation = Vector3(-1.570796, 0, 0)
 text = "18"
 font_size = 28
@@ -2360,7 +2360,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_29" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.72375, 0.14, 0.29083)
+position = Vector3(-0.72375, 0.095, 0.29083)
 rotation = Vector3(-1.570796, 0, 0)
 text = "29"
 font_size = 28
@@ -2368,7 +2368,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_07" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.66419, 0.14, 0.40896)
+position = Vector3(-0.66419, 0.095, 0.40896)
 rotation = Vector3(-1.570796, 0, 0)
 text = "7"
 font_size = 28
@@ -2376,7 +2376,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_28" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.58552, 0.14, 0.51533)
+position = Vector3(-0.58552, 0.095, 0.51533)
 rotation = Vector3(-1.570796, 0, 0)
 text = "28"
 font_size = 28
@@ -2384,7 +2384,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_12" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.49001, 0.14, 0.60687)
+position = Vector3(-0.49001, 0.095, 0.60687)
 rotation = Vector3(-1.570796, 0, 0)
 text = "12"
 font_size = 28
@@ -2392,7 +2392,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_35" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.38040, 0.14, 0.68095)
+position = Vector3(-0.38040, 0.095, 0.68095)
 rotation = Vector3(-1.570796, 0, 0)
 text = "35"
 font_size = 28
@@ -2400,7 +2400,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_03" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.25985, 0.14, 0.73544)
+position = Vector3(-0.25985, 0.095, 0.73544)
 rotation = Vector3(-1.570796, 0, 0)
 text = "3"
 font_size = 28
@@ -2408,7 +2408,7 @@ pixel_size = 0.0018
 modulate = Color(0.94, 0.83, 0.61, 1)
 
 [node name="PocketLabel_26" type="Label3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(-0.13182, 0.14, 0.76878)
+position = Vector3(-0.13182, 0.095, 0.76878)
 rotation = Vector3(-1.570796, 0, 0)
 text = "26"
 font_size = 28
