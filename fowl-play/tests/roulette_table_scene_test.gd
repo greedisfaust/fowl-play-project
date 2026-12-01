@@ -135,6 +135,14 @@ func _run() -> void:
 		_check(bool(instance.get("_visuals_ready")), "Visual builder binds the complete authored wheel and betting layout")
 		_check(visuals.get("bet_spots").size() == 157, "Visual builder binds all 157 betting positions")
 		_check(visuals.get("pocket_anchors").size() == 37, "Visual builder binds all 37 pocket anchors")
+		var wheel_assembly: Node3D = instance.get_node("Visuals/WheelAssembly") as Node3D
+		var divider: CollisionShape3D = wheel_rotor.get_node("PocketDivider_00") as CollisionShape3D
+		var divider_shape: BoxShape3D = divider.shape as BoxShape3D
+		var ball_radius: float = float(visuals.get("ball_radius"))
+		var ball_diameter_local: float = 2.0 * ball_radius / wheel_assembly.scale.x
+		var pocket_spacing: float = TAU * 0.66 / float(RULES.POCKET_COUNT)
+		var clear_separator_gap: float = pocket_spacing - divider_shape.size.x
+		_check(ball_diameter_local < clear_separator_gap, "World-scale roulette ball fits through the scaled pocket separator gap")
 
 	var spin_button: Node = instance.get_node_or_null("Visuals/WheelAssembly/SpinControl/TerminalButton")
 	_check(is_instance_valid(spin_button), "Physical spin terminal button exists")
@@ -144,6 +152,18 @@ func _run() -> void:
 	if is_instance_valid(display):
 		_check(display.get("table") == instance, "Terminal display references the table root")
 		_check(display.get("screen_text") == instance.get_node_or_null("SlimWorldScreen/WorldScreen/SubViewport/ScreenText"), "Terminal display references the screen text")
+
+	var remote_snapshot: Transform3D = Transform3D(Basis.IDENTITY, Vector3(0.24, 0.18, -0.31))
+	instance.call("_rpc_begin_spin", 1)
+	instance.call("_rpc_sync_spin_snapshot", 1, remote_snapshot, 1.25)
+	_check(bool(visuals.get("_remote_snapshot_received")), "Client replication handler accepts host spin snapshots")
+	_check((visuals.get("_remote_target_ball_transform") as Transform3D).is_equal_approx(remote_snapshot), "Client stores the host ball transform without simulating a second result")
+	_check(is_equal_approx(float(visuals.get("_remote_target_rotor_angle")), 1.25), "Client stores the host rotor angle")
+	instance.call("_rpc_show_round_result", 12, remote_snapshot, 1.25, "ROUND WIN", "LANDED ON 12 RED", "RETURN 20", &"success")
+	var replicated_ball: RigidBody3D = visuals.get("ball") as RigidBody3D
+	_check(not bool(instance.get("_spinning")), "Replicated host result closes the client spin")
+	_check(is_instance_valid(replicated_ball) and replicated_ball.freeze, "Client freezes the ball after the host result")
+	_check(is_instance_valid(replicated_ball) and replicated_ball.global_transform.is_equal_approx(remote_snapshot), "Client snaps to the host's final physical ball transform")
 
 	instance.free()
 	if _failed:
