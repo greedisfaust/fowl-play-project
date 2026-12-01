@@ -166,12 +166,12 @@ func _style_betting_button(button: Node, bet_type: StringName, selection: Varian
 		face_color = Color("#b52c38")
 	elif bet_type == &"black":
 		face_color = Color("#20242b")
-	elif bet_type == &"odd" or bet_type == &"even":
-		face_color = Color("#245c53")
-	elif bet_type == &"low" or bet_type == &"high":
-		face_color = Color("#80602c")
+	elif bet_type == &"odd" or bet_type == &"even" or bet_type == &"low" or bet_type == &"high":
+		# Muted rose outside-bet keys, matching the clear secondary zones in the reference.
+		face_color = Color("#a97889")
 	elif bet_type == &"dozen":
-		face_color = [Color("#245b50"), Color("#286b5a"), Color("#327663")][clampi(int(selection) - 1, 0, 2)]
+		# Dozens are a separate rose band above the number grid, not more green number keys.
+		face_color = [Color("#a97889"), Color("#b78392"), Color("#a97889")][clampi(int(selection) - 1, 0, 2)]
 	if is_instance_valid(key_mesh):
 		var key_material := StandardMaterial3D.new()
 		key_material.albedo_color = face_color
