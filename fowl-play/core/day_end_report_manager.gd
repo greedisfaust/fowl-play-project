@@ -467,7 +467,41 @@ func _build_house_announcements(all_events: Array[Dictionary]) -> Array[Dictiona
 				"priority": 3,
 			})
 
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("priority", 0)) > int(b.get("priority", 0)))
+	# Reserve the final bulletin slot for one fresh House aside so it cannot be
+	# crowded out by a busy day full of streaks, fights, and table callouts.
+	if result.size() > 3:
+		result.resize(3)
 
+	var rare_commentary: Array[String] = [
+		"The security cameras have requested hazard pay after reviewing today's footage.",
+		"The House admires your confidence. Your risk assessment remains under investigation.",
+		"Somewhere, a calculator has quietly handed in its resignation.",
+		"The chandeliers have seen many things. They would prefer not to discuss this afternoon.",
+		"Your decisions have been forwarded to the Department of Unusual Financial Behaviour.",
+		"The House reminds you that the felt is a table covering, not a financial safety net.",
+		"An anonymous dealer has described today's play as 'educational'. The dealer has been reassigned.",
+		"Your continued patronage is appreciated. The new marble floor thanks you personally.",
+		"The House has reviewed the footage. It has decided to keep the footage.",
+		"Please remember: confidence is not a multiplier.",
+		"The night staff has started a betting pool about tomorrow. The House disapproves, naturally.",
+		"Your strategy is difficult to explain. Fortunately, the House does not need to explain it.",
+	]
+	var commentary_start := posmod(hash("%d:%d:%d" % [_day_number, net_total, _house_commentary_history.size()]), rare_commentary.size())
+	var selected_commentary := ""
+	for offset: int in range(rare_commentary.size()):
+		var candidate: String = rare_commentary[(commentary_start + offset) % rare_commentary.size()]
+		if not _house_commentary_history.has(candidate):
+			selected_commentary = candidate
+			break
+	if not selected_commentary.is_empty():
+		_house_commentary_history.append(selected_commentary)
+		result.append({
+			"tag": "A RARE HOUSE OBSERVATION",
+			"text": selected_commentary,
+			"color": "C8A66A",
+			"priority": 1,
+		})
 	return result
 
 func _extract_event_amount(event_text: String) -> int:
