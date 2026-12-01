@@ -30,6 +30,19 @@ func _run() -> void:
 	_check(instance.get_node_or_null("ProximityArea") is Area3D, "Table proximity Area3D exists")
 	var table_collision: Node = instance.get_node_or_null("Visuals/TableCollision")
 	_check(table_collision is StaticBody3D and table_collision.get_child_count() == 6, "Physical table body, tabletop, and four legs have collision")
+	var table_top: MeshInstance3D = instance.get_node_or_null("Visuals/TableTop") as MeshInstance3D
+	var table_top_shape: CollisionShape3D = instance.get_node_or_null("Visuals/TableCollision/TableTopShape") as CollisionShape3D
+	var table_body_shape: CollisionShape3D = instance.get_node_or_null("Visuals/TableCollision/TableBodyShape") as CollisionShape3D
+	_check(is_instance_valid(table_top) and is_equal_approx(table_top.position.z, 0.42), "Extended tabletop is centered over the full wheel-and-board footprint")
+	_check(is_instance_valid(table_top) and table_top.mesh is BoxMesh and is_equal_approx((table_top.mesh as BoxMesh).size.z, 3.5), "Walnut tabletop spans the full roulette assembly")
+	_check(is_instance_valid(table_top_shape) and table_top_shape.shape is BoxShape3D and is_equal_approx((table_top_shape.shape as BoxShape3D).size.z, 3.5), "Tabletop collision matches the extended furniture surface")
+	_check(is_instance_valid(table_body_shape) and table_body_shape.shape is BoxShape3D and is_equal_approx((table_body_shape.shape as BoxShape3D).size.z, 3.5), "Table body collision supports the full extended top")
+	var board_felt: MeshInstance3D = instance.get_node_or_null("Visuals/BettingLayout/BoardFelt") as MeshInstance3D
+	_check(is_instance_valid(board_felt) and is_equal_approx(board_felt.scale.x, 11.0) and is_equal_approx(board_felt.scale.z, 37.3), "Betting felt is reshaped around the actual betting grid")
+	var premium_trim: Node3D = instance.get_node_or_null("Visuals/RoulettePremiumTableTrim") as Node3D
+	var board_trim: Node3D = instance.get_node_or_null("Visuals/BettingLayout/RouletteInsetBoardTrim") as Node3D
+	_check(is_instance_valid(premium_trim) and premium_trim.get_child_count() == 4, "Continuous brass perimeter trim finishes the full tabletop")
+	_check(is_instance_valid(board_trim) and board_trim.get_child_count() == 4, "Betting board receives a fitted brass inset frame")
 	var wheel_rotor: Node = instance.get_node_or_null("Visuals/WheelAssembly/WheelRotor")
 	_check(wheel_rotor is AnimatableBody3D, "Wheel rotor is a physics-synchronized AnimatableBody3D")
 	_check(instance.get_node_or_null("Visuals/WheelAssembly/OuterTrack") is StaticBody3D, "Outer ball track remains stationary")
