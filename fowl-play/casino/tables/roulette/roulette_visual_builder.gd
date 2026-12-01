@@ -102,6 +102,7 @@ func bind_scene() -> bool:
 	if not _validate_complete_betting_layout():
 		return false
 	_bind_pocket_anchors(pocket_root)
+	_create_pocket_number_labels()
 	# The authored wheel remains the source model. The only visual correction is
 	# shrinking its oversized center disc so it no longer occludes the pockets.
 	if bet_spots.is_empty() or pocket_anchors.size() != Rules.POCKET_COUNT:
@@ -301,6 +302,36 @@ func _bind_pocket_anchors(root: Node3D) -> void:
 			push_error("Roulette is missing its authored PocketSurface_%02d." % number)
 			return
 		pocket_anchors.append(by_number[number])
+
+
+
+func _create_pocket_number_labels() -> void:
+	# Number labels are children of the existing authored PocketSurface nodes,
+	# so they rotate with WheelRotor and stay aligned with their real pockets.
+	for number: int in range(pocket_anchors.size()):
+		var anchor: Node3D = pocket_anchors[number]
+		if not is_instance_valid(anchor) or anchor.get_node_or_null("PocketNumberLabel") != null:
+			continue
+		var text_mesh := TextMesh.new()
+		text_mesh.text = str(number)
+		text_mesh.font_size = 18
+		text_mesh.pixel_size = 0.002
+		text_mesh.depth = 0.001
+		text_mesh.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		text_mesh.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var label := MeshInstance3D.new()
+		label.name = "PocketNumberLabel"
+		label.mesh = text_mesh
+		label.position = Vector3(0.0, 0.012, 0.0)
+		label.rotation.x = -PI * 0.5
+		var material := StandardMaterial3D.new()
+		material.albedo_color = Color("#f7e8c9")
+		material.emission_enabled = true
+		material.emission = Color("#d9bd87")
+		material.emission_energy_multiplier = 0.22
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		label.material_override = material
+		anchor.add_child(label)
 
 
 func get_ball_tracking_number() -> int:
@@ -543,30 +574,55 @@ func advance_ball(delta: float) -> void:
 	_update_controlled_ball(delta)
 
 
-func _update_controlled_ball(_delta: float) -> void:
-	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor):
-		return
-	var progress: float = clampf(_ball_spin_elapsed / maxf(_ball_spin_duration, 0.001), 0.0, 1.0)
-	# Multiple fast revolutions slow naturally, then the ball spirals inward.
-	var revolutions: float = 7.0 * progress - 2.2 * progress * progress
-	var angle: float = _ball_spin_start_angle + TAU * revolutions * _ball_spin_direction
-	var radius: float = lerpf(_ball_spin_start_radius, 0.655, smoothstep(0.48, 1.0, progress))
-	# The ball is outside the wheel's uniformly 0.64-scaled assembly, so
-	# convert its world-space radius into wheel-local units. Its center must sit
-	# one full radius ABOVE every running surface or it visibly clips through.
-	var height: float = lerpf(0.155, 0.062, smoothstep(0.55, 1.0, progress))
-	if progress >= 1.0 and _ball_target_number >= 0 and _ball_target_number < pocket_anchors.size():
-		# The ball now rides the selected pocket while the rotor completes its
-		# deceleration, then remains centered in that pocket for settlement.
-		var target_anchor: Node3D = pocket_anchors[_ball_target_number]
-		var wheel_up: Vector3 = wheel_assembly.global_basis.y.normalized()
-		ball.global_position = target_anchor.global_position + wheel_up * ball_radius
-		return
-	# Orbit in the stationary assembly's coordinate space. Using WheelRotor
-	# here made the opposite-moving rotor cancel the ball's world-space motion.
-	ball.global_position = wheel_assembly.to_global(Vector3(sin(angle) * radius, height, cos(angle) * radius))
-	ball.rotate_object_local(Vector3.UP, _delta * 18.0 * (1.0 - progress * 0.8))
 
+func _update_controlled_ball(_delta: float) -> void:
+	if not is_instance_valid(ball) or not is_instance_valid(wheel_rotor) or not is_instance_valid(wheel_assembly):
+		return
+
+	var progress: float = clampf(_ball_spin_elapsed / maxf(_ball_spin_duration, 0.001), 0.0, 1.0)
+	# The ball runs around the fixed outer track while the numbered rotor turns
+	# in the opposite direction. Its angular velocity eases down continuously.
+	var revolutions: float = 8.0 * progress - 3.0 * progress * progress
+	var orbit_angle: float = _ball_spin_start_angle + TAU * revolutions * _ball_spin_direction
+	var radius: float
+	var height: float
+	if progress < 0.62:
+		var outer_progress: float = smoothstep(0.0, 0.62, progress)
+		radius = lerpf(_ball_spin_start_radius, 0.79, outer_progress)
+		height = lerpf(0.155, 0.125, outer_progress)
+	else:
+		var drop_progress: float = smoothstep(0.62, 1.0, progress)
+		radius = lerpf(0.79, 0.0, drop_progress)
+		height = lerpf(0.125, 0.0, drop_progress)
+
+	if progress < 0.72 or _ball_target_number < 0 or _ball_target_number >= pocket_anchors.size():
+		ball.global_position = wheel_assembly.to_global(Vector3(sin(orbit_angle) * radius, height, cos(orbit_angle) * radius))
+	else:
+		# The ball drops into the rotating pocket ring. It rolls and rattles
+		# across the pockets before settling; it is never teleported to the
+		# winning pocket at the end of the animation.
+		var target_anchor: Node3D = pocket_anchors[_ball_target_number]
+		var target_local: Vector3 = wheel_assembly.to_local(target_anchor.global_position)
+		var target_angle: float = atan2(target_local.x, target_local.z)
+		var settle_progress: float = clampf((progress - 0.72) / 0.28, 0.0, 1.0)
+		var settle_blend: float = smoothstep(0.0, 1.0, settle_progress)
+		var landing_angle: float = lerp_angle(orbit_angle, target_angle, settle_blend)
+		var bounce_envelope: float = (1.0 - settle_blend) * (1.0 - settle_blend)
+		var pocket_bounce: float = sin(settle_progress * TAU * 5.0) * 0.105 * bounce_envelope
+		landing_angle += pocket_bounce
+		var pocket_radius: float = Vector2(target_local.x, target_local.z).length()
+		var landing_radius: float = lerpf(0.69, pocket_radius, settle_blend)
+		var landing_height: float = lerpf(0.075, ball_radius, settle_blend)
+		ball.global_position = wheel_assembly.to_global(Vector3(
+			sin(landing_angle) * landing_radius,
+			landing_height,
+			cos(landing_angle) * landing_radius
+		))
+		if progress >= 1.0:
+			var wheel_up: Vector3 = wheel_assembly.global_basis.y.normalized()
+			ball.global_position = target_anchor.global_position + wheel_up * ball_radius
+
+	ball.rotate_object_local(Vector3.UP, _delta * 18.0 * (1.0 - progress * 0.8))
 
 func begin_remote_spin() -> void:
 	_remote_snapshot_received = false
