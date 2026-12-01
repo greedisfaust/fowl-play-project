@@ -536,31 +536,33 @@ func _start_presentation() -> void:
 	title_tween.parallel().tween_property(_title, "position:y", 44.0, 0.95).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	title_tween.parallel().tween_property(_subtitle, "modulate:a", 1.0, 0.45)
 	title_tween.parallel().tween_property(_subtitle, "position:y", 90.0, 0.95).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	# The House speaks first. Keep the graph hidden until the entire left column
+	# has slid into place and every commentary card has had its own reveal.
 	await get_tree().create_timer(0.9).timeout
 	if not _report_running:
 		return
-	var left_tween := create_tween()
-	left_tween.set_parallel(true)
-	left_tween.tween_property(_left_column, "anchor_left", 0.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "anchor_right", 0.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_left", 42.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_right", 492.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_top", 145.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	left_tween.tween_property(_left_column, "offset_bottom", 520.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	var left_tween := create_tween().set_parallel(true)
+	left_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	left_tween.tween_property(_left_column, "offset_left", 42.0, 0.7)
+	left_tween.tween_property(_left_column, "offset_right", 510.0, 0.7)
 	await left_tween.finished
 	if not _report_running:
 		return
-	var stagger := 0.0
 	for child: Control in _left_column.get_children():
 		child.modulate.a = 0.0
-		child.position.x -= 16.0
-		child.scale = Vector2(0.985, 0.985)
+		child.scale = Vector2(0.96, 0.96)
 		var item_tween := create_tween().set_parallel(true)
 		item_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		item_tween.tween_property(child, "modulate:a", 1.0, 0.38).set_delay(stagger)
-		item_tween.tween_property(child, "position:x", child.position.x + 16.0, 0.55).set_delay(stagger)
-		item_tween.tween_property(child, "scale", Vector2.ONE, 0.55).set_delay(stagger)
-		stagger += 0.11
+		item_tween.tween_property(child, "modulate:a", 1.0, 0.32)
+		item_tween.tween_property(child, "scale", Vector2.ONE, 0.38)
+		await item_tween.finished
+		if not _report_running:
+			return
+		await get_tree().create_timer(0.08).timeout
+	await get_tree().create_timer(0.35).timeout
+	if not _report_running:
+		return
 	var graph_in := create_tween()
 	graph_in.tween_property(_graph, "modulate:a", 1.0, 0.75).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await graph_in.finished
@@ -570,7 +572,6 @@ func _start_presentation() -> void:
 	_skip_label.modulate.a = 0.0
 	var footer_in := create_tween()
 	footer_in.tween_property(_skip_label, "modulate:a", 1.0, 0.45)
-
 
 func _process(delta: float) -> void:
 	if not _report_running:
@@ -945,20 +946,25 @@ func _build_report_ui() -> void:
 	_subtitle.offset_bottom = 294
 	layout.add_child(_subtitle)
 	_left_column = VBoxContainer.new()
-	_left_column.anchor_left = 0.5
-	_left_column.anchor_right = 0.5
-	_left_column.offset_left = -310.0
-	_left_column.offset_top = 170.0
-	_left_column.offset_right = 310.0
+	# Fixed left-side geometry avoids the old center-anchor tween that could
+	# leave the announcement stack outside the visible report panel.
+	_left_column.anchor_left = 0.0
+	_left_column.anchor_right = 0.0
+	_left_column.offset_left = -480.0
+	_left_column.offset_top = 145.0
+	_left_column.offset_right = -12.0
 	_left_column.offset_bottom = 560.0
-	_left_column.modulate.a = 0.0
-	_left_column.add_theme_constant_override("separation", 8)
+	_left_column.modulate.a = 1.0
+	_left_column.add_theme_constant_override("separation", 7)
 	layout.add_child(_left_column)
+	var bulletin_heading := _make_label("HOUSE BULLETIN  /  DAILY OBSERVATIONS", 11, COLOR_GOLD, true)
+	bulletin_heading.custom_minimum_size.y = 18
+	_left_column.add_child(bulletin_heading)
 	for announcement_value: Variant in _report_snapshot.get("announcements", []):
 		var announcement: Dictionary = announcement_value
 		var accent := Color.from_string(str(announcement.get("color", "D6B36A")), COLOR_GOLD)
 		var card := PanelContainer.new()
-		card.custom_minimum_size = Vector2(0, 52)
+		card.custom_minimum_size = Vector2(0, 48)
 		var card_style := StyleBoxFlat.new()
 		card_style.bg_color = Color(0.055, 0.068, 0.083, 0.94)
 		card_style.border_color = accent.darkened(0.18)
@@ -969,14 +975,14 @@ func _build_report_ui() -> void:
 		card_style.set_corner_radius_all(3)
 		card_style.content_margin_left = 14
 		card_style.content_margin_right = 12
-		card_style.content_margin_top = 7
-		card_style.content_margin_bottom = 7
+		card_style.content_margin_top = 6
+		card_style.content_margin_bottom = 6
 		card.add_theme_stylebox_override("panel", card_style)
 		var card_text := RichTextLabel.new()
 		card_text.bbcode_enabled = true
 		card_text.fit_content = true
 		card_text.scroll_active = false
-		card_text.custom_minimum_size.y = 36
+		card_text.custom_minimum_size.y = 32
 		card_text.add_theme_font_size_override("normal_font_size", 11)
 		card_text.add_theme_font_size_override("bold_font_size", 11)
 		card_text.text = "[color=#%s][b]%s[/b][/color]\n[color=#E1E5EA]%s[/color]" % [accent.to_html(false), str(announcement.get("tag", "THE HOUSE")), str(announcement.get("text", ""))]
@@ -986,7 +992,7 @@ func _build_report_ui() -> void:
 		var notice_color := COLOR_GOLD if item.contains("THE HOUSE IS EXTENDING") else Color("#FF6268") if item.contains("CONTRACT TERMINATED") else COLOR_TEXT
 		var notice := _make_label(item, 12, notice_color, true)
 		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		notice.custom_minimum_size.y = 58 if item.contains("THE HOUSE") else 48
+		notice.custom_minimum_size.y = 44
 		_left_column.add_child(notice)
 	var verdict_text := "CONTRACT FULFILLED" if bool(_report_snapshot.get("success", false)) and int(_report_snapshot.get("day", 0)) == 10 else "QUOTA CLEARED" if bool(_report_snapshot.get("success", false)) else "GAME OVER" if bool(_report_snapshot.get("game_over", false)) else "QUOTA MISSED"
 	var verdict_color := COLOR_GOLD if bool(_report_snapshot.get("success", false)) else Color("#FF6268")
@@ -996,6 +1002,9 @@ func _build_report_ui() -> void:
 	var wallet_line := _make_label("WALLET  %s     QUOTA  %s" % [_money(int(_report_snapshot.get("wallet", 0))), _money(int(_report_snapshot.get("quota", 0)))], 13, COLOR_TEXT, false)
 	wallet_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_left_column.add_child(wallet_line)
+	for child: Control in _left_column.get_children():
+		child.modulate.a = 0.0
+		child.scale = Vector2(0.96, 0.96)
 	_graph = _ReportGraph.new()
 	_graph.position = Vector2(545, 178)
 	_graph.size = Vector2(405, 252)
