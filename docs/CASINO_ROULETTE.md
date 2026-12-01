@@ -1,6 +1,6 @@
 # European Roulette
 
-Status: implementation, physical scene, CasinoManager registration, Godot 4.7.2 regression suite, three seeded physics spins, and a two-process ENet host/client replication test are passing in GitHub Actions. Local rendered presentation, long-run outcome distribution, and broader multi-bettor network playtesting remain.
+Status: European Roulette gameplay, wheel physics, and host/client replication were verified by the earlier regression suite. The simplified 46-button physical board redesign is now in source but has not yet had a Godot runtime/CI verification. Local rendered presentation, long-run outcome distribution, and broader multi-bettor network playtesting remain.
 
 ## Decisions
 
@@ -80,15 +80,15 @@ The current CI-verified starting values exposed on RouletteVisualBuilder are: wo
 
 ### Betting layout and metadata
 
-Each clickable betting position is a Node3D with its own Interactable child. Put the following metadata on the Interactable node:
+Each physical betting position is an instance of the shared `terminal_button.tscn` prefab with its own `Interactable` child. Put the following metadata on that child:
 
 - roulette_bet_type — String, one of the types below.
 - roulette_selection — Integer or integer Array for the bet types that require one. Omit it for outside bets and first_four.
 - roulette_spot_id — optional unique String. If omitted, the parent betting-position node's name is used. IDs must be unique across the entire board.
 
-The complete standard layout contains 157 unique betting positions: 37 straight, 60 split, 12 street, 2 trio, 22 corner, 1 first-four, 11 six-line, 3 dozen, 3 column, and 6 outside positions. The visual builder validates that every position exists exactly once before enabling bets. Recommended parent-node naming: straight_00 through straight_36; split_01_02, split_17_20, etc.; street_01, street_04, etc.; trio_00_01_02 and trio_00_02_03; corner_01, corner_02, etc.; first_four_00_01_02_03; six_line_01, six_line_04, etc.; dozen_1 through dozen_3; column_1 through column_3; and red, black, odd, even, low, high. With this convention, roulette_spot_id can be omitted and the parent name becomes the ID.
+The physical board contains exactly 46 buttons: 37 straight-number buttons (0–36), three dozen buttons (1ST 12, 2ND 12, 3RD 12), and six outside buttons (RED, BLACK, ODD, EVEN, 1–18, 19–36). The board deliberately does not expose split, street, trio, corner, first-four, six-line, or column buttons. The rules engine retains its complete standard European bet catalogue, but those additional bet types are not presented on this simplified physical board. The visual builder validates that each of the 46 supported positions exists exactly once before enabling bets. Parent names are `Spot_straight_00` through `Spot_straight_36`, `Spot_dozen_1` through `Spot_dozen_3`, and `Spot_red`, `Spot_black`, `Spot_odd`, `Spot_even`, `Spot_low`, and `Spot_high`.
 
-Keep each Interactable collision volume tightly aligned to its exact number, line, or outside-bet area. Split/corner/street hit zones meet at board boundaries; avoid overlapping interaction volumes so the player's ray selects the intended bet. The host receives only the spot ID from a client and resolves its bet type and selection from the scene. A client cannot submit an arbitrary payout or winning result.
+Each prefab supplies its own physical key, bezel, housing, collision volume, press animation, sound, and focus outline. Keep the collision volume aligned with its button and avoid overlapping button hit zones. The host receives only the spot ID from a client and resolves its bet type and selection from the scene. A client cannot submit an arbitrary payout or winning result.
 
 | Physical position | roulette_bet_type | roulette_selection |
 |---|---|---|
@@ -105,7 +105,7 @@ Keep each Interactable collision volume tightly aligned to its exact number, lin
 
 European zero combinations are supported: splits 0–1, 0–2, 0–3; trios 0–1–2 and 0–2–3; first four 0–1–2–3. American five-number bets are not supported.
 
-The rules engine rejects invalid or non-adjacent split selections, invalid corner/street/six-line starts, duplicate numbers, and invalid dozen/column values. It also caps each stake against its bet type's maximum 64-bit gross return and voids/refunds a round if the combined winning returns would overflow the shared wallet. Keep the visible betting layout consistent with those exact rules.
+The rules engine rejects invalid or non-adjacent split selections, invalid corner/street/six-line starts, duplicate numbers, and invalid dozen/column values. It also caps each stake against its bet type's maximum 64-bit gross return and voids/refunds a round if the combined winning returns would overflow the shared wallet. The rules engine retains validation for all these bet types; only the 46 positions listed above are exposed by the physical board.
 
 ## Betting and round behavior
 
@@ -141,10 +141,10 @@ These are gross returns, including the original stake, not net-profit multiplier
 
 ## Verification
 
-Godot 4.7.2 GitHub Actions passed on commit `fe9a4d6` (2026-12-01):
+Previous baseline verification: Godot 4.7.2 GitHub Actions passed on commit `fe9a4d6` (2026-12-01). The simplified board revision still requires a fresh run:
 
 - Full casino regression batch passed, including the existing casino, Perya, Roulette rules, wallet lifecycle, and scene checks.
-- `roulette_table_scene_test.gd` checks all 37 numbered pockets, 157 unique betting positions, non-overlapping hit zones, collision coverage, terminal/keypad/spin connections, scaled ball-to-divider clearance, and client snapshot/final-result handlers.
+- `roulette_table_scene_test.gd` checks all 37 numbered pockets, 46 TerminalButton betting positions, non-overlapping button hit zones, collision coverage, terminal/keypad/spin connections, scaled ball-to-divider clearance, and client snapshot/final-result handlers.
 - `roulette_physics_test.gd` completes three seeded physical spins. It checks wheel containment on every physics frame, pocket capture, one result per round, and exact wallet settlement.
 - `roulette_multiplayer_test.gd` runs two separate Godot processes over ENet. The host starts and simulates the wheel; the client receives changing ball/rotor snapshots, does not simulate its own ball, and receives the reliable final result and transform.
 - Both the Godot Headless Checks and Godot Casino Checks workflows passed.
