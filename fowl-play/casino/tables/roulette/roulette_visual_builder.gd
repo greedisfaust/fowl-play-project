@@ -422,9 +422,9 @@ func _build_classic_bowl(assembly: Node3D, outer_track: Node3D) -> void:
 		body.collision_mask = 1
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()
-		box.size = Vector3(0.105, 0.055, 0.04)
+		box.size = Vector3(0.12, 0.055, 0.045)
 		shape.shape = box
-		shape.position = Vector3(sin(angle) * 0.685, 0.065, cos(angle) * 0.685)
+		shape.position = Vector3(sin(angle) * 0.785, 0.065, cos(angle) * 0.785)
 		shape.rotation.y = angle
 		body.add_child(shape)
 		outer_track.add_child(body)
@@ -447,6 +447,9 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 		var old_surface: MeshInstance3D = rotor.get_node_or_null("PocketSurface_%02d" % number) as MeshInstance3D
 		if is_instance_valid(old_surface):
 			old_surface.visible = false
+		var old_divider: MeshInstance3D = rotor.get_node_or_null("PocketDividerVisual_%02d" % number) as MeshInstance3D
+		if is_instance_valid(old_divider):
+			old_divider.visible = false
 		var angle: float = _pocket_angle_for_number(number)
 		var material: Material = green if number == 0 else (red if Rules.pocket_color(number) == &"red" else black)
 		var cup := MeshInstance3D.new()
@@ -477,6 +480,13 @@ func _build_classic_rotor(rotor: Node3D) -> void:
 			label.outline_modulate = Color("#17120d")
 			label.visible = true
 	# Replace the flat cylinder hub with a recognisable central cone and turret.
+	var inner_core: CollisionShape3D = rotor.get_node_or_null("InnerCore") as CollisionShape3D
+	if is_instance_valid(inner_core) and inner_core.shape is CylinderShape3D:
+		var core_shape: CylinderShape3D = (inner_core.shape as CylinderShape3D).duplicate() as CylinderShape3D
+		core_shape.radius = 0.52
+		core_shape.height = 0.30
+		inner_core.shape = core_shape
+		inner_core.position.y = 0.15
 	var cone := CylinderMesh.new()
 	cone.top_radius = 0.12
 	cone.bottom_radius = 0.49
