@@ -25,6 +25,7 @@ CasinoWallet="*res://casino/shared_wallet.gd"
 RunManager="*res://core/run_manager.gd"
 CasinoDayManager="*res://casino/casino_day_manager.gd"
 CasinoManager="*res://casino/casino_manager.gd"
+CasinoRenderDiagnostics="*res://core/casino_render_diagnostics.gd"
 DayEndReportManager="*res://core/day_end_report_manager.gd"
 
 [display]
