@@ -425,12 +425,12 @@ func _publish_player_presentation(peer_id: int, source_state: Dictionary) -> voi
 	var previous_state: Dictionary = _round_player_states.get(peer_id, {})
 	var previous_status: String = str(previous_state.get("status", ""))
 	_round_player_states[peer_id] = player_state.duplicate(true)
-	_show_player_terminal_result(peer_id, player_state, previous_status)
 	player_state_changed.emit(peer_id, player_state.duplicate(true))
 	_sync_chicken_visual(peer_id, player_state)
 	_reposition_chicken_visuals()
 	_apply_local_player_presentation(peer_id, player_state)
 	_update_table_terminal_display()
+	_show_player_terminal_result(peer_id, player_state, previous_status)
 	if multiplayer.multiplayer_peer != null:
 		_receive_player_state.rpc(peer_id, player_state)
 
@@ -639,6 +639,10 @@ func _get_player_nickname(peer_id: int) -> String:
 
 
 func _update_table_terminal_display() -> void:
+	var terminal_display: Node = get_node_or_null("BettingTerminalDisplay")
+	if is_instance_valid(terminal_display) and bool(terminal_display.get("_presentation_override_active")):
+		terminal_display.call("refresh_display")
+		return
 	var world_screen: Node = get_node_or_null("SlimWorldScreen/WorldScreen")
 	if world_screen == null or not world_screen.has_method("set_content"):
 		return
@@ -666,9 +670,9 @@ func _receive_player_state(peer_id: int, player_state: Dictionary) -> void:
 	var previous_state: Dictionary = _round_player_states.get(peer_id, {})
 	var previous_status: String = str(previous_state.get("status", ""))
 	_round_player_states[peer_id] = received_state
-	_show_player_terminal_result(peer_id, received_state, previous_status)
 	player_state_changed.emit(peer_id, received_state.duplicate(true))
 	_sync_chicken_visual(peer_id, received_state)
 	_reposition_chicken_visuals()
 	_apply_local_player_presentation(peer_id, received_state)
 	_update_table_terminal_display()
+	_show_player_terminal_result(peer_id, received_state, previous_status)
