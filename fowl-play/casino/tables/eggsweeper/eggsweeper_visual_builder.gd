@@ -60,7 +60,7 @@ func _bind_authored_buttons() -> void:
 		var button := button_variant as Node3D
 		if not is_instance_valid(button) or not button.has_signal("button_activated"):
 			continue
-		var suffix: String = button.name.trim_prefix("TileButton")
+		var suffix: String = str(button.name).trim_prefix("TileButton")
 		if not suffix.is_valid_int():
 			push_error("Eggsweeper button %s has no numeric tile index." % button.name)
 			continue
@@ -77,7 +77,7 @@ func _bind_authored_buttons() -> void:
 			push_error("Eggsweeper tile %s is missing its shared button key or Interactable." % button.name)
 			continue
 		var expected_id := StringName("TILE_%02d" % (tile_index + 1))
-		if StringName(button.get("button_id")) != expected_id:
+		if StringName(str(button.get("button_id"))) != expected_id:
 			push_error("Eggsweeper %s must use button_id %s." % [button.name, expected_id])
 			continue
 		button.set("display_text", "")
