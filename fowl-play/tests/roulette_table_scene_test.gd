@@ -90,7 +90,7 @@ func _run() -> void:
 	var number_36: Node3D = instance.get_node("Visuals/BettingLayout/NumberButtons/Number_36") as Node3D
 	_check(zero_button.position.x < number_01.position.x, "Green zero occupies its own left-side column")
 	_check(number_01.position.x == number_02.position.x and number_02.position.x == number_03.position.x, "Each roulette number column groups three consecutive numbers")
-	_check(number_01.position.z < number_02.position.z and number_02.position.z < number_03.position.z, "Each number column reads 3-2-1 from back to front")
+	_check(number_03.position.z < number_02.position.z and number_02.position.z < number_01.position.z, "Each number column reads 3-2-1 from back to front")
 	_check(number_34.position.x > number_01.position.x and number_36.position.x == number_34.position.x, "The number grid spans twelve aligned columns")
 	var dozen_1: Node3D = instance.get_node("Visuals/BettingLayout/Dozens/Dozen_1") as Node3D
 	var dozen_2: Node3D = instance.get_node("Visuals/BettingLayout/Dozens/Dozen_2") as Node3D
