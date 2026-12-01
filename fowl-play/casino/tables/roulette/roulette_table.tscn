@@ -1,4 +1,4 @@
-[gd_scene load_steps=197 format=3]
+[gd_scene load_steps=198 format=3]
 
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_table.gd" id="1_table"]
 [ext_resource type="Script" path="res://casino/tables/roulette/roulette_visual_builder.gd" id="2_visual"]
@@ -1577,7 +1577,7 @@ shape = SubResource("RotorFloorShape")
 
 
 [node name="RotorVisualDisc" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor"]
-position = Vector3(0, 0.045, 0)
+position = Vector3(0, 0, 0)
 mesh = SubResource("WheelDiscMesh")
 material_override = SubResource("Mat_gold")
 
