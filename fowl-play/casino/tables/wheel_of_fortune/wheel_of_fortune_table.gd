@@ -88,11 +88,8 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 	var available: int = maxi(int(_wallet.call("get_snapshot").get("available_balance", 0)), 0)
 	if minimum <= 0 or maximum <= 0 or amount < minimum or amount > maximum or amount > available:
 		return _reject(peer_id, "Choose a wager within the current wallet and quota limits.")
+	_prepare_new_wager_presentation()
 	_selected_wagers[peer_id] = amount
-	if is_instance_valid(terminal_display) and terminal_display.has_method("clear_presentation_override"):
-		terminal_display.call("clear_presentation_override")
-	if is_instance_valid(visuals):
-		visuals.clear_result()
 	if multiplayer.multiplayer_peer != null:
 		_rpc_sync_selected_wager.rpc(peer_id, amount)
 	else:
@@ -102,8 +99,15 @@ func _handle_selected_wager(peer_id: int, amount: int) -> Dictionary:
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_sync_selected_wager(peer_id: int, amount: int) -> void:
+	_prepare_new_wager_presentation()
 	_selected_wagers[peer_id] = amount
 	_update_terminal_status()
+
+func _prepare_new_wager_presentation() -> void:
+	if is_instance_valid(terminal_display) and terminal_display.has_method("clear_presentation_override"):
+		terminal_display.call("clear_presentation_override")
+	if is_instance_valid(visuals):
+		visuals.clear_result()
 
 func get_selected_wager(peer_id: int = 0) -> int:
 	return int(_selected_wagers.get(peer_id, 0))
@@ -173,7 +177,7 @@ func _handle_start_spin(peer_id: int) -> Dictionary:
 		return _reject(peer_id, str(start_result.get("reason", "The wheel round could not start.")))
 
 	var result_index: int = _rng.randi_range(0, Rules.SEGMENT_COUNT - 1)
-	var full_turns: int = _rng.randi_range(minimum_full_turns, maximum_full_turns)
+	var full_turns: int = _rng.randi_range(minimum_full_turns, maxi(minimum_full_turns, maximum_full_turns))
 	var start_angle: float = visuals.wheel_rotor.rotation.z if is_instance_valid(visuals) and is_instance_valid(visuals.wheel_rotor) else 0.0
 	var final_angle: float = Rules.calculate_final_angle(start_angle, result_index, full_turns)
 	_spin_serial += 1
@@ -282,6 +286,8 @@ func _show_spin_result(segment_index: int, title: String, detail: String, multip
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_show_spin_result(segment_index: int, title: String, detail: String, multiplier: float, amount_text: String, outcome: StringName) -> void:
+	if is_instance_valid(visuals):
+		await visuals.wait_for_spin()
 	_show_spin_result(segment_index, title, detail, multiplier, amount_text, outcome)
 	_spinning = false
 	_selected_wagers.clear()
