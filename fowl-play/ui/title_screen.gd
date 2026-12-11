@@ -405,6 +405,11 @@ func _on_session_started() -> void:
 
 
 func _on_session_ended() -> void:
+	# _switch_session() intentionally shuts down the previous peer before
+	# creating the requested one. That cleanup emits session_ended too;
+	# it must not be mistaken for a real host/client disconnection.
+	if is_instance_valid(_network) and bool(_network.get("_switching_session")):
+		return
 	if _mode == "host_starting" or _mode == "joining":
 		call_deferred("_show_error", "SESSION ENDED. CHECK YOUR CONNECTION AND TRY AGAIN.")
 
