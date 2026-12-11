@@ -1,5 +1,9 @@
 # Fowl Play — Project State
 
+## 2026-12-11 — Optional in-game tutorial
+
+Branch `features/in-game-tutorial` adds a local, optional guide to the normal Main scene. Four authored `.tscn` files contain the UI and 20 editable lesson nodes; practice observes the existing local Player, Carrier, and wallet signals. The only existing gameplay-file change is the tutorial instance in `fowl-play/world/main.tscn`. Player controls, networking, casino rules, economy, and existing world scenes retain their behavior. See [the tutorial handoff](../fowl-play/docs/IN_GAME_TUTORIAL.md) and [session](sessions/features-in-game-tutorial.md) for verified tests, environment limits, and publication status.
+
 **Status:** Perya visual redesign is active on `optimization/performance-audit`. The static table, color board, dice ramp/tray/release frame, materials, and collision structures are now authored in `fowl-play/casino/tables/perya/perya_table.tscn`. `perya_visual_builder.gd` binds the scene and retains only runtime dice actors, chip stacks, animations, and result effects. The Perya gameplay foundation remains intact in source: shared-wallet wagers, keypad value selection, multiple color bets, host-authoritative result/settlement, and multiplayer replication. The scene and physics remain visually/runtime unverified; Godot checks are pending.
 
 ## Last updated (2026-11-30; Perya hybrid visual redesign)

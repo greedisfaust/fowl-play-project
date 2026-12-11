@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
+
+[node name="InteractionLessons" type="Node"]
+
+[node name="Grab" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"grab"
+title = "Pick something up"
+instruction = "Aim at a nearby movable prop with a grab prompt and press {interact}. Keep it in your hands for the next step."
+tip = "Fixed scenery cannot be carried. You can also pick up a teammate while they are limp. If no prop is available here, skip this step."
+goal = 6
+completion_text = "You are carrying an object."
+
+[node name="Drop" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"drop"
+title = "Set it down"
+instruction = "While holding a prop, briefly tap and release {punch} to drop it."
+tip = "{punch} handles your carried object while your hands are full. When your hands are empty, it controls punches."
+goal = 7
+completion_text = "Object dropped."
+
+[node name="Throw" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"throw"
+title = "Throw a prop"
+instruction = "Grab a prop again with {interact}, face an open area, and hold {punch} for {throw_seconds} seconds. It throws automatically."
+tip = "Keep holding until the throw happens. Releasing early drops the object instead."
+goal = 8
+completion_text = "Throw practiced."
+
+[node name="Jab" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"jab"
+title = "Try a quick punch"
+instruction = "With empty hands, briefly tap and release {punch} to jab. Try it in open space."
+tip = "A quick punch reaches only nearby targets. You can practice the control without hitting a teammate."
+goal = 9
+completion_text = "Quick punch practiced."
+
+[node name="ChargedPunch" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"charge"
+title = "Charge a lunge"
+instruction = "With empty hands and clear space ahead, hold {punch} for {charge_seconds} seconds. The charged punch launches you forward automatically."
+tip = "A charged hit can knock a teammate limp. Limp players recover after a short time and can be carried with {interact}."
+goal = 10
+completion_text = "Charged punch practiced."
+
+[node name="Parry" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"parry"
+title = "Raise your guard"
+instruction = "With empty hands, press {parry} to open a short parry window. Watch your hands raise in front of you."
+tip = "Time a parry just before an incoming charged attack. It has a cooldown; wait before trying again. No opponent is needed for this practice."
+goal = 11
+completion_text = "Parry practiced."
