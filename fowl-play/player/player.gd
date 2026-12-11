@@ -1104,6 +1104,13 @@ func apply_combat_recoil(direction: Vector3, strength: float = 1.0) -> void:
 	if is_local_player:
 		_camera_presentation.call("add_impact", direction, bounded_strength, global_basis)
 
+func _get_mouse_sensitivity() -> float:
+	var settings: Node = get_node_or_null("/root/SettingsManager")
+	if is_instance_valid(settings):
+		return float(settings.get("mouse_sensitivity"))
+	return TUNING.MOUSE_SENSITIVITY
+
+
 func _rotate_view(mouse_delta: Vector2) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
@@ -1112,9 +1119,9 @@ func _rotate_view(mouse_delta: Vector2) -> void:
 	if is_limp:
 		_rotate_limp_view(mouse_delta)
 		return
-	rotate_y(-mouse_delta.x * TUNING.MOUSE_SENSITIVITY)
+	rotate_y(-mouse_delta.x * _get_mouse_sensitivity())
 	_pitch_radians = clampf(
-		_pitch_radians - mouse_delta.y * TUNING.MOUSE_SENSITIVITY,
+		_pitch_radians - mouse_delta.y * _get_mouse_sensitivity(),
 		deg_to_rad(-85.0),
 		deg_to_rad(85.0)
 	)
@@ -1122,12 +1129,12 @@ func _rotate_view(mouse_delta: Vector2) -> void:
 
 func _rotate_limp_view(mouse_delta: Vector2) -> void:
 	_limp_look_yaw = clampf(
-		_limp_look_yaw - mouse_delta.x * TUNING.MOUSE_SENSITIVITY,
+		_limp_look_yaw - mouse_delta.x * _get_mouse_sensitivity(),
 		-LIMP_LOOK_YAW_LIMIT,
 		LIMP_LOOK_YAW_LIMIT
 	)
 	_limp_look_pitch = clampf(
-		_limp_look_pitch - mouse_delta.y * TUNING.MOUSE_SENSITIVITY,
+		_limp_look_pitch - mouse_delta.y * _get_mouse_sensitivity(),
 		-LIMP_LOOK_PITCH_LIMIT,
 		LIMP_LOOK_PITCH_LIMIT
 	)
