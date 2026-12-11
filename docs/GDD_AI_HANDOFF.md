@@ -113,6 +113,19 @@ CasinoTableSpawner maps the six selected definitions to six editor-authored Mark
 
 **Development fallback:** CasinoTableSpawner has a single-table development fallback when the catalog is incomplete; this is not the normal six-table production run.
 
+## Current minigame summaries
+
+Use the dedicated game documents and current rule scripts for exact GDD tables. The following summaries are intentionally brief and code-grounded:
+
+- **Chicken Cross:** Up to four participants share a twelve-tile lane, but each chicken advances independently. Each tile entry has a host-generated failure chance. Players may cash out from Tile 1 onward; surviving Tile 12 auto-cashes out at 90x. A player leaving/disconnecting after start is auto-resolved at their current safe tile, or loses if they have not reached Tile 1. See `docs/CASINO_CHICKEN_CROSS.md`.
+- **Egg Plinko:** Each PLINKO press launches a separate egg wager using the latest confirmed shared team/table stake. The host resolves a path through pegs and a landing pocket; the thirteen-pocket schedule is symmetric from 24x at the outside to 0.4x at the center. Eggs already in flight retain their own stakes/outcomes. See `docs/CASINO_EGG_PLINKO.md`.
+- **Cluckpot:** One active slot-machine cabinet. Three reels show a single active center-row payline; Golden Chicken is wild. A confirmed wager starts the spin, and the host selects the outcome and settles the wager. Reel spin animation runs for approximately 4–6 seconds in the documented presentation. See `docs/CASINO_CLUCKPOT.md`.
+- **Perya Color Game:** Players select a chip amount, then place independent wagers on one or more of six colors (red, blue, yellow, green, white, pink). Three physical dice are rolled by host-authoritative physics. Payouts are gross: 0 matching dice = 0x, 1 = 2x, 2 = 3x, 3 = 4x. See `docs/CASINO_PERYA.md`.
+- **Eggsweeper:** Solo table round: one wager owner reveals tiles on a 6×5 board containing 12 golden eggs and 18 bombs. Each golden egg increases the gross-return multiplier; the owner may cash out after at least one egg. A bomb loses the wager and triggers the player's ragdoll lifecycle. Finding all 12 eggs auto-settles the maximum round return. See `fowl-play/casino/tables/eggsweeper/README.md`.
+- **Wheel of Fortune:** Multiple players can confirm individual stakes; one shared host-selected spin resolves all locked wagers. The rules script defines 32 segments with multipliers including 20x, 5x, 3x, 2x, 1.5x, 1x, 0.8x, 0.5x and 0x. Gross return includes stake. Read `fowl-play/casino/tables/wheel_of_fortune/wheel_of_fortune_rules.gd` for the exact per-segment array; do not copy old session-note multiplier summaries over the live source.
+
+The game-specific summaries above do not establish that all six games have passed a fresh full multiplayer playtest. Use their dedicated test runners and record observed results. Visual descriptions require screenshots or owner confirmation.
+
 ## 8. Table/wager lifecycle
 
 BaseTable is the common host-authoritative lifecycle controller. It handles proximity, participants, open/started round state, wallet calls, and cleanup integration. Game-specific scripts own each game's rules, outcome and presentation.
