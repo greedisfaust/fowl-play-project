@@ -191,9 +191,12 @@ func _on_host_pressed() -> void:
 	if not is_instance_valid(_network):
 		_show_error("NETWORK SERVICE IS UNAVAILABLE.")
 		return
+	# Reuse an existing host, or clear any stale/client session before hosting.
 	if _network.get("peer") != null:
-		_show_error("A SESSION IS ALREADY ACTIVE.")
-		return
+		if bool(_network.get("is_host")) and str(_network.get("status")) == "hosting":
+			_show_host_ready()
+			return
+		_network.call("shutdown")
 	_mode = "host_starting"
 	_clear_body()
 	_add_title("OPENING THE HOUSE")
