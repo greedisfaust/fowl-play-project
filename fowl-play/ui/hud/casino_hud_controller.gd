@@ -52,9 +52,6 @@ var _contributions: Dictionary = {}
 var _counted_wagers: Dictionary = {}
 var _current_contribution_day: int = 0
 var _contribution_list: VBoxContainer
-var _modifier_panel: PanelContainer
-var _blessed_label: Label
-var _watched_label: Label
 
 var _action_list: VBoxContainer
 var _action_rows: Dictionary = {}
@@ -430,33 +427,15 @@ func _build_runtime_hud_sections() -> void:
 		_timer_caption.add_theme_color_override("font_color", COLOR_MUTED)
 		top_center.add_child(_timer_caption)
 
-	# Translucent top-right status and contribution readouts.
-	_modifier_panel = _make_panel()
-	_modifier_panel.name = "ModifierStatusPanel"
-	_modifier_panel.anchor_left = 1.0
-	_modifier_panel.anchor_right = 1.0
-	_modifier_panel.offset_left = -360.0
-	_modifier_panel.offset_top = 28.0
-	_modifier_panel.offset_right = -30.0
-	_modifier_panel.offset_bottom = 94.0
-	add_child(_modifier_panel)
-	var modifier_stack: VBoxContainer = VBoxContainer.new()
-	modifier_stack.add_theme_constant_override("separation", 2)
-	modifier_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_modifier_panel.add_child(modifier_stack)
-	_blessed_label = _make_runtime_label("BLESSED   —", 14, HORIZONTAL_ALIGNMENT_LEFT, true)
-	_watched_label = _make_runtime_label("WATCHED  —", 14, HORIZONTAL_ALIGNMENT_LEFT, true)
-	modifier_stack.add_child(_blessed_label)
-	modifier_stack.add_child(_watched_label)
-
+	# Translucent top-right contribution readout.
 	var contribution_panel: PanelContainer = _make_panel()
 	contribution_panel.name = "ContributionPanel"
 	contribution_panel.anchor_left = 1.0
 	contribution_panel.anchor_right = 1.0
 	contribution_panel.offset_left = -360.0
-	contribution_panel.offset_top = 104.0
+	contribution_panel.offset_top = 28.0
 	contribution_panel.offset_right = -30.0
-	contribution_panel.offset_bottom = 292.0
+	contribution_panel.offset_bottom = 216.0
 	add_child(contribution_panel)
 	var contribution_root: VBoxContainer = VBoxContainer.new()
 	contribution_root.add_theme_constant_override("separation", 7)
@@ -773,14 +752,6 @@ func _show_announcement(message: String, text_color: Color = COLOR_TEXT, priorit
 		if is_instance_valid(entry):
 			entry.queue_free()
 	)
-
-func set_modifier_status(blessed_player: String, watched_player: String) -> void:
-	if not is_instance_valid(_modifier_panel):
-		return
-	_blessed_label.text = "BLESSED  —  %s" % blessed_player if not blessed_player.is_empty() else "BLESSED  —"
-	_watched_label.text = "WATCHED —  %s" % watched_player if not watched_player.is_empty() else "WATCHED —"
-	_modifier_panel.visible = true
-
 
 func _on_carry_started_for_prompt(_item: Node3D) -> void:
 	_refresh_action_prompt()
