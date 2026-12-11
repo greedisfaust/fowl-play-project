@@ -62,25 +62,40 @@ func _build_shell() -> void:
 	top_rule.offset_bottom = 50.0
 	add_child(top_rule)
 
+	# Keep the menu inside the usable viewport and allow vertical scrolling
+	# on smaller screens or pages with more content.
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	var panel_width: float = minf(PANEL_WIDTH, maxf(280.0, viewport_size.x - 40.0))
+	var content_margin: float = clampf(panel_width * 0.062, 16.0, 42.0)
+
+	var scroll := ScrollContainer.new()
+	scroll.name = "MenuScroll"
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_top = 64.0
+	scroll.offset_bottom = -42.0
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	add_child(scroll)
+
 	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	center.offset_top = 64.0
-	center.offset_bottom = -42.0
-	add_child(center)
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
 
 	var panel := PanelContainer.new()
 	panel.name = "MenuPanel"
-	panel.custom_minimum_size = Vector2(PANEL_WIDTH, 560.0)
+	panel.custom_minimum_size = Vector2(panel_width, 0.0)
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.025, 0.033, 0.040, 0.96)
 	panel_style.border_color = Color(0.47, 0.34, 0.18, 0.9)
 	panel_style.set_border_width_all(1)
 	panel_style.set_corner_radius_all(5)
-	panel_style.content_margin_left = 42.0
-	panel_style.content_margin_right = 42.0
-	panel_style.content_margin_top = 34.0
-	panel_style.content_margin_bottom = 34.0
+	panel_style.content_margin_left = content_margin
+	panel_style.content_margin_right = content_margin
+	panel_style.content_margin_top = minf(34.0, content_margin)
+	panel_style.content_margin_bottom = minf(34.0, content_margin)
 	panel.add_theme_stylebox_override("panel", panel_style)
 	center.add_child(panel)
 

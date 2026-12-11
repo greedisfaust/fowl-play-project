@@ -286,6 +286,10 @@ func _request_session(host_requested: bool, address: String) -> String:
 	if peer != null:
 		return "Already hosting or joining. Use net_disconnect first."
 	_switching_session = true
+	# Clear any previous failure before the deferred startup begins. The title
+	# screen polls this value, so leaving it as "failed" causes an instant
+	# false failure before start_host() has even run.
+	status = "starting"
 	_switch_session.call_deferred(host_requested, address)
 	return "Starting host; check net/status." if host_requested else "Joining %s; check net/status." % address
 
