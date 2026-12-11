@@ -281,10 +281,25 @@ func _on_join_pressed() -> void:
 	if not is_instance_valid(_network):
 		_show_error("NETWORK SERVICE IS UNAVAILABLE.")
 		return
-	var address: String = _address_input.text.strip_edges()
+	var entered_address: String = _address_input.text.strip_edges()
+	var address_parts: PackedStringArray = entered_address.split(":")
+	var address: String = address_parts[0] if not address_parts.is_empty() else ""
+	var requested_port: int = int(_network.get("port"))
+	if address_parts.size() == 2:
+		if not address_parts[1].is_valid_int():
+			_add_status("PORT MUST BE A NUMBER BETWEEN 1 AND 65535.", true)
+			return
+		requested_port = int(address_parts[1])
+	elif address_parts.size() > 2:
+		_add_status("ENTER AN IPv4 ADDRESS, OPTIONALLY FOLLOWED BY :PORT.", true)
+		return
 	if not address.is_valid_ip_address() or not address.contains("."):
 		_add_status("ENTER A VALID IPv4 ADDRESS.", true)
 		return
+	if requested_port < 1 or requested_port > 65535:
+		_add_status("PORT MUST BE A NUMBER BETWEEN 1 AND 65535.", true)
+		return
+	_network.set("port", requested_port)
 	_mode = "joining"
 	_clear_body()
 	_add_title("CONTACTING THE HOUSE")
