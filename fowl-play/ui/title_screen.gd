@@ -31,6 +31,16 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
+func _input(event: InputEvent) -> void:
+	if not _game_started or not event.is_action_pressed("ui_cancel") or event.is_echo():
+		return
+	get_viewport().set_input_as_handled()
+	if _mode == "playing":
+		_show_pause_menu()
+	elif _mode == "pause" or _mode == "settings" or _mode == "how_to_play":
+		_resume_game()
+
+
 func _process(_delta: float) -> void:
 	if _game_started or not is_instance_valid(_network):
 		return
@@ -336,7 +346,7 @@ func _show_how_to_play() -> void:
 	_add_guide_section(content, "04  BEAT THE QUOTA", "Every casino day has a money quota and a five-minute timer. The timer begins when the first player leaves the elevator. Reach the quota, then get the whole team back to the elevator before time runs out.")
 	_add_guide_section(content, "05  REST AND REPEAT", "Returning to the Apartment ends the casino day. Use the Apartment to regroup, then take the elevator back for the next day. Survive the ten-day contract and settle the debt.")
 	_add_guide_section(content, "06  WATCH YOUR BACK", "Q  Quick punch; hold Q to charge a stronger punch\nF  Parry an incoming punch\nYou can knock other players down, but a fight can cost your team precious time.")
-	_body.add_child(_make_button("BACK TO MENU", _show_main_menu))
+	_body.add_child(_make_button("BACK", _show_pause_menu if _game_started else _show_main_menu))
 
 
 func _add_guide_section(parent: VBoxContainer, heading: String, body: String) -> void:
@@ -381,7 +391,7 @@ func _show_settings() -> void:
 		_settings.call("reset_defaults")
 		_show_settings()
 	))
-	_body.add_child(_make_button("BACK TO MENU", _show_main_menu))
+	_body.add_child(_make_button("BACK", _show_pause_menu if _game_started else _show_main_menu))
 
 
 func _add_slider_row(label_text: String, initial: float, minimum: float, maximum: float, step: float, callback: Callable, format: String) -> void:
@@ -433,6 +443,37 @@ func _cancel_session() -> void:
 	if is_instance_valid(_network):
 		_network.call("shutdown")
 	_show_main_menu()
+
+
+func _show_pause_menu() -> void:
+	if not _game_started:
+		return
+	_mode = "pause"
+	visible = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	_clear_body()
+	_add_title("GAME PAUSED", "TAKE A BREATHER. THE HOUSE IS WAITING.")
+	_add_separator()
+	_body.add_child(_make_button("RESUME", _resume_game, true))
+	_body.add_child(_make_button("SETTINGS", _show_settings))
+	_body.add_child(_make_button("HOW TO PLAY", _show_how_to_play))
+	_body.add_child(_make_button("LEAVE SESSION", _leave_session))
+
+
+func _resume_game() -> void:
+	if not _game_started:
+		return
+	_mode = "playing"
+	visible = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+func _leave_session() -> void:
+	if is_instance_valid(_network):
+		_network.call("shutdown")
+	_game_started = false
+	_mode = "menu"
+	get_tree().reload_current_scene()
 
 
 func _start_game() -> void:
