@@ -189,7 +189,6 @@ assumptions for this overview:
 
 -   The specific roster of five minigames.
 -   The hit, stun, carry, and throw mechanics.
--   The Blessed and Cursed Watched Player system.
 -   The ten-day progression structure.
 -   The five-minute daily timer.
 -   Daily quota calculations and values.
