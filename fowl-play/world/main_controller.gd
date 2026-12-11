@@ -28,11 +28,13 @@ signal world_changed(previous_world: int, current_world: int)
 @export_range(0.0, 2.0, 0.05) var fade_duration_seconds: float = 0.35
 @export_range(0.0, 10.0, 0.1) var transition_hold_seconds: float = 3.0
 @export var fade_color: Color = Color.BLACK
+@export var wait_for_session_before_spawning: bool = false
 
 var active_world: int = World.APARTMENT
 var active_world_instance: Node3D = null
 var _has_active_world: bool = false
 var _transition_in_progress: bool = false
+var _game_started: bool = false
 
 var _world_root: Node3D
 var _players: Node3D
@@ -151,6 +153,14 @@ func _rpc_transition_to(destination: int) -> void:
 		return
 
 	await _perform_transition(destination, destination_scene)
+
+
+## Called by the title screen after the player has chosen offline, host, or join.
+func start_game() -> void:
+	if _game_started:
+		return
+	_game_started = true
+	_refresh_players_for_world.call_deferred()
 
 
 func get_active_world() -> Node3D:
@@ -391,7 +401,7 @@ func _spawn_connected_players(spawn_points: Node3D) -> void:
 
 
 func _can_spawn_players() -> bool:
-	if _network == null:
+	if _network == null or (wait_for_session_before_spawning and not _game_started):
 		return false
 	# A disconnected session still uses OfflineMultiplayerPeer. Allow the local
 	# player to respawn after leaving a host/client session instead of requiring
