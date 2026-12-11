@@ -1,11 +1,8 @@
-[gd_resource type="Resource" script_class="PropProfile" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="PropProfile" format=3 uid="uid://xor4te7772rw"]
 
-[ext_resource type="Script" path="res://props/prop_profile.gd" id="1_profile"]
+[ext_resource type="Script" uid="uid://bw1bicstmeec7" path="res://props/prop_profile.gd" id="1_profile"]
 
 [resource]
 script = ExtResource("1_profile")
-weight_class = 1
-pickup_allowed = true
 throwable = false
-size_class = &"medium"
 metadata/_custom_type_script = "uid://bw1bicstmeec7"

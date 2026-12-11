@@ -1,10 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dw8h7w6t0dp5e"]
 
-[ext_resource type="Script" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" uid="uid://c50iu56pdxafm" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
 
-[node name="InteractionLessons" type="Node"]
+[node name="InteractionLessons" type="Node" unique_id=1802865906]
 
-[node name="Grab" type="Node" parent="."]
+[node name="Grab" type="Node" parent="." unique_id=1940349437]
 script = ExtResource("1_lesson")
 lesson_id = &"grab"
 title = "Pick something up"
@@ -13,7 +13,7 @@ tip = "Fixed scenery cannot be carried. You can also pick up a teammate while th
 goal = 6
 completion_text = "You are carrying an object."
 
-[node name="Drop" type="Node" parent="."]
+[node name="Drop" type="Node" parent="." unique_id=1592931921]
 script = ExtResource("1_lesson")
 lesson_id = &"drop"
 title = "Set it down"
@@ -22,7 +22,7 @@ tip = "{punch} handles your carried object while your hands are full. When your 
 goal = 7
 completion_text = "Object dropped."
 
-[node name="Throw" type="Node" parent="."]
+[node name="Throw" type="Node" parent="." unique_id=718715840]
 script = ExtResource("1_lesson")
 lesson_id = &"throw"
 title = "Throw a prop"
@@ -31,7 +31,7 @@ tip = "Keep holding until the throw happens. Releasing early drops the object in
 goal = 8
 completion_text = "Throw practiced."
 
-[node name="Jab" type="Node" parent="."]
+[node name="Jab" type="Node" parent="." unique_id=1594424433]
 script = ExtResource("1_lesson")
 lesson_id = &"jab"
 title = "Try a quick punch"
@@ -40,7 +40,7 @@ tip = "A quick punch reaches only nearby targets. You can practice the control w
 goal = 9
 completion_text = "Quick punch practiced."
 
-[node name="ChargedPunch" type="Node" parent="."]
+[node name="ChargedPunch" type="Node" parent="." unique_id=2105857551]
 script = ExtResource("1_lesson")
 lesson_id = &"charge"
 title = "Charge a lunge"
@@ -49,7 +49,7 @@ tip = "A charged hit can knock a teammate limp. Limp players recover after a sho
 goal = 10
 completion_text = "Charged punch practiced."
 
-[node name="Parry" type="Node" parent="."]
+[node name="Parry" type="Node" parent="." unique_id=818870699]
 script = ExtResource("1_lesson")
 lesson_id = &"parry"
 title = "Raise your guard"

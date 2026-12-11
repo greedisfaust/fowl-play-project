@@ -17,7 +17,7 @@
 [ext_resource type="FontFile" uid="uid://ws0yv8acsgcw" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="15_5yqvx"]
 [ext_resource type="Shader" uid="uid://c4kdaasjbi04y" path="res://environment/kit/world_screen_glass.gdshader" id="16_edfn6"]
 [ext_resource type="PackedScene" uid="uid://4py8dov15dm8" path="res://environment/terminals/lobby_host_join_terminal.tscn" id="18_5yqvx"]
-[ext_resource type="Environment" path="res://world/casino/casino_night_environment.tres" id="18_dllni"]
+[ext_resource type="Environment" uid="uid://cjd1ee5474p4s" path="res://world/casino/casino_night_environment.tres" id="18_dllni"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6x7u6"]
 albedo_color = Color(0.16, 0.17, 0.18, 1)
@@ -14665,107 +14665,107 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.
 [node name="HallwayVoid" type="Node3D" parent="." unique_id=895245131]
 script = ExtResource("4_a7ve1")
 
-[node name="_GeneratedHallwayVoid" type="Node3D" parent="HallwayVoid" unique_id=108624207]
+[node name="_GeneratedHallwayVoid" type="Node3D" parent="HallwayVoid" unique_id=76562009]
 
-[node name="DarknessLayer_1" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=257289303]
+[node name="DarknessLayer_1" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=592766765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 4.6684213)
 material_override = SubResource("StandardMaterial3D_5yqvx")
 mesh = SubResource("QuadMesh_edfn6")
 
-[node name="DarknessLayer_2" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1936502570]
+[node name="DarknessLayer_2" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=198246046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 5.336842)
 material_override = SubResource("StandardMaterial3D_uywtx")
 mesh = SubResource("QuadMesh_mw8wp")
 
-[node name="DarknessLayer_3" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1614659376]
+[node name="DarknessLayer_3" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=887632078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 6.0052633)
 material_override = SubResource("StandardMaterial3D_dllni")
 mesh = SubResource("QuadMesh_at8p0")
 
-[node name="DarknessLayer_4" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=2101673964]
+[node name="DarknessLayer_4" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1388926630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 6.673684)
 material_override = SubResource("StandardMaterial3D_stfis")
 mesh = SubResource("QuadMesh_r01uk")
 
-[node name="DarknessLayer_5" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=22681945]
+[node name="DarknessLayer_5" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1014501270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 7.3421054)
 material_override = SubResource("StandardMaterial3D_xafkr")
 mesh = SubResource("QuadMesh_42tfj")
 
-[node name="DarknessLayer_6" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=25736150]
+[node name="DarknessLayer_6" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1108399832]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 8.010527)
 material_override = SubResource("StandardMaterial3D_d6kli")
 mesh = SubResource("QuadMesh_643vs")
 
-[node name="DarknessLayer_7" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=748521959]
+[node name="DarknessLayer_7" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1091089120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 8.678947)
 material_override = SubResource("StandardMaterial3D_elyep")
 mesh = SubResource("QuadMesh_amvb0")
 
-[node name="DarknessLayer_8" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=2110738147]
+[node name="DarknessLayer_8" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1813738472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 9.347368)
 material_override = SubResource("StandardMaterial3D_0x6re")
 mesh = SubResource("QuadMesh_xtbes")
 
-[node name="DarknessLayer_9" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=343752083]
+[node name="DarknessLayer_9" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1138178107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 10.015789)
 material_override = SubResource("StandardMaterial3D_3c703")
 mesh = SubResource("QuadMesh_g5yma")
 
-[node name="DarknessLayer_10" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=228836210]
+[node name="DarknessLayer_10" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=2043527812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 10.684211)
 material_override = SubResource("StandardMaterial3D_t3pci")
 mesh = SubResource("QuadMesh_pru5a")
 
-[node name="DarknessLayer_11" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1132041494]
+[node name="DarknessLayer_11" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1196172574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 11.352632)
 material_override = SubResource("StandardMaterial3D_a3wwf")
 mesh = SubResource("QuadMesh_dnrk0")
 
-[node name="DarknessLayer_12" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=865737582]
+[node name="DarknessLayer_12" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=168369790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 12.021052)
 material_override = SubResource("StandardMaterial3D_m2rk0")
 mesh = SubResource("QuadMesh_gkxex")
 
-[node name="DarknessLayer_13" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1642025690]
+[node name="DarknessLayer_13" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1944421299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 12.689474)
 material_override = SubResource("StandardMaterial3D_jxexd")
 mesh = SubResource("QuadMesh_b8dei")
 
-[node name="DarknessLayer_14" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=594659549]
+[node name="DarknessLayer_14" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=352475785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 13.357895)
 material_override = SubResource("StandardMaterial3D_8gn31")
 mesh = SubResource("QuadMesh_g5xaw")
 
-[node name="DarknessLayer_15" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1777727992]
+[node name="DarknessLayer_15" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=2031472660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 14.026316)
 material_override = SubResource("StandardMaterial3D_5dchk")
 mesh = SubResource("QuadMesh_ksesy")
 
-[node name="DarknessLayer_16" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1995793336]
+[node name="DarknessLayer_16" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=2020339322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 14.6947365)
 material_override = SubResource("StandardMaterial3D_hs8vy")
 mesh = SubResource("QuadMesh_ro0io")
 
-[node name="DarknessLayer_17" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=597023514]
+[node name="DarknessLayer_17" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=688727967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 15.363158)
 material_override = SubResource("StandardMaterial3D_n4181")
 mesh = SubResource("QuadMesh_4ia4l")
 
-[node name="DarknessLayer_18" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1055590003]
+[node name="DarknessLayer_18" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=455803020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 16.031578)
 material_override = SubResource("StandardMaterial3D_cl1ni")
 mesh = SubResource("QuadMesh_5aomp")
 
-[node name="EndlessBlack" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1718572849]
+[node name="EndlessBlack" type="MeshInstance3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1581347461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 16.7)
 material_override = SubResource("StandardMaterial3D_hxtfu")
 mesh = SubResource("QuadMesh_aeb47")
 
-[node name="InvisibleVoidBarrier" type="StaticBody3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=1311783611]
+[node name="InvisibleVoidBarrier" type="StaticBody3D" parent="HallwayVoid/_GeneratedHallwayVoid" unique_id=820780938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 2, 16.82)
 
-[node name="@CollisionShape3D@58930" type="CollisionShape3D" parent="HallwayVoid/_GeneratedHallwayVoid/InvisibleVoidBarrier" unique_id=899930129]
+[node name="@CollisionShape3D@21136" type="CollisionShape3D" parent="HallwayVoid/_GeneratedHallwayVoid/InvisibleVoidBarrier" unique_id=1919384787]
 shape = SubResource("BoxShape3D_0fcil")
 
 [node name="LobbyDevices" type="Node3D" parent="." unique_id=1827874865]
@@ -14786,48 +14786,34 @@ material_override = SubResource("StandardMaterial3D_1yhtf")
 [node name="RightArmor" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/InnerArmor" parent_id_path=PackedInt32Array(70243720, 1276401181, 1934588388) index="3" unique_id=978561599]
 material_override = SubResource("StandardMaterial3D_un7sl")
 
-[node name="LeftVent" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails" parent_id_path=PackedInt32Array(70243720, 1276401181, 626883711) index="0" unique_id=622792050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1694, 0, 0.02)
-
-[node name="Vent1" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" index="0" unique_id=750534057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42666665, 0)
+[node name="Vent1" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 622792050) index="0" unique_id=750534057]
 mesh = SubResource("BoxMesh_m7feo")
 
-[node name="Vent2" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" index="1" unique_id=621629105]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21333332, 0)
+[node name="Vent2" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 622792050) index="1" unique_id=621629105]
 mesh = SubResource("BoxMesh_j8h3w")
 
-[node name="Vent3" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" index="2" unique_id=906315242]
+[node name="Vent3" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 622792050) index="2" unique_id=906315242]
 mesh = SubResource("BoxMesh_hx423")
 
-[node name="Vent4" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" index="3" unique_id=932069470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21333332, 0)
+[node name="Vent4" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 622792050) index="3" unique_id=932069470]
 mesh = SubResource("BoxMesh_spben")
 
-[node name="Vent5" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" index="4" unique_id=1688231557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42666665, 0)
+[node name="Vent5" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/LeftVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 622792050) index="4" unique_id=1688231557]
 mesh = SubResource("BoxMesh_nnhib")
 
-[node name="RightVent" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails" parent_id_path=PackedInt32Array(70243720, 1276401181, 626883711) index="1" unique_id=88088852]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1694, 0, 0.02)
-
-[node name="Vent6" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" index="0" unique_id=588788927]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42666665, 0)
+[node name="Vent6" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 88088852) index="0" unique_id=588788927]
 mesh = SubResource("BoxMesh_p03wd")
 
-[node name="Vent7" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" index="1" unique_id=2034216986]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21333332, 0)
+[node name="Vent7" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 88088852) index="1" unique_id=2034216986]
 mesh = SubResource("BoxMesh_xbyda")
 
-[node name="Vent8" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" index="2" unique_id=1469080913]
+[node name="Vent8" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 88088852) index="2" unique_id=1469080913]
 mesh = SubResource("BoxMesh_60wyd")
 
-[node name="Vent9" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" index="3" unique_id=1029671947]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21333332, 0)
+[node name="Vent9" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 88088852) index="3" unique_id=1029671947]
 mesh = SubResource("BoxMesh_nx4g8")
 
-[node name="Vent10" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" index="4" unique_id=1561835074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42666665, 0)
+[node name="Vent10" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/SideDetails/RightVent" parent_id_path=PackedInt32Array(70243720, 1276401181, 88088852) index="4" unique_id=1561835074]
 mesh = SubResource("BoxMesh_kbxps")
 
 [node name="PanelBody" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/ControlPanel" parent_id_path=PackedInt32Array(70243720, 1276401181, 580430552) index="0" unique_id=2013980107]
@@ -14851,26 +14837,22 @@ material_override = SubResource("StandardMaterial3D_i40ur")
 mesh = SubResource("BoxMesh_qpfio")
 
 [node name="EngravedText" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/ControlPanel/IdentificationPlate" parent_id_path=PackedInt32Array(70243720, 1276401181, 1224424019) index="1" unique_id=129356557]
-transform = Transform3D(16384, 0, 0, 0, 16384, 0, 0, 0, 16384, 0.54, 0, 0.049)
+transform = Transform3D(32768, 0, 0, 0, 32768, 0, 0, 0, 32768, 0.54, 0, 0.049)
 mesh = SubResource("TextMesh_nektu")
 
 [node name="TopLeftFastener" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/Fasteners" parent_id_path=PackedInt32Array(70243720, 1276401181, 892892411) index="0" unique_id=357282570]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2.0792, 1.1276, 0.085)
 material_override = SubResource("StandardMaterial3D_x5hja")
 mesh = SubResource("CylinderMesh_owvmt")
 
 [node name="TopRightFastener" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/Fasteners" parent_id_path=PackedInt32Array(70243720, 1276401181, 892892411) index="1" unique_id=870569978]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2.0792, 1.1276, 0.085)
 material_override = SubResource("StandardMaterial3D_u658y")
 mesh = SubResource("CylinderMesh_eoikn")
 
 [node name="BottomLeftFastener" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/Fasteners" parent_id_path=PackedInt32Array(70243720, 1276401181, 892892411) index="2" unique_id=1480906850]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2.0792, -1.1276, 0.085)
 material_override = SubResource("StandardMaterial3D_lsqeb")
 mesh = SubResource("CylinderMesh_0p6q7")
 
 [node name="BottomRightFastener" parent="LobbyDevices/RegistrationTerminal/Housing/Chassis/Fasteners" parent_id_path=PackedInt32Array(70243720, 1276401181, 892892411) index="3" unique_id=1078629511]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2.0792, -1.1276, 0.085)
 material_override = SubResource("StandardMaterial3D_oirqg")
 mesh = SubResource("CylinderMesh_5geqw")
 

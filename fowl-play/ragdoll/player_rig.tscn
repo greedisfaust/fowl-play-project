@@ -852,6 +852,7 @@ bones/0/enabled = true
 bones/0/position = Vector3(0, 0.120000005, 0)
 bones/0/rotation = Quaternion(0, 0, 0, 1)
 bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/name = "Spine"
 bones/1/parent = 0
 bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
@@ -859,6 +860,7 @@ bones/1/enabled = true
 bones/1/position = Vector3(0, 0.14, 0)
 bones/1/rotation = Quaternion(0, 0, 0, 1)
 bones/1/scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
 bones/2/name = "Chest"
 bones/2/parent = 1
 bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
@@ -866,6 +868,7 @@ bones/2/enabled = true
 bones/2/position = Vector3(0, 0.18, 0)
 bones/2/rotation = Quaternion(0, 0, 0, 1)
 bones/2/scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
 bones/3/name = "Neck"
 bones/3/parent = 2
 bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
@@ -873,6 +876,7 @@ bones/3/enabled = true
 bones/3/position = Vector3(0, 0.19, 0)
 bones/3/rotation = Quaternion(0, 0, 0, 1)
 bones/3/scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
 bones/4/name = "Head"
 bones/4/parent = 3
 bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
@@ -880,6 +884,7 @@ bones/4/enabled = true
 bones/4/position = Vector3(0, 0.06, 0)
 bones/4/rotation = Quaternion(0, 0, 0, 1)
 bones/4/scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
 bones/5/name = "UpperArm_L"
 bones/5/parent = 2
 bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0.13, 0)
@@ -887,6 +892,7 @@ bones/5/enabled = true
 bones/5/position = Vector3(0.21, 0.13, 0)
 bones/5/rotation = Quaternion(0, 0, 0, 1)
 bones/5/scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
 bones/6/name = "Forearm_L"
 bones/6/parent = 5
 bones/6/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0, 0)
@@ -894,6 +900,7 @@ bones/6/enabled = true
 bones/6/position = Vector3(0.28, 0, 0)
 bones/6/rotation = Quaternion(0, 0, 0, 1)
 bones/6/scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
 bones/7/name = "Hand_L"
 bones/7/parent = 6
 bones/7/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0)
@@ -901,6 +908,7 @@ bones/7/enabled = true
 bones/7/position = Vector3(0.25, 0, 0)
 bones/7/rotation = Quaternion(0, 0, 0, 1)
 bones/7/scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
 bones/8/name = "UpperArm_R"
 bones/8/parent = 2
 bones/8/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.13, 0)
@@ -908,6 +916,7 @@ bones/8/enabled = true
 bones/8/position = Vector3(-0.21, 0.13, 0)
 bones/8/rotation = Quaternion(0, 0, 0, 1)
 bones/8/scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
 bones/9/name = "Forearm_R"
 bones/9/parent = 8
 bones/9/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0, 0)
@@ -915,6 +924,7 @@ bones/9/enabled = true
 bones/9/position = Vector3(-0.28, 0, 0)
 bones/9/rotation = Quaternion(0, 0, 0, 1)
 bones/9/scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
 bones/10/name = "Hand_R"
 bones/10/parent = 9
 bones/10/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0)
@@ -922,6 +932,7 @@ bones/10/enabled = true
 bones/10/position = Vector3(-0.25, 0, 0)
 bones/10/rotation = Quaternion(0, 0, 0, 1)
 bones/10/scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
 bones/11/name = "Thigh_L"
 bones/11/parent = 0
 bones/11/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.04, 0)
@@ -929,6 +940,7 @@ bones/11/enabled = true
 bones/11/position = Vector3(0.1, -0.04, 0)
 bones/11/rotation = Quaternion(0, 0, 0, 1)
 bones/11/scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
 bones/12/name = "Shin_L"
 bones/12/parent = 11
 bones/12/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, -0.02)
@@ -936,6 +948,7 @@ bones/12/enabled = true
 bones/12/position = Vector3(0, -0.42, -0.02)
 bones/12/rotation = Quaternion(0, 0, 0, 1)
 bones/12/scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
 bones/13/name = "Foot_L"
 bones/13/parent = 12
 bones/13/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0.02)
@@ -943,6 +956,7 @@ bones/13/enabled = true
 bones/13/position = Vector3(0, -0.42, 0.02)
 bones/13/rotation = Quaternion(0, 0, 0, 1)
 bones/13/scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
 bones/14/name = "Thigh_R"
 bones/14/parent = 0
 bones/14/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.04, 0)
@@ -950,6 +964,7 @@ bones/14/enabled = true
 bones/14/position = Vector3(-0.1, -0.04, 0)
 bones/14/rotation = Quaternion(0, 0, 0, 1)
 bones/14/scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
 bones/15/name = "Shin_R"
 bones/15/parent = 14
 bones/15/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, -0.02)
@@ -957,6 +972,7 @@ bones/15/enabled = true
 bones/15/position = Vector3(0, -0.42, -0.02)
 bones/15/rotation = Quaternion(0, 0, 0, 1)
 bones/15/scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
 bones/16/name = "Foot_R"
 bones/16/parent = 15
 bones/16/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0.02)
@@ -964,9 +980,9 @@ bones/16/enabled = true
 bones/16/position = Vector3(0, -0.42, 0.02)
 bones/16/rotation = Quaternion(0, 0, 0, 1)
 bones/16/scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
 
 [node name="PelvisAttachment" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1737048905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.120000005, 0)
 bone_name = "Hips"
 bone_idx = 0
 
@@ -974,7 +990,6 @@ bone_idx = 0
 mesh = SubResource("BoxMesh_j13iq")
 
 [node name="AbdomenAttachment" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1981162043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
 bone_name = "Spine"
 bone_idx = 1
 
@@ -983,7 +998,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 mesh = SubResource("BoxMesh_hfbtv")
 
 [node name="ChestAttachment" type="BoneAttachment3D" parent="Skeleton3D" unique_id=809366856]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
 bone_name = "Chest"
 bone_idx = 2
 
@@ -998,7 +1012,6 @@ polygon = PackedVector2Array(-0.145, -0.11, 0.145, -0.11, 0.22, 0.09, 0.22, 0.14
 depth = 0.24
 
 [node name="NeckAttachment" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1021113090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 0)
 bone_name = "Neck"
 bone_idx = 3
 
@@ -1007,7 +1020,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="HeadAttachment" type="BoneAttachment3D" parent="Skeleton3D" unique_id=2104552313]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69, 0)
 bone_name = "Head"
 bone_idx = 4
 
@@ -1033,7 +1045,6 @@ pixel_size = 0.0001
 texture = ExtResource("1_hfbtv")
 
 [node name="UpperArmAttachment_L" type="BoneAttachment3D" parent="Skeleton3D" unique_id=811616484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0.57, 0)
 bone_name = "UpperArm_L"
 bone_idx = 5
 
@@ -1042,7 +1053,6 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.14
 mesh = SubResource("CapsuleMesh_w84yk")
 
 [node name="ForearmAttachment_L" type="BoneAttachment3D" parent="Skeleton3D" unique_id=628518846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 0.57, 0)
 bone_name = "Forearm_L"
 bone_idx = 6
 
@@ -1051,7 +1061,6 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.14
 mesh = SubResource("CapsuleMesh_j13iq")
 
 [node name="UpperArmAttachment_R" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1292866239]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.57, 0)
 bone_name = "UpperArm_R"
 bone_idx = 8
 
@@ -1060,7 +1069,6 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.1
 mesh = SubResource("CapsuleMesh_hfbtv")
 
 [node name="ForearmAttachment_R" type="BoneAttachment3D" parent="Skeleton3D" unique_id=236525658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.57, 0)
 bone_name = "Forearm_R"
 bone_idx = 9
 
@@ -1069,7 +1077,6 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.1
 mesh = SubResource("CapsuleMesh_nb3rn")
 
 [node name="HandAttachment_L" type="BoneAttachment3D" parent="Skeleton3D" unique_id=447262926]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.57, 0)
 bone_name = "Hand_L"
 bone_idx = 7
 
@@ -1080,11 +1087,7 @@ transform = Transform3D(-1.3113417e-08, 0, -0.3, 0, 0.3, 0, 0.3, 0, -1.3113417e-
 world_mode = true
 point_thumb_root_degrees = Vector3(-10, -40, 0)
 
-[node name="Forearm" parent="Skeleton3D/HandAttachment_L/HandMount_L/Hand/PoseRoot" parent_id_path=PackedInt32Array(1049811483, 171550106) index="8" unique_id=1985700725]
-visible = false
-
 [node name="HandAttachment_R" type="BoneAttachment3D" parent="Skeleton3D" unique_id=574582018]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.57, 0)
 bone_name = "Hand_R"
 bone_idx = 10
 
@@ -1094,11 +1097,7 @@ bone_idx = 10
 transform = Transform3D(1.3113417e-08, 0, 0.3, 0, 0.3, 0, 0.3, 0, -1.3113417e-08, -0.11, 0, 0)
 world_mode = true
 
-[node name="Forearm" parent="Skeleton3D/HandAttachment_R/HandMount_R/Hand/PoseRoot" parent_id_path=PackedInt32Array(192304051, 171550106) index="8" unique_id=1985700725]
-visible = false
-
 [node name="ThighAttachment_L" type="BoneAttachment3D" parent="Skeleton3D" unique_id=864841555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.080000006, 0)
 bone_name = "Thigh_L"
 bone_idx = 11
 
@@ -1107,7 +1106,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, -0.01)
 mesh = SubResource("CapsuleMesh_c1sh1")
 
 [node name="ShinAttachment_L" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1826324324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.33999997, -0.02)
 bone_name = "Shin_L"
 bone_idx = 12
 
@@ -1120,7 +1118,6 @@ transform = Transform3D(1, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0, -0.0039556
 mesh = SubResource("SphereMesh_d0u6y")
 
 [node name="FootAttachment_L" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1168091043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.76, 0)
 bone_name = "Foot_L"
 bone_idx = 13
 
@@ -1135,7 +1132,6 @@ polygon = PackedVector2Array(-0.05, -0.1, 0.2, -0.1, 0.2, -0.055, 0.16, -0.025, 
 depth = 0.18
 
 [node name="ThighAttachment_R" type="BoneAttachment3D" parent="Skeleton3D" unique_id=8700595]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.080000006, 0)
 bone_name = "Thigh_R"
 bone_idx = 14
 
@@ -1144,7 +1140,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, -0.01)
 mesh = SubResource("CapsuleMesh_p78nw")
 
 [node name="ShinAttachment_R" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1634705878]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.33999997, -0.02)
 bone_name = "Shin_R"
 bone_idx = 15
 
@@ -1157,7 +1152,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.004, 0.018)
 mesh = SubResource("SphereMesh_57qmd")
 
 [node name="FootAttachment_R" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1190537780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.76, 0)
 bone_name = "Foot_R"
 bone_idx = 16
 

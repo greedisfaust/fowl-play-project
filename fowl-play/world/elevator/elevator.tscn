@@ -991,7 +991,7 @@ size = Vector2i(1280, 712)
 
 [node name="ScreenText" parent="InteriorDetails/SlimWorldScreen/WorldScreen/SubViewport" index="0" unique_id=374298792]
 material = SubResource("ShaderMaterial_8gmu5")
-terminal_font_size = 54
+terminal_font_size = 64
 content_padding_ratio = 0.7
 
 [node name="MainBody" parent="InteriorDetails/SlimWorldScreen/Chassis" parent_id_path=PackedInt32Array(1216012003, 1959559203) index="0" unique_id=445705412]

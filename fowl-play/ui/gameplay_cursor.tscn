@@ -1,11 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bsnsl8763rgk8"]
 
-[ext_resource type="Script" path="res://ui/gameplay_cursor.gd" id="1_cursor"]
+[ext_resource type="Script" uid="uid://dywqai5la6116" path="res://ui/gameplay_cursor.gd" id="1_cursor"]
 
-[node name="GameplayCursor" type="CanvasLayer"]
+[node name="GameplayCursor" type="CanvasLayer" unique_id=1378244274]
 layer = 10
 
-[node name="CursorDisplay" type="Control" parent="."]
+[node name="CursorDisplay" type="Control" parent="." unique_id=594321301]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

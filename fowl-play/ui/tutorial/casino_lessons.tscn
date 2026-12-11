@@ -1,10 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cprq5i2umvf2b"]
 
-[ext_resource type="Script" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" uid="uid://c50iu56pdxafm" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
 
-[node name="CasinoLessons" type="Node"]
+[node name="CasinoLessons" type="Node" unique_id=1594324424]
 
-[node name="Lobby" type="Node" parent="."]
+[node name="Lobby" type="Node" parent="." unique_id=765267686]
 script = ExtResource("1_lesson")
 lesson_id = &"lobby"
 title = "Get your team ready"
@@ -12,7 +12,7 @@ instruction = "You can play alone or use the apartment's MULTIPLAYER terminal to
 tip = "On the multiplayer screen, Up / Down selects an option and Enter confirms it. Close the terminal when you are ready to move."
 completion_text = "Ready to gather the team."
 
-[node name="SharedWallet" type="Node" parent="."]
+[node name="SharedWallet" type="Node" parent="." unique_id=739586219]
 script = ExtResource("1_lesson")
 lesson_id = &"wallet"
 title = "One team, one wallet"
@@ -20,7 +20,7 @@ instruction = "Everyone bets from the same shared wallet. Wagers reduce the avai
 tip = "CONFIRM has a different role at each game. Read its table instructions before betting. This guide does not pause the day or provide separate practice money."
 completion_text = "Shared wallet explained."
 
-[node name="EnterCasino" type="Node" parent="."]
+[node name="EnterCasino" type="Node" parent="." unique_id=1242034502]
 script = ExtResource("1_lesson")
 lesson_id = &"casino"
 title = "Take the elevator"
@@ -29,7 +29,7 @@ tip = "Once the casino day starts, its timer keeps running while you read. You c
 goal = 12
 completion_text = "You reached the casino."
 
-[node name="Perya" type="Node" parent="."]
+[node name="Perya" type="Node" parent="." unique_id=906645600]
 script = ExtResource("1_lesson")
 lesson_id = &"perya"
 title = "Perya: choose a color"
@@ -37,7 +37,7 @@ instruction = "Use the keypad to enter a chip value, then press CONFIRM. Aim at 
 tip = "CONFIRM only selects the chip value here. Color presses spend the shared funds; ROLL locks the bets. Matching dice determine the return."
 completion_text = "Perya controls explained."
 
-[node name="ChickenCross" type="Node" parent="."]
+[node name="ChickenCross" type="Node" parent="." unique_id=1742055302]
 script = ExtResource("1_lesson")
 lesson_id = &"chicken_cross"
 title = "Chicken Cross: cross or cash out"
@@ -45,7 +45,7 @@ instruction = "Enter a wager on the keypad and press CONFIRM. Press CROSS to beg
 tip = "Every crossing is a risk. A crash loses the wager. If this game is not on the current casino floor, continue to the next card."
 completion_text = "Chicken Cross controls explained."
 
-[node name="EggPlinko" type="Node" parent="."]
+[node name="EggPlinko" type="Node" parent="." unique_id=203634565]
 script = ExtResource("1_lesson")
 lesson_id = &"egg_plinko"
 title = "Egg Plinko: drop an egg"
@@ -53,7 +53,7 @@ instruction = "Enter an amount on the keypad and press CONFIRM to select the boa
 tip = "Every PLINKO press launches a separately paid egg. The selected launch value is shared at the board. Continue if this game is not available here."
 completion_text = "Egg Plinko controls explained."
 
-[node name="Cluckpot" type="Node" parent="."]
+[node name="Cluckpot" type="Node" parent="." unique_id=1818504902]
 script = ExtResource("1_lesson")
 lesson_id = &"cluckpot"
 title = "Cluckpot: spin the reels"
@@ -61,7 +61,7 @@ instruction = "Enter a wager on the machine's keypad and press CONFIRM. This imm
 tip = "Pressing CONFIRM again with an empty keypad repeats your saved wager and buys another spin. Continue if this game is not available here."
 completion_text = "Cluckpot controls explained."
 
-[node name="PlaceWager" type="Node" parent="."]
+[node name="PlaceWager" type="Node" parent="." unique_id=914288095]
 script = ExtResource("1_lesson")
 lesson_id = &"wager"
 title = "Try one small wager"
@@ -70,7 +70,7 @@ tip = "This uses your team's actual in-game wallet. Coordinate with them, or cho
 goal = 13
 completion_text = "Your wager was accepted."
 
-[node name="DayGoal" type="Node" parent="."]
+[node name="DayGoal" type="Node" parent="." unique_id=618248991]
 script = ExtResource("1_lesson")
 lesson_id = &"day_goal"
 title = "Meet the quota and make it home"

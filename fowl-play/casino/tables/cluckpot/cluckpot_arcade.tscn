@@ -1,10 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bk7ns4v6wpm86"]
 
-[ext_resource type="PackedScene" path="res://casino/tables/cluckpot/cluckpot_machine.tscn" id="1_machine"]
+[ext_resource type="PackedScene" uid="uid://bmud12algrpvp" path="res://casino/tables/cluckpot/cluckpot_machine.tscn" id="1_machine"]
 
-[node name="CluckpotArcade" type="Node3D"]
+[node name="CluckpotArcade" type="Node3D" unique_id=838369605]
 
-[node name="Cluckpot_01" parent="." instance=ExtResource("1_machine")]
-table_id = "cluckpot_01"
-machine_number = 1
-position = Vector3(0, 0, 0)
+[node name="Cluckpot_01" parent="." unique_id=876393752 instance=ExtResource("1_machine")]

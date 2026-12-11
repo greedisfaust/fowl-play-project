@@ -19,7 +19,7 @@ albedo_color = Color(0.09803922, 0.101960786, 0.11372549, 1)
 metallic = 0.25
 roughness = 0.32
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_b0q1i"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_gdpjg"]
 _surfaces = [{
 "aabb": AABB(-0.06, -0.0225, -0.06, 0.12, 0.045, 0.12),
 "format": 34359738375,
@@ -38,7 +38,7 @@ emission_enabled = true
 emission = Color(1, 0.8352941, 0.5411765, 1)
 emission_energy_multiplier = 1.3
 
-[sub_resource type="TextMesh" id="TextMesh_b0q1i"]
+[sub_resource type="TextMesh" id="TextMesh_txhor"]
 material = SubResource("StandardMaterial3D_1ca6i")
 font = ExtResource("3_gdpjg")
 font_size = 64
@@ -118,7 +118,7 @@ material = SubResource("StandardMaterial3D_txhor")
 size = Vector3(0.002, 0.002, 0.14)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(0.15, 0.10, 0.15)
+size = Vector3(0.15, 0.1, 0.15)
 
 [node name="TerminalButton" type="Node3D" unique_id=354275653 node_paths=PackedStringArray("button_key", "interactable")]
 script = ExtResource("1_b0q1i")
@@ -134,12 +134,12 @@ mesh = SubResource("BoxMesh_to3h0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047, 0)
 
 [node name="KeyMesh" type="MeshInstance3D" parent="Visuals/ButtonKey" unique_id=1470809806]
-mesh = SubResource("ArrayMesh_b0q1i")
+mesh = SubResource("ArrayMesh_gdpjg")
 script = ExtResource("1_uuisg")
 
 [node name="ButtonLabel" type="MeshInstance3D" parent="Visuals/ButtonKey" unique_id=654358772]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.033, 0)
-mesh = SubResource("TextMesh_b0q1i")
+mesh = SubResource("TextMesh_txhor")
 
 [node name="Bezel_Front" type="MeshInstance3D" parent="Visuals" unique_id=1931341464]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0.066)

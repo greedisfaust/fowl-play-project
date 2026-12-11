@@ -1,10 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c7fhao3jeyug"]
 
-[ext_resource type="Script" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
+[ext_resource type="Script" uid="uid://c50iu56pdxafm" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
 
-[node name="MovementLessons" type="Node"]
+[node name="MovementLessons" type="Node" unique_id=544656135]
 
-[node name="LookAround" type="Node" parent="."]
+[node name="LookAround" type="Node" parent="." unique_id=448597844]
 script = ExtResource("1_lesson")
 lesson_id = &"look"
 title = "Look around"
@@ -14,7 +14,7 @@ goal = 1
 target_amount = 0.5
 completion_text = "You can look around."
 
-[node name="Walk" type="Node" parent="."]
+[node name="Walk" type="Node" parent="." unique_id=255934130]
 script = ExtResource("1_lesson")
 lesson_id = &"move"
 title = "Move through the room"
@@ -24,7 +24,7 @@ goal = 2
 target_amount = 3.0
 completion_text = "Movement practiced."
 
-[node name="Sprint" type="Node" parent="."]
+[node name="Sprint" type="Node" parent="." unique_id=1015615642]
 script = ExtResource("1_lesson")
 lesson_id = &"sprint"
 title = "Pick up the pace"
@@ -34,7 +34,7 @@ goal = 3
 target_amount = 2.0
 completion_text = "Sprint practiced."
 
-[node name="Jump" type="Node" parent="."]
+[node name="Jump" type="Node" parent="." unique_id=1358816531]
 script = ExtResource("1_lesson")
 lesson_id = &"jump"
 title = "Take a jump"
@@ -43,7 +43,7 @@ tip = "Releasing {jump} early makes a shorter jump. You can move while airborne.
 goal = 4
 completion_text = "Jump practiced."
 
-[node name="Focus" type="Node" parent="."]
+[node name="Focus" type="Node" parent="." unique_id=1007760858]
 script = ExtResource("1_lesson")
 lesson_id = &"focus"
 title = "Find something to interact with"
