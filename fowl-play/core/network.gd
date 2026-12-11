@@ -144,13 +144,34 @@ func start_host() -> Error:
 	if peer != null:
 		_debug_warn("Rejected host start: network already started")
 		return ERR_ALREADY_IN_USE
-	peer = ENetMultiplayerPeer.new()
-	var error: Error = peer.create_server(port, TUNING.MAX_PLAYERS - 1)
-	if error != OK:
-		peer = null
+
+	# The default LAN port may already be occupied by another process or an
+	# older game instance. Try a short consecutive range and publish the port
+	# that actually succeeded so clients can connect to the right endpoint.
+	var requested_port: int = clampi(port, 1, 65535)
+	var last_error: Error = ERR_CANT_CREATE
+	var selected_port: int = 0
+	var end_port: int = mini(requested_port + 5, 65536)
+	for candidate_port: int in range(requested_port, end_port):
+		var candidate_peer := ENetMultiplayerPeer.new()
+		var create_error: Error = candidate_peer.create_server(candidate_port, TUNING.MAX_PLAYERS - 1)
+		if create_error == OK:
+			peer = candidate_peer
+			selected_port = candidate_port
+			break
+		last_error = create_error
+		_debug_warn("ENet host bind failed on port %d: %s" % [candidate_port, error_string(create_error)])
+
+	if peer == null:
 		status = "failed"
-		_debug_warn("Host start failed: %s" % error_string(error))
-		return error
+		_debug_warn("Host start failed: could not bind ports %d-%d (%s)" % [
+			requested_port,
+			end_port - 1,
+			error_string(last_error),
+		])
+		return last_error
+
+	port = selected_port
 	multiplayer.multiplayer_peer = peer
 	is_host = true
 	status = "hosting"
