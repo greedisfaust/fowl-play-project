@@ -296,6 +296,5 @@ The following must be resolved or deliberately isolated behind configurable poli
 4. Exact 45-second timeout activity definition and cancellation/refund behavior.
 5. Whether the initial framework supports one active round per table only (recommended) or concurrent rounds.
 6. Whether multiple betting adapters can submit different bet payload types to the same round (recommended yes).
-7. Whether game-specific modifiers are calculated before or after base payout; settlement ordering must be deterministic.
 
 Recommended default for the first vertical slice: one active round per table; one normalized wager record per player per round unless a game explicitly opts into multiple distinct wagers; all balance changes through an atomic host transaction API; adapter payload is game-defined but schema-versioned. The wallet ledger currently permits multiple distinct wager records per bettor per round so games such as Roulette can add multiple selections; the game/table contract will decide whether to restrict that.
