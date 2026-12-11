@@ -622,6 +622,10 @@ func correct_movement(at: Vector3) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_local_player or bool(debug_hub.call("is_console_open")):
 		return
+	# Only rotate the camera while gameplay has captured the mouse. This keeps
+	# the view still while the Escape pause menu is open.
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
 	if event is InputEventMouseMotion:
 		_rotate_view((event as InputEventMouseMotion).relative)
 
