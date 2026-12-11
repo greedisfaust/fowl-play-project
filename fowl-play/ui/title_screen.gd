@@ -37,8 +37,10 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if _mode == "playing":
 		_show_pause_menu()
-	elif _mode == "pause" or _mode == "settings" or _mode == "how_to_play":
+	elif _mode == "pause":
 		_resume_game()
+	elif _mode == "settings" or _mode == "how_to_play":
+		_show_pause_menu()
 
 
 func _process(_delta: float) -> void:
