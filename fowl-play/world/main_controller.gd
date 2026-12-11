@@ -436,10 +436,23 @@ func _restore_local_player_after_session_end() -> void:
 	# In that case MultiplayerSpawner must own the incoming player instances;
 	# restoring the temporary offline peer here can create a duplicate child
 	# (usually Players/1) before the host's replicated spawn arrives.
+	if not is_inside_tree():
+		return
 	if not is_instance_valid(_network) or bool(_network.get("_switching_session")):
 		return
-	await get_tree().process_frame
-	if not is_instance_valid(_network) or bool(_network.get("_switching_session")):
+
+	# A disconnect can race with this controller leaving the scene tree.
+	# Cache and validate the SceneTree before awaiting its next frame.
+	var scene_tree: SceneTree = get_tree()
+	if not is_instance_valid(scene_tree):
+		return
+	await scene_tree.process_frame
+
+	# The await yields control; the controller or network may have been removed
+	# while waiting, so validate both before touching multiplayer/world state.
+	if not is_inside_tree() or not is_instance_valid(_network):
+		return
+	if bool(_network.get("_switching_session")):
 		return
 	var active_peer: MultiplayerPeer = multiplayer.multiplayer_peer
 	if not active_peer is OfflineMultiplayerPeer:
