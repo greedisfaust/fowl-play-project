@@ -1,8 +1,18 @@
 # Active session files
 
-- **Current checkout:** European Roulette → [session](feature-roulette-table.md). Branch `feature/roulette-table`, based on the working six-table `feature/wheel-of-fortune-table` branch. European rules, full betting layout, CasinoManager registration, batched chips, host-authoritative physics, containment tuning, and client snapshot interpolation are committed. Godot 4.7.2 CI passed the full casino suite, three seeded physical spins, and a two-process ENet host/client replication test. Remaining: rendered in-game review, large-sample outcome calibration, and multi-bettor ENet coverage.
-- **Previous feature:** Wheel of Fortune + casino capsule vault + six-table daily spawning/rotation → [session](feature-wheel-of-fortune-table.md). Branch `feature/wheel-of-fortune-table`. Six-game catalog and deterministic daily table facing are implemented; user reported the latest six-table behavior working as intended.
-- **Parallel feature:** Perya hybrid visual redesign → [session](optimization-performance-audit.md). Branch `optimization/performance-audit`. Static table geometry, collision, betting pads, ramp, tray, and retaining frame are authored in `perya_table.tscn`; Godot/runtime verification status remains documented in that session.
-- **Archived feature:** Combat, Procedural Movement & Multiplayer Lifecycle → [session](features-combat-and-procedural-movement.md).
-- **Archived feature:** Player Identity & World Kit → [session](features-player-identity-and-world-kit.md).
-- Prior reference sessions for interaction, procedural character animation, carry/drop/throw, player rig/physics, multiplayer, and debug console remain available in their respective files.
+- **Current checkout / active work:** `feature/day-end-performance-report-v2` → [session memory](feature-day-end-performance-report-v2.md). Current game is owner-reported working. Current task: code-trace the end-to-end loop and maintain accurate AI/GDD handoff documentation.
+- **Current GDD source pack:** [GDD_AI_HANDOFF.md](../GDD_AI_HANDOFF.md). Read this after `CLAUDE.md`, `PROJECT_OVERVIEW.md`, and `PROJECT_STATE.md`.
+- **Contribution guide:** [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Historical / archived feature notes
+
+The following files record prior development work. They are not declarations of the current checkout or active branch:
+- [environment-world-building-and-gameplay-loop.md](environment-world-building-and-gameplay-loop.md)
+- [feature-wheel-of-fortune-table.md](feature-wheel-of-fortune-table.md)
+- [feature-roulette-table.md](feature-roulette-table.md)
+- [optimization-performance-audit.md](optimization-performance-audit.md)
+- [features-combat-and-procedural-movement.md](features-combat-and-procedural-movement.md)
+- [features-player-identity-and-world-kit.md](features-player-identity-and-world-kit.md)
+- Earlier M0–M10 implementation sessions remain available for historical rationale and test details.
+
+Do not resume an archived branch solely because an old session file says it is active. Verify the actual branch and code first.

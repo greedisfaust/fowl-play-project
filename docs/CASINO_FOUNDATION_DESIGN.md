@@ -1,4 +1,4 @@
-# Casino Foundation Design
+> **Historical design note (2026-12-12):** This document records the original approved casino foundation proposal and implementation plan. Several status statements and branch references below are from November 2026 and are superseded by the current implementation. The live catalog now registers six games (Chicken Cross, Egg Plinko, Cluckpot, Perya, Eggsweeper, Wheel of Fortune), selects six daily, and excludes Roulette. Current day, continuation and ending behavior is implemented in RunManager. Use [fowl-play/docs/CASINO_GAME_SELECTION.md](../fowl-play/docs/CASINO_GAME_SELECTION.md), [fowl-play/docs/CASINO_DAY_MANAGER.md](../fowl-play/docs/CASINO_DAY_MANAGER.md), [fowl-play/docs/RUN_MANAGER.md](../fowl-play/docs/RUN_MANAGER.md), and [GDD_AI_HANDOFF.md](GDD_AI_HANDOFF.md) for current facts.\n\n# Casino Foundation Design
 
 Status: APPROVED FOUNDATION CONTRACT — shared wallet and BaseTable controller implemented; the initial wallet/BaseTable checks were user-verified PASS before the latest policy additions.
 Branch: `environment/world-building-and-gameplay-loop`

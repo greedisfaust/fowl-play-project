@@ -24,3 +24,9 @@ The final wallet and quota come from CasinoDayManager's recorded day result. The
 Run `tests/run_day_end_report_checks.bat` from Windows with Godot installed. It checks settled-wager attribution, cumulative player samples, real-event commentary, and report reset behavior.
 
 The headless check does not replace an in-game multiplayer visual check. Verify a two-player Casino day, a successful early return, a deadline return, a failed quota, and the Day 10 result. Confirm every peer sees the same report and the Apartment arrives only after the report closes.
+
+## Current implementation verification boundary
+
+The report manager is an autoload CanvasLayer and also owns the terminal Game Over / contract-ending presentation. RunManager resolves the day result and continuation phase before MainController presents the Casino → Apartment report. Player graph totals are cumulative settled wager net results attributed by bettor peer ID; they are not shares of the team wallet.
+
+Code inspection confirms the data and transition path, but does not prove the rendered graph, announcement layout, vote timing, Game Over visuals or all multiplayer peers' presentation. Use `tests/run_day_end_report_checks.bat` for the focused automated contract and separately perform the visual two-player and Day 10 playtests. Mark results only from observed output.

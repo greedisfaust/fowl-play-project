@@ -100,3 +100,17 @@ The existing ElevatorDepartureController now asks RunManager for the permitted d
 ## Tests
 
 Run `tests/run_run_manager_checks.bat`. It checks Day 1 initialization, MainController world-arrival signal binding, valid world progression, the Casino departure gate, Day 2 increment, and rejection of overwriting an active run.
+
+
+## Current continuation and ending policy (verified against current source)
+
+The current `core/run_manager.gd` resolves a completed Casino day after MainController installs the Apartment destination:
+
+- A successful day before Day 10 enters REST in the Apartment. The complete final wallet carries forward; the next Apartment departure increments the day.
+- The first failed day grants a one-time House continuation loan equal to 50% of the failed day's starting wallet, rounded up. The run enters REST and continues.
+- If that first failure occurs on Day 10, `repeat_day_after_rest` is set. Leaving Rest prepares a replay of Day 10 without incrementing the day.
+- If a later day fails after the continuation has already been used, phase becomes `RUN_FAILED`.
+- Passing Day 10 enters `CONTRACT_FULFILLED`.
+- `CONTRACT_EXTENDED` remains an enum value but the current RunManager code does not transition into it.
+
+DayEndReportManager reads the committed phase and continuation fields to construct the correct report highlights and terminal presentation. Do not describe continuation or endings as unimplemented. The actual runtime sequence should still be verified with a Day 1–10 playthrough before release.

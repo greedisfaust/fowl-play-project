@@ -58,7 +58,7 @@ The quota is a threshold, not a cap. Reaching it unlocks early departure, but do
 - After the snapshot, BaseTable.request_day_end_cleanup("casino_deadline") cancels/refunds unstarted rounds and asks started rounds to auto-resolve. Later settlements cannot change the already-recorded result.
 - Early departure is permitted only while the current available wallet meets or exceeds the daily quota. This is a live condition: later losses or wagers that reduce the wallet below quota immediately relock departure and restore the normal wallet/quota HUD colors. The elevator sequence calls finish_early_departure() once players are prepared; the manager revalidates the live wallet before and after table cleanup, then snapshots the final wallet, records the result, and stops the timer.
 
-A failed day still unlocks departure to the Apartment for the Rest phase so the next progression slice can apply the one-time House continuation/loan rules. The loan and run-ending policy are not implemented by this slice.
+A failed day still unlocks departure to the Apartment. RunManager resolves the current continuation policy after the world transition: the first failed day grants a one-time loan equal to 50% of that day's starting wallet (rounded up); if the first failure is Day 10, Day 10 is replayed after Rest. A later failure after the continuation has been used enters RUN_FAILED. Passing Day 10 enters CONTRACT_FULFILLED. See RUN_MANAGER.md.
 
 ## BaseTable integration
 
@@ -80,7 +80,7 @@ Run tests/run_casino_day_checks.bat. It checks the Day 1 and Day 2 examples, sch
 
 ## Daily game selection
 
-CasinoManager is a separate Autoload. It registers game definitions, selects exactly six unique game types from a complete twelve-game catalog, and synchronizes the host's selection to clients. Selection uses a partial Fisher-Yates shuffle, so every game has equal inclusion probability. A game's selection does not exclude it from the following day, and a day cannot be rerolled once selected.
+CasinoManager is a separate Autoload. It currently registers six production game definitions, selects six unique game types from the registered catalog, and synchronizes the host's selection to clients. Selection uses a partial Fisher-Yates shuffle, so every game has equal inclusion probability. A game's selection does not exclude it from the following day, and a day cannot be rerolled once selected.
 
 The selector infrastructure is implemented, but the production catalog currently contains only Chicken Cross. The other eleven game names/IDs have not been finalized, so the manager deliberately refuses to select from an incomplete roster rather than inventing game entries. Once the remaining definitions are registered, the selection happens automatically on Casino arrival. See CASINO_GAME_SELECTION.md.
 

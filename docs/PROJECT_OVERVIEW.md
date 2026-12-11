@@ -1,4 +1,4 @@
-# Fowl Play — Project Overview (fresh start, v2)
+> **Current implementation note (2026-12-12):** This document preserves the approved vision and design contracts, but some implementation-status statements below are historical. For current code facts, use [PROJECT_STATE.md](PROJECT_STATE.md) and [GDD_AI_HANDOFF.md](GDD_AI_HANDOFF.md), then verify the current branch source. In particular, the current production catalog has six registered games (Chicken Cross, Egg Plinko, Cluckpot, Perya, Eggsweeper, Wheel of Fortune); Roulette is excluded from daily spawning; Main/title-screen startup is active; and RunManager implements the one-time continuation and terminal outcomes. Do not treat old "not implemented yet" or old branch-status paragraphs as current facts.\n\n# Fowl Play — Project Overview (fresh start, v2)
 
 This document defines intent, rules, numbers and decisions. The repository now contains implemented D0/M0 code: inspect it and read [PROJECT_STATE.md](PROJECT_STATE.md) and [the active session](sessions/_ACTIVE.md) before continuing. Where this document marks something **OPEN**, ask the user before building it.
 
