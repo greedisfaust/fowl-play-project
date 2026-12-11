@@ -18,8 +18,6 @@ signal world_changed(previous_world: int, current_world: int)
 @export_enum("Apartment", "Casino") var initial_world: int = World.APARTMENT
 @export var apartment_scene: PackedScene
 @export var casino_scene: PackedScene
-@export_group("Session Startup")
-@export var wait_for_session_before_spawning: bool = false
 
 @export_group("Scene References")
 @export var world_root_path: NodePath = ^"WorldRoot"
@@ -35,7 +33,6 @@ var active_world: int = World.APARTMENT
 var active_world_instance: Node3D = null
 var _has_active_world: bool = false
 var _transition_in_progress: bool = false
-var _game_started: bool = false
 
 var _world_root: Node3D
 var _players: Node3D
@@ -158,14 +155,6 @@ func _rpc_transition_to(destination: int) -> void:
 
 func get_active_world() -> Node3D:
 	return active_world_instance
-
-
-## Called by the title screen after a host or client session is ready.
-func start_game() -> void:
-	if _game_started:
-		return
-	_game_started = true
-	_refresh_players_for_world.call_deferred()
 
 
 ## Rest days begin beside the Apartment elevator, ready for the next departure.
@@ -332,8 +321,6 @@ func _restore_local_gameplay_mouse_capture() -> void:
 
 ## The world owns only its spawn markers. Main owns every player instance.
 func _refresh_players_for_world() -> void:
-	if wait_for_session_before_spawning and not _game_started:
-		return
 	if not _has_active_world or not is_instance_valid(_players):
 		return
 	var spawn_points: Node3D = _get_player_spawn_points()
@@ -404,8 +391,6 @@ func _spawn_connected_players(spawn_points: Node3D) -> void:
 
 
 func _can_spawn_players() -> bool:
-	if wait_for_session_before_spawning and not _game_started:
-		return false
 	if _network == null:
 		return false
 	# A disconnected session still uses OfflineMultiplayerPeer. Allow the local

@@ -31,7 +31,7 @@ func set_mouse_sensitivity(value: float) -> void:
 
 func set_fullscreen(enabled: bool) -> void:
 	fullscreen = enabled
-	DisplayServer.window_set_mode(Window.MODE_FULLSCREEN if fullscreen else Window.MODE_WINDOWED)
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
 	_save_settings()
 
 
@@ -54,7 +54,7 @@ func _apply_all() -> void:
 	var bus_index: int = AudioServer.get_bus_index("Master")
 	if bus_index >= 0:
 		AudioServer.set_bus_volume_linear(bus_index, master_volume)
-	DisplayServer.window_set_mode(Window.MODE_FULLSCREEN if fullscreen else Window.MODE_WINDOWED)
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync_enabled else DisplayServer.VSYNC_DISABLED)
 
 
