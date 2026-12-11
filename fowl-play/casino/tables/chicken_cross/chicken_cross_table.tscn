@@ -1719,459 +1719,459 @@ mesh = SubResource("TextMesh_3hc4c")
 [node name="TileNumberPlate" type="MeshInstance3D" parent="Visuals/TileLane/Tile_12/TileNumber12" unique_id=148475996]
 mesh = SubResource("BoxMesh_fcnqv")
 
-[node name="_GeneratedChickenCrossDetails" type="Node3D" parent="Visuals" unique_id=183488097]
+[node name="_GeneratedChickenCrossDetails" type="Node3D" parent="Visuals" unique_id=805721744]
 
-[node name="Rim_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=347504085]
+[node name="Rim_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=932918623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.045, 1.045)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_qc3wl")
 
-[node name="Rim_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1627058308]
+[node name="Rim_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1859795051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.045, -1.045)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_tjo5b")
 
-[node name="Rim_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=492828917]
+[node name="Rim_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1784566208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.645, 1.045, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_ygpj6")
 
-[node name="Rim_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1309365004]
+[node name="Rim_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1042763662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.645, 1.045, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_87hpd")
 
-[node name="Apron_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=190040439]
+[node name="Apron_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=980482175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.835, 1.005)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_l0xjd")
 
-[node name="Apron_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=474857403]
+[node name="Apron_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1003073475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.835, -1.005)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_eqr1o")
 
-[node name="Apron_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1399992232]
+[node name="Apron_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=76732623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.56, 0.835, 0)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_sqdha")
 
-[node name="Apron_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1881464477]
+[node name="Apron_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1413417874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 0.835, 0)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_ona6e")
 
-[node name="Apron_Front_Reveal" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1747101067]
+[node name="Apron_Front_Reveal" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1421824398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 1.046)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_3ifxv")
 
-[node name="Apron_Back_Reveal" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=63215665]
+[node name="Apron_Back_Reveal" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1810110544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, -1.046)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_hmidi")
 
-[node name="Apron_Left_Reveal" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=586685954]
+[node name="Apron_Left_Reveal" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=302616206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.601, 0.925, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_awyc4")
 
-[node name="Apron_Right_Reveal" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1919337697]
+[node name="Apron_Right_Reveal" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=195733545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.601, 0.925, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_3juf4")
 
-[node name="LaneRail_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=979034795]
+[node name="LaneRail_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1392133088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.078, -0.462)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_t3lxt")
 
-[node name="LaneRail_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=201107009]
+[node name="LaneRail_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=104343267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.078, 0.462)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_m6n46")
 
-[node name="TileDivider_01" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1418749961]
+[node name="TileDivider_01" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=442755574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.255, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_7p66g")
 
-[node name="TileDivider_02" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=738458606]
+[node name="TileDivider_02" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1525348002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.005, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_a6m85")
 
-[node name="TileDivider_03" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=359787567]
+[node name="TileDivider_03" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1290914117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.755, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_oi041")
 
-[node name="TileDivider_04" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1106625158]
+[node name="TileDivider_04" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=719259710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_p2gvy")
 
-[node name="TileDivider_05" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1319611894]
+[node name="TileDivider_05" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1136140166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_vbaec")
 
-[node name="TileDivider_06" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=631575513]
+[node name="TileDivider_06" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1577645024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_d5noq")
 
-[node name="TileDivider_07" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1790986058]
+[node name="TileDivider_07" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=2119968476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.245, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_qft4u")
 
-[node name="TileDivider_08" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=360029360]
+[node name="TileDivider_08" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=447814581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.495, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_yw7av")
 
-[node name="TileDivider_09" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1553577458]
+[node name="TileDivider_09" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1274944039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_w8ic6")
 
-[node name="TileDivider_10" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=156909814]
+[node name="TileDivider_10" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=361372443]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.995, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_qdmoo")
 
-[node name="TileDivider_11" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=929062101]
+[node name="TileDivider_11" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1636986868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.245, 1.088, 0)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_p05l0")
 
-[node name="RiskSocket_01" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1290182827]
+[node name="RiskSocket_01" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1530988879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.38, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_s1uby")
 mesh = SubResource("BoxMesh_xaaju")
 
-[node name="RiskLamp_01" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1397277633]
+[node name="RiskLamp_01" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1640034265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.38, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_a2glx")
 mesh = SubResource("SphereMesh_62e15")
 
-[node name="RiskSocket_02" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=2012877889]
+[node name="RiskSocket_02" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=227251002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.13, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_keosh")
 mesh = SubResource("BoxMesh_140ih")
 
-[node name="RiskLamp_02" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=663945358]
+[node name="RiskLamp_02" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1070853368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.13, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_sjtrb")
 mesh = SubResource("SphereMesh_xef84")
 
-[node name="RiskSocket_03" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=2077727566]
+[node name="RiskSocket_03" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=134312165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_jvb2a")
 mesh = SubResource("BoxMesh_fj6l2")
 
-[node name="RiskLamp_03" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=191457287]
+[node name="RiskLamp_03" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1824255262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_l5jy0")
 mesh = SubResource("SphereMesh_1j7a6")
 
-[node name="RiskSocket_04" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=93800214]
+[node name="RiskSocket_04" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=756015964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_udmoa")
 mesh = SubResource("BoxMesh_i41g4")
 
-[node name="RiskLamp_04" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1072692356]
+[node name="RiskLamp_04" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1402170460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_su8nm")
 mesh = SubResource("SphereMesh_qkvhx")
 
-[node name="RiskSocket_05" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=10577861]
+[node name="RiskSocket_05" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1019533823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_6req4")
 mesh = SubResource("BoxMesh_fyw2c")
 
-[node name="RiskLamp_05" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=605786114]
+[node name="RiskLamp_05" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1718563070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_vsmne")
 mesh = SubResource("SphereMesh_5k5fs")
 
-[node name="RiskSocket_06" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=939627660]
+[node name="RiskSocket_06" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=507868600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_fdfi0")
 mesh = SubResource("BoxMesh_61ibn")
 
-[node name="RiskLamp_06" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=2092500809]
+[node name="RiskLamp_06" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=638004273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_1dutb")
 mesh = SubResource("SphereMesh_nbmen")
 
-[node name="RiskSocket_07" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=165869465]
+[node name="RiskSocket_07" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1707253786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_vsjg5")
 mesh = SubResource("BoxMesh_gfkd7")
 
-[node name="RiskLamp_07" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1021939416]
+[node name="RiskLamp_07" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=743594573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_2gogp")
 mesh = SubResource("SphereMesh_xa33c")
 
-[node name="RiskSocket_08" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1204489461]
+[node name="RiskSocket_08" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=238515662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_f0fpm")
 mesh = SubResource("BoxMesh_vlfd0")
 
-[node name="RiskLamp_08" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=300257210]
+[node name="RiskLamp_08" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=743082192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_b2e8t")
 mesh = SubResource("SphereMesh_yagy8")
 
-[node name="RiskSocket_09" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=55066175]
+[node name="RiskSocket_09" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=644397382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_kfna0")
 mesh = SubResource("BoxMesh_0u5xb")
 
-[node name="RiskLamp_09" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=268933587]
+[node name="RiskLamp_09" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1165470423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_h7tj0")
 mesh = SubResource("SphereMesh_kbhlr")
 
-[node name="RiskSocket_10" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1066703050]
+[node name="RiskSocket_10" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1950836104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_plrid")
 mesh = SubResource("BoxMesh_62yug")
 
-[node name="RiskLamp_10" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=291747869]
+[node name="RiskLamp_10" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=312169023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_lapjo")
 mesh = SubResource("SphereMesh_igxgh")
 
-[node name="RiskSocket_11" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=745089347]
+[node name="RiskSocket_11" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=52397329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_qinec")
 mesh = SubResource("BoxMesh_5rdkl")
 
-[node name="RiskLamp_11" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=605671269]
+[node name="RiskLamp_11" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=310421209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_wr14k")
 mesh = SubResource("SphereMesh_mvg3d")
 
-[node name="RiskSocket_12" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1527479717]
+[node name="RiskSocket_12" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1540968683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 1.078, -0.535)
 material_override = SubResource("StandardMaterial3D_5pba4")
 mesh = SubResource("BoxMesh_5frd5")
 
-[node name="RiskLamp_12" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=418911043]
+[node name="RiskLamp_12" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=995311084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 1.096, -0.535)
 material_override = SubResource("StandardMaterial3D_vo46m")
 mesh = SubResource("SphereMesh_x3mjl")
 
-[node name="StartGlow" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=16640280]
+[node name="StartGlow" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=832900483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.535, 1.075, 0)
 material_override = SubResource("StandardMaterial3D_gt22l")
 mesh = SubResource("BoxMesh_brwys")
 
-[node name="FinishGlow" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1510227662]
+[node name="FinishGlow" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1869860502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.535, 1.075, 0)
 material_override = SubResource("StandardMaterial3D_gt22l")
 mesh = SubResource("BoxMesh_r6lpq")
 
-[node name="Leg_00_Upper_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=637013678]
+[node name="Leg_00_Upper_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=574032894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.76, -0.88)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_j1p08")
 
-[node name="Leg_00_Upper_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=841708618]
+[node name="Leg_00_Upper_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1215416430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.787, -0.74799997)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_8gs6h")
 
-[node name="Leg_00_Upper_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=840221340]
+[node name="Leg_00_Upper_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=842304233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.787, -1.012)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_wfbyt")
 
-[node name="Leg_00_Upper_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1697462040]
+[node name="Leg_00_Upper_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1062791883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.612, 0.787, -0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_j4g7c")
 
-[node name="Leg_00_Upper_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=753299887]
+[node name="Leg_00_Upper_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=248848134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.348, 0.787, -0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_286ih")
 
-[node name="Leg_00_Lower_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1970097654]
+[node name="Leg_00_Lower_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1965569274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.13, -0.88)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_wsc6c")
 
-[node name="Leg_00_Lower_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1381449972]
+[node name="Leg_00_Lower_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=469763002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.157, -0.74799997)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_qfijv")
 
-[node name="Leg_00_Lower_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=599029371]
+[node name="Leg_00_Lower_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1622535801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.157, -1.012)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_mab7t")
 
-[node name="Leg_00_Lower_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=545791886]
+[node name="Leg_00_Lower_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=129520739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.612, 0.157, -0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_0y1kl")
 
-[node name="Leg_00_Lower_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1438205032]
+[node name="Leg_00_Lower_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1726397972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.348, 0.157, -0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_ikqs7")
 
-[node name="Leg_01_Upper_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=321639648]
+[node name="Leg_01_Upper_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=2079711592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.76, -0.88)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_c0r0x")
 
-[node name="Leg_01_Upper_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=195600559]
+[node name="Leg_01_Upper_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=554273288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.787, -0.74799997)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_wc86n")
 
-[node name="Leg_01_Upper_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=257788984]
+[node name="Leg_01_Upper_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1881616551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.787, -1.012)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_1m6et")
 
-[node name="Leg_01_Upper_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1227403244]
+[node name="Leg_01_Upper_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=989935939]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.348, 0.787, -0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_i7pv5")
 
-[node name="Leg_01_Upper_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1730583893]
+[node name="Leg_01_Upper_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=71985734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.612, 0.787, -0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_8ybea")
 
-[node name="Leg_01_Lower_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=536851004]
+[node name="Leg_01_Lower_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=762744155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.13, -0.88)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_ofy4f")
 
-[node name="Leg_01_Lower_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=2109605782]
+[node name="Leg_01_Lower_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=803406597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.157, -0.74799997)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_xpm3h")
 
-[node name="Leg_01_Lower_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1441480122]
+[node name="Leg_01_Lower_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1246527784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.157, -1.012)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_4xr45")
 
-[node name="Leg_01_Lower_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1573819896]
+[node name="Leg_01_Lower_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1443719725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.348, 0.157, -0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_7nvlc")
 
-[node name="Leg_01_Lower_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=519285979]
+[node name="Leg_01_Lower_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1940684847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.612, 0.157, -0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_ncuf5")
 
-[node name="Leg_02_Upper_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1877613599]
+[node name="Leg_02_Upper_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=798295012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.76, 0.88)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_5q3qn")
 
-[node name="Leg_02_Upper_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1505310056]
+[node name="Leg_02_Upper_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1891880607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.787, 1.012)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_s20kp")
 
-[node name="Leg_02_Upper_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1426834519]
+[node name="Leg_02_Upper_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1405642457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.787, 0.74799997)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_tcwsw")
 
-[node name="Leg_02_Upper_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1198671286]
+[node name="Leg_02_Upper_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1295824520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.612, 0.787, 0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_nj0hf")
 
-[node name="Leg_02_Upper_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1087524530]
+[node name="Leg_02_Upper_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1746264996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.348, 0.787, 0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_ycify")
 
-[node name="Leg_02_Lower_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=428076734]
+[node name="Leg_02_Lower_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1668242474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.13, 0.88)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_ja1py")
 
-[node name="Leg_02_Lower_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=8582381]
+[node name="Leg_02_Lower_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=564204572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.157, 1.012)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_2q5ey")
 
-[node name="Leg_02_Lower_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=259675090]
+[node name="Leg_02_Lower_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=672962923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0.157, 0.74799997)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_hqf81")
 
-[node name="Leg_02_Lower_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1833595210]
+[node name="Leg_02_Lower_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=762016589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.612, 0.157, 0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_1wncx")
 
-[node name="Leg_02_Lower_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1309735716]
+[node name="Leg_02_Lower_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1248984543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.348, 0.157, 0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_4uw5l")
 
-[node name="Leg_03_Upper_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=2052759115]
+[node name="Leg_03_Upper_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=582104946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.76, 0.88)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_wjwak")
 
-[node name="Leg_03_Upper_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1257207092]
+[node name="Leg_03_Upper_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=95858391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.787, 1.012)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_82y4i")
 
-[node name="Leg_03_Upper_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1453681229]
+[node name="Leg_03_Upper_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=303581557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.787, 0.74799997)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_0q12h")
 
-[node name="Leg_03_Upper_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=975035745]
+[node name="Leg_03_Upper_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=2050609624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.348, 0.787, 0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_p6ovv")
 
-[node name="Leg_03_Upper_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1798611489]
+[node name="Leg_03_Upper_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1051928160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.612, 0.787, 0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_xbqti")
 
-[node name="Leg_03_Lower_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1438054367]
+[node name="Leg_03_Lower_Core" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=587455252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.13, 0.88)
 material_override = SubResource("StandardMaterial3D_u4kr1")
 mesh = SubResource("BoxMesh_t4jem")
 
-[node name="Leg_03_Lower_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1677349321]
+[node name="Leg_03_Lower_Front" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1888692453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.157, 1.012)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_aqlsm")
 
-[node name="Leg_03_Lower_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1961030047]
+[node name="Leg_03_Lower_Back" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=785016267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.157, 0.74799997)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_24pbc")
 
-[node name="Leg_03_Lower_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=819408859]
+[node name="Leg_03_Lower_Left" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=786518926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.348, 0.157, 0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_bmkbr")
 
-[node name="Leg_03_Lower_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=585259588]
+[node name="Leg_03_Lower_Right" type="MeshInstance3D" parent="Visuals/_GeneratedChickenCrossDetails" unique_id=1348023794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.612, 0.157, 0.88)
 material_override = SubResource("StandardMaterial3D_6l4nu")
 mesh = SubResource("BoxMesh_f281r")

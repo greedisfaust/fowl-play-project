@@ -383,7 +383,7 @@ material_override = SubResource("StandardMaterial3D_tevgs")
 mesh = SubResource("BoxMesh_ql63g")
 
 [node name="EngravedText" parent="Housing/Chassis/ControlPanel/IdentificationPlate" index="1" unique_id=129356557]
-transform = Transform3D(16, 0, 0, 0, 16, 0, 0, 0, 16, 0.54, 0, 0.049)
+transform = Transform3D(32, 0, 0, 0, 32, 0, 0, 0, 32, 0.54, 0, 0.049)
 mesh = SubResource("TextMesh_x0vee")
 
 [node name="TopLeftFastener" parent="Housing/Chassis/Fasteners" parent_id_path=PackedInt32Array(1276401181, 892892411) index="0" unique_id=357282570]

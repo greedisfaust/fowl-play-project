@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b4ncaby0sf1l3" path="res://world/apartment/apartment.tscn" id="2_cmo1i"]
 [ext_resource type="PackedScene" uid="uid://dckbpatdy1odv" path="res://ui/hud/casino_hud.tscn" id="3_4f7fj"]
 [ext_resource type="PackedScene" uid="uid://sd1d0ywaupf1" path="res://world/casino/casino.tscn" id="3_i1eo7"]
-[ext_resource type="PackedScene" path="res://ui/title_screen.tscn" id="4_title"]
+[ext_resource type="PackedScene" uid="uid://bat07rx41vjf5" path="res://ui/title_screen.tscn" id="4_title"]
 
 [node name="Main" type="Node3D" unique_id=644163272]
 script = ExtResource("1_gjxf3")
@@ -21,4 +21,4 @@ spawn_path = NodePath("..")
 
 [node name="CasinoHUD" parent="." unique_id=753540955 instance=ExtResource("3_4f7fj")]
 
-[node name="TitleScreen" parent="." instance=ExtResource("4_title")]
+[node name="TitleScreen" parent="." unique_id=181889380 instance=ExtResource("4_title")]

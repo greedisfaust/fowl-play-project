@@ -2035,1170 +2035,1170 @@ game_id = "egg_plinko"
 [node name="Visuals" type="Node3D" parent="." unique_id=982967641]
 script = ExtResource("2_visuals")
 
-[node name="_GeneratedEggPlinko" type="Node3D" parent="Visuals" unique_id=1757156341]
+[node name="_GeneratedEggPlinko" type="Node3D" parent="Visuals" unique_id=361485270]
 
-[node name="Cabinet_Body" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=389801589]
+[node name="Cabinet_Body" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=748091309]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.62)
 material_override = SubResource("StandardMaterial3D_3vmjk")
 mesh = SubResource("BoxMesh_gm5op")
 
-[node name="Cabinet_Front_Inset" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=495571922]
+[node name="Cabinet_Front_Inset" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=752062749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.31)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_46rko")
 
-[node name="Cabinet_Base_Trim" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=848465091]
+[node name="Cabinet_Base_Trim" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=704763302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0.62)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_bq5v0")
 
-[node name="Cabinet_Crown" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2087716545]
+[node name="Cabinet_Crown" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=98931213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0.58)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_erl3i")
 
-[node name="Control_Deck" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=170877768]
+[node name="Control_Deck" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1162899495]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 1)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_jhnir")
 
-[node name="Control_Deck_Glow" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1157772666]
+[node name="Control_Deck_Glow" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=559646375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.078, 1)
 material_override = SubResource("StandardMaterial3D_obufg")
 mesh = SubResource("BoxMesh_jkanh")
 
-[node name="Control_Deck_Front_Trim" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1239692196]
+[node name="Control_Deck_Front_Trim" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=951140720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.085, 1.38)
 material_override = SubResource("StandardMaterial3D_g2pgi")
 mesh = SubResource("BoxMesh_r463y")
 
-[node name="Cabinet_Left_Column" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1865564824]
+[node name="Cabinet_Left_Column" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=861534723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.82, 0.53, 0.58)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_wsl18")
 
-[node name="Cabinet_Right_Column" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1965137149]
+[node name="Cabinet_Right_Column" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1801756317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.82, 0.53, 0.58)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_yrfkg")
 
-[node name="Front_Panel_Left" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=684198630]
+[node name="Front_Panel_Left" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1005475820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.22, 0.52, 1.335)
 material_override = SubResource("StandardMaterial3D_3vmjk")
 mesh = SubResource("BoxMesh_xfval")
 
-[node name="Front_Panel_Right" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1982667533]
+[node name="Front_Panel_Right" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1828449736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 0.52, 1.335)
 material_override = SubResource("StandardMaterial3D_3vmjk")
 mesh = SubResource("BoxMesh_fk8ct")
 
-[node name="BoardBackplate" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=726626584]
+[node name="BoardBackplate" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1083341032]
 material_override = SubResource("StandardMaterial3D_3vmjk")
 mesh = SubResource("ArrayMesh_xtoai")
 
-[node name="BoardFelt" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=719075746]
+[node name="BoardFelt" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1238710581]
 material_override = SubResource("StandardMaterial3D_3m3qd")
 mesh = SubResource("ArrayMesh_1g4qe")
 
-[node name="OuterRail_Left" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=977481363]
+[node name="OuterRail_Left" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=924210263]
 transform = Transform3D(0.49648392, -0.8680459, 0, 0.8680459, 0.49648392, 0, 0, 0, 1, -0.775, 2.2649999, -0.21)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_88g6s")
 
-[node name="OuterRail_Right" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1290038276]
+[node name="OuterRail_Right" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=383278295]
 transform = Transform3D(0.49648392, 0.8680459, 0, -0.8680459, 0.49648392, 0, 0, 0, 1, 0.775, 2.2649999, -0.21)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_kedt6")
 
-[node name="InnerGlow_Left" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=985665486]
+[node name="InnerGlow_Left" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1628564088]
 transform = Transform3D(0.5076449, -0.86156636, 0, 0.86156636, 0.5076449, 0, 0, 0, 1, -0.71, 2.225, -0.095)
 material_override = SubResource("StandardMaterial3D_g2pgi")
 mesh = SubResource("BoxMesh_fgncc")
 
-[node name="InnerGlow_Right" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1293583670]
+[node name="InnerGlow_Right" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1919608396]
 transform = Transform3D(0.5076449, 0.86156636, 0, -0.86156636, 0.5076449, 0, 0, 0, 1, 0.71, 2.225, -0.095)
 material_override = SubResource("StandardMaterial3D_g2pgi")
 mesh = SubResource("BoxMesh_8stpw")
 
-[node name="Top_Crown_Rail" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=607037713]
+[node name="Top_Crown_Rail" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=479450425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.59, -0.22)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_bd7i2")
 
-[node name="Board_Bottom_Rail" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2016473534]
+[node name="Board_Bottom_Rail" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1034830628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, -0.17)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_ue228")
 
-[node name="Launch_Header" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1458515425]
+[node name="Launch_Header" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1129411175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, -0.02)
 material_override = SubResource("StandardMaterial3D_g2pgi")
 mesh = SubResource("BoxMesh_qf8sy")
 
-[node name="Peg_01_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1990209269]
+[node name="Peg_01_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=743812371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.02, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_plbt7")
 
-[node name="PegCap_01_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=209196214]
+[node name="PegCap_01_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1842503450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.02, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_hbpjg")
 
-[node name="Peg_02_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1129377339]
+[node name="Peg_02_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1592348376]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 2.875, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_nkrat")
 
-[node name="PegCap_02_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=637667294]
+[node name="PegCap_02_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=393424888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 2.875, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_gfj1m")
 
-[node name="Peg_02_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1217215821]
+[node name="Peg_02_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1551236174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 2.875, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_olcju")
 
-[node name="PegCap_02_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1361212981]
+[node name="PegCap_02_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=643111630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 2.875, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_4d7la")
 
-[node name="Peg_03_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=569658178]
+[node name="Peg_03_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2131746613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 2.73, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_37l2k")
 
-[node name="PegCap_03_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1321232377]
+[node name="PegCap_03_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1902427714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 2.73, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_rm3lk")
 
-[node name="Peg_03_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1336359139]
+[node name="Peg_03_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1225578015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.73, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_e3ehw")
 
-[node name="PegCap_03_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1094671968]
+[node name="PegCap_03_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=967474110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.73, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_msud8")
 
-[node name="Peg_03_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1304232788]
+[node name="Peg_03_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=432200867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 2.73, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_d20u7")
 
-[node name="PegCap_03_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1793690010]
+[node name="PegCap_03_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1960300802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 2.73, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_uvufy")
 
-[node name="Peg_04_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1681914632]
+[node name="Peg_04_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1478158971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 2.585, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_3l045")
 
-[node name="PegCap_04_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2007829828]
+[node name="PegCap_04_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=891098064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 2.585, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_syc0k")
 
-[node name="Peg_04_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1919707324]
+[node name="Peg_04_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=192473727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 2.585, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_paaut")
 
-[node name="PegCap_04_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1805016157]
+[node name="PegCap_04_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1231535048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 2.585, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_xydm7")
 
-[node name="Peg_04_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=249256162]
+[node name="Peg_04_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=436882037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 2.585, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_7ribn")
 
-[node name="PegCap_04_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1818226369]
+[node name="PegCap_04_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1022907161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 2.585, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_vi12t")
 
-[node name="Peg_04_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1732397410]
+[node name="Peg_04_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=833850858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 2.585, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_wgpe5")
 
-[node name="PegCap_04_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=490424212]
+[node name="PegCap_04_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2055513808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 2.585, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_y2ra8")
 
-[node name="Peg_05_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=323483887]
+[node name="Peg_05_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=956622427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 2.44, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_yb6iq")
 
-[node name="PegCap_05_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=61457619]
+[node name="PegCap_05_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2118531708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 2.44, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_6bb0o")
 
-[node name="Peg_05_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=432783828]
+[node name="Peg_05_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=197796721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 2.44, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_372wf")
 
-[node name="PegCap_05_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1605299612]
+[node name="PegCap_05_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=466651928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 2.44, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_1nj46")
 
-[node name="Peg_05_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=440350940]
+[node name="Peg_05_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=200442533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.44, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_vpodt")
 
-[node name="PegCap_05_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=881122836]
+[node name="PegCap_05_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1577741311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.44, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_2v33j")
 
-[node name="Peg_05_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=602863690]
+[node name="Peg_05_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1276478714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 2.44, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_ey1da")
 
-[node name="PegCap_05_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1826072855]
+[node name="PegCap_05_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1909933739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 2.44, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_d001q")
 
-[node name="Peg_05_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1766206828]
+[node name="Peg_05_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=103265588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 2.44, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_i7hwf")
 
-[node name="PegCap_05_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1449912845]
+[node name="PegCap_05_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1877718079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 2.44, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_k6m76")
 
-[node name="Peg_06_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2056760910]
+[node name="Peg_06_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1105909987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3875, 2.295, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_3bs5l")
 
-[node name="PegCap_06_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=954067960]
+[node name="PegCap_06_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=324141464]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3875, 2.295, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_fhqeo")
 
-[node name="Peg_06_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=837119667]
+[node name="Peg_06_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1640203814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 2.295, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_dtucr")
 
-[node name="PegCap_06_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1118580370]
+[node name="PegCap_06_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=432860972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 2.295, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_ci0ov")
 
-[node name="Peg_06_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1327418523]
+[node name="Peg_06_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1146535863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 2.295, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_pdo7e")
 
-[node name="PegCap_06_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=611643476]
+[node name="PegCap_06_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1846473761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 2.295, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_b8al8")
 
-[node name="Peg_06_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1952679449]
+[node name="Peg_06_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1581703653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 2.295, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_yp8mn")
 
-[node name="PegCap_06_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1691314440]
+[node name="PegCap_06_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1808800235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 2.295, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_tfakp")
 
-[node name="Peg_06_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=759127628]
+[node name="Peg_06_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=844051376]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 2.295, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_t8lr7")
 
-[node name="PegCap_06_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1955001053]
+[node name="PegCap_06_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1357127760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 2.295, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_rq6nf")
 
-[node name="Peg_06_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2078042976]
+[node name="Peg_06_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1508172638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3875, 2.295, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_n3311")
 
-[node name="PegCap_06_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2034419652]
+[node name="PegCap_06_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1715474909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3875, 2.295, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_i7mfm")
 
-[node name="Peg_07_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=386047404]
+[node name="Peg_07_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=150854139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 2.15, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_wggou")
 
-[node name="PegCap_07_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=571055170]
+[node name="PegCap_07_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=622489052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 2.15, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_vahjo")
 
-[node name="Peg_07_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1268425927]
+[node name="Peg_07_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=223226380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 2.15, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_4t5bf")
 
-[node name="PegCap_07_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1316072846]
+[node name="PegCap_07_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2139902394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 2.15, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_v5uyr")
 
-[node name="Peg_07_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1763537487]
+[node name="Peg_07_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1999704267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 2.15, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_rsmsr")
 
-[node name="PegCap_07_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1270717229]
+[node name="PegCap_07_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1782789053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 2.15, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_s17ad")
 
-[node name="Peg_07_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1787518413]
+[node name="Peg_07_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=581430415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_g4te4")
 
-[node name="PegCap_07_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=751792644]
+[node name="PegCap_07_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=431576637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_6t2a5")
 
-[node name="Peg_07_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=293930060]
+[node name="Peg_07_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=169711675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 2.15, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_ju83c")
 
-[node name="PegCap_07_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1464543013]
+[node name="PegCap_07_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1675461672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 2.15, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_84jj7")
 
-[node name="Peg_07_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=848780861]
+[node name="Peg_07_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1426956787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 2.15, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_p1wsr")
 
-[node name="PegCap_07_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=95315246]
+[node name="PegCap_07_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=887795375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 2.15, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_cm5aw")
 
-[node name="Peg_07_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=903040032]
+[node name="Peg_07_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1167974743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 2.15, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_4vj5m")
 
-[node name="PegCap_07_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1428191481]
+[node name="PegCap_07_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=567047061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 2.15, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_vkh7p")
 
-[node name="Peg_08_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=149268325]
+[node name="Peg_08_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=339394403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5425, 2.005, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_1xsjp")
 
-[node name="PegCap_08_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=128145806]
+[node name="PegCap_08_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1850616653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5425, 2.005, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_bxbaf")
 
-[node name="Peg_08_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2040741324]
+[node name="Peg_08_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=501918583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3875, 2.005, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_cy64k")
 
-[node name="PegCap_08_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2055903957]
+[node name="PegCap_08_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=362114614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3875, 2.005, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_fscqj")
 
-[node name="Peg_08_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=14648914]
+[node name="Peg_08_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=870468558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 2.005, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_pa8vr")
 
-[node name="PegCap_08_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=323563580]
+[node name="PegCap_08_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2051937975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 2.005, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_mxkft")
 
-[node name="Peg_08_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2143736623]
+[node name="Peg_08_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=169738959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 2.005, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_686jp")
 
-[node name="PegCap_08_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=734221044]
+[node name="PegCap_08_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1109529780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 2.005, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_06nc4")
 
-[node name="Peg_08_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1315420380]
+[node name="Peg_08_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1994903964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 2.005, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_lwvdd")
 
-[node name="PegCap_08_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=81384753]
+[node name="PegCap_08_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1288088652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 2.005, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_okr1n")
 
-[node name="Peg_08_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1557506315]
+[node name="Peg_08_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1512849305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 2.005, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_omdl6")
 
-[node name="PegCap_08_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1795350216]
+[node name="PegCap_08_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1841520831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 2.005, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_qdnfq")
 
-[node name="Peg_08_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=630007868]
+[node name="Peg_08_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=299491208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3875, 2.005, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_01pwh")
 
-[node name="PegCap_08_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1762209334]
+[node name="PegCap_08_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=443584181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3875, 2.005, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_w2h70")
 
-[node name="Peg_08_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=372039042]
+[node name="Peg_08_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1359538034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5425, 2.005, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_tkg0t")
 
-[node name="PegCap_08_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1766055142]
+[node name="PegCap_08_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1135905507]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5425, 2.005, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_pgdee")
 
-[node name="Peg_09_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=836329304]
+[node name="Peg_09_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1705569194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_s1dh4")
 
-[node name="PegCap_09_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=781945792]
+[node name="PegCap_09_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1567215258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_2axl5")
 
-[node name="Peg_09_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1777799823]
+[node name="Peg_09_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1683727895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_7pw5g")
 
-[node name="PegCap_09_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=204067694]
+[node name="PegCap_09_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1984288612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_v8rta")
 
-[node name="Peg_09_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1676900971]
+[node name="Peg_09_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1037146187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_kox7f")
 
-[node name="PegCap_09_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=378639850]
+[node name="PegCap_09_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=894528005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_l7ki6")
 
-[node name="Peg_09_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1516150583]
+[node name="Peg_09_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=294263231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_5q8ww")
 
-[node name="PegCap_09_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=626387888]
+[node name="PegCap_09_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1012312434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_sser4")
 
-[node name="Peg_09_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1925021306]
+[node name="Peg_09_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1847368909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_4j7gh")
 
-[node name="PegCap_09_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1683072765]
+[node name="PegCap_09_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1934479080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_4uiq5")
 
-[node name="Peg_09_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=294018452]
+[node name="Peg_09_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1398399993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_ohgw7")
 
-[node name="PegCap_09_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1877216426]
+[node name="PegCap_09_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2004591219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_1w5cd")
 
-[node name="Peg_09_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=703246207]
+[node name="Peg_09_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=356043088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_45cmr")
 
-[node name="PegCap_09_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=139704842]
+[node name="PegCap_09_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1851903260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_fwv7c")
 
-[node name="Peg_09_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1939854464]
+[node name="Peg_09_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=202096499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_80yox")
 
-[node name="PegCap_09_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=696406258]
+[node name="PegCap_09_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1107821778]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_uvffo")
 
-[node name="Peg_09_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1296242418]
+[node name="Peg_09_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1697151274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.86, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_hl0vb")
 
-[node name="PegCap_09_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=229462283]
+[node name="PegCap_09_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=398376960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.86, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_242g8")
 
-[node name="Peg_10_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=714480318]
+[node name="Peg_10_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=277482988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6975, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_08cc6")
 
-[node name="PegCap_10_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1746212708]
+[node name="PegCap_10_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=728970031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6975, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_cekf6")
 
-[node name="Peg_10_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1775940532]
+[node name="Peg_10_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1439674017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5425, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_egn06")
 
-[node name="PegCap_10_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1746800230]
+[node name="PegCap_10_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1647714470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5425, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_bxskc")
 
-[node name="Peg_10_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1330564341]
+[node name="Peg_10_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1545854093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3875, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_1u1lx")
 
-[node name="PegCap_10_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=316569507]
+[node name="PegCap_10_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=209940556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3875, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_urs4g")
 
-[node name="Peg_10_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1518609849]
+[node name="Peg_10_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=752518584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_1ps0r")
 
-[node name="PegCap_10_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=761175040]
+[node name="PegCap_10_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1886362071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_clpy2")
 
-[node name="Peg_10_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=228997410]
+[node name="Peg_10_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1083319584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_x7dsp")
 
-[node name="PegCap_10_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2069173779]
+[node name="PegCap_10_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=966282843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_61bv0")
 
-[node name="Peg_10_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1372925284]
+[node name="Peg_10_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1716385307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_s5y4r")
 
-[node name="PegCap_10_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1723642256]
+[node name="PegCap_10_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2034759271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_flqua")
 
-[node name="Peg_10_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=343119203]
+[node name="Peg_10_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1183058391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_cgs28")
 
-[node name="PegCap_10_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=62711422]
+[node name="PegCap_10_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=975131181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_oi2jq")
 
-[node name="Peg_10_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1511674059]
+[node name="Peg_10_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1481225416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3875, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_scmnf")
 
-[node name="PegCap_10_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=117433577]
+[node name="PegCap_10_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2045527800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3875, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_46lml")
 
-[node name="Peg_10_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=928659825]
+[node name="Peg_10_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=491755097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5425, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_d3mqp")
 
-[node name="PegCap_10_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=819900640]
+[node name="PegCap_10_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1267135098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5425, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_btv7s")
 
-[node name="Peg_10_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=131934101]
+[node name="Peg_10_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1618582431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6975, 1.715, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_b8o64")
 
-[node name="PegCap_10_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1150732920]
+[node name="PegCap_10_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1687947142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6975, 1.715, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_wupit")
 
-[node name="Peg_11_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=320737354]
+[node name="Peg_11_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1159163757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_rip8s")
 
-[node name="PegCap_11_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1312756275]
+[node name="PegCap_11_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=163558734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_eilb0")
 
-[node name="Peg_11_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1931031094]
+[node name="Peg_11_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1996366213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_3nauk")
 
-[node name="PegCap_11_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=833614444]
+[node name="PegCap_11_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=752272433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_yjwg7")
 
-[node name="Peg_11_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=823477345]
+[node name="Peg_11_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=161379323]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_awmpu")
 
-[node name="PegCap_11_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=745383747]
+[node name="PegCap_11_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1774496579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_6uadw")
 
-[node name="Peg_11_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=697598333]
+[node name="Peg_11_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=950690399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_0p1bl")
 
-[node name="PegCap_11_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1641182060]
+[node name="PegCap_11_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=484751927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_sng7g")
 
-[node name="Peg_11_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1136579250]
+[node name="Peg_11_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1490641402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_und44")
 
-[node name="PegCap_11_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1750177629]
+[node name="PegCap_11_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=136980836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_87p23")
 
-[node name="Peg_11_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=535143812]
+[node name="Peg_11_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=88992091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_b32dy")
 
-[node name="PegCap_11_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=833200386]
+[node name="PegCap_11_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1409259883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_ids7e")
 
-[node name="Peg_11_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2111372187]
+[node name="Peg_11_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=154870167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_ylpk0")
 
-[node name="PegCap_11_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1741204204]
+[node name="PegCap_11_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=818815091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_jx27h")
 
-[node name="Peg_11_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=966843153]
+[node name="Peg_11_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1780470555]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_sdx3q")
 
-[node name="PegCap_11_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2096997720]
+[node name="PegCap_11_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=822953199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_yqc2x")
 
-[node name="Peg_11_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=93575932]
+[node name="Peg_11_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=50799585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_8e6t0")
 
-[node name="PegCap_11_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2091212214]
+[node name="PegCap_11_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2116461981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_ywy02")
 
-[node name="Peg_11_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1235487260]
+[node name="Peg_11_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=648610042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_uu7y8")
 
-[node name="PegCap_11_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=486034701]
+[node name="PegCap_11_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1171016003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_v3p3b")
 
-[node name="Peg_11_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1369267934]
+[node name="Peg_11_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1653671927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 1.57, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_usmcx")
 
-[node name="PegCap_11_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=8969746]
+[node name="PegCap_11_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=457763926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 1.57, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_oadbn")
 
-[node name="Peg_12_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1606954325]
+[node name="Peg_12_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=793637285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8525, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_5jlan")
 
-[node name="PegCap_12_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2116591455]
+[node name="PegCap_12_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=576998728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8525, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_bnv1x")
 
-[node name="Peg_12_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1165756559]
+[node name="Peg_12_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1528277246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6975, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_elhje")
 
-[node name="PegCap_12_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1500548154]
+[node name="PegCap_12_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=840671813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6975, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_ism2x")
 
-[node name="Peg_12_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=687780949]
+[node name="Peg_12_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1217509027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5425, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_alqyg")
 
-[node name="PegCap_12_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1920332158]
+[node name="PegCap_12_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1037863228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5425, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_vad3q")
 
-[node name="Peg_12_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1575872375]
+[node name="Peg_12_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1548292613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3875, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_bycdw")
 
-[node name="PegCap_12_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=667450279]
+[node name="PegCap_12_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2144688542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3875, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_1wgm5")
 
-[node name="Peg_12_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=852161381]
+[node name="Peg_12_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1226858233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_0tua2")
 
-[node name="PegCap_12_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=608074396]
+[node name="PegCap_12_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=474511568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2325, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_nwgpd")
 
-[node name="Peg_12_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2067767533]
+[node name="Peg_12_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1244777521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_xsi5n")
 
-[node name="PegCap_12_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=919613649]
+[node name="PegCap_12_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2029498132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0775, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_fohwx")
 
-[node name="Peg_12_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1297212367]
+[node name="Peg_12_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1174905672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_uklbl")
 
-[node name="PegCap_12_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1518562748]
+[node name="PegCap_12_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=444977068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0775, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_mer84")
 
-[node name="Peg_12_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2055859576]
+[node name="Peg_12_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1783363485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_ms6cg")
 
-[node name="PegCap_12_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1202108974]
+[node name="PegCap_12_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1431493156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_u26i7")
 
-[node name="Peg_12_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1316434160]
+[node name="Peg_12_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1863744248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3875, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_8o61u")
 
-[node name="PegCap_12_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1512189525]
+[node name="PegCap_12_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1649440477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3875, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_wolot")
 
-[node name="Peg_12_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1725128577]
+[node name="Peg_12_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2078261985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5425, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_n83g4")
 
-[node name="PegCap_12_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2007329687]
+[node name="PegCap_12_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1233283156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5425, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_bfemj")
 
-[node name="Peg_12_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1550748413]
+[node name="Peg_12_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=400335567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6975, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_a5ruo")
 
-[node name="PegCap_12_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=299097607]
+[node name="PegCap_12_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1504574636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6975, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_1px8h")
 
-[node name="Peg_12_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1315559369]
+[node name="Peg_12_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1001916334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8525, 1.425, -0.035)
 material_override = SubResource("StandardMaterial3D_0e3bk")
 mesh = SubResource("SphereMesh_17uxn")
 
-[node name="PegCap_12_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1167569768]
+[node name="PegCap_12_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=609809218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8525, 1.425, 0.004)
 material_override = SubResource("StandardMaterial3D_0lela")
 mesh = SubResource("SphereMesh_mkm8m")
 
-[node name="Pocket_00" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=50181412]
+[node name="Pocket_00" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=710423750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_utt60")
 
-[node name="PocketLight_00" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1372155604]
+[node name="PocketLight_00" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2102998984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_g8efy")
 mesh = SubResource("BoxMesh_26bfq")
 
-[node name="Multiplier_00" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1457722576]
+[node name="Multiplier_00" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=590428528]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.14, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_uwtix")
 mesh = SubResource("TextMesh_myfib")
 
-[node name="Pocket_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=69919236]
+[node name="Pocket_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=804529044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_vlniy")
 
-[node name="PocketLight_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1826724327]
+[node name="PocketLight_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1710215976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_q5cln")
 mesh = SubResource("BoxMesh_hkk6u")
 
-[node name="Multiplier_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1561060268]
+[node name="Multiplier_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1737573226]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.95, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_o5yr6")
 mesh = SubResource("TextMesh_ol8v6")
 
-[node name="Pocket_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=370294864]
+[node name="Pocket_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=479625246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_76o0k")
 
-[node name="PocketLight_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=331405125]
+[node name="PocketLight_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1344322820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_tt4pb")
 mesh = SubResource("BoxMesh_p0lns")
 
-[node name="Multiplier_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=778376564]
+[node name="Multiplier_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=341890778]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.76, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_aec57")
 mesh = SubResource("TextMesh_f4d8g")
 
-[node name="Pocket_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2072297606]
+[node name="Pocket_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=861654144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_bk2gs")
 
-[node name="PocketLight_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=689868796]
+[node name="PocketLight_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1153411812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_wka7s")
 mesh = SubResource("BoxMesh_1qkiv")
 
-[node name="Multiplier_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=462178689]
+[node name="Multiplier_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1108611254]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.57, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_s1who")
 mesh = SubResource("TextMesh_nko7q")
 
-[node name="Pocket_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1279587972]
+[node name="Pocket_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1627521215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_rcxax")
 
-[node name="PocketLight_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=729811066]
+[node name="PocketLight_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1740087514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_n8op4")
 mesh = SubResource("BoxMesh_kgsn1")
 
-[node name="Multiplier_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=108847176]
+[node name="Multiplier_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1738875200]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.38, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_e6t2v")
 mesh = SubResource("TextMesh_67v3k")
 
-[node name="Pocket_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1907209168]
+[node name="Pocket_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=106034698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_ebops")
 
-[node name="PocketLight_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1843038586]
+[node name="PocketLight_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=815559489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_njj1o")
 mesh = SubResource("BoxMesh_uofev")
 
-[node name="Multiplier_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1459308183]
+[node name="Multiplier_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=330754739]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.19, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_8yuuy")
 mesh = SubResource("TextMesh_dgt51")
 
-[node name="Pocket_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=481542313]
+[node name="Pocket_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1686478185]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_ma0op")
 
-[node name="PocketLight_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=793420350]
+[node name="PocketLight_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1216484377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_4oook")
 mesh = SubResource("BoxMesh_gq4m6")
 
-[node name="Multiplier_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1131431578]
+[node name="Multiplier_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=562225857]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_fdolb")
 mesh = SubResource("TextMesh_n4asb")
 
-[node name="Pocket_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=873765532]
+[node name="Pocket_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=370083941]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_prsyf")
 
-[node name="PocketLight_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=25409125]
+[node name="PocketLight_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=375821438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_kebgr")
 mesh = SubResource("BoxMesh_73r4q")
 
-[node name="Multiplier_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1607208054]
+[node name="Multiplier_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=614449208]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.19, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_4d4bh")
 mesh = SubResource("TextMesh_x4fld")
 
-[node name="Pocket_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1819673736]
+[node name="Pocket_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=57104952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_ohi26")
 
-[node name="PocketLight_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1723765991]
+[node name="PocketLight_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1025487343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_4rmpl")
 mesh = SubResource("BoxMesh_ix1e1")
 
-[node name="Multiplier_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=344687218]
+[node name="Multiplier_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1640116185]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.38, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_oxvwo")
 mesh = SubResource("TextMesh_srepc")
 
-[node name="Pocket_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1165030680]
+[node name="Pocket_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2089010798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_kpbi4")
 
-[node name="PocketLight_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=759631119]
+[node name="PocketLight_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=618896448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_pc4so")
 mesh = SubResource("BoxMesh_njqwo")
 
-[node name="Multiplier_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=740184925]
+[node name="Multiplier_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=594023532]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.57, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_wwqck")
 mesh = SubResource("TextMesh_aqpan")
 
-[node name="Pocket_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=306121854]
+[node name="Pocket_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=449981749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_qgc6y")
 
-[node name="PocketLight_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1021429554]
+[node name="PocketLight_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=14514312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_d3vdk")
 mesh = SubResource("BoxMesh_cds3o")
 
-[node name="Multiplier_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=750995370]
+[node name="Multiplier_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1655694911]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.76, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_5afkn")
 mesh = SubResource("TextMesh_2ws10")
 
-[node name="Pocket_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1472654071]
+[node name="Pocket_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1841445997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_pgswj")
 
-[node name="PocketLight_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=646737004]
+[node name="PocketLight_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1170751703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_g28h7")
 mesh = SubResource("BoxMesh_55xku")
 
-[node name="Multiplier_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=839361251]
+[node name="Multiplier_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1816569198]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.95, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_u0hgu")
 mesh = SubResource("TextMesh_bwken")
 
-[node name="Pocket_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=673195713]
+[node name="Pocket_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1145317700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 1.07, -0.08)
 material_override = SubResource("StandardMaterial3D_eajds")
 mesh = SubResource("BoxMesh_0fvt4")
 
-[node name="PocketLight_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1851950552]
+[node name="PocketLight_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=542520536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 1.13, 0)
 material_override = SubResource("StandardMaterial3D_hsh0p")
 mesh = SubResource("BoxMesh_ecbbb")
 
-[node name="Multiplier_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1388920956]
+[node name="Multiplier_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=12853643]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.14, 0.99, 0.06)
 material_override = SubResource("StandardMaterial3D_qq5ai")
 mesh = SubResource("TextMesh_05c8j")
 
-[node name="PocketDivider_00" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=28346844]
+[node name="PocketDivider_00" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1459714792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.235, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_5yrga")
 
-[node name="PocketDivider_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2081574235]
+[node name="PocketDivider_01" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1319221165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.045, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_b5ym4")
 
-[node name="PocketDivider_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2140009316]
+[node name="PocketDivider_02" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1772947188]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.855, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_ftmey")
 
-[node name="PocketDivider_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1633963928]
+[node name="PocketDivider_03" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1498648402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.665, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_rsaei")
 
-[node name="PocketDivider_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1250235058]
+[node name="PocketDivider_04" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1472820910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_613bq")
 
-[node name="PocketDivider_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=604956770]
+[node name="PocketDivider_05" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1299770651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_6m4bd")
 
-[node name="PocketDivider_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1556820862]
+[node name="PocketDivider_06" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=330980081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_s7e5h")
 
-[node name="PocketDivider_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=950541287]
+[node name="PocketDivider_07" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=873699617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_5on8f")
 
-[node name="PocketDivider_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2091211514]
+[node name="PocketDivider_08" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1082531708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_eabny")
 
-[node name="PocketDivider_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1570806736]
+[node name="PocketDivider_09" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=442084171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.475, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_m10o2")
 
-[node name="PocketDivider_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1419595533]
+[node name="PocketDivider_10" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1384779750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.665, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_boio8")
 
-[node name="PocketDivider_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=585714560]
+[node name="PocketDivider_11" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=147532733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.855, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_3rw37")
 
-[node name="PocketDivider_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1310761709]
+[node name="PocketDivider_12" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=2099829044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.045, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_oejma")
 
-[node name="PocketDivider_13" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1943419614]
+[node name="PocketDivider_13" type="MeshInstance3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1104706615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.235, 1.13, -0.04)
 material_override = SubResource("StandardMaterial3D_l3rui")
 mesh = SubResource("BoxMesh_due7j")
 
-[node name="PlinkoPhysicalBody" type="StaticBody3D" parent="Visuals/_GeneratedEggPlinko" unique_id=1387500177]
+[node name="PlinkoPhysicalBody" type="StaticBody3D" parent="Visuals/_GeneratedEggPlinko" unique_id=463542574]
 
-[node name="@CollisionShape3D@20905" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=1318392310]
+[node name="@CollisionShape3D@20905" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=1859959435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.45)
 shape = SubResource("BoxShape3D_1dsso")
 
-[node name="@CollisionShape3D@20906" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=633263864]
+[node name="@CollisionShape3D@20906" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=1776020210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.27, -0.4)
 shape = SubResource("BoxShape3D_b5i7r")
 
-[node name="@CollisionShape3D@20907" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=610314428]
+[node name="@CollisionShape3D@20907" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=2029349566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.2, -0.2)
 shape = SubResource("BoxShape3D_5ydsw")
 
-[node name="@CollisionShape3D@20908" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=1339455380]
+[node name="@CollisionShape3D@20908" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=1220489423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.2, -0.2)
 shape = SubResource("BoxShape3D_ftm2i")
 
-[node name="@CollisionShape3D@20909" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=1906800406]
+[node name="@CollisionShape3D@20909" type="CollisionShape3D" parent="Visuals/_GeneratedEggPlinko/PlinkoPhysicalBody" unique_id=524705058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 1)
 shape = SubResource("BoxShape3D_atk4l")
 
