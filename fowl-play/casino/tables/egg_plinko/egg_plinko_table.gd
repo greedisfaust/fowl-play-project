@@ -131,6 +131,9 @@ func request_day_end_cleanup(reason: String) -> Dictionary:
 		result_record["status"] = "settled"
 		result_record["finish_reason"] = reason
 		_recent_results.append(result_record)
+		_show_egg_terminal_result(result_record)
+		if multiplayer.multiplayer_peer != null:
+			_rpc_show_egg_terminal_result.rpc(result_record)
 		while _recent_results.size() > 8:
 			_recent_results.pop_front()
 		egg_settled.emit(result_record, settlement.duplicate(true))
@@ -296,6 +299,9 @@ func _on_egg_animation_finished(egg_id: String) -> void:
 			var result_record: Dictionary = record.duplicate(true)
 			result_record["status"] = "settled"
 			_recent_results.append(result_record)
+			_show_egg_terminal_result(result_record)
+			if multiplayer.multiplayer_peer != null:
+				_rpc_show_egg_terminal_result.rpc(result_record)
 			while _recent_results.size() > 8:
 				_recent_results.pop_front()
 			egg_settled.emit(result_record, settlement.duplicate(true))
@@ -311,6 +317,28 @@ func _on_egg_animation_finished(egg_id: String) -> void:
 	_egg_nodes.erase(egg_id)
 	_publish_keypad_snapshot()
 	_update_terminal_status()
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_show_egg_terminal_result(record: Dictionary) -> void:
+	_show_egg_terminal_result(record)
+
+
+func _show_egg_terminal_result(record: Dictionary) -> void:
+	if not is_instance_valid(terminal_display) or not terminal_display.has_method("show_game_result"):
+		return
+	var stake: int = int(record.get("stake", 0))
+	var gross_return: int = int(record.get("gross_return", 0))
+	var multiplier: float = float(record.get("multiplier", 0.0))
+	var outcome: StringName = &"success" if gross_return > stake else (&"warning" if gross_return == stake else &"failure")
+	var title: String = "PLINKO WIN" if outcome == &"success" else ("BREAK EVEN" if outcome == &"warning" else "PLINKO LOSS")
+	var amount_text: String = "RETURN  " + _format_money(gross_return) if gross_return > 0 else "LOST  " + _format_money(stake)
+	var detail: String = "%s  /  SLOT %02d  /  STAKE %s" % [
+		str(record.get("nickname", "PLAYER")).to_upper(),
+		int(record.get("slot_index", 0)) + 1,
+		_format_money(stake),
+	]
+	terminal_display.call("show_game_result", title, detail, multiplier, amount_text, outcome)
 
 
 func _publish_keypad_snapshot() -> void:

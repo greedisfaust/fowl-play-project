@@ -1,4 +1,4 @@
-## Cluckpot rules and four-machine scene integration checks.
+## Cluckpot rules and single-machine scene integration checks.
 extends SceneTree
 
 const Rules = preload("res://casino/tables/cluckpot/cluckpot_rules.gd")
@@ -72,7 +72,7 @@ func _run() -> void:
 		return
 	root.add_child(arcade)
 	await process_frame
-	_check(arcade.get_child_count() == 4, "The arcade scene contains exactly four concurrent machines")
+	_check(arcade.get_child_count() == 1, "The arcade scene contains exactly one optimized slot machine")
 	var table_ids: Dictionary = {}
 	var first_machine: BaseTable
 	for child: Node in arcade.get_children():
@@ -96,6 +96,8 @@ func _run() -> void:
 			var ring: Node3D = machine.get_node_or_null("Visuals/Cabinet/Reels/Reel_%d" % reel_index) as Node3D
 			_check(is_instance_valid(ring) and ring.get_child_count() >= 12, "Each cylindrical reel carries a full wrapped ring of symbol faces")
 		var wager_screen: WorldScreen = machine.get_node_or_null("Visuals/Cabinet/WagerWorldScreen") as WorldScreen
+		var result_display: Node = machine.get_node_or_null("WagerDisplayAdapter")
+		_check(is_instance_valid(result_display) and result_display.has_method("show_game_result"), "Cluckpot terminal supports shared win, jackpot, and failure results")
 		_check(is_instance_valid(wager_screen), "Every cabinet has its own head-mounted WorldScreen")
 		if is_instance_valid(wager_screen):
 			_check(wager_screen.display_size.x >= 1.5 and wager_screen.display_size.y >= 0.55, "Wager WorldScreen is enlarged to replace the old jackpot medallion")
@@ -112,7 +114,7 @@ func _run() -> void:
 		_check(textured_symbol_count == 30, "All thirty wrapped reel faces use the uploaded PNG artwork")
 		if first_machine == null:
 			first_machine = machine
-	_check(table_ids.size() == 4, "All four machine IDs are unique")
+	_check(table_ids.size() == 1, "The single machine has a stable unique table ID")
 
 	if is_instance_valid(first_machine):
 		var wallet: Node = root.get_node_or_null("CasinoWallet")
@@ -236,5 +238,5 @@ func _finish() -> void:
 	if _failed:
 		quit(1)
 		return
-	print("CLUCKPOT PASS: Golden 7 payouts, Golden Chicken wild, four independent machines, shared keypads, and host settlement")
+	print("CLUCKPOT PASS: Golden 7 payouts, Golden Chicken wild, one optimized machine, shared keypads, and host settlement")
 	quit(0)

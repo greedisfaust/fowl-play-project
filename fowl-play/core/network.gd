@@ -3,6 +3,8 @@
 
 extends Node
 
+signal combat_knockdown(attacker_id: int, target_id: int)
+
 const TUNING = preload("res://core/tuning.gd")
 const LAYERS = preload("res://core/layers.gd")
 const PlayerIdentity = preload("res://core/player_identity.gd")
@@ -65,7 +67,6 @@ var ragdoll_settled_sent: int = 0
 var ragdoll_settled_received: int = 0
 
 func _ready() -> void:
-	set_process_unhandled_key_input(true)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
@@ -73,32 +74,6 @@ func _ready() -> void:
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
 	_bootstrap.call_deferred()
 
-
-## TEMPORARY DEVELOPMENT SHORTCUTS.
-## H starts a host; J joins the local machine at 127.0.0.1.
-## Remove this handler before the production multiplayer menu is finalized.
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
-	var key_event: InputEventKey = event as InputEventKey
-	if not key_event.pressed or key_event.echo:
-		return
-	if key_event.ctrl_pressed or key_event.alt_pressed or key_event.meta_pressed:
-		return
-	if key_event.shift_pressed:
-		return
-	if peer != null or _switching_session:
-		return
-
-	match key_event.physical_keycode:
-		KEY_H:
-			get_viewport().set_input_as_handled()
-			_debug_log("Temporary shortcut H: starting local host.")
-			_request_session(true, "")
-		KEY_J:
-			get_viewport().set_input_as_handled()
-			_debug_log("Temporary shortcut J: joining 127.0.0.1.")
-			_request_session(false, "127.0.0.1")
 
 func _bootstrap() -> void:
 	var hub: Node = get_node("/root/DebugHub")
@@ -138,7 +113,7 @@ func _bootstrap() -> void:
 	hub.call("watch", &"net/combat_parries", func() -> int: return combat_parries)
 	hub.call("watch", &"net/combat_parry_rejected", func() -> int: return combat_parry_rejected)
 	hub.call("watch", &"net/combat_parries_active", func() -> int: return _active_parries.size())
-	parse_args(OS.get_cmdline_args() + OS.get_cmdline_user_args())
+	# Network sessions are started only from the title screen's Host/Join actions.
 
 func parse_args(arguments: PackedStringArray) -> void:
 	var host_requested: bool = arguments.has("--host")
@@ -169,13 +144,34 @@ func start_host() -> Error:
 	if peer != null:
 		_debug_warn("Rejected host start: network already started")
 		return ERR_ALREADY_IN_USE
-	peer = ENetMultiplayerPeer.new()
-	var error: Error = peer.create_server(port, TUNING.MAX_PLAYERS - 1)
-	if error != OK:
-		peer = null
+
+	# The default LAN port may already be occupied by another process or an
+	# older game instance. Try a short consecutive range and publish the port
+	# that actually succeeded so clients can connect to the right endpoint.
+	var requested_port: int = clampi(port, 1, 65535)
+	var last_error: Error = ERR_CANT_CREATE
+	var selected_port: int = 0
+	var end_port: int = mini(requested_port + 5, 65536)
+	for candidate_port: int in range(requested_port, end_port):
+		var candidate_peer := ENetMultiplayerPeer.new()
+		var create_error: Error = candidate_peer.create_server(candidate_port, TUNING.MAX_PLAYERS - 1)
+		if create_error == OK:
+			peer = candidate_peer
+			selected_port = candidate_port
+			break
+		last_error = create_error
+		_debug_warn("ENet host bind failed on port %d: %s" % [candidate_port, error_string(create_error)])
+
+	if peer == null:
 		status = "failed"
-		_debug_warn("Host start failed: %s" % error_string(error))
-		return error
+		_debug_warn("Host start failed: could not bind ports %d-%d (%s)" % [
+			requested_port,
+			end_port - 1,
+			error_string(last_error),
+		])
+		return last_error
+
+	port = selected_port
 	multiplayer.multiplayer_peer = peer
 	is_host = true
 	status = "hosting"
@@ -311,6 +307,10 @@ func _request_session(host_requested: bool, address: String) -> String:
 	if peer != null:
 		return "Already hosting or joining. Use net_disconnect first."
 	_switching_session = true
+	# Clear any previous failure before the deferred startup begins. The title
+	# screen polls this value, so leaving it as "failed" causes an instant
+	# false failure before start_host() has even run.
+	status = "starting"
 	_switch_session.call_deferred(host_requested, address)
 	return "Starting host; check net/status." if host_requested else "Joining %s; check net/status." % address
 
@@ -470,9 +470,10 @@ func stop_ragdoll_spike(owner_id: int, reason: String = "manual") -> bool:
 	var rig: Node3D = player.get("rig") as Node3D
 	if rig == null:
 		return false
-	var final_pose: PackedInt32Array = rig.call("capture_quantized_pose")
+	var use_standing_pose: bool = reason == "out of bounds"
+	var final_pose: PackedInt32Array = rig.call("capture_standing_quantized_pose") if use_standing_pose else rig.call("capture_quantized_pose")
 	var recovery_variant: StringName = rig.call("get_recovery_variant")
-	if not bool(player.call("stop_host_limp", recovery_variant)):
+	if not bool(player.call("stop_host_limp", recovery_variant, use_standing_pose)):
 		return false
 	if peer != null:
 		_ragdoll_end.rpc(
@@ -480,7 +481,8 @@ func stop_ragdoll_spike(owner_id: int, reason: String = "manual") -> bool:
 			int(_ragdoll_epochs.get(owner_id, 0)),
 			player.get("global_position"),
 			final_pose,
-			recovery_variant
+			recovery_variant,
+			use_standing_pose
 		)
 	_debug_log("Ragdoll spike stopped for peer %d (%s)" % [owner_id, reason])
 	return true
@@ -556,13 +558,14 @@ func _ragdoll_end(
 	epoch: int,
 	standing_at: Vector3,
 	final_pose: PackedInt32Array,
-	recovery_variant: StringName
+	recovery_variant: StringName,
+	use_standing_pose: bool
 ) -> void:
 	if not validate_rpc(TUNING.PEER_ID_HOST) or epoch != int(_ragdoll_epochs.get(owner_id, 0)):
 		return
 	_pending_ragdoll_starts.erase(owner_id)
 	var player: Node = movement_players.get(owner_id)
-	if is_instance_valid(player) and bool(player.call("end_remote_limp", epoch, standing_at, final_pose, recovery_variant)):
+	if is_instance_valid(player) and bool(player.call("end_remote_limp", epoch, standing_at, final_pose, recovery_variant, use_standing_pose)):
 		_debug_log("Ragdoll end received for peer %d epoch %d" % [owner_id, epoch])
 
 func _sync_active_ragdolls(peer_id: int) -> void:
@@ -1099,6 +1102,7 @@ func _apply_charged_lunge_hit(result: Dictionary, attacker_id: int, attack_direc
 	var launch_direction: Vector3 = get_charged_launch_direction(attacker.global_position, impact_position, attack_direction)
 	var impulse_applied: bool = bool(target_rig.call("apply_combat_impulse", launch_direction, impact_position, TUNING.CHARGED_PUNCH_LAUNCH_SPEED_MPS, TUNING.COMBAT_LAUNCH_VERTICAL_BONUS_RATIO))
 	combat_lunge_hits += 1
+	combat_knockdown.emit(attacker_id, target_id)
 	_combat_log("Charged lunge hit attacker=%d target=%d launch=%s impulse=%s" % [attacker_id, target_id, str(launch_direction), impulse_applied])
 	return true
 
@@ -1260,6 +1264,7 @@ func _resolve_parry(attacker_id: int, defender_id: int, impact_position: Vector3
 	if peer != null and is_host:
 		_parry_hit.rpc(defender_id, impact_position)
 	combat_parries += 1
+	combat_knockdown.emit(defender_id, attacker_id)
 	_finish_parry(defender_id, true, "punch reflected")
 	_combat_log("Parry reflected attacker=%d defender=%d launch=%s impulse=%s" % [attacker_id, defender_id, str(reflected_direction), impulse_applied])
 	return true
@@ -1644,6 +1649,8 @@ func _release_carried(owner_id: int, carrier: Node, linear: Vector3, angular: Ve
 	var at: Vector3 = item.global_position
 	if item.has_method("get_carry_world_position"):
 		at = Vector3(item.call("get_carry_world_position"))
+	if not at.is_finite():
+		at = item.global_position
 	carrier.call("detach_item")
 	item.call("apply_release", at, linear, angular)
 	if peer != null:
@@ -1685,6 +1692,26 @@ func force_drop_carry(owner_id: int, reason: String) -> void:
 	var inherited: Vector3 = Vector3(player.get("velocity")).limit_length(TUNING.PLAYER_SPEED_MPS)
 	_release_carried(owner_id, carrier, inherited, Vector3.ZERO)
 	_debug_log("Carry forced drop peer=%d (%s)" % [owner_id, reason])
+
+## Host-only: find and release whichever player is carrying this specific item.
+## Used by the ragdoll bounds guard when a carried body leaves the world.
+func force_drop_item(item: Node3D, reason: String) -> void:
+	if peer != null and not is_host:
+		return
+	if not is_instance_valid(item):
+		return
+	for owner_key: Variant in movement_players.keys():
+		var owner_id: int = int(owner_key)
+		var player: Node = movement_players.get(owner_id)
+		if not is_instance_valid(player):
+			continue
+		var carrier: Node = player.get_node_or_null("Carrier")
+		if carrier == null or carrier.get("held_item") != item:
+			continue
+		var inherited: Vector3 = Vector3(player.get("velocity")).limit_length(TUNING.PLAYER_SPEED_MPS)
+		_release_carried(owner_id, carrier, inherited, Vector3.ZERO)
+		_debug_log("Carry forced drop item=%s by peer=%d (%s)" % [item.name, owner_id, reason])
+		return
  
 @rpc("authority", "call_remote", "reliable", 0)
 func _carry_begin(owner_id: int, item_path: NodePath) -> void:

@@ -4,12 +4,12 @@ CasinoDayManager is an Autoload at /root/CasinoDayManager. It persists across wo
 
 ## Ownership
 
-- RunManager: starts a run, tracks the day/phase, and gates the Casino → Apartment (Rest phase) departure.
+- RunManager: starts a run, tracks day/phase, one-time continuation, and terminal outcomes.
 - CasinoWallet: authoritative shared wallet and wager ledger.
 - CasinoDayManager: starting-wallet snapshot, dynamic quota, five-minute timer, early quota unlock, deadline result snapshot, and table cleanup request.
-- CasinoManager: game-definition catalog, six-of-twelve daily draw, and host-to-client selection synchronization.
+- CasinoManager: six-game catalog, daily draw, and host-to-client selection synchronization.
 - BaseTable: owns each table's open/started round lifecycle and responds to day-end cleanup.
-- ElevatorDepartureController: asks the day manager to complete an early casino departure after the physical elevator preparation sequence.
+- ElevatorDepartureController: validates team occupancy, prepares players, and asks the day manager to finish an early casino day before transition.
 
 ## Starting a run
 
@@ -58,7 +58,7 @@ The quota is a threshold, not a cap. Reaching it unlocks early departure, but do
 - After the snapshot, BaseTable.request_day_end_cleanup("casino_deadline") cancels/refunds unstarted rounds and asks started rounds to auto-resolve. Later settlements cannot change the already-recorded result.
 - Early departure is permitted only while the current available wallet meets or exceeds the daily quota. This is a live condition: later losses or wagers that reduce the wallet below quota immediately relock departure and restore the normal wallet/quota HUD colors. The elevator sequence calls finish_early_departure() once players are prepared; the manager revalidates the live wallet before and after table cleanup, then snapshots the final wallet, records the result, and stops the timer.
 
-A failed day still unlocks departure to the Apartment for the Rest phase so the next progression slice can apply the one-time House continuation/loan rules. The loan and run-ending policy are not implemented by this slice.
+A failed day still unlocks departure to the Apartment. RunManager resolves the current continuation policy after the world transition: the first failed day grants a one-time loan equal to 50% of that day's starting wallet (rounded up); if the first failure is Day 10, Day 10 is replayed after Rest. A later failure after the continuation has been used enters RUN_FAILED. Passing Day 10 enters CONTRACT_FULFILLED. See RUN_MANAGER.md.
 
 ## BaseTable integration
 
@@ -80,13 +80,8 @@ Run tests/run_casino_day_checks.bat. It checks the Day 1 and Day 2 examples, sch
 
 ## Daily game selection
 
-CasinoManager is a separate Autoload. It registers game definitions, selects exactly six unique game types from a complete twelve-game catalog, and synchronizes the host's selection to clients. Selection uses a partial Fisher-Yates shuffle, so every game has equal inclusion probability. A game's selection does not exclude it from the following day, and a day cannot be rerolled once selected.
+CasinoManager is a separate Autoload. The current production catalog registers Chicken Cross, Egg Plinko, Cluckpot, Perya Color Game, Eggsweeper, and Wheel of Fortune. It selects six unique game types from the registered catalog using a partial Fisher-Yates shuffle and synchronizes the host selection to clients. Since six games are currently registered, all six appear each day (in selection order). Roulette remains in the repository but is excluded from the active catalog and spawner roster. The catalog supports expansion to nine definitions while retaining six daily selections. See `CASINO_GAME_SELECTION.md`.
 
-The selector infrastructure is implemented, but the production catalog currently contains only Chicken Cross. The other eleven game names/IDs have not been finalized, so the manager deliberately refuses to select from an incomplete roster rather than inventing game entries. Once the remaining definitions are registered, the selection happens automatically on Casino arrival. See CASINO_GAME_SELECTION.md.
+## Verification boundary
 
-## Not included yet
-
-- The other eleven production game definitions and their finalized names/IDs.
-- One-time House continuation/loan and terminal run outcomes.
-- Casino screen/status UI displaying timer, wallet, quota, and selected games.
-- End-to-end multiplayer verification of wallet replication and full casino-day gameplay.
+The current source implements the six-game catalog, one-time continuation, Day 10 replay, and terminal outcomes. This document does not establish that every minigame has passed a fresh full multiplayer run. Use the dedicated runners listed in `docs/PROJECT_STATE.md`; report only observed test results. Visual HUD layout and the full ten-day multiplayer run still require runtime verification.

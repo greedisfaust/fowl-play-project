@@ -471,6 +471,25 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 	var result_names := PackedStringArray()
 	for color_index in dice:
 		result_names.append(Rules.COLOR_NAMES[color_index])
+
+	var aggregate_stake: int = 0
+	var aggregate_return: int = 0
+	for player_result_value: Variant in player_totals.values():
+		var player_result: Dictionary = player_result_value
+		aggregate_stake += int(player_result.get("stake", 0))
+		aggregate_return += int(player_result.get("gross_return", 0))
+	var aggregate_net: int = aggregate_return - aggregate_stake
+	var result_outcome: StringName = &"success" if aggregate_net > 0 else (&"warning" if aggregate_net == 0 else &"failure")
+	var result_title: String = "ROUND WIN" if aggregate_net > 0 else ("BREAK EVEN" if aggregate_net == 0 else "ROUND LOSS")
+	var result_detail: String = "%s  /  NET %s%s" % [
+		_last_result_line,
+		"+" if aggregate_net > 0 else ("-" if aggregate_net < 0 else ""),
+		_format_money(absi(aggregate_net)),
+	]
+	var result_amount: String = "RETURN  " + _format_money(aggregate_return)
+	_show_terminal_round_result(result_title, result_detail, result_amount, result_outcome)
+	if multiplayer.multiplayer_peer != null:
+		_rpc_terminal_round_result.rpc(result_title, result_detail, result_amount, result_outcome)
 	if _last_announced_serial != serial:
 		_last_announced_serial = serial
 		report_global_announcement("PERYA ROLL  /  %s" % "  •  ".join(result_names), "PERYA COLOR GAME", 1)
@@ -484,6 +503,15 @@ func _settle_round_from_dice(dice: Array[int], serial: int) -> void:
 	_clear_round_visuals_local(final_dice)
 	_publish_keypad_snapshot()
 	_update_terminal_status()
+
+func _show_terminal_round_result(title: String, detail: String, amount_text: String, outcome: StringName) -> void:
+	if is_instance_valid(terminal_display) and terminal_display.has_method("show_game_result"):
+		terminal_display.call("show_game_result", title, detail, -1.0, amount_text, outcome)
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_terminal_round_result(title: String, detail: String, amount_text: String, outcome: StringName) -> void:
+	_show_terminal_round_result(title, detail, amount_text, outcome)
+
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_clear_round_visuals(final_dice: Array[int]) -> void:

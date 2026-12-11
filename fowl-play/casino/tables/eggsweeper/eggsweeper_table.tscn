@@ -1,0 +1,701 @@
+[gd_scene format=3 uid="uid://c28ml73kqku0h"]
+
+[ext_resource type="Script" uid="uid://cwd0gb08g1v6g" path="res://casino/tables/eggsweeper/eggsweeper_table.gd" id="1_table"]
+[ext_resource type="Script" uid="uid://bhpdon6fs7s4r" path="res://casino/tables/eggsweeper/eggsweeper_visual_builder.gd" id="2_visual"]
+[ext_resource type="Script" uid="uid://dmvo854545ehc" path="res://casino/terminals/display/betting_terminal_display.gd" id="3_display"]
+[ext_resource type="Resource" uid="uid://cm24y3fbs3p2l" path="res://casino/tables/eggsweeper/eggsweeper_terminal_profile.tres" id="4_profile"]
+[ext_resource type="PackedScene" uid="uid://bohm84tw787n0" path="res://environment/kit/slim_world_screen.tscn" id="5_screen"]
+[ext_resource type="PackedScene" uid="uid://mwappxxqs7en" path="res://casino/terminals/components/betting_keypad.tscn" id="6_keypad"]
+[ext_resource type="PackedScene" uid="uid://bdeoylmurx7ov" path="res://casino/terminals/components/terminal_button.tscn" id="7_terminal_button"]
+[ext_resource type="FontFile" uid="uid://ws0yv8acsgcw" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="8_font"]
+
+[sub_resource type="BoxShape3D" id="ProximityShape"]
+size = Vector3(12, 4, 11)
+
+[sub_resource type="BoxShape3D" id="CabinetCollisionShape"]
+size = Vector3(4.56, 0.78, 4.76)
+
+[sub_resource type="StandardMaterial3D" id="Obsidian"]
+albedo_color = Color(0.0667, 0.0863, 0.1059, 1)
+metallic = 0.72
+roughness = 0.24
+
+[sub_resource type="BoxMesh" id="PlinthMesh"]
+material = SubResource("Obsidian")
+size = Vector3(4.56, 0.42, 4.76)
+
+[sub_resource type="StandardMaterial3D" id="Walnut"]
+albedo_color = Color(0.22, 0.145, 0.12, 1)
+metallic = 0.18
+roughness = 0.38
+
+[sub_resource type="BoxMesh" id="CabinetBodyMesh"]
+material = SubResource("Walnut")
+size = Vector3(4.42, 0.58, 4.62)
+
+[sub_resource type="BoxMesh" id="TabletopMesh"]
+material = SubResource("Obsidian")
+size = Vector3(4.52, 0.2, 4.78)
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.74, 0.57, 0.31, 1)
+metallic = 0.86
+roughness = 0.23
+
+[sub_resource type="BoxMesh" id="TopEdgeLongMesh"]
+material = SubResource("Brass")
+size = Vector3(4.56, 0.035, 0.045)
+
+[sub_resource type="BoxMesh" id="TopEdgeShortMesh"]
+material = SubResource("Brass")
+size = Vector3(0.045, 0.035, 4.74)
+
+[sub_resource type="StandardMaterial3D" id="WalnutTrim"]
+albedo_color = Color(0.32, 0.21, 0.16, 1)
+metallic = 0.22
+roughness = 0.34
+
+[sub_resource type="BoxMesh" id="FasciaMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(4.36, 0.64, 0.16)
+
+[sub_resource type="BoxMesh" id="FasciaInsetMesh"]
+material = SubResource("Obsidian")
+size = Vector3(3.74, 0.36, 0.035)
+
+[sub_resource type="BoxMesh" id="FasciaTrimMesh"]
+material = SubResource("Brass")
+size = Vector3(4.42, 0.035, 0.19)
+
+[sub_resource type="StandardMaterial3D" id="BrassDark"]
+albedo_color = Color(0.47, 0.34, 0.18, 1)
+metallic = 0.82
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="SidePanelMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(0.16, 0.56, 4.42)
+
+[sub_resource type="BoxMesh" id="SideInsetMesh"]
+material = SubResource("Walnut")
+size = Vector3(0.035, 0.32, 3.62)
+
+[sub_resource type="BoxMesh" id="SideTrimMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.19, 0.035, 4.5)
+
+[sub_resource type="BoxMesh" id="FootMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.24, 0.62, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Emerald"]
+albedo_color = Color(0.055, 0.19, 0.15, 1)
+metallic = 0.12
+roughness = 0.58
+
+[sub_resource type="BoxMesh" id="ControlInlayMesh"]
+material = SubResource("Emerald")
+size = Vector3(3.72, 0.026, 0.78)
+
+[sub_resource type="BoxMesh" id="ControlBorderLongMesh"]
+material = SubResource("BrassDark")
+size = Vector3(3.82, 0.025, 0.035)
+
+[sub_resource type="BoxMesh" id="ControlBorderShortMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.035, 0.025, 0.82)
+
+[sub_resource type="StandardMaterial3D" id="Felt"]
+albedo_color = Color(0.035, 0.12, 0.105, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="FeltMesh"]
+material = SubResource("Felt")
+size = Vector3(3.94, 0.035, 3.1049218)
+
+[sub_resource type="BoxMesh" id="TileDeckMesh"]
+material = SubResource("Walnut")
+size = Vector3(4.12, 1.1258985, 2.86)
+
+[sub_resource type="BoxMesh" id="TileDeckInlayMesh"]
+material = SubResource("Emerald")
+size = Vector3(3.94, 0.025, 2.66)
+
+[sub_resource type="BoxMesh" id="TileDeckSideCheekMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(0.18, 0.42, 2.94)
+
+[sub_resource type="BoxMesh" id="TileDeckApronMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(4.08, 0.36, 0.18)
+
+[sub_resource type="BoxMesh" id="TileDeckLongTrimMesh"]
+material = SubResource("BrassDark")
+size = Vector3(4.16, 0.035, 0.055)
+
+[sub_resource type="BoxMesh" id="TileDeckShortTrimMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.055, 0.035, 2.9)
+
+[sub_resource type="BoxMesh" id="TileSweepSupportMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.62, 0.055, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="ReadoutMaterial"]
+albedo_color = Color(0.035, 0.045, 0.07, 1)
+metallic = 0.55
+roughness = 0.24
+
+[sub_resource type="BoxMesh" id="ReadoutPanelMesh"]
+material = SubResource("ReadoutMaterial")
+size = Vector3(2.1, 0.025, 0.58)
+
+[sub_resource type="StandardMaterial3D" id="TextIvory"]
+albedo_color = Color(0.97, 0.91, 0.78, 1)
+emission_enabled = true
+emission = Color(0.97, 0.84, 0.62, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="TextMesh" id="StatusTextMesh"]
+material = SubResource("TextIvory")
+text = "ENTER WAGER  /  CONFIRM TO SAVE"
+font = ExtResource("8_font")
+font_size = 20
+pixel_size = 0.0018
+depth = 0.001
+
+[sub_resource type="StandardMaterial3D" id="TextGold"]
+albedo_color = Color(1, 0.82, 0.42, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.25, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="TextMesh" id="MultiplierTextMesh"]
+material = SubResource("TextGold")
+text = "0.00X"
+font = ExtResource("8_font")
+font_size = 34
+pixel_size = 0.002
+depth = 0.001
+
+[sub_resource type="TextMesh" id="OwnerTextMesh"]
+material = SubResource("TextIvory")
+text = "NO ACTIVE ROUND"
+font = ExtResource("8_font")
+font_size = 17
+pixel_size = 0.0018
+depth = 0.001
+
+[sub_resource type="BoxMesh" id="ScreenSupportFootMesh"]
+material = SubResource("WalnutTrim")
+size = Vector3(0.36, 0.12, 0.32)
+
+[sub_resource type="BoxMesh" id="ScreenSupportPostMesh"]
+material = SubResource("Walnut")
+size = Vector3(0.16, 1.1, 0.18)
+
+[sub_resource type="BoxMesh" id="ScreenSupportCapMesh"]
+material = SubResource("BrassDark")
+size = Vector3(0.22, 0.04, 0.24)
+
+[node name="EggsweeperTable" type="Node3D" unique_id=55084584 node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display")]
+script = ExtResource("1_table")
+proximity_area = NodePath("ProximityArea")
+visuals = NodePath("Visuals")
+terminal_display = NodePath("BettingTerminalDisplay")
+table_id = "eggsweeper_main"
+game_id = "eggsweeper"
+max_participants = 1
+
+[node name="ProximityArea" type="Area3D" parent="." unique_id=531783428]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=13065307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.9916992)
+shape = SubResource("ProximityShape")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=1193639597]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
+script = ExtResource("2_visual")
+
+[node name="CabinetCollision" type="StaticBody3D" parent="Visuals" unique_id=134496389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29067314, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/CabinetCollision" unique_id=1701690001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.3)
+shape = SubResource("CabinetCollisionShape")
+
+[node name="Cabinet" type="Node3D" parent="Visuals" unique_id=2067059407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29067314, 0)
+
+[node name="LowerPlinth" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1159439810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.3)
+mesh = SubResource("PlinthMesh")
+
+[node name="WalnutBody" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=838427040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0.3)
+mesh = SubResource("CabinetBodyMesh")
+
+[node name="ContinuousHorizontalTabletop" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=685082671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.3)
+mesh = SubResource("TabletopMesh")
+
+[node name="FrontBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=951039503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, 2.67)
+mesh = SubResource("TopEdgeLongMesh")
+
+[node name="RearBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=236152758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, -2.07)
+mesh = SubResource("TopEdgeLongMesh")
+
+[node name="LeftBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=322985082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.24, 0.985, 0.3)
+mesh = SubResource("TopEdgeShortMesh")
+
+[node name="RightBrassEdge" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1899936893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.24, 0.985, 0.3)
+mesh = SubResource("TopEdgeShortMesh")
+
+[node name="FrontFascia" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1942215007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 2.55)
+mesh = SubResource("FasciaMesh")
+
+[node name="FrontFasciaInset" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=218373633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 2.646)
+mesh = SubResource("FasciaInsetMesh")
+
+[node name="FrontFasciaTopTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=935807897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 2.55)
+mesh = SubResource("FasciaTrimMesh")
+
+[node name="FrontFasciaBottomTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1656935699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2.55)
+material_override = SubResource("BrassDark")
+mesh = SubResource("FasciaTrimMesh")
+
+[node name="LeftSidePanel" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1095467828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.17, 0.53, 0.3)
+mesh = SubResource("SidePanelMesh")
+
+[node name="RightSidePanel" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=2118592954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17, 0.53, 0.3)
+mesh = SubResource("SidePanelMesh")
+
+[node name="LeftSideInset" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1957257291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.258, 0.52, 0.3)
+mesh = SubResource("SideInsetMesh")
+
+[node name="RightSideInset" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1482552385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.258, 0.52, 0.3)
+mesh = SubResource("SideInsetMesh")
+
+[node name="LeftSideUpperTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1802670790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.17, 0.84, 0.3)
+mesh = SubResource("SideTrimMesh")
+
+[node name="RightSideUpperTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1591689930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17, 0.84, 0.3)
+mesh = SubResource("SideTrimMesh")
+
+[node name="LeftSideLowerTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=767809437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.17, 0.22, 0.3)
+mesh = SubResource("SideTrimMesh")
+
+[node name="RightSideLowerTrim" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1691518222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17, 0.22, 0.3)
+mesh = SubResource("SideTrimMesh")
+
+[node name="FootFrontLeft" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1296334728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.32, 1.95)
+mesh = SubResource("FootMesh")
+
+[node name="FootFrontRight" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1570255415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.32, 1.95)
+mesh = SubResource("FootMesh")
+
+[node name="FootRearLeft" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=645381372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.32, -1.62)
+mesh = SubResource("FootMesh")
+
+[node name="FootRearRight" type="MeshInstance3D" parent="Visuals/Cabinet" unique_id=1180495392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.32, -1.62)
+mesh = SubResource("FootMesh")
+
+[node name="ControlField" type="MeshInstance3D" parent="Visuals" unique_id=1662948264]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, 0, 0.83692753, 2.274466)
+mesh = SubResource("ControlInlayMesh")
+
+[node name="ControlFieldFrontBorder" type="MeshInstance3D" parent="Visuals" unique_id=2014004075]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, 0, 0.7101698, 2.6645079)
+mesh = SubResource("ControlBorderLongMesh")
+
+[node name="ControlFieldBackBorder" type="MeshInstance3D" parent="Visuals" unique_id=1428510447]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, 0, 0.98254955, 1.8910679)
+mesh = SubResource("ControlBorderLongMesh")
+
+[node name="ControlFieldLeftBorder" type="MeshInstance3D" parent="Visuals" unique_id=1451586421]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, -1.91, 0.8463597, 2.2777877)
+mesh = SubResource("ControlBorderShortMesh")
+
+[node name="ControlFieldRightBorder" type="MeshInstance3D" parent="Visuals" unique_id=1872815483]
+transform = Transform3D(1, 0, 0, 0, 0.94321936, -0.33217043, 0, 0.33217043, 0.94321936, 1.91, 0.8463597, 2.2777877)
+mesh = SubResource("ControlBorderShortMesh")
+
+[node name="PlayfieldFelt" type="MeshInstance3D" parent="Visuals" unique_id=1160597683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.714499, -0.057539046)
+mesh = SubResource("FeltMesh")
+
+[node name="TileButtons" type="Node3D" parent="Visuals" unique_id=427713005]
+transform = Transform3D(1, 0, 0, 0, 0.9467874, -0.32185948, 0, 0.32185948, 0.9467874, 0, 0.26993, 0.3247211)
+
+[node name="AngledTileCradle" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1578715122]
+transform = Transform3D(1, 0, 0, 0, 1.0000005, 0, 0, 0, 1.0000005, 0, 0.3070509, -0.20000002)
+mesh = SubResource("TileDeckMesh")
+
+[node name="CradleFeltInlay" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1990384223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.882, -0.2)
+mesh = SubResource("TileDeckInlayMesh")
+
+[node name="LeftCradleCheek" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1026005659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.02, 0.63, -0.2)
+mesh = SubResource("TileDeckSideCheekMesh")
+
+[node name="RightCradleCheek" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1639091860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.02, 0.63, -0.2)
+mesh = SubResource("TileDeckSideCheekMesh")
+
+[node name="FrontCradleApron" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=606379426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 1.22)
+mesh = SubResource("TileDeckApronMesh")
+
+[node name="RearCradleApron" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=2038179275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, -1.62)
+mesh = SubResource("TileDeckApronMesh")
+
+[node name="FrontCradleBrassSweep" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=737755886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, 1.22)
+mesh = SubResource("TileDeckLongTrimMesh")
+
+[node name="RearCradleBrassSweep" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1348571284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, -1.62)
+mesh = SubResource("TileDeckLongTrimMesh")
+
+[node name="LeftCradleBrassSweep" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1106957879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.07, 0.885, -0.2)
+mesh = SubResource("TileDeckShortTrimMesh")
+
+[node name="RightCradleBrassSweep" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1797780801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.07, 0.885, -0.2)
+mesh = SubResource("TileDeckShortTrimMesh")
+
+[node name="SweepSupport_01" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=500787477]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, -0.885)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_02" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1037306357]
+transform = Transform3D(0.994924, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.994924, -0.96, 0.91, -0.981)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_03" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=196704713]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, -1.029)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_04" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1395760571]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, -1.029)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_05" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=712877027]
+transform = Transform3D(0.994924, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.994924, 0.96, 0.91, -0.981)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_06" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1557357762]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, -0.885)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_07" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1370590080]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, -0.405)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_08" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1355768786]
+transform = Transform3D(0.994924, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.994924, -0.96, 0.91, -0.501)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_09" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=338283887]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, -0.549)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_10" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1562393209]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, -0.549)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_11" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1183472072]
+transform = Transform3D(0.994924, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.994924, 0.96, 0.91, -0.501)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_12" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1116487580]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, -0.405)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_13" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1897827711]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, 0.075)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_14" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1191566356]
+transform = Transform3D(0.994924, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.994924, -0.96, 0.91, -0.021)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_15" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1586056869]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, -0.069)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_16" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=565234040]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, -0.069)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_17" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1076045572]
+transform = Transform3D(0.994924, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.994924, 0.96, 0.91, -0.021)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_18" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1144305703]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, 0.075)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_19" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1983163316]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, 0.555)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_20" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=292991559]
+transform = Transform3D(0.994924, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.994924, -0.96, 0.91, 0.459)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_21" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=168398735]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, 0.411)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_22" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1072033263]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, 0.411)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_23" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1291462871]
+transform = Transform3D(0.994924, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.994924, 0.96, 0.91, 0.459)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_24" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=192633557]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, 0.555)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_25" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=934719777]
+transform = Transform3D(0.9859546, 0, 0.1670137, 0, 1, 0, -0.1670137, 0, 0.9859546, -1.6, 0.91, 1.035)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_26" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1071954517]
+transform = Transform3D(0.994924, 0, 0.1006294, 0, 1, 0, -0.1006294, 0, 0.994924, -0.96, 0.91, 0.939)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_27" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=1934205730]
+transform = Transform3D(0.9994356, 0, 0.0335937, 0, 1, 0, -0.0335937, 0, 0.9994356, -0.32, 0.91, 0.891)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_28" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=932335922]
+transform = Transform3D(0.9994356, 0, -0.0335937, 0, 1, 0, 0.0335937, 0, 0.9994356, 0.32, 0.91, 0.891)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_29" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=582290950]
+transform = Transform3D(0.994924, 0, -0.1006294, 0, 1, 0, 0.1006294, 0, 0.994924, 0.96, 0.91, 0.939)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="SweepSupport_30" type="MeshInstance3D" parent="Visuals/TileButtons" unique_id=6517328]
+transform = Transform3D(0.9859546, 0, -0.1670137, 0, 1, 0, 0.1670137, 0, 0.9859546, 1.6, 0.91, 1.035)
+mesh = SubResource("TileSweepSupportMesh")
+
+[node name="TileButton01" parent="Visuals/TileButtons" unique_id=130440191 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, -1.13)
+button_id = &"TILE_01"
+
+[node name="TileButton02" parent="Visuals/TileButtons" unique_id=731774333 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, -1.226)
+button_id = &"TILE_02"
+
+[node name="TileButton03" parent="Visuals/TileButtons" unique_id=557446489 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, -1.274)
+button_id = &"TILE_03"
+
+[node name="TileButton04" parent="Visuals/TileButtons" unique_id=998948868 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, -1.274)
+button_id = &"TILE_04"
+
+[node name="TileButton05" parent="Visuals/TileButtons" unique_id=1200116809 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, -1.226)
+button_id = &"TILE_05"
+
+[node name="TileButton06" parent="Visuals/TileButtons" unique_id=1423505804 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, -1.13)
+button_id = &"TILE_06"
+
+[node name="TileButton07" parent="Visuals/TileButtons" unique_id=601650757 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, -0.65)
+button_id = &"TILE_07"
+
+[node name="TileButton08" parent="Visuals/TileButtons" unique_id=2044885670 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, -0.746)
+button_id = &"TILE_08"
+
+[node name="TileButton09" parent="Visuals/TileButtons" unique_id=207787106 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, -0.794)
+button_id = &"TILE_09"
+
+[node name="TileButton10" parent="Visuals/TileButtons" unique_id=613211438 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, -0.794)
+button_id = &"TILE_10"
+
+[node name="TileButton11" parent="Visuals/TileButtons" unique_id=1876759481 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, -0.746)
+button_id = &"TILE_11"
+
+[node name="TileButton12" parent="Visuals/TileButtons" unique_id=11182673 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, -0.65)
+button_id = &"TILE_12"
+
+[node name="TileButton13" parent="Visuals/TileButtons" unique_id=108217368 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, -0.17)
+button_id = &"TILE_13"
+
+[node name="TileButton14" parent="Visuals/TileButtons" unique_id=1861445185 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, -0.266)
+button_id = &"TILE_14"
+
+[node name="TileButton15" parent="Visuals/TileButtons" unique_id=795804100 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, -0.314)
+button_id = &"TILE_15"
+
+[node name="TileButton16" parent="Visuals/TileButtons" unique_id=1942918538 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, -0.314)
+button_id = &"TILE_16"
+
+[node name="TileButton17" parent="Visuals/TileButtons" unique_id=1557391688 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, -0.266)
+button_id = &"TILE_17"
+
+[node name="TileButton18" parent="Visuals/TileButtons" unique_id=1446193910 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, -0.17)
+button_id = &"TILE_18"
+
+[node name="TileButton19" parent="Visuals/TileButtons" unique_id=1714067710 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, 0.31)
+button_id = &"TILE_19"
+
+[node name="TileButton20" parent="Visuals/TileButtons" unique_id=1464919938 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, 0.214)
+button_id = &"TILE_20"
+
+[node name="TileButton21" parent="Visuals/TileButtons" unique_id=1867522146 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, 0.166)
+button_id = &"TILE_21"
+
+[node name="TileButton22" parent="Visuals/TileButtons" unique_id=1846450590 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, 0.166)
+button_id = &"TILE_22"
+
+[node name="TileButton23" parent="Visuals/TileButtons" unique_id=1707094077 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, 0.214)
+button_id = &"TILE_23"
+
+[node name="TileButton24" parent="Visuals/TileButtons" unique_id=806392436 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, 0.31)
+button_id = &"TILE_24"
+
+[node name="TileButton25" parent="Visuals/TileButtons" unique_id=1451958311 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, 0.590156, 0, 3.5294118, 0, -0.590156, 0, 3.4797215, -1.6, 1.015, 0.79)
+button_id = &"TILE_25"
+
+[node name="TileButton26" parent="Visuals/TileButtons" unique_id=1362062646 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, 0.35516256, 0, 3.5294118, 0, -0.35516256, 0, 3.5114965, -0.96, 1.015, 0.694)
+button_id = &"TILE_26"
+
+[node name="TileButton27" parent="Visuals/TileButtons" unique_id=1718659557 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, 0.11856592, 0, 3.5294118, 0, -0.11856592, 0, 3.5274198, -0.32, 1.015, 0.646)
+button_id = &"TILE_27"
+
+[node name="TileButton28" parent="Visuals/TileButtons" unique_id=509168055 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5274198, 0, -0.11856592, 0, 3.5294118, 0, 0.11856592, 0, 3.5274198, 0.32, 1.015, 0.646)
+button_id = &"TILE_28"
+
+[node name="TileButton29" parent="Visuals/TileButtons" unique_id=1146466722 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.5114965, 0, -0.35516256, 0, 3.5294118, 0, 0.35516256, 0, 3.5114965, 0.96, 1.015, 0.694)
+button_id = &"TILE_29"
+
+[node name="TileButton30" parent="Visuals/TileButtons" unique_id=1423701006 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(3.4797215, 0, -0.590156, 0, 3.5294118, 0, 0.590156, 0, 3.4797215, 1.6, 1.015, 0.79)
+button_id = &"TILE_30"
+
+[node name="ControlButtons" type="Node3D" parent="Visuals" unique_id=743534715]
+transform = Transform3D(1, 0, 0, 0, 0.9249906, -0.37999004, 0, 0.37999004, 0.9249906, 0, 0.74092937, 0)
+
+[node name="StartButton" parent="Visuals/ControlButtons" unique_id=1859054375 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.6425505, 0, 0.19856372, 0, 2.65, 0, -0.19856372, 0, 2.6425505, -0.52, 1, 2.13)
+button_id = &"START"
+display_text = "START"
+
+[node name="CashOutButton" parent="Visuals/ControlButtons" unique_id=246842902 instance=ExtResource("7_terminal_button")]
+transform = Transform3D(2.6425505, 0, -0.19856372, 0, 2.65, 0, 0.19856372, 0, 2.6425505, 0.52, 1, 2.13)
+button_id = &"CASH_OUT"
+display_text = "CASH OUT"
+
+[node name="Readout" type="Node3D" parent="Visuals" unique_id=2136537690]
+transform = Transform3D(1, 0, 0, 0, 0.9532388, -0.30221808, 0, 0.30221808, 0.9532388, 0, 0, 0.13655424)
+
+[node name="StatusPanel" type="Node3D" parent="Visuals/Readout" unique_id=433995316]
+
+[node name="PanelMesh" type="MeshInstance3D" parent="Visuals/Readout/StatusPanel" unique_id=180403534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 2.62)
+mesh = SubResource("ReadoutPanelMesh")
+
+[node name="StatusText" type="MeshInstance3D" parent="Visuals/Readout/StatusPanel" unique_id=1228403221]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, 1, 0, -1, 3.1391647e-07, 0, 1.045, 2.62)
+mesh = SubResource("StatusTextMesh")
+
+[node name="MultiplierText" type="MeshInstance3D" parent="Visuals/Readout" unique_id=696487194]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, 1, 0, -1, 3.1391647e-07, -1.42, 1.12, 1.56)
+mesh = SubResource("MultiplierTextMesh")
+
+[node name="OwnerText" type="MeshInstance3D" parent="Visuals/Readout" unique_id=1237809107]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, 1, 0, -1, 3.1391647e-07, 1.42, 1.12, 1.56)
+mesh = SubResource("OwnerTextMesh")
+
+[node name="ScreenSupportFootLeft" type="MeshInstance3D" parent="Visuals" unique_id=1473064389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.76, -1.29)
+mesh = SubResource("ScreenSupportFootMesh")
+
+[node name="ScreenSupportFootRight" type="MeshInstance3D" parent="Visuals" unique_id=1310621231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.76, -1.29)
+mesh = SubResource("ScreenSupportFootMesh")
+
+[node name="ScreenSupportPostLeft" type="MeshInstance3D" parent="Visuals" unique_id=1949661615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.36, -1.29)
+mesh = SubResource("ScreenSupportPostMesh")
+
+[node name="ScreenSupportPostRight" type="MeshInstance3D" parent="Visuals" unique_id=670059723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.36, -1.29)
+mesh = SubResource("ScreenSupportPostMesh")
+
+[node name="ScreenSupportCapLeft" type="MeshInstance3D" parent="Visuals" unique_id=2028867774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.93, -1.29)
+mesh = SubResource("ScreenSupportCapMesh")
+
+[node name="ScreenSupportCapRight" type="MeshInstance3D" parent="Visuals" unique_id=1994886484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.93, -1.29)
+mesh = SubResource("ScreenSupportCapMesh")
+
+[node name="SlimWorldScreen" parent="." unique_id=1846404136 instance=ExtResource("5_screen")]
+transform = Transform3D(1, 0, 0, 0, 0.97639805, -0.21597874, 0, 0.21597874, 0.97639805, 0, 2.6535506, -0.8749579)
+display_size = Vector2(3.8165, 2.20575)
+
+[node name="BettingKeypad" parent="." unique_id=1721445130 instance=ExtResource("6_keypad")]
+transform = Transform3D(0.72997713, 0.51816094, 0.44569352, 0, 0.6521025, -0.75813085, -0.6834716, 0.55341816, 0.4760199, -1.7163174, 1.1545925, 2.0606031)
+
+[node name="BettingTerminalDisplay" type="Node" parent="." unique_id=1500538394 node_paths=PackedStringArray("table", "screen_text")]
+script = ExtResource("3_display")
+table = NodePath("..")
+screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
+profile = ExtResource("4_profile")

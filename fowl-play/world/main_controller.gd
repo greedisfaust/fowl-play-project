@@ -28,11 +28,13 @@ signal world_changed(previous_world: int, current_world: int)
 @export_range(0.0, 2.0, 0.05) var fade_duration_seconds: float = 0.35
 @export_range(0.0, 10.0, 0.1) var transition_hold_seconds: float = 3.0
 @export var fade_color: Color = Color.BLACK
+@export var wait_for_session_before_spawning: bool = false
 
 var active_world: int = World.APARTMENT
 var active_world_instance: Node3D = null
 var _has_active_world: bool = false
 var _transition_in_progress: bool = false
+var _game_started: bool = false
 
 var _world_root: Node3D
 var _players: Node3D
@@ -151,6 +153,14 @@ func _rpc_transition_to(destination: int) -> void:
 		return
 
 	await _perform_transition(destination, destination_scene)
+
+
+## Called by the title screen after the player has chosen offline, host, or join.
+func start_game() -> void:
+	if _game_started:
+		return
+	_game_started = true
+	_refresh_players_for_world.call_deferred()
 
 
 func get_active_world() -> Node3D:
@@ -290,8 +300,15 @@ func _perform_transition(destination: int, packed_scene: PackedScene) -> void:
 	# Re-check the persistent phase after the normal spawn pass as well as on its signal.
 	_apply_rest_spawn_if_needed()
 
-	# Keep the destination world hidden behind black for a deliberate arrival pause.
-	if transition_hold_seconds > 0.0:
+	# The daily report is shown over the black transition, only on Casino -> Apartment.
+	var report_was_presented := false
+	if previous_world == World.CASINO and destination == World.APARTMENT:
+		var report_manager: Node = get_node_or_null("/root/DayEndReportManager")
+		if is_instance_valid(report_manager) and report_manager.has_method("present_for_transition"):
+			await report_manager.call("present_for_transition")
+			report_was_presented = true
+
+	if not report_was_presented and transition_hold_seconds > 0.0:
 		await get_tree().create_timer(transition_hold_seconds).timeout
 
 	await _fade_to(0.0)
@@ -384,7 +401,7 @@ func _spawn_connected_players(spawn_points: Node3D) -> void:
 
 
 func _can_spawn_players() -> bool:
-	if _network == null:
+	if _network == null or (wait_for_session_before_spawning and not _game_started):
 		return false
 	# A disconnected session still uses OfflineMultiplayerPeer. Allow the local
 	# player to respawn after leaving a host/client session instead of requiring
@@ -419,10 +436,23 @@ func _restore_local_player_after_session_end() -> void:
 	# In that case MultiplayerSpawner must own the incoming player instances;
 	# restoring the temporary offline peer here can create a duplicate child
 	# (usually Players/1) before the host's replicated spawn arrives.
+	if not is_inside_tree():
+		return
 	if not is_instance_valid(_network) or bool(_network.get("_switching_session")):
 		return
-	await get_tree().process_frame
-	if not is_instance_valid(_network) or bool(_network.get("_switching_session")):
+
+	# A disconnect can race with this controller leaving the scene tree.
+	# Cache and validate the SceneTree before awaiting its next frame.
+	var scene_tree: SceneTree = get_tree()
+	if not is_instance_valid(scene_tree):
+		return
+	await scene_tree.process_frame
+
+	# The await yields control; the controller or network may have been removed
+	# while waiting, so validate both before touching multiplayer/world state.
+	if not is_inside_tree() or not is_instance_valid(_network):
+		return
+	if bool(_network.get("_switching_session")):
 		return
 	var active_peer: MultiplayerPeer = multiplayer.multiplayer_peer
 	if not active_peer is OfflineMultiplayerPeer:

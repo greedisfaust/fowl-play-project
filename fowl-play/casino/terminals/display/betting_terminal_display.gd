@@ -17,6 +17,11 @@ var _network_wagers: Array[Dictionary] = []
 var _network_available_balance: int = 0
 var _network_nearby_peer_ids: Array[int] = []
 var _player_row_colors: Dictionary = {}
+var _presentation_override_active: bool = false
+var _presentation_override_markup: String = ""
+var _presentation_override_horizontal_alignment: int = HORIZONTAL_ALIGNMENT_CENTER
+var _presentation_override_vertical_alignment: int = VERTICAL_ALIGNMENT_CENTER
+var _result_flash_tween: Tween
 
 func _ready() -> void:
 	_wallet = get_node_or_null("/root/CasinoWallet")
@@ -54,6 +59,12 @@ func _exit_tree() -> void:
 ## Called by the shared keypad controller whenever any player edits the shared amount.
 func set_pending_wager_amount(amount: int) -> void:
 	_pending_wager_amount = maxi(amount, 0)
+	# As soon as a player starts entering the next wager on an idle table,
+	# replace the previous result screen with the normal betting interface.
+	if _presentation_override_active and _pending_wager_amount > 0 and is_instance_valid(table):
+		if int(table.get("state")) == BaseTable.TableState.IDLE:
+			_presentation_override_active = false
+			_presentation_override_markup = ""
 	refresh_display()
 
 func get_pending_wager_amount() -> int:
@@ -79,12 +90,103 @@ func set_profile(next_profile: BettingTerminalProfile) -> void:
 	profile = next_profile
 	refresh_display()
 
+## Temporarily replaces the betting layout with game-result content.
+## The override remains active across wallet/table refreshes until explicitly cleared.
+func set_presentation_override(markup: String, horizontal_alignment: int = HORIZONTAL_ALIGNMENT_CENTER, vertical_alignment: int = VERTICAL_ALIGNMENT_CENTER) -> void:
+	_presentation_override_active = true
+	_presentation_override_markup = markup
+	_presentation_override_horizontal_alignment = horizontal_alignment
+	_presentation_override_vertical_alignment = vertical_alignment
+	if is_instance_valid(screen_text):
+		screen_text.modulate = Color.WHITE
+	refresh_display()
+
+func clear_presentation_override() -> void:
+	if not _presentation_override_active:
+		return
+	_presentation_override_active = false
+	_presentation_override_markup = ""
+	refresh_display()
+
+## Live pointer readout during Wheel of Fortune spins.
+## Live pointer readout during Wheel of Fortune spins.
+func show_live_multiplier(multiplier: float) -> void:
+	if not is_instance_valid(screen_text):
+		return
+	var color_hex: String = "f6c85f"
+	if multiplier >= 20.0:
+		color_hex = "ffd45c"
+	elif multiplier >= 2.0:
+		color_hex = "72e0a4"
+	elif multiplier > 1.0:
+		color_hex = "70d8ff"
+	elif multiplier == 0.0:
+		color_hex = "f05a62"
+	var label: String = "JACKPOT 20X" if multiplier >= 20.0 else _format_live_multiplier(multiplier)
+	var markup: String = "[center][color=#%s][font_size=72][b]CURRENT[/b][/font_size][/color][/center]\n" % color_hex
+	markup += "[center][color=#%s][font_size=220][b]%s[/b][/font_size][/color][/center]" % [color_hex, label]
+	set_presentation_override(markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
+
+func _format_live_multiplier(multiplier: float) -> String:
+	if is_equal_approx(multiplier, roundf(multiplier)):
+		return "%dX" % roundi(multiplier)
+	var value: String = "%.2f" % multiplier
+	if value.ends_with("0"):
+		value = value.trim_suffix("0")
+	return value + "X"
+
+## Standard result treatment shared by every casino terminal.
+## multiplier < 0 hides the multiplier line; amount_text is already formatted.
+func show_game_result(title: String, detail: String = "", multiplier: float = -1.0, amount_text: String = "", outcome: StringName = &"success") -> void:
+	if not is_instance_valid(screen_text):
+		return
+	var markup: String = ScreenText.build_game_result_markup(title, detail, multiplier, amount_text, outcome)
+	set_presentation_override(markup, HORIZONTAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_CENTER)
+	_flash_game_result(outcome)
+
+func _flash_game_result(outcome: StringName) -> void:
+	if not is_instance_valid(screen_text):
+		return
+	if _result_flash_tween != null and _result_flash_tween.is_running():
+		_result_flash_tween.kill()
+	var flash_color: Color = Color("#e0ad3d")
+	if outcome == &"failure":
+		flash_color = Color("#e34b55")
+	elif outcome == &"warning":
+		flash_color = Color("#d58b37")
+	var background: ColorRect = screen_text.get_parent().get_node_or_null("Background") as ColorRect
+	if is_instance_valid(background):
+		var base_color: Color = screen_text.background_color
+		background.color = base_color
+		_result_flash_tween = background.create_tween()
+		_result_flash_tween.tween_property(background, "color", base_color.lerp(flash_color, 0.96), 0.18)
+		_result_flash_tween.tween_property(background, "color", base_color, 0.85)
+	else:
+		screen_text.modulate = Color.WHITE
+		_result_flash_tween = screen_text.create_tween()
+		var peak: Color = Color(2.0, 1.65, 0.8, 1.0) if outcome != &"failure" else Color(2.0, 0.7, 0.75, 1.0)
+		_result_flash_tween.tween_property(screen_text, "modulate", peak, 0.18)
+		_result_flash_tween.tween_property(screen_text, "modulate", Color.WHITE, 0.85)
+
 ## Rebuilds the readout as paired rows: each column owns a fixed character budget.
 ## The longest column determines row count; no blank-line positioning is used.
 func refresh_display() -> void:
 	if not is_instance_valid(screen_text) or profile == null:
 		return
 
+	if _presentation_override_active:
+		screen_text.clear_screen()
+		screen_text.scroll_active = false
+		screen_text.scroll_following = false
+		screen_text.horizontal_alignment = _presentation_override_horizontal_alignment
+		screen_text.vertical_alignment = _presentation_override_vertical_alignment
+		screen_text.append_text(_presentation_override_markup)
+		display_refreshed.emit()
+		return
+
+	screen_text.modulate = Color.WHITE
+	screen_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	screen_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	screen_text.clear_screen()
 	# This is a fixed physical readout, not a scrollable document. Following the
 	# newest appended row would scroll the title and headings out of view.
@@ -117,13 +219,24 @@ func refresh_display() -> void:
 	var displayed_amount: int = _pending_wager_amount if _pending_wager_amount > 0 else shared_wager
 	var valid: bool = _is_pending_wager_valid(minimum_value, maximum_value, available_balance, displayed_amount)
 	var amount_color: Color = profile.valid_color if valid else profile.invalid_color
-	var amount_font_size: int = roundi(float(screen_text.terminal_font_size) * 1.45)
+	var pending_amount_text: String = _format_compact_money(displayed_amount)
+	var amount_font_size: int = _pending_amount_font_size(pending_amount_text, screen_text.terminal_font_size)
 	var columns_markup: String = _build_columns_table(left_rows, right_rows, row_count, left_width, right_width, amount_color, amount_font_size, valid)
 	screen_text.append_text(columns_markup)
 
 	screen_text.body_color = profile.body_color
 	screen_text.fit_font_size_to_columns(total_width)
 	display_refreshed.emit()
+
+static func _pending_amount_font_size(amount_text: String, base_font_size: int) -> int:
+	# The entered wager is a readout, not a headline. Keep ordinary amounts at
+	# the terminal's normal type size and scale only unusually long values down.
+	var scale: float = 1.0
+	if amount_text.length() >= 9:
+		scale = 0.78
+	elif amount_text.length() >= 7:
+		scale = 0.88
+	return maxi(12, roundi(float(base_font_size) * scale))
 
 func _build_columns_table(left_rows: Array[String], right_rows: Array[String], row_count: int, left_width: int, right_width: int, amount_color: Color, amount_font_size: int, valid: bool) -> String:
 	var left_ratio: int = maxi(left_width, 1)
@@ -177,9 +290,9 @@ func _build_pending_rows() -> Array[String]:
 	var valid: bool = _is_pending_wager_valid(minimum_value, maximum_value, available_balance, displayed_amount)
 	var status_text: String = profile.valid_message if valid else profile.invalid_message
 	if _pending_wager_amount > 0 and shared_wager > 0:
-		status_text = "EDITING TEAM WAGER"
+		status_text = "EDITING WAGER"
 	elif shared_wager > 0 and valid:
-		status_text = "TEAM WAGER ACTIVE"
+		status_text = "WAGER SAVED"
 	if displayed_amount > available_balance and displayed_amount > 0:
 		status_text = profile.insufficient_funds_message
 	rows.append(_format_compact_money(displayed_amount))
@@ -225,10 +338,10 @@ func _build_player_rows() -> Array[String]:
 		for index: int in range(visible_count):
 			var peer_id: int = int(peer_ids[index])
 			_player_row_colors[rows.size()] = _get_player_color(peer_id)
-			rows.append("%s — %s" % [_get_player_label(peer_id), _format_money(int(totals_by_peer[peer_id]))])
+			rows.append("%s — %s" % [_get_player_label(peer_id), _format_compact_money(int(totals_by_peer[peer_id]))])
 		if peer_ids.size() > visible_count:
 			rows.append("+ %d MORE" % (peer_ids.size() - visible_count))
-	rows.append("%s: %s" % [profile.total_reserved_label, _format_money(total_reserved)])
+	rows.append("%s: %s" % [profile.total_reserved_label, _format_compact_money(total_reserved)])
 	return rows
 
 func _is_pending_wager_valid(minimum_value: int, maximum_value: int, available_balance: int, amount: int = -1) -> bool:

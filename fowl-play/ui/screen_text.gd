@@ -180,6 +180,31 @@ func get_menu_option_at_position(local_position: Vector2) -> int:
 func set_content(header: String, body: String, prompt: String = "") -> void:
 	show_layout(LAYOUT_STANDARD, header, body, prompt)
 
+## Builds the shared casino result layout. Result text is deliberately independent
+## of the smaller betting readout so every table uses the same visual hierarchy.
+static func build_game_result_markup(title: String, detail: String = "", multiplier: float = -1.0, amount_text: String = "", outcome: StringName = &"success") -> String:
+	var accent_hex: String = "#ffd36a"
+	var amount_hex: String = "#fff1cf"
+	if outcome == &"failure":
+		accent_hex = "#ff6570"
+		amount_hex = "#ffdadd"
+	elif outcome == &"warning":
+		accent_hex = "#ffc46b"
+		amount_hex = "#fff0d8"
+	var safe_title: String = _escape_bbcode(title)
+	var markup: String = ""
+	if multiplier >= 0.0:
+		markup += "[center][color=%s][font_size=68][b]%s[/b][/font_size][/color][/center]\n" % [accent_hex, safe_title]
+		markup += "[center][color=%s][font_size=250][b]%.2fX[/b][/font_size][/color][/center]" % [accent_hex, multiplier]
+	else:
+		markup += "[center][color=%s][font_size=250][b]%s[/b][/font_size][/color][/center]" % [accent_hex, safe_title]
+	if not detail.strip_edges().is_empty():
+		markup += "\n[center][color=#f4eee2][font_size=64]%s[/font_size][/color][/center]" % _escape_bbcode(detail)
+	if not amount_text.strip_edges().is_empty():
+		markup += "\n[center][color=%s][font_size=200][b]%s[/b][/font_size][/color][/center]" % [amount_hex, _escape_bbcode(amount_text)]
+	return markup
+
+
 ## Replaces the display using a named presentation preset.
 ## Supported presets: standard, welcome, information, warning, success, confirmation.
 func show_layout(layout: StringName, header: String, body: String, prompt: String = "") -> void:
@@ -224,7 +249,7 @@ func _append_styled_line(value: String, color: Color, bold: bool) -> void:
 	var style_close: String = "[/b]" if bold else ""
 	append_text("[color=#%s]%s%s%s[/color]\n" % [color_hex, style_open, escaped, style_close])
 
-func _escape_bbcode(value: String) -> String:
+static func _escape_bbcode(value: String) -> String:
 	return value.replace("[", "[lb]").replace("]", "[rb]")
 
 func _apply_appearance() -> void:

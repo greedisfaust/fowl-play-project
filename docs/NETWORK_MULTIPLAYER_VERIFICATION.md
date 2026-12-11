@@ -1,72 +1,59 @@
-# Local Multiplayer Verification (Godot 4.7.2)
+# Local Multiplayer Verification — Current Title-Screen Flow
 
-This is a manual, real-ENet smoke test using separate game processes on one computer. It validates the current host-authoritative player lifecycle before synchronized run startup is attempted.
+This checklist describes the production Main scene and title-screen Host/Join flow on the current V2 branch. It replaces older instructions that used the Apartment's Lobby Host / Join terminal as the primary session startup.
 
-## Start the test instances
+## Before testing
 
-1. Pull the latest `environment/world-building-and-gameplay-loop` branch in GitHub Desktop.
-2. Close any running Fowl Play game windows.
-3. Run `fowl-play/tests/run_multiplayer_local_checks.bat`.
-4. Enter `2` for the first host/client pass. You can rerun it later with `3`, `4`, or `5` windows for capacity testing.
-5. In the first game window, use the Apartment's Lobby Host / Join terminal and choose **HOST**.
-6. In the other window(s), choose **JOIN** and enter `127.0.0.1`.
+1. Pull the current `feature/day-end-performance-report-v2` branch.
+2. Close all running Fowl Play instances.
+3. Launch `fowl-play/project.godot` and press F5.
+4. The title screen should appear before any player spawns.
 
-The project starts at the Main scene. Apartment player markers are under `LobbySpawnPoints`; Casino player markers are under `PlayerSpawnPoints`. The host listens on UDP port `7777`. MainController now selects the populated player-marker container and ignores empty placeholder nodes named `SpawnPoints`.
+## Host and join
 
-## Test A — host and one client
+1. In the first instance, choose **HOST GAME**.
+2. Wait for **THE HOUSE IS OPEN**.
+3. Confirm the displayed LAN IPv4 address and actual port. Default is 7777; host startup can select one of the next four ports if needed.
+4. Use **COPY FIRST IP**. The copied value includes the selected port, for example `192.168.1.25:7778`.
+5. In another instance, choose **JOIN GAME** and paste the address. Join accepts IPv4 with optional `:port`.
+6. Host chooses **ENTER GAME**; the client enters after its network status becomes connected.
+7. Verify both instances enter the Apartment and see each other exactly once.
 
-- [ ] No `World Apartment has no populated player spawn container` warning appears.
-- [ ] Host remains in Apartment and sees one player before a client joins.
-- [ ] Client joins successfully.
-- [ ] Host sees two players.
-- [ ] Client sees two players (including the already-existing host player).
-- [ ] Move around on the host; client sees the host move.
-- [ ] Move around on the client; host sees the client move.
-- [ ] Both instances show the correct player identities/colors.
-- [ ] Player Color Panel dims and disables colors owned by other peers.
-- [ ] Selecting a free color updates the host-authoritative roster on both instances; the previous color becomes available.
-- [ ] A late joiner receives a distinct free color and sees all occupied buttons dimmed.
-- [ ] Lobby Host / Join screen can be focused and used with E/M1; the text fits the portrait display without oversized single-line wrapping.
+## Multiplayer lifecycle checklist
 
-**Important:** The client seeing the host's already-existing player is the late-join snapshot check. Godot 4.7's MultiplayerSpawner tracks active spawned nodes and sends them to newly connected peers; the actual ENet run must confirm the project integration behaves as expected.
+- [ ] Host and client see the same player set and player identity colors.
+- [ ] Both peers can move; remote movement is visible and smooth.
+- [ ] Client can interact with lobby devices and player identity selection replicates.
+- [ ] A client disconnect removes that player's model on the remaining peers.
+- [ ] A player who disconnects while carrying/being carried does not leave the remaining session in a broken state.
+- [ ] Host departure returns remaining clients to offline/local Apartment play.
+- [ ] A client can rejoin a newly hosted session without duplicate player nodes.
+- [ ] A fifth instance is rejected; maximum capacity is four players.
+- [ ] No stale session or immediate false "SESSION ENDED" screen appears during Host startup.
 
-## Test B — late join and four-player capacity
+## Run-flow multiplayer checklist
 
-Open three or four windows with the launcher. Host from the first and join from the others, one at a time.
+- [ ] Start a fresh run by gathering all players in the Apartment elevator and pressing DEPART.
+- [ ] Departure is rejected if the actor or any expected peer is outside.
+- [ ] Carried players count toward elevator occupancy; transition preparation drops carry and waits for recovery.
+- [ ] All peers transition to Casino together.
+- [ ] Casino timer starts only after the first player exits the destination elevator.
+- [ ] Shared wallet, quota, timer and daily game selection agree on all peers.
+- [ ] Quota unlocks early departure; falling below quota relocks it.
+- [ ] At deadline, all players are gathered and returned; the daily report is shown to all peers.
+- [ ] Repeat Apartment Rest → Casino for another day.
+- [ ] Check Day 10 success, first-failure replay, and final failure paths separately.
 
-- [ ] Third instance joins; all three instances see three players.
-- [ ] Fourth instance joins; all four instances see four players.
-- [ ] No duplicate player models appear.
-- [ ] All four players can move and see one another moving.
-- [ ] If using five windows, the fifth connection is rejected because the host allows three clients plus itself.
-- [ ] A rejected fifth client returns to local offline Apartment play rather than remaining without a player.
+## Host/network diagnostics
 
-## Test C — disconnect and rejoin
+If the DebugHub console is available, useful commands include:
+- `net_status` — local connection status, port and peer list.
+- `identity_status` — identity roster.
+- `net_disconnect` — leave the current local session.
+- `run_status` — run/day/phase and wallet snapshot.
 
-- [ ] Close one client window.
-- [ ] Remaining connected instances see that player's model disappear.
-- [ ] Host's peer/identity roster no longer includes the disconnected player.
-- [ ] Start a fresh client instance and join `127.0.0.1`.
-- [ ] All connected instances see the new player exactly once.
-- [ ] The new connection receives a fresh peer ID; identity/color assignment remains valid.
+For an ENet host-bind error, capture the exact Output line. Host tries the configured port and the next four ports; repeated failure should be investigated as an OS/network binding issue rather than hidden by the title UI.
 
-## Test D — host departure
+## Evidence
 
-- [ ] Close the host window while at least one client remains connected.
-- [ ] Each remaining client detects the host departure.
-- [ ] Each client returns to offline Apartment play with exactly one local player.
-- [ ] No client remains stuck in a connecting/connected state.
-
-## Useful diagnostics
-
-If the DebugConsole is available, run:
-
-- `net_status` — connection status and connected peer IDs.
-- `identity_status` — host-authoritative identity roster.
-- `net_disconnect` — intentionally leave a session.
-
-Visual player counts and movement are the primary checks. Do not treat the test as passed based only on the host reporting connected peers; each window must visibly contain the same player set.
-
-## Report results
-
-Send the checklist results and any relevant console errors/warnings. Note which window (host/client/late joiner) produced the issue. Jolt cone-twist bias/softness warnings are separate from ENet verification and are not, by themselves, a multiplayer failure.
+Record each item as **PASS**, **FAIL**, or **NOT RUN**, and note which instance produced the error. A code trace or single-player test is not a substitute for a real multi-process ENet check. The project owner reports current Host/Join and disconnect recovery working, but this checklist must be rerun for a fresh release candidate.

@@ -69,6 +69,7 @@ var _ragdoll_sequence: int = 0
 var _ragdoll_slow_elapsed: float = 0.0
 var _ragdoll_settled_sent: bool = false
 var _limp_elapsed_s: float = 0.0
+var _limp_start_position: Vector3 = Vector3.ZERO
 var _recovery_retry_s: float = 0.0
 var _recovery_blocked: bool = false
 # M5 wall clearance: true when recovery placement had to move away from a wall/prop.
@@ -285,9 +286,20 @@ func _process(delta: float) -> void:
 		_update_limp_camera(delta)
 		_update_limp_interaction_proxy()
 		if _has_host_authority() and rig != null:
+			_recovery_retry_s = maxf(0.0, _recovery_retry_s - delta)
+			var hips_position: Vector3 = rig.call("get_hips_world_position")
+			var ragdoll_out_of_bounds: bool = not hips_position.is_finite() or hips_position.y <= TUNING.RAGDOLL_KILL_PLANE_Y_M
+			if ragdoll_out_of_bounds:
+				# If another player is carrying this ragdoll, release it first.
+				# The release is host-authoritative and mirrored to every peer.
+				if _is_carried:
+					network.call("force_drop_item", self, "ragdoll left world bounds")
+				if not _is_carried and _recovery_retry_s <= 0.0:
+					if bool(network.call("stop_ragdoll_spike", input_peer_id, "out of bounds")):
+						return
+					_recovery_retry_s = 0.25
 			if not _is_carried:
 				_limp_elapsed_s += delta
-				_recovery_retry_s = maxf(0.0, _recovery_retry_s - delta)
 				var bones_slow: bool = bool(rig.call("are_physical_bones_slow"))
 				if auto_recovery_enabled and _recovery_retry_s <= 0.0 and (_limp_elapsed_s >= TUNING.LIMP_MAX_SECONDS or (_limp_elapsed_s >= TUNING.LIMP_SECONDS and bones_slow)):
 					var reason: String = "hard cap" if _limp_elapsed_s >= TUNING.LIMP_MAX_SECONDS else "settled"
@@ -610,6 +622,10 @@ func correct_movement(at: Vector3) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_local_player or bool(debug_hub.call("is_console_open")):
 		return
+	# Only rotate the camera while gameplay has captured the mouse. This keeps
+	# the view still while the Escape pause menu is open.
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
 	if event is InputEventMouseMotion:
 		_rotate_view((event as InputEventMouseMotion).relative)
 
@@ -717,6 +733,7 @@ func begin_host_limp() -> bool:
 		return false
 	if is_carrying():
 		network.call("force_drop_carry", input_peer_id, "entered limp")
+	_limp_start_position = global_position
 	collision_layer = 0
 	collision_mask = 0
 	_combat_controller.call("cancel")
@@ -751,7 +768,7 @@ func begin_host_limp() -> bool:
 	return true
 
 ## The host chooses the standing capsule position before restoring the rig.
-func stop_host_limp(recovery_variant: StringName = &"") -> bool:
+func stop_host_limp(recovery_variant: StringName = &"", use_standing_pose: bool = false) -> bool:
 	if not is_limp or _is_carried:
 		return false
 	var recovery_position: Vector3 = _find_recovery_position()
@@ -763,7 +780,7 @@ func stop_host_limp(recovery_variant: StringName = &"") -> bool:
 	_recovery_blocked = false
 	# Move the capsule while the ragdoll is still independent of its parent.
 	global_position = recovery_position
-	rig.call("stop_host_simulation_with_blend", TUNING.GET_UP_BLEND_SECONDS, recovery_variant)
+	rig.call("stop_host_simulation_with_blend", TUNING.GET_UP_BLEND_SECONDS, recovery_variant, use_standing_pose)
 	is_limp = false
 	is_recovering = true
 	_set_limp_interaction_proxy(false)
@@ -785,8 +802,6 @@ func stop_host_limp(recovery_variant: StringName = &"") -> bool:
 func _find_recovery_position() -> Vector3:
 	var hips: Vector3 = rig.call("get_hips_world_position")
 	wall_clearance_active = false
-	if not hips.is_finite():
-		return Vector3.INF
 	var collider: CollisionShape3D = $CollisionShape3D
 	var excluded: Array[RID] = [get_rid()]
 	for bone: PhysicalBone3D in rig.get("physical_bones"):
@@ -796,6 +811,17 @@ func _find_recovery_position() -> Vector3:
 	params.collision_mask = LAYERS.LAYER_MASK_HEALTHY_PLAYERS | (1 << (LAYERS.HEALTHY_PLAYERS - 1))
 	params.exclude = excluded
 	params.margin = 0.01
+	if not hips.is_finite() or hips.y <= TUNING.RAGDOLL_KILL_PLANE_Y_M:
+		# The ragdoll has fallen too far for a ground probe around its current
+		# position. Recover at the last valid standing position instead.
+		var fallback_position: Vector3 = _limp_start_position if _limp_start_position.is_finite() else accepted_position
+		if fallback_position.is_finite():
+			var fallback: Vector3 = _recovery_candidate(fallback_position, collider.transform, params)
+			if fallback.is_finite():
+				wall_clearance_active = true
+				debug_hub.call("warn", &"limp", "Player %s fell out of bounds; restoring at last safe position." % name)
+				return fallback
+		return Vector3.INF
 	var standing_at: Vector3 = _recovery_candidate(hips, collider.transform, params)
 	if standing_at.is_finite():
 		return standing_at
@@ -866,12 +892,13 @@ func end_remote_limp(
 	epoch: int,
 	standing_at: Vector3,
 	final_pose: PackedInt32Array,
-	recovery_variant: StringName
+	recovery_variant: StringName,
+	use_standing_pose: bool = false
 ) -> bool:
 	if not is_limp or epoch != limp_epoch or rig == null or not standing_at.is_finite():
 		return false
 	global_position = standing_at
-	rig.call("end_remote_pose_with_blend", TUNING.GET_UP_BLEND_SECONDS, final_pose, recovery_variant)
+	rig.call("end_remote_pose_with_blend", TUNING.GET_UP_BLEND_SECONDS, final_pose, recovery_variant, use_standing_pose)
 	is_limp = false
 	is_recovering = true
 	_set_limp_interaction_proxy(false)

@@ -110,7 +110,7 @@ func begin_casino_day(requested_day: int, wallet_at_day_start: int) -> Dictionar
 	final_wallet_snapshot = 0
 	_last_published_second = ceili(seconds_remaining)
 	# Departure permission always mirrors the current wallet, including a fresh day.
-	_set_departure_allowed(quota_reached)
+	_set_departure_allowed(quota_reached or _is_wallet_bankrupt(starting_wallet))
 	_publish_state()
 	_log("Day %d started: wallet %d, quota %d, timer %.0fs." % [day_number, starting_wallet, daily_quota, seconds_remaining])
 	return _success(get_snapshot())
@@ -219,15 +219,21 @@ func _evaluate_quota(current_balance: int) -> void:
 	if not day_active:
 		return
 	var quota_is_currently_met: bool = current_balance >= daily_quota
-	if quota_is_currently_met == quota_reached:
-		return
+	var quota_changed: bool = quota_is_currently_met != quota_reached
 
-	# Quota is a live condition, not a permanent achievement flag. If a later
-	# wager drops the available wallet below target, lock departure again.
+	# Quota remains a live condition. A zero available wallet is the one
+	# exception: the team may return early and resolve the failed day instead
+	# of being trapped until the five-minute deadline.
 	quota_reached = quota_is_currently_met
-	_set_departure_allowed(quota_reached)
+	var departure_should_be_allowed: bool = quota_reached or _is_wallet_bankrupt(current_balance)
+	if is_instance_valid(_run_manager) and bool(_run_manager.get("casino_departure_allowed")) != departure_should_be_allowed:
+		_set_departure_allowed(departure_should_be_allowed)
+	if not quota_changed:
+		return
 	if quota_reached:
 		_log("Day %d quota reached at wallet %d (target %d). Early departure is unlocked; play may continue." % [day_number, current_balance, daily_quota])
+	elif current_balance <= 0:
+		_log("Day %d wallet is empty. Bankruptcy return is unlocked; the House will resolve the failed day.")
 	else:
 		_log("Day %d wallet fell below quota (%d / %d). Early departure is locked again." % [day_number, current_balance, daily_quota])
 
@@ -259,26 +265,29 @@ func finish_early_departure(final_wallet_override: int = -1) -> Dictionary:
 	var departure_balance: int = final_wallet_override if final_wallet_override >= 0 else _get_current_wallet_balance()
 	current_wallet_balance = departure_balance
 	_evaluate_quota(departure_balance)
-	if not quota_reached or departure_balance < daily_quota:
+	var bankruptcy_departure: bool = _is_wallet_bankrupt(departure_balance)
+	if not quota_reached and not bankruptcy_departure:
 		_publish_state()
 		return _failure("Early departure is locked: current wallet %s is below the required quota %s." % [str(departure_balance), str(daily_quota)])
 
-	_cleanup_tables("early_departure")
+	_cleanup_tables("bankruptcy_departure" if bankruptcy_departure else "early_departure")
 	# Table cleanup can settle/refund wagers, so validate the final live balance again.
 	final_wallet_snapshot = final_wallet_override if final_wallet_override >= 0 else _get_current_wallet_balance()
 	current_wallet_balance = final_wallet_snapshot
 	_evaluate_quota(final_wallet_snapshot)
-	if not quota_reached or final_wallet_snapshot < daily_quota:
+	var wallet_snapshot: Dictionary = _wallet.call("get_snapshot") if is_instance_valid(_wallet) else {}
+	var reserved_after_cleanup: int = int(wallet_snapshot.get("reserved_total", 0))
+	if not quota_reached and (final_wallet_snapshot > 0 or reserved_after_cleanup > 0):
 		_publish_state()
-		return _failure("Early departure cancelled: final wallet no longer meets the daily quota.")
-	day_success = true
+		return _failure("Early departure cancelled: the wallet is no longer empty or unsettled wagers remain.")
+	day_success = final_wallet_snapshot >= daily_quota
 	day_result_recorded = true
 	day_active = false
 	seconds_remaining = 0.0
 	_set_departure_allowed(true)
 	_publish_state()
 	day_finished.emit(day_number, day_success, final_wallet_snapshot, daily_quota)
-	_log("Day %d ended early: wallet %d / quota %d (%s)." % [day_number, final_wallet_snapshot, daily_quota, "PASS" if day_success else "FAIL"])
+	_log("Day %d ended early: wallet %d / quota %d (%s)." % [day_number, final_wallet_snapshot, daily_quota, "PASS" if day_success else "BANKRUPTCY"])
 	return _success({"day": day_number, "success": day_success, "final_wallet": final_wallet_snapshot, "quota": daily_quota})
 
 
@@ -304,6 +313,15 @@ func _cleanup_tables(reason: String) -> void:
 		var cleanup_result: Dictionary = table.call("request_day_end_cleanup", reason)
 		if not bool(cleanup_result.get("ok", false)):
 			_log("Table cleanup warning (%s): %s" % [str(table.get("table_id")), str(cleanup_result.get("reason", ""))])
+
+
+func _is_wallet_bankrupt(available_balance: int) -> bool:
+	if available_balance > 0:
+		return false
+	if not is_instance_valid(_wallet):
+		return true
+	var wallet_snapshot: Dictionary = _wallet.call("get_snapshot")
+	return int(wallet_snapshot.get("reserved_total", 0)) <= 0
 
 
 func _get_current_wallet_balance() -> int:

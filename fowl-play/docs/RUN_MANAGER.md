@@ -19,7 +19,7 @@ Phases currently defined:
 - `APARTMENT`: new run, Day 1.
 - `CASINO`: active casino day.
 - `REST`: between casino days, reusing the Apartment world.
-- `CONTRACT_FULFILLED`, `CONTRACT_EXTENDED`, `RUN_FAILED`: reserved terminal outcomes for later progression slices.
+- `CONTRACT_FULFILLED`: Day 10 quota passed. `RUN_FAILED`: a day failed after the one-time continuation was already used. `CONTRACT_EXTENDED` is currently an unused enum value.
 
 The maximum run length is ten days.
 
@@ -88,7 +88,7 @@ RunManager.begin_new_run() asks CasinoWallet to initialize the shared wallet led
 4. Once unlocked, Casino departure: Apartment (Rest phase).
 5. Apartment Rest-phase departure: next Casino day; the day number increments on arrival.
 
-The existing ElevatorDepartureController now asks RunManager for the permitted destination. On the first valid Apartment departure, it starts a new run automatically. It then calls the existing accepted-departure sequence. MainController notifies RunManager through its persistent `world_changed` signal, so progression is committed after arrival even though the source elevator scene is unloaded during the transition. Day 10 terminal outcomes and loan handling remain for subsequent slices. CasinoDayManager owns quota/timer behavior; CasinoManager owns daily game selection (the production catalog remains incomplete until the other eleven games are defined).
+The existing ElevatorDepartureController now asks RunManager for the permitted destination. On the first valid Apartment departure, it starts a new run automatically. It then calls the existing accepted-departure sequence. MainController notifies RunManager through its persistent `world_changed` signal, so progression is committed after arrival even though the source elevator scene is unloaded during the transition. Day 10 terminal outcomes and the one-time continuation are implemented in the current RunManager. CasinoDayManager owns quota/timer behavior; CasinoManager currently registers six production games and selects all six for the daily roster.
 
 ## DebugHub watches
 
@@ -100,3 +100,17 @@ The existing ElevatorDepartureController now asks RunManager for the permitted d
 ## Tests
 
 Run `tests/run_run_manager_checks.bat`. It checks Day 1 initialization, MainController world-arrival signal binding, valid world progression, the Casino departure gate, Day 2 increment, and rejection of overwriting an active run.
+
+
+## Current continuation and ending policy (verified against current source)
+
+The current `core/run_manager.gd` resolves a completed Casino day after MainController installs the Apartment destination:
+
+- A successful day before Day 10 enters REST in the Apartment. The complete final wallet carries forward; the next Apartment departure increments the day.
+- The first failed day grants a one-time House continuation loan equal to 50% of the failed day's starting wallet, rounded up. The run enters REST and continues.
+- If that first failure occurs on Day 10, `repeat_day_after_rest` is set. Leaving Rest prepares a replay of Day 10 without incrementing the day.
+- If a later day fails after the continuation has already been used, phase becomes `RUN_FAILED`.
+- Passing Day 10 enters `CONTRACT_FULFILLED`.
+- `CONTRACT_EXTENDED` remains an enum value but the current RunManager code does not transition into it.
+
+DayEndReportManager reads the committed phase and continuation fields to construct the correct report highlights and terminal presentation. Do not describe continuation or endings as unimplemented. The actual runtime sequence should still be verified with a Day 1–10 playthrough before release.

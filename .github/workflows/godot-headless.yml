@@ -40,12 +40,17 @@ jobs:
       - name: Import project and validate resources
         run: ${GODOT_BIN} --headless --editor --path fowl-play --import
 
+      - name: Run host-client ragdoll bounds recovery check
+        run: bash fowl-play/tests/run_m4_ragdoll_bounds_check.sh "${GODOT_BIN}"
+
       - name: Run casino and Perya headless tests
         shell: bash
         run: |
           set -euo pipefail
           for test_script in \
             casino_wallet_test.gd \
+            casino_manager_test.gd \
+            day_end_report_test.gd \
             base_table_test.gd \
             chicken_cross_rules_test.gd \
             betting_keypad_test.gd \
@@ -55,7 +60,11 @@ jobs:
             cluckpot_table_test.gd \
             perya_rules_test.gd \
             perya_table_scene_test.gd \
-            perya_physics_test.gd
+            perya_physics_test.gd \
+            roulette_rules_test.gd \
+            roulette_table_test.gd \
+            roulette_table_scene_test.gd \
+            roulette_physics_test.gd
           do
             echo "::group::${test_script}"
             timeout --signal=TERM --kill-after=10s 120s "${GODOT_BIN}" --headless --path fowl-play --script "res://tests/${test_script}"

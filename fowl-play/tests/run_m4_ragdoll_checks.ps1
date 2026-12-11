@@ -1,6 +1,6 @@
 param(
 	[Parameter(Mandatory = $true)][string]$GodotExecutable,
-	[string[]]$Targets = @("host", "client", "late", "late_settled", "rate15", "rate60")
+	[string[]]$Targets = @("host", "client", "late", "late_settled", "rate15", "rate60", "out_of_bounds")
 )
 $ErrorActionPreference = "Stop"
 $projectPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -11,11 +11,12 @@ function Start-M4Process([string]$Role, [string]$Target) {
 	$out = [System.IO.Path]::GetTempFileName()
 	$err = [System.IO.Path]::GetTempFileName()
 	$testRole = if ($Target -like "late*" -and $Role -eq "client") { "late" } else { $Role }
-	$testTarget = if ($Target -like "late*" -or $Target -like "rate*" -or $Target -eq "auto") { "host" } else { $Target }
+	$testTarget = if ($Target -like "late*" -or $Target -like "rate*" -or $Target -eq "auto" -or $Target -eq "out_of_bounds") { "host" } else { $Target }
 	$testRate = if ($Target -like "rate*") { [int]($Target -replace '^rate', '') } else { 30 }
 	$arguments = @("--headless", "--path", ('"{0}"' -f $projectPath), "--script", "res://tests/m4_ragdoll_network_test.gd", "--", "--test-role=$testRole", "--test-target=$testTarget", "--port=$port")
 	$arguments += "--test-rate=$testRate"
 	if ($Target -eq "auto") { $arguments += "--test-auto-recovery" }
+	if ($Target -eq "out_of_bounds") { $arguments += "--test-out-of-bounds" }
 	if ($Target -like "late*") { $arguments += "--test-late" }
 	if ($Target -eq "late_settled") { $arguments += "--test-join-after-settled" }
 	if ($Role -eq "host") { $arguments += "--host" } else { $arguments += "--join=127.0.0.1" }

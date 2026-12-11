@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bat07rx41vjf5"]
+
+[ext_resource type="Script" uid="uid://bkywf1fs8vks3" path="res://ui/title_screen.gd" id="1_title"]
+
+[node name="TitleScreen" type="CanvasLayer" unique_id=8600285]
+layer = 50
+script = ExtResource("1_title")

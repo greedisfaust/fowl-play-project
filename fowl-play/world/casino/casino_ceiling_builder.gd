@@ -6,13 +6,37 @@ class_name CasinoCeilingBuilder
 ## Coordinates follow the Casino root footprint; attach to Architecture/Ceiling.
 
 @export_group("Ceiling")
-@export_range(3.5, 6.0, 0.05) var ceiling_height: float = 4.2
+@export_range(7.0, 10.0, 0.05) var ceiling_height: float = 8.7
+@export_range(4.8, 6.2, 0.05) var vault_spring_height: float = 5.3
+@export_range(2.0, 4.5, 0.05) var vault_rise: float = 3.4
+@export_range(12.0, 20.0, 0.1) var vault_half_width: float = 17.5
+@export var vault_center_x: float = -6.5
+@export var vault_start_z: float = -28.665
+@export_range(20.0, 32.0, 0.1) var vault_length: float = 27.0
+@export_range(16, 48, 1) var vault_profile_segments: int = 32
+@export_range(4, 12, 1) var vault_rib_count: int = 8
+@export_range(0.12, 0.35, 0.01) var vault_rib_depth: float = 0.22
+@export_range(0.12, 0.3, 0.01) var vault_rib_thickness: float = 0.22
 @export_range(0.05, 0.4, 0.01) var ceiling_thickness: float = 0.18
 @export var ceiling_color: Color = Color(0.035, 0.041, 0.049, 1.0)
 
+@export_group("Perimeter Closure")
+@export_range(3.5, 5.0, 0.01) var solid_wall_top: float = 4.2
+@export_range(3.5, 5.0, 0.01) var facade_header_top: float = 4.02
+@export_range(0.04, 0.25, 0.01) var closure_corner_overlap: float = 0.12
+
+const CASINO_PERIMETER_PATH: Array[Vector2] = [
+	Vector2(11.0, -28.665),
+	Vector2(11.0, -1.665),
+	Vector2(-24.0, -1.665),
+	Vector2(-24.0, -18.665),
+	Vector2(-14.0, -28.665),
+	Vector2(11.0, -28.665)
+]
+const WINDOW_FACADE_FIRST_SEGMENT: int = 3
+
 @export_group("Perimeter Cove")
 @export var generate_perimeter_cove: bool = true
-@export_range(0.2, 1.2, 0.05) var cove_inset: float = 0.62
 @export_range(0.015, 0.08, 0.005) var cove_light_width: float = 0.035
 
 @export_group("Gaming Floor Details")
@@ -39,19 +63,9 @@ class_name CasinoCeilingBuilder
 	set(value):
 		if value:
 			call_deferred("_rebuild_geometry")
+			rebuild_geometry = false
 
 const GENERATED_ROOT_NAME: String = "_GeneratedCeiling"
-
-func _get_ceiling_footprint() -> PackedVector2Array:
-	# PackedVector2Array construction is not permitted in a GDScript const.
-	# Build this small, fixed footprint when geometry is generated instead.
-	return PackedVector2Array([
-		Vector2(-24.0, -18.665),
-		Vector2(-14.0, -28.665),
-		Vector2(11.0, -28.665),
-		Vector2(11.0, -1.665),
-		Vector2(-24.0, -1.665)
-	])
 
 func _ready() -> void:
 	# Generated children are serialized into the scene. Preserve editor-authored
@@ -81,7 +95,9 @@ func _rebuild_geometry() -> void:
 	var dark_detail_material: StandardMaterial3D = _make_material(Color(0.018, 0.022, 0.028, 1.0), 0.12, 0.42)
 	var light_material: StandardMaterial3D = _make_emissive_material(warm_light_color, 1.6)
 
-	_build_ceiling_slab(generated_root, ceiling_material, scene_root)
+	_build_vault_shell(generated_root, ceiling_material, scene_root)
+	_build_vault_ribs(generated_root, bronze_material, scene_root)
+	_build_perimeter_closure(generated_root, scene_root)
 
 	if generate_perimeter_cove:
 		_build_perimeter_cove(generated_root, bronze_material, light_material, scene_root)
@@ -144,23 +160,119 @@ func _add_torus(parent: Node3D, node_name: String, outer_radius: float, inner_ra
 	parent.add_child(mesh_instance)
 	mesh_instance.owner = scene_root
 
-func _build_ceiling_slab(parent: Node3D, material: Material, scene_root: Node) -> void:
-	# Match the floor's CSGPolygon3D orientation: local polygon Y maps to world Z,
-	# and the extrusion points down from the 4.2m ceiling line.
-	var ceiling_basis: Basis = Basis(
-		Vector3.RIGHT,
-		Vector3(0.0, 0.0, 1.0),
-		Vector3(0.0, -1.0, 0.0)
-	)
-	var slab: CSGPolygon3D = CSGPolygon3D.new()
-	slab.name = "Ceiling_SculptedFootprint"
-	slab.polygon = _get_ceiling_footprint()
-	slab.depth = ceiling_thickness
-	slab.use_collision = true
-	slab.material = material
-	slab.transform = Transform3D(ceiling_basis, Vector3(0.0, ceiling_height, 0.0))
-	parent.add_child(slab)
-	slab.owner = scene_root
+func _make_vault_profile(top_offset: float, bottom_offset: float) -> PackedVector2Array:
+	var profile: PackedVector2Array = PackedVector2Array()
+	for index: int in range(vault_profile_segments + 1):
+		var angle: float = PI * float(index) / float(vault_profile_segments)
+		var x: float = -vault_half_width * cos(angle)
+		var y: float = vault_spring_height + vault_rise * sin(angle)
+		profile.append(Vector2(x, y + top_offset))
+	for index: int in range(vault_profile_segments, -1, -1):
+		var angle: float = PI * float(index) / float(vault_profile_segments)
+		var x: float = -vault_half_width * cos(angle)
+		var y: float = vault_spring_height + vault_rise * sin(angle)
+		profile.append(Vector2(x, y - bottom_offset))
+	return profile
+
+func _build_vault_shell(parent: Node3D, material: Material, scene_root: Node) -> void:
+	# A continuous elliptical barrel vault clears the enlarged gaming tables.
+	# Its underside is the reference surface for the bronze ribs and warm cove.
+	var vault: CSGPolygon3D = CSGPolygon3D.new()
+	vault.name = "Ceiling_MuseumCapsuleVault"
+	vault.polygon = _make_vault_profile(ceiling_thickness, 0.0)
+	vault.depth = vault_length
+	vault.use_collision = false
+	vault.material = material
+	vault.transform = Transform3D(Basis.IDENTITY, Vector3(vault_center_x, 0.0, vault_start_z))
+	parent.add_child(vault)
+	vault.owner = scene_root
+
+func _build_perimeter_closure(parent: Node3D, scene_root: Node) -> void:
+	# Close the full height between the existing wall/window headers and the
+	# underside of the vault. The panel top follows the same ellipse as the
+	# shell, so the solid-wall returns and panoramic transom meet without gaps.
+	var closure_material: StandardMaterial3D = _make_material(ceiling_color, 0.08, 0.48)
+	closure_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for segment_index: int in range(CASINO_PERIMETER_PATH.size() - 1):
+		var bottom_y: float = facade_header_top if segment_index >= WINDOW_FACADE_FIRST_SEGMENT else solid_wall_top
+		_build_curved_closure_panel(
+			parent,
+			CASINO_PERIMETER_PATH[segment_index],
+			CASINO_PERIMETER_PATH[segment_index + 1],
+			bottom_y,
+			segment_index,
+			closure_material,
+			scene_root
+		)
+
+func _build_curved_closure_panel(
+	parent: Node3D,
+	start_2d: Vector2,
+	end_2d: Vector2,
+	bottom_y: float,
+	segment_index: int,
+	material: Material,
+	scene_root: Node
+) -> void:
+	var start: Vector3 = Vector3(start_2d.x, 0.0, start_2d.y)
+	var end: Vector3 = Vector3(end_2d.x, 0.0, end_2d.y)
+	var edge: Vector3 = end - start
+	var edge_length: float = edge.length()
+	if edge_length <= 0.1:
+		return
+
+	var tangent: Vector3 = edge / edge_length
+	var inward: Vector3 = tangent.cross(Vector3.UP).normalized()
+	var panel_offset: Vector3 = inward * 0.045
+	# A small extension at both ends makes adjacent panels overlap at every
+	# corner, including the angled panoramic-glass corner.
+	var extended_start: Vector3 = start - tangent * closure_corner_overlap
+	var extended_end: Vector3 = end + tangent * closure_corner_overlap
+	var extended_length: float = extended_start.distance_to(extended_end)
+	var sample_count: int = maxi(8, ceili(extended_length / 0.65))
+	var surface: SurfaceTool = SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	for sample_index: int in range(sample_count):
+		var t0: float = float(sample_index) / float(sample_count)
+		var t1: float = float(sample_index + 1) / float(sample_count)
+		var point0: Vector3 = extended_start.lerp(extended_end, t0)
+		var point1: Vector3 = extended_start.lerp(extended_end, t1)
+		var bottom0: Vector3 = point0 + Vector3.UP * (bottom_y - 0.02) + panel_offset
+		var bottom1: Vector3 = point1 + Vector3.UP * (bottom_y - 0.02) + panel_offset
+		var top0: Vector3 = point0 + Vector3.UP * (_vault_height_at_x(point0.x) + 0.025) + panel_offset
+		var top1: Vector3 = point1 + Vector3.UP * (_vault_height_at_x(point1.x) + 0.025) + panel_offset
+
+		surface.add_vertex(bottom0)
+		surface.add_vertex(top0)
+		surface.add_vertex(top1)
+		surface.add_vertex(bottom0)
+		surface.add_vertex(top1)
+		surface.add_vertex(bottom1)
+
+	surface.generate_normals()
+	var panel: MeshInstance3D = MeshInstance3D.new()
+	panel.name = "Vault_Perimeter_Closure_%02d" % segment_index
+	panel.mesh = surface.commit()
+	panel.material_override = material
+	parent.add_child(panel)
+	panel.owner = scene_root
+
+func _build_vault_ribs(parent: Node3D, material: Material, scene_root: Node) -> void:
+	# Eight low-poly bronze ribs add a museum-gallery rhythm without a
+	# dense mesh or additional dynamic lights.
+	for index: int in range(vault_rib_count):
+		var fraction: float = float(index + 1) / float(vault_rib_count + 1)
+		var rib: CSGPolygon3D = CSGPolygon3D.new()
+		rib.name = "Vault_Bronze_Rib_%02d" % index
+		rib.polygon = _make_vault_profile(0.025, vault_rib_thickness)
+		rib.depth = vault_rib_depth
+		rib.use_collision = false
+		rib.material = material
+		var rib_z: float = vault_start_z + vault_length * fraction - vault_rib_depth * 0.5
+		rib.transform = Transform3D(Basis.IDENTITY, Vector3(vault_center_x, 0.0, rib_z))
+		parent.add_child(rib)
+		rib.owner = scene_root
 
 func _build_perimeter_cove(
 	parent: Node3D,
@@ -168,27 +280,36 @@ func _build_perimeter_cove(
 	light_material: Material,
 	scene_root: Node
 ) -> void:
-	var footprint: PackedVector2Array = _get_ceiling_footprint()
-	var visual_center: Vector2 = Vector2(-8.0, -17.0)
-	for index: int in range(footprint.size()):
-		var start_2d: Vector2 = footprint[index]
-		var end_2d: Vector2 = footprint[(index + 1) % footprint.size()]
-		var midpoint: Vector2 = (start_2d + end_2d) * 0.5
-		var inward_2d: Vector2 = (visual_center - midpoint).normalized()
-		var bronze_start: Vector2 = start_2d + inward_2d * cove_inset
-		var bronze_end: Vector2 = end_2d + inward_2d * cove_inset
-		var light_start: Vector2 = start_2d + inward_2d * (cove_inset + 0.12)
-		var light_end: Vector2 = end_2d + inward_2d * (cove_inset + 0.12)
+	# Warm cove lighting follows the spring line of the vault rather than
+	# floating on the old flat-ceiling plane.
+	var left_x: float = vault_center_x - vault_half_width
+	var right_x: float = vault_center_x + vault_half_width
+	var end_z: float = vault_start_z + vault_length
+	var edge_y: float = vault_spring_height - 0.08
+	var edges: Array[Vector2] = [
+		Vector2(left_x, vault_start_z), Vector2(left_x, end_z),
+		Vector2(right_x, vault_start_z), Vector2(right_x, end_z),
+		Vector2(left_x, vault_start_z), Vector2(right_x, vault_start_z),
+		Vector2(left_x, end_z), Vector2(right_x, end_z)
+	]
+	for index: int in range(0, edges.size(), 2):
+		var start_2d: Vector2 = edges[index]
+		var end_2d: Vector2 = edges[index + 1]
 		_add_line(
-			parent, "Perimeter_Bronze_Cove_%02d" % index,
-			bronze_start, bronze_end, 0.035, 0.055,
-			ceiling_height - ceiling_thickness - 0.035, bronze_material, scene_root
+			parent, "Vault_Perimeter_Bronze_%02d" % int(index / 2),
+			start_2d, end_2d, 0.035, 0.055,
+			edge_y, bronze_material, scene_root
 		)
 		_add_line(
-			parent, "Perimeter_Warm_Cove_%02d" % index,
-			light_start, light_end, 0.018, cove_light_width,
-			ceiling_height - ceiling_thickness - 0.05, light_material, scene_root
+			parent, "Vault_Perimeter_Warm_%02d" % int(index / 2),
+			start_2d, end_2d, 0.018, cove_light_width,
+			edge_y - 0.055, light_material, scene_root
 		)
+
+func _vault_height_at_x(world_x: float) -> float:
+	var normalized_x: float = (world_x - vault_center_x) / vault_half_width
+	var remaining_radius: float = maxf(0.0, 1.0 - normalized_x * normalized_x)
+	return vault_spring_height + vault_rise * sqrt(remaining_radius)
 
 func _build_gaming_rails(
 	parent: Node3D,
@@ -210,15 +331,16 @@ func _build_gaming_rails(
 			var bronze_end: Vector2 = Vector2(rail_x, segment.y)
 			var light_start: Vector2 = Vector2(rail_x + 0.075, segment.x + 0.12)
 			var light_end: Vector2 = Vector2(rail_x + 0.075, segment.y - 0.12)
+			var rail_y: float = _vault_height_at_x(rail_x) - ceiling_thickness - 0.035
 			_add_line(
 				parent, "Gaming_Rail_%d_%d" % [rail_index, segment_index],
 				bronze_start, bronze_end, 0.045, gaming_rail_width,
-				ceiling_height - ceiling_thickness - 0.035, bronze_material, scene_root
+				rail_y, bronze_material, scene_root
 			)
 			_add_line(
 				parent, "Gaming_Rail_Light_%d_%d" % [rail_index, segment_index],
 				light_start, light_end, 0.018, 0.022,
-				ceiling_height - ceiling_thickness - 0.05, light_material, scene_root
+				rail_y - 0.015, light_material, scene_root
 			)
 
 func _build_bar_feature(
@@ -231,6 +353,7 @@ func _build_bar_feature(
 	var max_x: float = maxf(bar_frame_min.x, bar_frame_max.x)
 	var min_z: float = minf(bar_frame_min.y, bar_frame_max.y)
 	var max_z: float = maxf(bar_frame_min.y, bar_frame_max.y)
+	var bar_feature_y: float = minf(_vault_height_at_x(min_x), _vault_height_at_x(max_x)) - 0.24
 	var outer_points: Array[Vector2] = [
 		Vector2(min_x, min_z), Vector2(max_x, min_z),
 		Vector2(max_x, max_z), Vector2(min_x, max_z)
@@ -241,14 +364,14 @@ func _build_bar_feature(
 		_add_line(
 			parent, "Bar_Sculpted_Frame_%d" % index,
 			start_2d, end_2d, 0.065, 0.075,
-			ceiling_height - ceiling_thickness - 0.04, bronze_material, scene_root
+			bar_feature_y, bronze_material, scene_root
 		)
 		var inset_start: Vector2 = start_2d.lerp((start_2d + end_2d) * 0.5, 0.025)
 		var inset_end: Vector2 = end_2d.lerp((start_2d + end_2d) * 0.5, 0.025)
 		_add_line(
 			parent, "Bar_Warm_Frame_Light_%d" % index,
 			inset_start, inset_end, 0.018, 0.028,
-			ceiling_height - ceiling_thickness - 0.085, light_material, scene_root
+			bar_feature_y - 0.045, light_material, scene_root
 		)
 
 	# Two crosspieces give the bar canopy a deliberate, designed rhythm.
@@ -257,7 +380,7 @@ func _build_bar_feature(
 		_add_line(
 			parent, "Bar_Crossbeam_%d" % cross_index,
 			Vector2(min_x + 0.25, cross_z), Vector2(max_x - 0.25, cross_z),
-			0.045, 0.055, ceiling_height - ceiling_thickness - 0.04, bronze_material, scene_root
+			0.045, 0.055, bar_feature_y, bronze_material, scene_root
 		)
 
 func _build_downlights(
@@ -273,7 +396,7 @@ func _build_downlights(
 		for column_index: int in range(x_positions.size()):
 			var position: Vector3 = Vector3(
 				x_positions[column_index],
-				ceiling_height - 0.19,
+				_vault_height_at_x(x_positions[column_index]) - 0.19,
 				z_positions[row_index]
 			)
 			var fixture_name: String = "Downlight_%d_%d" % [row_index, column_index]

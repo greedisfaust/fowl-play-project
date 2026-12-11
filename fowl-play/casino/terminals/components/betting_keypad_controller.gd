@@ -16,6 +16,8 @@ const TABLE_STATE_OPEN: int = 1
 @export var profile: BettingTerminalProfile
 @export var one_wager_per_player: bool = true
 @export var selection_only: bool = false
+## Opt-in used by Cluckpot: a blank Confirm repeats the saved spin wager.
+@export var reuse_selected_wager_on_confirm: bool = false
 
 var _wallet: Node = null
 var _network: Node = null
@@ -136,7 +138,7 @@ func handle_button_input(button_id: StringName, peer_id: int) -> Dictionary:
 			# Cluckpot opts into reusing its saved wager: once a player has
 			# selected an amount, a blank Confirm immediately starts another spin.
 			# Other selection-only tables keep their existing keypad behavior.
-			if selection_only and submitted_amount <= 0 and is_instance_valid(table) and table.has_method("confirm_selected_wager"):
+			if selection_only and reuse_selected_wager_on_confirm and submitted_amount <= 0 and is_instance_valid(table) and table.has_method("confirm_selected_wager"):
 				var saved_wager: int = int(table.call("get_selected_wager", peer_id)) if table.has_method("get_selected_wager") else 0
 				if saved_wager > 0:
 					var repeat_confirmation: Dictionary = table.call("confirm_selected_wager", peer_id)
@@ -300,7 +302,7 @@ func _connect_key_buttons_recursive(parent_node: Node) -> void:
 			var child_action := _normalize_button_id(str(child.get("button_id")))
 			# Dedicated game controls (such as Perya's ROLL button) own their
 			# interaction in the table controller and are not keypad inputs.
-			if child_action not in ["ROLL", "START_ROLL"] and not child.is_connected("button_activated", _on_button_activated):
+			if child_action not in ["ROLL", "START_ROLL", "SPIN"] and not child.is_connected("button_activated", _on_button_activated):
 				child.connect("button_activated", _on_button_activated)
 				_connected_buttons.append(child)
 				if is_instance_valid(_debug_hub):
@@ -312,7 +314,7 @@ func _on_button_activated(button_id: StringName, peer_id: int) -> void:
 	var action: String = _normalize_button_id(String(button_id))
 	# Cross/cash-out controls are handled by ChickenCrossTable itself, not
 	# by the wager-entry keypad.
-	if action in ["CROSS", "CASH_OUT", "CASHOUT", "ROLL", "START_ROLL"] or (selection_only and action == "PLINKO"):
+	if action in ["CROSS", "CASH_OUT", "CASHOUT", "ROLL", "START_ROLL", "START", "SPIN"] or action.begins_with("TILE_") or (selection_only and action == "PLINKO"):
 		return
 	var result: Dictionary = handle_button_input(button_id, peer_id)
 	if action in ["CONFIRM", "ENTER", "OK", "SUBMIT"] and is_instance_valid(table):

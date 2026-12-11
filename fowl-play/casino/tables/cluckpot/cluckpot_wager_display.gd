@@ -11,10 +11,14 @@ var _status_detail: String = ""
 var _status_valid: bool = false
 var _refresh_queued: bool = false
 var _last_rendered_content: String = ""
+var _result_override_markup: String = ""
+var _result_flash_tween: Tween
 
 
 func set_pending_wager_amount(amount: int) -> void:
 	pending_wager_amount = maxi(amount, 0)
+	if pending_wager_amount > 0:
+		_result_override_markup = ""
 	# Keypad snapshots clear their draft immediately after Confirm. Do not let
 	# that bookkeeping overwrite the active spin or its completed result.
 	if pending_wager_amount == 0 and _status_header not in ["READY", "WAGER CHECK"]:
@@ -32,10 +36,35 @@ func get_pending_wager_amount() -> int:
 
 
 func set_status(header: String, detail: String = "", valid: bool = false) -> void:
+	_result_override_markup = ""
 	_status_header = header
 	_status_detail = detail
 	_status_valid = valid
 	refresh_display()
+
+func show_game_result(title: String, detail: String = "", multiplier: float = -1.0, amount_text: String = "", outcome: StringName = &"success") -> void:
+	if not is_instance_valid(screen):
+		return
+	_result_override_markup = ScreenText.build_game_result_markup(title, detail, multiplier, amount_text, outcome)
+	refresh_display()
+	_flash_game_result(outcome)
+
+func _flash_game_result(outcome: StringName) -> void:
+	if not is_instance_valid(screen):
+		return
+	var screen_text: ScreenText = screen.get_screen_text()
+	if not is_instance_valid(screen_text):
+		return
+	if _result_flash_tween != null and _result_flash_tween.is_running():
+		_result_flash_tween.kill()
+	var flash_color: Color = Color("#e0ad3d") if outcome != &"failure" else Color("#e34b55")
+	var background: ColorRect = screen_text.get_parent().get_node_or_null("Background") as ColorRect
+	if is_instance_valid(background):
+		var base_color: Color = screen_text.background_color
+		background.color = base_color
+		_result_flash_tween = background.create_tween()
+		_result_flash_tween.tween_property(background, "color", base_color.lerp(flash_color, 0.96), 0.18)
+		_result_flash_tween.tween_property(background, "color", base_color, 0.85)
 
 
 ## Coalesce multiple wallet/keypad signals into one display rebuild per frame.
@@ -52,6 +81,16 @@ func _flush_display_refresh() -> void:
 		return
 	var screen_text: ScreenText = screen.get_screen_text()
 	if screen_text == null:
+		return
+	if not _result_override_markup.is_empty():
+		screen_text.scroll_active = false
+		screen_text.scroll_following = false
+		screen_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		screen_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		screen_text.clear_screen()
+		screen_text.append_text(_result_override_markup)
+		_last_rendered_content = _result_override_markup
+		screen.request_update()
 		return
 
 	var limits: Dictionary = _get_limits()

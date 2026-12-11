@@ -37,11 +37,12 @@ If a decision affects architecture, networking, physics, or existing contracts, 
 When information conflicts, use this priority:
 
 1. The user's latest explicit instruction.
-2. Existing project code and verified behavior.
-3. `docs/PROJECT_OVERVIEW.md`.
-4. `docs/PROJECT_STATE.md`.
+2. Existing project code and verified behavior on the checked-out branch.
+3. `docs/PROJECT_STATE.md` and `docs/GDD_AI_HANDOFF.md` for current implementation facts.
+4. `docs/PROJECT_OVERVIEW.md` for approved design intent and contracts.
 5. Active branch session documentation.
-6. Your own assumptions.
+6. Historical session logs and proposals.
+7. Your own assumptions.
 
 Never invent previous decisions or claim something works without verification.
 
@@ -275,8 +276,10 @@ Documentation must remain consistent with the implementation.
 
 Important project documentation:
 
-- `docs/PROJECT_OVERVIEW.md` — vision, gameplay rules, architecture, decisions, and technical contracts.
-- `docs/PROJECT_STATE.md` — current verified project status.
+- `docs/PROJECT_OVERVIEW.md` — approved vision, gameplay rules, architecture, decisions, and technical contracts.
+- `docs/PROJECT_STATE.md` — current project status and evidence labels.
+- `docs/GDD_AI_HANDOFF.md` — code-traced gameplay facts and screenshot-request protocol for a GDD-writing AI.
+- `CONTRIBUTING.md` — concise contribution rules for humans and coding AIs.
 - `docs/DEBUG.md` — debugging categories, watches, commands, and expected output.
 - `docs/sessions/_ACTIVE.md` — active development sessions.
 - `docs/sessions/` — branch-specific working memory.

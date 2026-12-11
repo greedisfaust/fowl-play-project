@@ -1,4 +1,4 @@
-# Main Scene and World Architecture
+> **Current implementation note (2026-12-12):** This document began as the W1 architecture plan and contains historical statements about the test arena being the startup scene and Main not yet being wired. The current project starts from `fowl-play/world/main.tscn`, which instances Apartment and TitleScreen. MainController owns persistent Players/MultiplayerSpawner and waits for the title flow to call `start_game()` before spawning. Apartment and Casino are replaceable world scenes; Rest reuses Apartment. For current status, see [PROJECT_STATE.md](PROJECT_STATE.md) and [GDD_AI_HANDOFF.md](GDD_AI_HANDOFF.md).\n\n# Main Scene and World Architecture
 
 Status: W1 foundation — controller and scene contract added. The editor-authored Main scene and physical world scenes are intentionally not created by code.
 

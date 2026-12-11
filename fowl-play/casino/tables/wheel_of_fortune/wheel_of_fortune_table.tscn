@@ -1,0 +1,842 @@
+[gd_scene format=3 uid="uid://dhodoehkxjhdj"]
+
+[ext_resource type="Script" uid="uid://bhwv5spthx382" path="res://casino/tables/wheel_of_fortune/wheel_of_fortune_table.gd" id="1_table"]
+[ext_resource type="Script" uid="uid://b6hch6ku58tcl" path="res://casino/tables/wheel_of_fortune/wheel_of_fortune_visual_builder.gd" id="2_visual"]
+[ext_resource type="Script" uid="uid://dmvo854545ehc" path="res://casino/terminals/display/betting_terminal_display.gd" id="3_display"]
+[ext_resource type="Resource" uid="uid://b65rc65yxao6c" path="res://casino/tables/wheel_of_fortune/wheel_of_fortune_terminal_profile.tres" id="4_profile"]
+[ext_resource type="PackedScene" uid="uid://bohm84tw787n0" path="res://environment/kit/slim_world_screen.tscn" id="5_screen"]
+[ext_resource type="PackedScene" uid="uid://mwappxxqs7en" path="res://casino/terminals/components/betting_keypad.tscn" id="6_keypad"]
+[ext_resource type="PackedScene" uid="uid://bdeoylmurx7ov" path="res://casino/terminals/components/terminal_button.tscn" id="7_button"]
+[ext_resource type="FontFile" uid="uid://ws0yv8acsgcw" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="8_font"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Walnut"]
+albedo_color = Color(0.105, 0.061, 0.039, 1)
+metallic = 0.18
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="Mesh_PedestalBase"]
+size = Vector3(3.9, 0.28, 1.25)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Brass"]
+albedo_color = Color(0.72, 0.52, 0.25, 1)
+metallic = 0.86
+roughness = 0.22
+
+[sub_resource type="BoxShape3D" id="Shape_PedestalBase"]
+size = Vector3(3.9, 0.28, 1.25)
+
+[sub_resource type="BoxMesh" id="Mesh_FramePost"]
+size = Vector3(0.24, 4.55, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_FrameInlay"]
+size = Vector3(0.035, 3.85, 0.035)
+
+[sub_resource type="BoxMesh" id="Mesh_FrameRail"]
+size = Vector3(3.72, 0.22, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_Crown"]
+size = Vector3(0.94, 0.28, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Dark"]
+albedo_color = Color(0.018, 0.027, 0.033, 1)
+metallic = 0.55
+roughness = 0.28
+
+[sub_resource type="CylinderMesh" id="Mesh_WheelDisk"]
+top_radius = 1.055
+bottom_radius = 1.055
+height = 0.14
+radial_segments = 96
+
+[sub_resource type="TorusMesh" id="Mesh_WheelRim"]
+inner_radius = 1.035
+outer_radius = 1.125
+rings = 12
+ring_segments = 128
+
+[sub_resource type="TorusMesh" id="Mesh_WheelOuterTrack"]
+inner_radius = 0.982
+outer_radius = 1.012
+rings = 10
+ring_segments = 128
+
+[sub_resource type="TorusMesh" id="Mesh_WheelInnerTrack"]
+inner_radius = 0.395
+outer_radius = 0.425
+rings = 10
+ring_segments = 96
+
+[sub_resource type="StandardMaterial3D" id="Mat_Label"]
+albedo_color = Color(1, 0.93, 0.78, 1)
+metallic = 0.12
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.76, 0.36, 1)
+emission_energy_multiplier = 0.75
+
+[sub_resource type="TextMesh" id="Text_1_5X"]
+text = "1.5X"
+font = ExtResource("8_font")
+font_size = 24
+pixel_size = 0.00135
+depth = 0.001
+
+[sub_resource type="TextMesh" id="Text_0_8X"]
+text = "0.8X"
+font = ExtResource("8_font")
+font_size = 24
+pixel_size = 0.00135
+depth = 0.001
+
+[sub_resource type="TextMesh" id="Text_2X"]
+text = "2X"
+font = ExtResource("8_font")
+font_size = 26
+pixel_size = 0.00145
+depth = 0.001
+
+[sub_resource type="TextMesh" id="Text_0X"]
+text = "0X"
+font = ExtResource("8_font")
+font_size = 26
+pixel_size = 0.00145
+depth = 0.001
+
+[sub_resource type="TextMesh" id="Text_HalfX"]
+text = "0.5X"
+font = ExtResource("8_font")
+font_size = 26
+pixel_size = 0.00145
+depth = 0.001
+
+[sub_resource type="TextMesh" id="Text_3X"]
+text = "3X"
+font = ExtResource("8_font")
+font_size = 26
+pixel_size = 0.00145
+depth = 0.001
+
+[sub_resource type="TextMesh" id="Text_5X"]
+text = "5X"
+font = ExtResource("8_font")
+font_size = 26
+pixel_size = 0.00145
+depth = 0.001
+
+[sub_resource type="TextMesh" id="Text_1X"]
+text = "1X"
+font = ExtResource("8_font")
+font_size = 26
+pixel_size = 0.00145
+depth = 0.001
+
+[sub_resource type="StandardMaterial3D" id="Mat_GoldGlow"]
+albedo_color = Color(1, 0.73, 0.25, 1)
+metallic = 0.22
+roughness = 0.24
+emission_enabled = true
+emission = Color(1, 0.57, 0.12, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TextMesh" id="Text_20X"]
+text = "20X"
+font = ExtResource("8_font")
+font_size = 26
+pixel_size = 0.00145
+depth = 0.001
+
+[sub_resource type="CylinderMesh" id="Mesh_WheelHub"]
+top_radius = 0.235
+bottom_radius = 0.235
+height = 0.13
+
+[sub_resource type="SphereMesh" id="Mesh_Bulb"]
+radius = 0.035
+height = 0.07
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Segment_Even"]
+albedo_color = Color(0.035, 0.36, 0.21, 1)
+metallic = 0.34
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.005, 0.085, 0.032, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_Segment_ThreeQuarter"]
+albedo_color = Color(0.025, 0.34, 0.34, 1)
+metallic = 0.42
+roughness = 0.27
+emission_enabled = true
+emission = Color(0.004, 0.075, 0.07, 1)
+emission_energy_multiplier = 0.58
+
+[sub_resource type="StandardMaterial3D" id="Mat_Segment_Quarter"]
+albedo_color = Color(0.045, 0.16, 0.27, 1)
+metallic = 0.42
+roughness = 0.28
+emission_enabled = true
+emission = Color(0.006, 0.035, 0.075, 1)
+emission_energy_multiplier = 0.48
+
+[sub_resource type="StandardMaterial3D" id="Mat_Segment_Loss"]
+albedo_color = Color(0.42, 0.055, 0.075, 1)
+metallic = 0.34
+roughness = 0.31
+emission_enabled = true
+emission = Color(0.12, 0.008, 0.014, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_Segment_Half"]
+albedo_color = Color(0.77, 0.34, 0.075, 1)
+metallic = 0.34
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.19, 0.045, 0.006, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_Segment_Violet"]
+albedo_color = Color(0.32, 0.12, 0.52, 1)
+metallic = 0.4
+roughness = 0.28
+emission_enabled = true
+emission = Color(0.09, 0.02, 0.2, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_Segment_Jackpot"]
+albedo_color = Color(0.92, 0.61, 0.08, 1)
+metallic = 0.7
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.65, 0.28, 0.015, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_Bulb"]
+albedo_color = Color(1, 0.85, 0.53, 1)
+metallic = 0.08
+roughness = 0.22
+emission_enabled = true
+emission = Color(1, 0.62, 0.2, 1)
+emission_energy_multiplier = 2.8
+
+[sub_resource type="BoxMesh" id="Mesh_ResultPlaque"]
+size = Vector3(1.72, 0.32, 0.07)
+
+[sub_resource type="TextMesh" id="Text_Brand"]
+text = "WHEEL OF FORTUNE"
+font = ExtResource("8_font")
+font_size = 26
+pixel_size = 0.002
+depth = 0.001
+
+[sub_resource type="BoxMesh" id="Mesh_ScreenFoot"]
+size = Vector3(0.335, 1.1652734, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_ScreenSupport"]
+size = Vector3(0.30578095, 0.2795996, 0.42904297)
+
+[sub_resource type="SphereShape3D" id="Shape_Proximity"]
+radius = 5.585
+
+[node name="WheelOfFortuneTable" type="Node3D" unique_id=1113316894 node_paths=PackedStringArray("proximity_area", "visuals", "terminal_display", "spin_interactable")]
+script = ExtResource("1_table")
+proximity_area = NodePath("ProximityArea")
+visuals = NodePath("Visuals")
+terminal_display = NodePath("BettingTerminalDisplay")
+spin_interactable = NodePath("Visuals/WheelAssembly/SpinControl/TerminalButton/Interactable")
+table_id = "wheel_of_fortune_main"
+game_id = "wheel_of_fortune"
+
+[node name="Visuals" type="Node3D" parent="." unique_id=660288770]
+script = ExtResource("2_visual")
+
+[node name="WheelAssembly" type="Node3D" parent="Visuals" unique_id=2082045604]
+
+[node name="PedestalBase" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=900641755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.02)
+material_override = SubResource("Mat_Walnut")
+mesh = SubResource("Mesh_PedestalBase")
+
+[node name="PedestalTopTrim" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=254340288]
+transform = Transform3D(1.015, 0, 0, 0, 0.12, 0, 0, 0, 1.025, 0, 0.31, 0.02)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_PedestalBase")
+
+[node name="PedestalCollision" type="StaticBody3D" parent="Visuals/WheelAssembly" unique_id=125217896]
+collision_mask = 0
+
+[node name="BaseCollisionShape" type="CollisionShape3D" parent="Visuals/WheelAssembly/PedestalCollision" unique_id=1678455098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.02)
+shape = SubResource("Shape_PedestalBase")
+
+[node name="FramePost_Left" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=1833735587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.68, 2.3, -0.55)
+material_override = SubResource("Mat_Walnut")
+mesh = SubResource("Mesh_FramePost")
+
+[node name="FramePost_Right" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=1971540131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.68, 2.3, -0.55)
+material_override = SubResource("Mat_Walnut")
+mesh = SubResource("Mesh_FramePost")
+
+[node name="FramePostInlay_Left" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=722793213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 2.3, -0.37)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_FrameInlay")
+
+[node name="FramePostInlay_Right" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=181164989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.53, 2.3, -0.37)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_FrameInlay")
+
+[node name="FrameTopRail" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=2008780411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, -0.55)
+material_override = SubResource("Mat_Walnut")
+mesh = SubResource("Mesh_FrameRail")
+
+[node name="FrameBottomRail" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=1218072880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.55)
+material_override = SubResource("Mat_Walnut")
+mesh = SubResource("Mesh_FrameRail")
+
+[node name="FrameCrown" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=1599878843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.76, -0.55)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_Crown")
+
+[node name="WheelRotor" type="Node3D" parent="Visuals/WheelAssembly" unique_id=978096016]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, 0, 2.68, -0.43)
+
+[node name="WheelDisk" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1284013924]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, -0.075)
+material_override = SubResource("Mat_Dark")
+mesh = SubResource("Mesh_WheelDisk")
+
+[node name="WheelRim" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=886337302]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.025)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_WheelRim")
+
+[node name="WheelOuterTrack" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1356827945]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.098)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_WheelOuterTrack")
+
+[node name="WheelInnerTrack" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=205506234]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.098)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_WheelInnerTrack")
+
+[node name="WheelLabels" type="Node3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=2057447518]
+
+[node name="Label_00" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1217219852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_1_5X")
+
+[node name="Label_01" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=282013463]
+transform = Transform3D(0.9807853, 0.19509028, 0, -0.19509028, 0.9807853, 0, 0, 0, 1, -0.1502195, 0.7552047, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0_8X")
+
+[node name="Label_02" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=231884637]
+transform = Transform3D(0.9238795, 0.38268346, 0, -0.38268346, 0.9238795, 0, 0, 0, 1, -0.2946662, 0.7113872, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_2X")
+
+[node name="Label_03" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1803836218]
+transform = Transform3D(0.8314696, 0.55557024, 0, -0.55557024, 0.8314696, 0, 0, 0, 1, -0.4277891, 0.6402316, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_04" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1564843650]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, -0.5444722, 0.5444722, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_1_5X")
+
+[node name="Label_05" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=525907927]
+transform = Transform3D(0.55557024, 0.8314696, 0, -0.8314696, 0.55557024, 0, 0, 0, 1, -0.6402316, 0.4277891, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_HalfX")
+
+[node name="Label_06" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=957826023]
+transform = Transform3D(0.38268343, 0.9238795, 0, -0.9238795, 0.38268343, 0, 0, 0, 1, -0.7113872, 0.2946662, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_2X")
+
+[node name="Label_07" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=568394598]
+transform = Transform3D(0.19509035, 0.98078525, 0, -0.98078525, 0.19509035, 0, 0, 0, 1, -0.7552047, 0.1502195, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_08" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=838813798]
+transform = Transform3D(7.54979e-08, 1, 0, -1, 7.54979e-08, 0, 0, 0, 1, -0.77, 0, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_3X")
+
+[node name="Label_09" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1359934056]
+transform = Transform3D(0.19509035, -0.98078525, 0, 0.98078525, 0.19509035, 0, 0, 0, 1, -0.7552047, -0.1502195, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_10" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1752893609]
+transform = Transform3D(0.38268343, -0.9238795, 0, 0.9238795, 0.38268343, 0, 0, 0, 1, -0.7113872, -0.2946662, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_1_5X")
+
+[node name="Label_11" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=422887278]
+transform = Transform3D(0.55557024, -0.8314696, 0, 0.8314696, 0.55557024, 0, 0, 0, 1, -0.6402316, -0.4277891, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_12" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1725489772]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, -0.5444722, -0.5444722, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_5X")
+
+[node name="Label_13" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=2097078655]
+transform = Transform3D(0.8314696, -0.55557024, 0, 0.55557024, 0.8314696, 0, 0, 0, 1, -0.4277891, -0.6402316, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_HalfX")
+
+[node name="Label_14" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1978947511]
+transform = Transform3D(0.9238795, -0.38268346, 0, 0.38268346, 0.9238795, 0, 0, 0, 1, -0.2946662, -0.7113872, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_2X")
+
+[node name="Label_15" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1993994219]
+transform = Transform3D(0.9807853, -0.19509028, 0, 0.19509028, 0.9807853, 0, 0, 0, 1, -0.1502195, -0.7552047, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_16" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1874481479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.77, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_1X")
+
+[node name="Label_17" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1572142095]
+transform = Transform3D(0.9807853, 0.19509028, 0, -0.19509028, 0.9807853, 0, 0, 0, 1, 0.1502195, -0.7552047, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0_8X")
+
+[node name="Label_18" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1776021281]
+transform = Transform3D(0.9238795, 0.38268346, 0, -0.38268346, 0.9238795, 0, 0, 0, 1, 0.2946662, -0.7113872, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_1_5X")
+
+[node name="Label_19" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1683299909]
+transform = Transform3D(0.8314696, 0.55557024, 0, -0.55557024, 0.8314696, 0, 0, 0, 1, 0.4277891, -0.6402316, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_20" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=507429757]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, 0.5444722, -0.5444722, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_3X")
+
+[node name="Label_21" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=807277689]
+transform = Transform3D(0.55557024, 0.8314696, 0, -0.8314696, 0.55557024, 0, 0, 0, 1, 0.6402316, -0.4277891, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_HalfX")
+
+[node name="Label_22" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=390282537]
+transform = Transform3D(0.38268343, 0.9238795, 0, -0.9238795, 0.38268343, 0, 0, 0, 1, 0.7113872, -0.2946662, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_2X")
+
+[node name="Label_23" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=527013291]
+transform = Transform3D(0.19509035, 0.98078525, 0, -0.98078525, 0.19509035, 0, 0, 0, 1, 0.7552047, -0.1502195, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_24" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1671739081]
+transform = Transform3D(1.1924881e-08, -1, 0, 1, 1.1924881e-08, 0, 0, 0, 1, 0.77, 0, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_5X")
+
+[node name="Label_25" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1188074494]
+transform = Transform3D(0.19509041, -0.98078525, 0, 0.98078525, 0.19509041, 0, 0, 0, 1, 0.7552047, 0.1502195, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_26" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1656146961]
+transform = Transform3D(0.3826836, -0.92387944, 0, 0.92387944, 0.3826836, 0, 0, 0, 1, 0.7113872, 0.2946662, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_1_5X")
+
+[node name="Label_27" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=758418085]
+transform = Transform3D(0.55557007, -0.8314697, 0, 0.8314697, 0.55557007, 0, 0, 0, 1, 0.6402316, 0.4277891, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="Label_28" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=602079104]
+transform = Transform3D(0.70710665, -0.7071069, 0, 0.7071069, 0.70710665, 0, 0, 0, 1, 0.5444722, 0.5444722, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_1X")
+
+[node name="Label_29" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=1680149673]
+transform = Transform3D(0.8314696, -0.5555703, 0, 0.5555703, 0.8314696, 0, 0, 0, 1, 0.4277891, 0.6402316, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_HalfX")
+
+[node name="Label_30" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=255733458]
+transform = Transform3D(0.92387956, -0.38268343, 0, 0.38268343, 0.92387956, 0, 0, 0, 1, 0.2946662, 0.7113872, 0.115)
+material_override = SubResource("Mat_GoldGlow")
+mesh = SubResource("Text_20X")
+
+[node name="Label_31" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor/WheelLabels" unique_id=911535328]
+transform = Transform3D(0.9807853, -0.19509023, 0, 0.19509023, 0.9807853, 0, 0, 0, 1, 0.1502195, 0.7552047, 0.115)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_0X")
+
+[node name="WheelHub" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1763792838]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.12)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_WheelHub")
+
+[node name="WheelHubCap" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1712939093]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 1, 0, 0, 0.205)
+material_override = SubResource("Mat_GoldGlow")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Segment_00" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=249469535]
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Even")
+
+[node name="Segment_01" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1742810476]
+transform = Transform3D(0.9807853, -0.19509028, 0, 0.19509028, 0.9807853, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_ThreeQuarter")
+
+[node name="Segment_02" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1361386047]
+transform = Transform3D(0.9238795, -0.38268346, 0, 0.38268346, 0.9238795, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Quarter")
+
+[node name="Segment_03" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1227975769]
+transform = Transform3D(0.8314696, -0.55557024, 0, 0.55557024, 0.8314696, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_04" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1417149899]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Even")
+
+[node name="Segment_05" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1706205278]
+transform = Transform3D(0.55557024, -0.8314696, 0, 0.8314696, 0.55557024, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Half")
+
+[node name="Segment_06" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=253869701]
+transform = Transform3D(0.38268343, -0.9238795, 0, 0.9238795, 0.38268343, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Quarter")
+
+[node name="Segment_07" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1484776340]
+transform = Transform3D(0.19509035, -0.98078525, 0, 0.98078525, 0.19509035, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_08" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1248851984]
+transform = Transform3D(7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Violet")
+
+[node name="Segment_09" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=2137655853]
+transform = Transform3D(-0.19509032, -0.98078525, 0, 0.98078525, -0.19509032, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_10" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1720588904]
+transform = Transform3D(-0.3826834, -0.92387956, 0, 0.92387956, -0.3826834, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Even")
+
+[node name="Segment_11" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=353438742]
+transform = Transform3D(-0.5555702, -0.83146966, 0, 0.83146966, -0.5555702, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_12" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1665310382]
+transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Violet")
+
+[node name="Segment_13" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=626737610]
+transform = Transform3D(-0.83146966, -0.5555702, 0, 0.5555702, -0.83146966, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Half")
+
+[node name="Segment_14" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1229880901]
+transform = Transform3D(-0.9238795, -0.3826835, 0, 0.3826835, -0.9238795, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Quarter")
+
+[node name="Segment_15" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=416070557]
+transform = Transform3D(-0.9807853, -0.19509031, 0, 0.19509031, -0.9807853, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_16" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=62496611]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Even")
+
+[node name="Segment_17" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=882297612]
+transform = Transform3D(-0.9807853, 0.19509025, 0, -0.19509025, -0.9807853, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_ThreeQuarter")
+
+[node name="Segment_18" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1291738232]
+transform = Transform3D(-0.9238795, 0.38268343, 0, -0.38268343, -0.9238795, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Even")
+
+[node name="Segment_19" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=831211525]
+transform = Transform3D(-0.83146954, 0.5555703, 0, -0.5555703, -0.83146954, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_20" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1729053696]
+transform = Transform3D(-0.7071068, 0.7071067, 0, -0.7071067, -0.7071068, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Violet")
+
+[node name="Segment_21" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=192043004]
+transform = Transform3D(-0.55557, 0.8314698, 0, -0.8314698, -0.55557, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Half")
+
+[node name="Segment_22" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=781347397]
+transform = Transform3D(-0.38268358, 0.9238795, 0, -0.9238795, -0.38268358, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Quarter")
+
+[node name="Segment_23" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1059048890]
+transform = Transform3D(-0.19509038, 0.98078525, 0, -0.98078525, -0.19509038, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_24" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=665419163]
+transform = Transform3D(1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Violet")
+
+[node name="Segment_25" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=35125599]
+transform = Transform3D(0.19509041, 0.98078525, 0, -0.98078525, 0.19509041, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_26" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=2126881643]
+transform = Transform3D(0.3826836, 0.92387944, 0, -0.92387944, 0.3826836, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Even")
+
+[node name="Segment_27" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=861503852]
+transform = Transform3D(0.55557007, 0.8314697, 0, -0.8314697, 0.55557007, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Segment_28" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1381557317]
+transform = Transform3D(0.70710665, 0.7071069, 0, -0.7071069, 0.70710665, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Even")
+
+[node name="Segment_29" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=527452929]
+transform = Transform3D(0.8314696, 0.5555703, 0, -0.5555703, 0.8314696, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Half")
+
+[node name="Segment_30" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1237929069]
+transform = Transform3D(0.92387956, 0.38268343, 0, -0.38268343, 0.92387956, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Jackpot")
+
+[node name="Segment_31" type="CSGPolygon3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=108899902]
+transform = Transform3D(0.9807853, 0.19509023, 0, -0.19509023, 0.9807853, 0, 0, 0, 1, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 0.091502, 0.995805, 0.068668, 0.99764, 0.045799, 0.998951, 0.022905, 0.999738, 0, 1, -0.022905, 0.999738, -0.045799, 0.998951, -0.068668, 0.99764, -0.091502, 0.995805)
+depth = 0.085
+material = SubResource("Mat_Segment_Loss")
+
+[node name="Bulb_00" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=618582953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.115, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_01" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1983254990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.426692, 1.030126, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_02" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=177070035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.788424, 0.788424, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_03" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1841819022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.030126, 0.426692, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_04" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1841480943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.115, 0, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_05" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=330921063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.030126, -0.426692, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_06" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=675210428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.788424, -0.788424, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_07" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1321427329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.426692, -1.030126, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_08" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=236181924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.115, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_09" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1445146907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.426692, -1.030126, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_10" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=605135414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.788424, -0.788424, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_11" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1064945703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.030126, -0.426692, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_12" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=857485603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.115, 0, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_13" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=358687064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.030126, 0.426692, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_14" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=1766973462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.788424, 0.788424, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="Bulb_15" type="MeshInstance3D" parent="Visuals/WheelAssembly/WheelRotor" unique_id=955752482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.426692, 1.030126, 0.035)
+material_override = SubResource("Mat_Bulb")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="PointerPivot" type="Node3D" parent="Visuals/WheelAssembly" unique_id=114565217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.18, -0.27)
+
+[node name="PointerArrow" type="CSGPolygon3D" parent="Visuals/WheelAssembly/PointerPivot" unique_id=970545082]
+polygon = PackedVector2Array(-0.16, 0.17, 0.16, 0.17, 0, -0.07)
+depth = 0.09
+material = SubResource("Mat_GoldGlow")
+
+[node name="PointerCrown" type="MeshInstance3D" parent="Visuals/WheelAssembly/PointerPivot" unique_id=2038380030]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0.18, 0)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_Bulb")
+
+[node name="WheelGlow" type="OmniLight3D" parent="Visuals/WheelAssembly" unique_id=577508912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.68, 0.28)
+light_color = Color(1, 0.76, 0.36, 1)
+light_energy = 1.1
+omni_range = 3.6
+
+[node name="ResultPlaque" type="Node3D" parent="Visuals/WheelAssembly" unique_id=889940272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.22)
+
+[node name="PlaqueBacking" type="MeshInstance3D" parent="Visuals/WheelAssembly/ResultPlaque" unique_id=166245722]
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_ResultPlaque")
+
+[node name="ResultText" type="MeshInstance3D" parent="Visuals/WheelAssembly/ResultPlaque" unique_id=135302496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.045)
+material_override = SubResource("Mat_Label")
+mesh = SubResource("Text_Brand")
+
+[node name="SpinControl" type="Node3D" parent="Visuals/WheelAssembly" unique_id=970818703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 1.02)
+
+[node name="TerminalButton" parent="Visuals/WheelAssembly/SpinControl" unique_id=24489799 instance=ExtResource("7_button")]
+transform = Transform3D(2, 0, 0, 0, 1.4361322, -1.3919498, 0, 1.3919498, 1.4361322, 0, -0.017615438, 0.41495138)
+button_id = &"SPIN"
+display_text = "SPIN"
+
+[node name="ScreenSupportFoot" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=966923688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4460525, 1.3899255)
+material_override = SubResource("Mat_Walnut")
+mesh = SubResource("Mesh_ScreenFoot")
+
+[node name="ScreenSupportLeft" type="MeshInstance3D" parent="Visuals/WheelAssembly" unique_id=615126292]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0.0023571402, 0.9792242, 1.2954563)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_ScreenSupport")
+
+[node name="ProximityArea" type="Area3D" parent="." unique_id=1051442697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.1)
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=204293223]
+shape = SubResource("Shape_Proximity")
+
+[node name="SlimWorldScreen" parent="." unique_id=1944347084 instance=ExtResource("5_screen")]
+transform = Transform3D(0.8380291, 0, 0.54562557, 0, 1, 0, -0.54562557, 0, 0.8380291, -2.4126549, 1.7607543, 0.5102595)
+display_size = Vector2(2, 1.25)
+
+[node name="BettingKeypad" parent="." unique_id=177436593 instance=ExtResource("6_keypad")]
+transform = Transform3D(0.54123044, 0.62609935, 0.299114, 4.4703484e-08, 0.37934548, -0.79403836, -0.69388, 0.48836106, 0.23331058, -2.5444548, 1.2781705, 1.5441107)
+
+[node name="BettingTerminalDisplay" type="Node" parent="." unique_id=544252298 node_paths=PackedStringArray("table", "screen_text")]
+script = ExtResource("3_display")
+table = NodePath("..")
+screen_text = NodePath("../SlimWorldScreen/WorldScreen/SubViewport/ScreenText")
+profile = ExtResource("4_profile")

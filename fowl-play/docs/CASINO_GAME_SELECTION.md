@@ -4,21 +4,21 @@ CasinoManager is an Autoload at /root/CasinoManager. It owns the selectable game
 
 ## Approved selection rules
 
-- The complete production roster contains exactly 12 game types.
+- The catalog supports up to 9 game types; 6 are currently registered. Roulette is intentionally excluded from daily selection.
 - Exactly 6 unique game types are selected for each casino day.
 - Every registered game has equal inclusion probability.
 - A game may appear on consecutive days; yesterday's selection does not affect today's odds.
 - A game type cannot appear twice in the same day's selection.
-- All 12 game types are eligible from Day 1; there are no progressive unlocks.
+- All registered game types are eligible from Day 1; there are no progressive unlocks.
 - The host performs the draw and sends the selected IDs to every client using a reliable authority RPC.
 - A day's selection is stable and cannot be rerolled by requesting selection again.
 - Starting a fresh run clears the previous run's selection.
 
 ## Current catalog status
 
-Only **Chicken Cross** currently has an implemented table scene and is registered by the production manager. The other eleven game names and IDs have not been finalized. CasinoManager deliberately refuses to draw from a partial catalog. It does not create placeholder game IDs or pretend the roster is complete.
+Six game scenes are currently registered: Chicken Cross, Egg Plinko, Cluckpot, Perya, Eggsweeper, and Wheel of Fortune. Roulette is not part of the active daily catalog. CasinoManager selects all six registered games each day. The catalog can expand to nine game types without changing the six-table daily requirement.
 
-Once all twelve production definitions are registered, the manager automatically selects six when RunManager reports arrival in the Casino. If the catalog is still incomplete, the Casino day and quota systems continue to work, but no daily game selection is published.
+All registered definitions must provide an instantiable table scene before the catalog can be used. The manager refuses incomplete or invalid definitions rather than creating placeholder IDs.
 
 ## Game definition contract
 
@@ -47,7 +47,7 @@ The same day cannot be rerolled. Consecutive days are independent draws, so repe
 - RunManager: supplies current run/day/phase and signals Casino arrival.
 - CasinoDayManager: independent quota and timer lifecycle.
 
-No physical casino scene changes are required by this selector slice. Mapping the six selected game definitions to the six editor-authored casino table locations is a later integration step; this manager only provides the selected definitions/IDs.
+CasinoTableSpawner maps the six selected game definitions to the six editor-authored casino table locations. The catalog currently contains exactly six available games, so all six are spawned each day.
 
 ## DebugHub watches
 
@@ -61,4 +61,4 @@ Logs use the casino_games category.
 
 ## Tests
 
-Run tests/run_casino_manager_checks.bat. It tests the current Chicken Cross registration, incomplete-roster rejection, twelve unique registrations, duplicate-ID rejection, exactly six unique selections, stable same-day selection, fresh-run reset, seeded draw eligibility, and invalid draw inputs.
+Run tests/casino_manager_test.gd through tests/run_casino_checks.bat. It tests the six built-in registrations without Roulette, catalog expansion to nine, duplicate-ID rejection, exactly six unique daily selections, stable same-day selection, fresh-run reset, seeded draw eligibility, and invalid draw inputs.

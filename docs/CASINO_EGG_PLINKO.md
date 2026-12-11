@@ -61,6 +61,6 @@ The terminal reuses the Chicken Cross Slim World Screen, BettingKeypad, BettingT
 
 ## Verification
 
-The CasinoManager now registers Egg Plinko as the second built-in game, but the production catalog still requires twelve unique definitions before daily selection is enabled. Until the full roster is complete, the existing development fallback continues to spawn Chicken Cross. Open the Egg Plinko table scene directly to inspect it, or use the dedicated test runner.
+The current CasinoManager registers six production games, including Egg Plinko. All six registered games are selected for each day and the table spawner maps them to six configured slots. Egg Plinko is therefore part of the active production roster, not a twelve-game placeholder. Roulette remains excluded. Open the Egg Plinko table scene directly to inspect it, or use the dedicated test runner.
 
 Run tests/run_egg_plinko_checks.bat on Windows with FOWL_PLAY_GODOT set to the Godot executable. The headless rules check covers deterministic paths, slot ranges and gross payout calculations. Full editor/physics/multiplayer validation still needs to be performed in Godot.

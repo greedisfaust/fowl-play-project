@@ -268,6 +268,7 @@ func _run() -> void:
 	var proximity := table.get_node_or_null("ProximityArea") as Area3D
 	_check(is_instance_valid(proximity) and proximity.collision_mask == 16, "proximity sensor detects the healthy-player collision layer")
 	var display := table.get_node_or_null("BettingTerminalDisplay")
+	_check(is_instance_valid(display) and display.has_method("show_game_result"), "Perya terminal supports shared round result presentation")
 	_check(is_instance_valid(display), "shared betting terminal controller exists")
 	if is_instance_valid(display):
 		_check(is_instance_valid(display.get("screen_text")), "terminal is connected to the physical screen")
