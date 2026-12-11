@@ -10,6 +10,22 @@ The game and casino timer keep running while the guide is open. The betting exer
 
 Only this device's tutorial preferences are saved in `user://tutorial_progress.cfg`: dismissed, started, finished, and the current lesson ID. Relaunching offers **Resume tutorial** at that card. An unfinished practice card restarts its observation. The controller's exported `remember_progress` can be disabled for isolated previews/tests.
 
+## Screenshots
+
+Captured in Godot 4.7.2 at 1280×720 using the Compatibility renderer.
+
+![Tutorial invitation in the apartment](../../docs/images/tutorial/tutorial-welcome.png)
+
+The invitation introduces the guide. Press **Esc**, then choose **Start tutorial** or **Later**.
+
+![Movement practice card showing WASD controls](../../docs/images/tutorial/tutorial-practice.png)
+
+The movement card shows the controls and the current step. Walk with **W, A, S, D** to complete it, or use **Skip step** to continue.
+
+![Perya tutorial card beside the casino table](../../docs/images/tutorial/tutorial-casino.png)
+
+The Perya card explains the keypad, color pads, and **ROLL** button while the table is visible. **Continue** opens the next card.
+
 ## Saved scenes and nodes
 
 All tutorial presentation and lesson nodes are saved in these scenes and can be inspected in Godot:
