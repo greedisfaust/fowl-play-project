@@ -51,7 +51,6 @@ If the DebugHub console is available, useful commands include:
 - `identity_status` — identity roster.
 - `net_disconnect` — leave the current local session.
 - `run_status` — run/day/phase and wallet snapshot.
-- `casino_day_status` — inspect day state if registered by the current build.
 
 For an ENet host-bind error, capture the exact Output line. Host tries the configured port and the next four ports; repeated failure should be investigated as an OS/network binding issue rather than hidden by the title UI.
 

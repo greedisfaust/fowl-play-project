@@ -19,7 +19,7 @@ Phases currently defined:
 - `APARTMENT`: new run, Day 1.
 - `CASINO`: active casino day.
 - `REST`: between casino days, reusing the Apartment world.
-- `CONTRACT_FULFILLED`, `CONTRACT_EXTENDED`, `RUN_FAILED`: reserved terminal outcomes for later progression slices.
+- `CONTRACT_FULFILLED`: Day 10 quota passed. `RUN_FAILED`: a day failed after the one-time continuation was already used. `CONTRACT_EXTENDED` is currently an unused enum value.
 
 The maximum run length is ten days.
 
@@ -88,7 +88,7 @@ RunManager.begin_new_run() asks CasinoWallet to initialize the shared wallet led
 4. Once unlocked, Casino departure: Apartment (Rest phase).
 5. Apartment Rest-phase departure: next Casino day; the day number increments on arrival.
 
-The existing ElevatorDepartureController now asks RunManager for the permitted destination. On the first valid Apartment departure, it starts a new run automatically. It then calls the existing accepted-departure sequence. MainController notifies RunManager through its persistent `world_changed` signal, so progression is committed after arrival even though the source elevator scene is unloaded during the transition. Day 10 terminal outcomes and loan handling remain for subsequent slices. CasinoDayManager owns quota/timer behavior; CasinoManager owns daily game selection (the production catalog remains incomplete until the other eleven games are defined).
+The existing ElevatorDepartureController now asks RunManager for the permitted destination. On the first valid Apartment departure, it starts a new run automatically. It then calls the existing accepted-departure sequence. MainController notifies RunManager through its persistent `world_changed` signal, so progression is committed after arrival even though the source elevator scene is unloaded during the transition. Day 10 terminal outcomes and the one-time continuation are implemented in the current RunManager. CasinoDayManager owns quota/timer behavior; CasinoManager currently registers six production games and selects all six for the daily roster.
 
 ## DebugHub watches
 
