@@ -117,7 +117,7 @@ Responsibilities:
 - Track every wager separately with unique wager ID, bettor peer ID, table/game ID, round ID, stake, time/sequence, selected bet payload, status, and final result.
 - Support edit, withdrawal, proximity revocation, lock, refund, and settlement operations with idempotent transaction IDs.
 - Record player-attributed stats for Daily Reports.
-- Apply compatible Blessed/Watched modifiers through explicit, inspectable settlement inputs.
+- No player blessing, watched-player, curse, or settlement modifier system is part of the current design; these mechanics were removed on 2026-12-12.
 
 A table or game must never directly write a wallet balance. All wallet changes go through one transaction API.
 
@@ -237,16 +237,9 @@ The quota is a threshold, not a cap. The team may keep playing after reaching it
 - A later failed quota ends the run.
 - Day 10 failure repeats Day 10 if the one-time continuation is still unused; if already consumed, the run ends. There is no Day 11.
 
-## 9. Blessing and Watched systems
+## 9. Removed mechanics
 
-- At the start of each day, select one Blessed player and a different Watched player.
-- Announce both publicly during the elevator black-screen transition: Blessed first (Lady Clucktoria), then Watched (the House's gaze), before fade-out.
-- Effects reset at the next day and new players/effects are selected.
-- Blessed selection may repeat a previous day's target; weighting should increasingly favor players who have not been Blessed recently.
-- Watched selection must exclude the previous day's Watched player.
-- Effects are visible before players confirm wagers.
-- Effects should be table/game compatible, never secretly manipulate underlying odds, and have capped loss penalties.
-- One modifier per selected player per day; exact modifier pools and probabilities are future balancing work.
+The previously proposed Blessed and Watched player roles, daily announcements, player selection rules, and wager modifiers were removed from the game design on 2026-12-12. They are not implemented features and must not be included in the current GDD.
 
 ## 10. Disconnect and AFK requirements (not yet specified)
 
