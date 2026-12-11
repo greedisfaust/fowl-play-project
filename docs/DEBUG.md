@@ -721,3 +721,10 @@ Lifecycle decisions are logged through the existing `wallet` category and includ
 ## Temporary local multiplayer hotkeys
 
 For the current elevator/world-building playtests, the Network autoload also accepts **H** to host and **J** to join `127.0.0.1` from a second local game instance. These are temporary development-only shortcuts; see `fowl-play/docs/TEMPORARY_DEV_SHORTCUTS.md` for setup and the mandatory pre-release removal checklist. The existing `net_host`, `net_join`, and `net_disconnect` console commands remain available.
+
+## Optional in-game tutorial
+
+- `tutorial_status` is a read-only, local command reporting whether the guide is open, started, or finished, plus its lesson ID/index/count and current practice completion.
+- `tutorial/state` exposes the same status as a watch. The `tutorial` log category records starting, entering, practicing, skipping, and finishing lessons.
+- The tutorial hides while the debug console is open and ignores console input. It registers no gameplay-changing commands or RPCs.
+- See `fowl-play/docs/IN_GAME_TUTORIAL.md` for the authored scenes, focused tests, and manual playtest steps.

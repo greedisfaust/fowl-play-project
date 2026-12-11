@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://p4yueflmbgmy" path="res://ui/debug/debug_console.tscn" id="2_hyim0"]
 [ext_resource type="PackedScene" uid="uid://dckbpatdy1odv" path="res://ui/hud/casino_hud.tscn" id="3_4f7fj"]
 [ext_resource type="PackedScene" uid="uid://sd1d0ywaupf1" path="res://world/casino/casino.tscn" id="3_i1eo7"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/tutorial.tscn" id="6_tutorial"]
 
 [node name="Main" type="Node3D" unique_id=644163272]
 script = ExtResource("1_gjxf3")
@@ -21,3 +22,5 @@ spawn_path = NodePath("..")
 [node name="DebugConsole" parent="." unique_id=1236782275 instance=ExtResource("2_hyim0")]
 
 [node name="CasinoHUD" parent="." unique_id=753540955 instance=ExtResource("3_4f7fj")]
+
+[node name="Tutorial" parent="." instance=ExtResource("6_tutorial")]

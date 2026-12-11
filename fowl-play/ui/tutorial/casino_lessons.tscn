@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
+
+[node name="CasinoLessons" type="Node"]
+
+[node name="Lobby" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"lobby"
+title = "Get your team ready"
+instruction = "You can play alone or use the apartment's MULTIPLAYER terminal to HOST a session or JOIN a friend's host IPv4 address. Use the registration terminal for your nickname and the color panel for your color."
+tip = "On the multiplayer screen, Up / Down selects an option and Enter confirms it. Close the terminal when you are ready to move."
+completion_text = "Ready to gather the team."
+
+[node name="SharedWallet" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"wallet"
+title = "One team, one wallet"
+instruction = "Everyone bets from the same shared wallet. Wagers reduce the available balance, and wins return money to that same wallet. Watch the wallet, daily quota, and timer on the casino HUD."
+tip = "CONFIRM has a different role at each game. Read its table instructions before betting. This guide does not pause the day or provide separate practice money."
+completion_text = "Shared wallet explained."
+
+[node name="EnterCasino" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"casino"
+title = "Take the elevator"
+instruction = "Enter the apartment elevator with every connected player. Aim at DEPART and use {primary} or {interact}. The first departure begins your run and takes the team to the casino."
+tip = "Once the casino day starts, its timer keeps running while you read. You can skip or close the guide and reopen it later."
+goal = 12
+completion_text = "You reached the casino."
+
+[node name="Perya" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"perya"
+title = "Perya: choose a color"
+instruction = "Use the keypad to enter a chip value, then press CONFIRM. Aim at a color pad and use {primary} to place a bet. Each press places another bet. Press ROLL when the group is ready."
+tip = "CONFIRM only selects the chip value here. Color presses spend the shared funds; ROLL locks the bets. Matching dice determine the return."
+completion_text = "Perya controls explained."
+
+[node name="ChickenCross" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"chicken_cross"
+title = "Chicken Cross: cross or cash out"
+instruction = "Enter a wager on the keypad and press CONFIRM. Press CROSS to begin and advance your chicken. Keep crossing for a higher potential return, or use CASH OUT to bank your current return."
+tip = "Every crossing is a risk. A crash loses the wager. If this game is not on the current casino floor, continue to the next card."
+completion_text = "Chicken Cross controls explained."
+
+[node name="EggPlinko" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"egg_plinko"
+title = "Egg Plinko: drop an egg"
+instruction = "Enter an amount on the keypad and press CONFIRM to select the board's launch value. Use the PLINKO button to pay that amount and drop an egg. Its landing slot determines the return."
+tip = "Every PLINKO press launches a separately paid egg. The selected launch value is shared at the board. Continue if this game is not available here."
+completion_text = "Egg Plinko controls explained."
+
+[node name="Cluckpot" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"cluckpot"
+title = "Cluckpot: spin the reels"
+instruction = "Enter a wager on the machine's keypad and press CONFIRM. This immediately pays for a spin. Wait for the reels to stop and show the result."
+tip = "Pressing CONFIRM again with an empty keypad repeats your saved wager and buys another spin. Continue if this game is not available here."
+completion_text = "Cluckpot controls explained."
+
+[node name="PlaceWager" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"wager"
+title = "Try one small wager"
+instruction = "At an available table, follow its controls to place a small wager within the displayed limits. On Perya: enter an amount, CONFIRM it, then press one color pad."
+tip = "This uses your team's actual in-game wallet. Coordinate with them, or choose Skip. Selecting a value alone does not complete this step."
+goal = 13
+completion_text = "Your wager was accepted."
+
+[node name="DayGoal" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"day_goal"
+title = "Meet the quota and make it home"
+instruction = "Build the available wallet up to the daily quota. Once it is met, gather everyone in the elevator and use DEPART. At the deadline, the game checks your available funds and brings the team back."
+tip = "During rest, everyone must step out of the apartment elevator before regrouping for the next day. Clear the contract across {max_days} days."
+completion_text = "You have reached the end of the guide."

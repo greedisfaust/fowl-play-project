@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/tutorial/tutorial_lesson.gd" id="1_lesson"]
+
+[node name="MovementLessons" type="Node"]
+
+[node name="LookAround" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"look"
+title = "Look around"
+instruction = "Move your mouse to turn and look around the apartment."
+tip = "{ui_cancel} releases the cursor for tutorial buttons. Click the game world to return to mouse look. The game keeps running."
+goal = 1
+target_amount = 0.5
+completion_text = "You can look around."
+
+[node name="Walk" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"move"
+title = "Move through the room"
+instruction = "Use {move_forward}, {move_left}, {move_back}, and {move_right} to walk. Move a few steps through an open part of the room."
+tip = "Your movement follows the direction you are facing. Turn with the mouse while walking."
+goal = 2
+target_amount = 3.0
+completion_text = "Movement practiced."
+
+[node name="Sprint" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"sprint"
+title = "Pick up the pace"
+instruction = "Hold {sprint} while moving to run. Try a short run across clear floor."
+tip = "Leave yourself room to stop before furniture, walls, or other players."
+goal = 3
+target_amount = 2.0
+completion_text = "Sprint practiced."
+
+[node name="Jump" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"jump"
+title = "Take a jump"
+instruction = "Press {jump} while standing on the floor to jump."
+tip = "Releasing {jump} early makes a shorter jump. You can move while airborne."
+goal = 4
+completion_text = "Jump practiced."
+
+[node name="Focus" type="Node" parent="."]
+script = ExtResource("1_lesson")
+lesson_id = &"focus"
+title = "Find something to interact with"
+instruction = "Get close to a movable prop, terminal, or button and aim at it. Watch for its highlight and the center-screen interaction prompt."
+tip = "Use buttons and terminals with {primary} or {interact}. Grab movable props with {interact}. You must be close enough to reach them."
+goal = 5
+completion_text = "You found an interaction target."

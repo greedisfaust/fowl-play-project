@@ -1,0 +1,347 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://ui/tutorial/tutorial_controller.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/movement_lessons.tscn" id="2_movement"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/interaction_lessons.tscn" id="3_interaction"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/casino_lessons.tscn" id="4_casino"]
+[ext_resource type="FontFile" path="res://assets/fonts/JetBrainsMonoNL-Regular.ttf" id="5_regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/JetBrainsMono-Bold.ttf" id="6_bold"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.055, 0.052, 0.047, 0.97)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.66, 0.49, 0.24, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0, 0, 0, 0.28)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="Style_button"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.14, 0.13, 0.11, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.28, 0.21, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_button_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.23, 0.2, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.89, 0.69, 0.35, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_primary"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.89, 0.69, 0.35, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_primary_hover"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.8, 0.46, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_progress_track"]
+bg_color = Color(0.2, 0.18, 0.14, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="Style_progress_fill"]
+bg_color = Color(0.89, 0.69, 0.35, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="Style_close"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14, 0.13, 0.11, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="Theme" id="Theme_tutorial"]
+default_font = ExtResource("5_regular")
+default_font_size = 14
+Button/colors/font_color = Color(0.95, 0.92, 0.84, 1)
+Button/colors/font_hover_color = Color(1, 0.94, 0.79, 1)
+Button/colors/font_pressed_color = Color(1, 0.94, 0.79, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.48, 0.43, 1)
+Button/styles/normal = SubResource("Style_button")
+Button/styles/hover = SubResource("Style_button_hover")
+Button/styles/pressed = SubResource("Style_button_hover")
+Button/styles/disabled = SubResource("Style_button")
+Label/colors/font_color = Color(0.93, 0.91, 0.85, 1)
+Label/constants/line_spacing = 3
+
+[node name="Tutorial" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_controller")
+
+[node name="Lessons" type="Node" parent="."]
+
+[node name="Movement" parent="Lessons" instance=ExtResource("2_movement")]
+
+[node name="Interaction" parent="Lessons" instance=ExtResource("3_interaction")]
+
+[node name="Casino" parent="Lessons" instance=ExtResource("4_casino")]
+
+[node name="AdvanceTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 1.2
+one_shot = true
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_tutorial")
+
+[node name="Frame" type="MarginContainer" parent="Screen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -396.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -72.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GuideScroll" type="ScrollContainer" parent="Screen/Frame"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+horizontal_scroll_mode = 0
+
+[node name="GuidePanel" type="PanelContainer" parent="Screen/Frame/GuideScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Content" type="VBoxContainer" parent="Screen/Frame/GuideScroll/GuidePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ChapterLabel" type="Label" parent="Screen/Frame/GuideScroll/GuidePanel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89, 0.69, 0.35, 1)
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 11
+text = "FOWL PLAY / FIELD GUIDE"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Screen/Frame/GuideScroll/GuidePanel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Style_close")
+text = "Hide"
+
+[node name="ProgressLabel" type="Label" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.67, 0.61, 1)
+theme_override_font_sizes/font_size = 12
+text = "LEARN AS YOU PLAY"
+
+[node name="LessonProgress" type="ProgressBar" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_progress_track")
+theme_override_styles/fill = SubResource("Style_progress_fill")
+max_value = 20.0
+show_percentage = false
+
+[node name="TitleLabel" type="Label" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 23
+text = "Welcome to Fowl Play"
+autowrap_mode = 3
+
+[node name="InstructionLabel" type="Label" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "Learn to move, handle objects, and play the casino games in the rooms around you."
+autowrap_mode = 3
+
+[node name="TipLabel" type="Label" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.77, 0.63, 1)
+theme_override_font_sizes/font_size = 12
+text = "Skip any step or hide the guide whenever you want. Your friends can keep playing."
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.57, 0.86, 0.69, 1)
+theme_override_font_sizes/font_size = 12
+text = "Practice steps advance as you complete them."
+autowrap_mode = 3
+
+[node name="PrimaryButton" type="Button" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.11, 0.09, 0.055, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.09, 0.055, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.09, 0.055, 1)
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_styles/normal = SubResource("Style_primary")
+theme_override_styles/hover = SubResource("Style_primary_hover")
+theme_override_styles/pressed = SubResource("Style_primary_hover")
+text = "Start tutorial"
+
+[node name="Navigation" type="HBoxContainer" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="Button" parent="Screen/Frame/GuideScroll/GuidePanel/Content/Navigation"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+disabled = true
+text = "Back"
+
+[node name="SkipButton" type="Button" parent="Screen/Frame/GuideScroll/GuidePanel/Content/Navigation"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Later"
+
+[node name="MouseHint" type="Label" parent="Screen/Frame/GuideScroll/GuidePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.58, 0.58, 0.54, 1)
+theme_override_font_sizes/font_size = 11
+text = "Esc: use tutorial buttons\nClick the game to resume looking."
+autowrap_mode = 3
+
+[node name="AccessHint" type="Label" parent="Screen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -69.0
+offset_right = -16.0
+offset_bottom = -51.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.83, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "Esc: cursor"
+horizontal_alignment = 2
+
+[node name="OpenButton" type="Button" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -48.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_bold")
+text = "Tutorial"
+
+[connection signal="timeout" from="AdvanceTimer" to="." method="_on_advance_timer_timeout"]
+[connection signal="pressed" from="Screen/Frame/GuideScroll/GuidePanel/Content/Header/CloseButton" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Screen/Frame/GuideScroll/GuidePanel/Content/PrimaryButton" to="." method="_on_primary_pressed"]
+[connection signal="pressed" from="Screen/Frame/GuideScroll/GuidePanel/Content/Navigation/BackButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Screen/Frame/GuideScroll/GuidePanel/Content/Navigation/SkipButton" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="Screen/OpenButton" to="." method="_on_open_pressed"]
